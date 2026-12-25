@@ -40,6 +40,7 @@ export function Results({
   onChoose,
   programmes,
   selected,
+  waiting,
 }: {
   catalogue: ReturnType<typeof useCatalogue>;
   counts: ReadonlyMap<string, number> | null;
@@ -50,8 +51,11 @@ export function Results({
   onChoose: (code: string) => void;
   programmes: ProgrammeOption[];
   selected: Place | null;
+  /** The first courses of this very list, when they are known before the rest is here. */
+  waiting: ListedCourse[] | null;
 }) {
   const { coursesFailed } = usePlan();
+  const courses = found ?? waiting;
   const { programme } = list;
   const text = query.text.trim();
   const named = findProgrammes(programmes, text).filter(
@@ -106,9 +110,9 @@ export function Results({
           programmes={programmes}
         />
       ) : null}
-      {found === null && !coursesFailed ? <WaitingRows /> : null}
-      {found && found.length > 0 ? (
-        <CourseList {...list} courses={found} />
+      {courses || coursesFailed ? null : <WaitingRows />}
+      {courses && courses.length > 0 ? (
+        <CourseList {...list} courses={courses} />
       ) : null}
       {found?.length === 0 && hits === 0 ? (
         <NothingFound

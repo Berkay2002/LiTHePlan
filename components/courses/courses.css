@@ -501,9 +501,24 @@
     display: none;
   }
 
+  /* As high as the list's head, so that the rows stay where they are when it comes. */
   [data-list="courses"] .early-rows {
     display: block;
-    padding-top: 7.5rem;
+    padding-top: 7.6rem;
+  }
+
+  [data-list="all"] .undecided {
+    padding-top: 6.525rem;
+  }
+
+  [data-list="all"] .undecided > :not(.elsewhere),
+  [data-list="all"] .undecided > .elsewhere > :not(.rows) {
+    display: none;
+  }
+
+  [data-list="all"] .undecided > .elsewhere {
+    padding: 0;
+    margin: 0;
   }
 
   @media (min-width: 64rem) {
@@ -554,8 +569,9 @@
       flex: 0 1 auto;
     }
 
-    [data-list="courses"] .early-rows {
-      padding-top: 9.25rem;
+    [data-list="courses"] .early-rows,
+    [data-list="all"] .undecided {
+      padding-top: 9.52rem;
     }
 
     .list-top > .switch,

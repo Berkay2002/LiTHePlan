@@ -73,7 +73,7 @@ export function ListHead({
   selected: Place | null;
   sort: CourseSort | null;
 }) {
-  const { plan } = usePlan();
+  const { coursesFailed, plan } = usePlan();
   const isWide = useIsWide();
   const text = query.text.trim();
   // The term has its own buttons here.
@@ -129,7 +129,7 @@ export function ListHead({
           className={count === 0 ? "sr-only" : "list-count"}
         >
           {count === null ? (
-            <span>Loading the courses</span>
+            !coursesFailed && <span>Loading the courses</span>
           ) : (
             <>
               <b>{count}</b> <span>{describeCount(count, fits, text)}</span>

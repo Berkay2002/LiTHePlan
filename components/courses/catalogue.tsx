@@ -74,6 +74,8 @@ export function Catalogue({
     termNumber(term, programme?.kind);
   const filterCount =
     listFilters(query, programme, nameTerm).length + (fits ? 1 : 0);
+  const isEverything =
+    !(programme || query.text.trim() || catalogue.sort) && filterCount === 0;
   const hasPlan =
     plan !== null && Object.values(plan.terms).some((term) => term.length > 0);
 
@@ -206,6 +208,7 @@ export function Catalogue({
             onChoose={choose}
             programmes={programmes}
             selected={selected}
+            waiting={isEverything ? firstCourses : null}
           />
         ) : (
           <section aria-labelledby="which" className="undecided">
