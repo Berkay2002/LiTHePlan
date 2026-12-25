@@ -72,7 +72,7 @@ What is chosen has a 2 px ink outline. Say a state in words too, never in colour
 
 | Type (Anek Latin) | Size |
 |---|---|
-| The large number of a page | 64 to 88 px on a computer, 44 px on a phone, weight 700 |
+| The large number of a page | 64 to 88 px on a computer, 44 px on a phone, weight 700. A course page's code fills its column instead. |
 | `h1` | 44 px on a computer, 30 px on a phone |
 | `h2`, a course's code in the plan | 22 px |
 | Open numbers | 40 px, weight 300 |
