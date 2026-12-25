@@ -1,17 +1,31 @@
 import type { MasterProgramTerm } from "@/lib/profile-constants";
-import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import {
+  courseAppearsInPeriod,
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+  type StudyPeriod,
+} from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
-import { layoutTerm, type Place } from "./places";
-import { TermBoard } from "./term-board";
+import {
+  describeCredits,
+  describeTime,
+  isHalfHere,
+  layoutTerm,
+  type Place,
+} from "./places";
+import { levelOf, PieceText, TermBoard } from "./term-board";
 
 /** A term large enough to read and press, with its periods and blocks named. */
 export function LargeBoard({
+  continuing = [],
   counts,
   courses,
   onCourse,
   onPlace,
   term,
 }: {
+  /** Courses from the term before that go on into this one. */
+  continuing?: { course: Course; periods: StudyPeriod[] }[];
   counts: ReadonlyMap<string, number> | null;
   courses: Course[];
   onCourse: (course: Course) => void;
@@ -19,44 +33,66 @@ export function LargeBoard({
   term: MasterProgramTerm;
 }) {
   const { unplaced } = layoutTerm(courses, term);
+  const columns = (periods: readonly StudyPeriod[]) => ({
+    gridColumn: periods.length === 1 ? `p${periods[0]}` : "p1 / span 2",
+  });
   return (
-    <div className="large">
-      <div aria-hidden="true" className="large-periods">
-        {STUDY_PERIODS.map((period) => (
-          <span key={period}>Period {period}</span>
-        ))}
-      </div>
-      <div aria-hidden="true" className="large-blocks">
-        {STUDY_BLOCKS.map((block) => (
-          <span key={block}>
-            <span className="large-block-word">Block </span>
-            {block}
-          </span>
-        ))}
-      </div>
-      <TermBoard
-        counts={counts}
-        courses={courses}
-        onCourse={onCourse}
-        onPlace={onPlace}
-        term={term}
-      />
-      {unplaced.length > 0 ? (
+    <TermBoard
+      className="large"
+      counts={counts}
+      courses={courses}
+      onCourse={onCourse}
+      onPlace={onPlace}
+      term={term}
+    >
+      {STUDY_PERIODS.map((period) => (
+        <span
+          aria-hidden="true"
+          className="large-label"
+          key={period}
+          style={{ gridColumn: `p${period}`, gridRow: "names" }}
+        >
+          Period {period}
+        </span>
+      ))}
+      {STUDY_BLOCKS.map((block) => (
+        <span
+          aria-hidden="true"
+          className="large-label large-block"
+          key={block}
+          style={{ gridColumn: "blocks", gridRow: `b${block}` }}
+        >
+          {block}
+        </span>
+      ))}
+      {unplaced.length + continuing.length > 0 ? (
         <div className="large-unplaced">
           {unplaced.map((course) => (
             <button
-              className={`piece piece-${course.level === "grundnivå" ? "open" : "solid"}`}
+              aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${course.level}, ${describeTime(course, term)}`}
+              className={`piece piece-${levelOf(course)}`}
               data-piece={course.id}
               key={course.id}
               onClick={() => onCourse(course)}
+              style={columns(
+                STUDY_PERIODS.filter((period) =>
+                  courseAppearsInPeriod(course, period, term)
+                )
+              )}
               type="button"
             >
-              <span className="piece-code">{course.id}</span>
-              <span className="piece-name">{course.name}, no set block</span>
+              <PieceText course={course} isHalf={isHalfHere(course, term)} />
+              <span className="piece-note">No set block</span>
             </button>
+          ))}
+          {continuing.map(({ course, periods }) => (
+            <p key={course.id} style={columns(periods)}>
+              {course.id} goes on here from the term before,{" "}
+              {describeCredits(course, true)}.
+            </p>
           ))}
         </div>
       ) : null}
-    </div>
+    </TermBoard>
   );
 }

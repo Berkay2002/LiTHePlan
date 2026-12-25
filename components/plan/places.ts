@@ -33,6 +33,25 @@ export interface Piece {
   startsIn: StudyPeriod;
 }
 
+/** Pieces of one course in blocks next to each other, as one piece: a course on full time takes all four. */
+export const joinRows = (pieces: Piece[]): (Piece & { rows: number })[] => {
+  const joined: (Piece & { rows: number })[] = [];
+  for (const piece of pieces) {
+    const above = joined.at(-1);
+    if (
+      above?.course === piece.course &&
+      above.startsIn === piece.startsIn &&
+      above.span === piece.span &&
+      above.block + above.rows === piece.block
+    ) {
+      above.rows += 1;
+    } else {
+      joined.push({ ...piece, rows: 1 });
+    }
+  }
+  return joined;
+};
+
 export interface TermLayout {
   /** Two or more courses in one place. `together`: the university has coordinated them, so they don't clash. */
   clashes: {
@@ -53,20 +72,9 @@ export function layoutTerm(
   courses: Course[],
   term: MasterProgramTerm
 ): TermLayout {
-  const blocksOf = new Map(
-    courses.map((course) => [
-      course.id,
-      {
-        1: getCourseBlocksForPeriod(course, 1, term),
-        2: getCourseBlocksForPeriod(course, 2, term),
-      },
-    ])
-  );
   const inPlace = (period: StudyPeriod, block: StudyBlock) =>
-    courses.filter(
-      (course) =>
-        courseAppearsInPeriod(course, period, term) &&
-        blocksOf.get(course.id)?.[period].includes(block)
+    courses.filter((course) =>
+      getCourseBlocksForPeriod(course, period, term).includes(block)
     );
 
   const layout: TermLayout = {
@@ -76,54 +84,56 @@ export function layoutTerm(
     steps: [],
     unplaced: [],
   };
-  const drawn = new Set<string>();
-
   for (const block of STUDY_BLOCKS) {
-    const both = [inPlace(1, block), inPlace(2, block)] as const;
-    const runsThrough =
-      both[0].length === 1 && both[1].length === 1 && both[0][0] === both[1][0];
-    for (const period of STUDY_PERIODS) {
-      const here = both[period - 1];
-      if (here.length === 0) {
-        layout.gaps.push({ block, period });
-      } else if (here.length > 1) {
-        layout.clashes.push({
-          block,
-          courses: here,
-          period,
-          together: findRivals(here).length === 0,
-        });
-        for (const { id } of here) {
-          drawn.add(id);
-        }
-      } else if (!(runsThrough && period === 2)) {
-        layout.pieces.push({
-          block,
-          course: here[0],
-          span: runsThrough ? 2 : 1,
-          startsIn: period,
-        });
-        drawn.add(here[0].id);
-      }
-    }
+    layoutBlock(layout, block, [inPlace(1, block), inPlace(2, block)]);
   }
 
   layout.pieces.sort((a, b) => a.startsIn - b.startsIn || a.block - b.block);
 
-  for (const course of courses) {
-    const blocks = blocksOf.get(course.id);
-    if (!drawn.has(course.id)) {
-      layout.unplaced.push(course);
-    } else if (
-      blocks?.[1].length === 1 &&
-      blocks[2].length === 1 &&
-      blocks[1][0] !== blocks[2][0]
-    ) {
-      layout.steps.push({ course, from: blocks[1][0], to: blocks[2][0] });
-    }
-  }
+  const drawn = new Set([
+    ...layout.pieces.map(({ course }) => course),
+    ...layout.clashes.flatMap(({ courses: inClash }) => inClash),
+  ]);
+  layout.unplaced = courses.filter((course) => !drawn.has(course));
+  layout.steps = courses.flatMap((course) => findStep(course, term));
 
   return layout;
+}
+
+/** One row of the board: one piece over both periods, or what each period has for itself. */
+function layoutBlock(
+  layout: TermLayout,
+  block: StudyBlock,
+  both: [Course[], Course[]]
+) {
+  const [[first, ...others], second] = both;
+  if (first && others.length === 0 && second.length === 1 && second[0] === first) {
+    layout.pieces.push({ block, course: first, span: 2, startsIn: 1 });
+    return;
+  }
+  for (const period of STUDY_PERIODS) {
+    const here = both[period - 1];
+    if (here.length === 0) {
+      layout.gaps.push({ block, period });
+    } else if (here.length === 1) {
+      layout.pieces.push({ block, course: here[0], span: 1, startsIn: period });
+    } else {
+      layout.clashes.push({
+        block,
+        courses: here,
+        period,
+        together: findRivals(here).length === 0,
+      });
+    }
+  }
+}
+
+function findStep(course: Course, term: MasterProgramTerm) {
+  const [from, ...otherFrom] = getCourseBlocksForPeriod(course, 1, term);
+  const [to, ...otherTo] = getCourseBlocksForPeriod(course, 2, term);
+  return from && to && from !== to && otherFrom.length + otherTo.length === 0
+    ? [{ course, from, to }]
+    : [];
 }
 
 export interface PeriodPiece {
@@ -276,9 +286,12 @@ export function describeTime(course: Course, term: MasterProgramTerm): string {
 }
 
 /** "a", "a and b", "a, b and c" */
-export const joinWords = (words: (number | string)[]): string =>
+export const joinWords = (
+  words: (number | string)[],
+  last: "and" | "or" = "and"
+): string =>
   words.length > 1
-    ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`
+    ? `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`
     : `${words[0] ?? ""}`;
 
 /** "period 1, block 2", or "block 2 in both periods" */

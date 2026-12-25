@@ -101,6 +101,9 @@ export const getCourseBlocksForPeriod = (
   if (offering) {
     return (offering.periods[period] ?? []).filter(isStudyBlock);
   }
+  if (!isSavedInPeriod(course, period)) {
+    return [];
+  }
 
   let blockValues = normalizeScheduleValues(course.block);
 

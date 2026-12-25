@@ -1,16 +1,15 @@
 "use client";
 
+import { TermOptions } from "@/components/courses/term-options";
 import {
   type PlanContextValue,
   usePlan,
 } from "@/components/plan/plan-provider";
-import { CourseFigure } from "@/components/ui/figure";
 import { Sheet, useLeavingSheet } from "@/components/ui/sheet";
-import { findFits } from "@/lib/plan-checks";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
-import { describeTime, layoutTerm } from "./places";
-import "@/components/courses/courses.css";
+import { joinWords, layoutTerm } from "./places";
+import "@/components/courses/course-sheet.css";
 import "./plan.css";
 
 /** The places a term's courses use, in the form CourseFigure wants. */
@@ -24,11 +23,10 @@ export function takenPlaces(courses: Course[], term: MasterProgramTerm) {
   ].join(" ");
 }
 
+/** The one you have is filled; the new one is only an outline until you take it. */
 function Rival({ course, isNew }: { course: Course; isNew?: boolean }) {
   return (
-    <div
-      className={`piece piece-${course.level === "grundnivå" ? "open" : "solid"}`}
-    >
+    <div className={isNew ? "piece piece-new" : "piece piece-solid"}>
       <span className="piece-code">{course.id}</span>
       <span className="piece-name">{course.name}</span>
       <span className="piece-note">{isNew ? "New" : "In your plan"}</span>
@@ -46,7 +44,7 @@ export function PlanQuestions({
 }
 
 function renderQuestion(
-  { answer, plan, question }: PlanContextValue,
+  { answer, plan, question, termNumber }: PlanContextValue,
   terms: Record<MasterProgramTerm, string>
 ) {
   if (!(question && plan)) {
@@ -55,50 +53,26 @@ function renderQuestion(
   const { course } = question;
 
   if (question.type === "choose-term") {
-    const fits = findFits(plan, course);
     return (
       <Sheet
         description={course.name}
         onClose={answer.cancel}
         open
-        title={`Which term for ${course.id}?`}
+        title={`When will you take ${course.id}?`}
       >
-        <div className="term-options">
-          {question.terms.map((term) => {
-            const rivals =
-              fits.find((fit) => fit.term === term)?.clashesWith ?? [];
-            return (
-              <button
-                className="term-option"
-                key={term}
-                onClick={() => answer.chooseTerm(term)}
-                type="button"
-              >
-                <CourseFigure
-                  course={course}
-                  taken={takenPlaces(plan.terms[term], term)}
-                  term={term}
-                />
-                <span>
-                  <b>Term {term}</b>
-                  <span>{terms[term]}</span>
-                  <span className={rivals.length > 0 ? "mark" : undefined}>
-                    {rivals.length > 0
-                      ? `Clashes with ${rivals.join(" and ")}`
-                      : "Fits"}
-                  </span>
-                </span>
-                <span className="sr-only">{describeTime(course, term)}</span>
-              </button>
-            );
-          })}
-        </div>
+        <TermOptions
+          course={course}
+          nameTerm={termNumber}
+          onChoose={(version, term) => answer.chooseTerm(term, version)}
+          plan={plan}
+          terms={terms}
+        />
       </Sheet>
     );
   }
 
   const old = question.excludedBy;
-  const names = old.map(({ id }) => id).join(" and ");
+  const names = joinWords(old.map(({ id }) => id));
   return (
     <Sheet
       description="The university doesn’t let both count in one degree."
@@ -121,9 +95,11 @@ function renderQuestion(
       title={`${course.id} or ${names}, not both`}
     >
       <div className="rivals">
-        {old.map((value) => (
-          <Rival course={value} key={value.id} />
-        ))}
+        <div>
+          {old.map((value) => (
+            <Rival course={value} key={value.id} />
+          ))}
+        </div>
         <Rival course={course} isNew />
       </div>
     </Sheet>
