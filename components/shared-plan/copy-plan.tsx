@@ -5,7 +5,6 @@ import { useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
-import { keepQuiet } from "@/components/ui/toast";
 import {
   keepReplacedPlan,
   planKey,
@@ -62,8 +61,6 @@ export function CopyPlan({
     setIsRefused(!isKept && evaluation.totalCourses > 0);
     if (isKept || evaluation.totalCourses === 0) {
       setIsBack(next !== terms);
-      // This page says it itself.
-      keepQuiet();
       plan.replaceAll(next);
       if (!plan.programme && programme) {
         plan.setProgramme(programme);
