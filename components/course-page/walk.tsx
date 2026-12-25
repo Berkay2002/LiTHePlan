@@ -71,10 +71,10 @@ export function Walk({ id }: { id: string }) {
     }
     // In place of this page: "back" in the browser is the list, however far one has walked
     const go = (to: string | null | undefined) => {
-      if (to) {
+      // The page that was just left still listens for a moment: its key press belongs to the new one
+      if (to && window.location.pathname === hrefOf(id)) {
         router.replace(hrefOf(to));
       }
-      return Boolean(to);
     };
     const onKey = (event: KeyboardEvent) => {
       const { altKey, ctrlKey, defaultPrevented, key, metaKey, shiftKey } =
@@ -108,7 +108,7 @@ export function Walk({ id }: { id: string }) {
       window.removeEventListener("keydown", onKey);
       stop?.();
     };
-  }, [next, previous, router]);
+  }, [id, next, previous, router]);
 
   return (
     <nav aria-label="In the list you came from" className="walk" ref={bar}>
