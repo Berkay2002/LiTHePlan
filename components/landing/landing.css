@@ -31,6 +31,8 @@
     /* From a place in term 7 to the same one in term 9: under each other on a phone, else side by side. */
     --to-x: 0rem;
     --to-y: calc(800% + 6 * var(--between) + 2 * (var(--label) + 2.25rem));
+    /* See .landing-top */
+    --fine: 1;
     /* Terms 8 and 9 wait far outside the window. Not "hidden": that would stop the stage from being sticky. */
     overflow-x: clip;
   }
@@ -131,8 +133,38 @@
     text-underline-offset: 0.2em;
   }
 
+  /* As much space to the next part in every window. */
   .landing-stage {
-    padding-bottom: 4rem;
+    padding-bottom: 5rem;
+  }
+
+  .landing-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.5rem;
+    line-height: 1.35;
+  }
+
+  .landing-key span {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .landing-key i {
+    width: 1.75rem;
+    height: 0.875rem;
+    background: var(--piece);
+  }
+
+  .landing-key i[data-basic] {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .landing-key i[data-open] {
+    background: var(--open);
   }
 
   .landing-stage h2 {
@@ -180,7 +212,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0.5rem 0.625rem 0.625rem;
+    width: calc(100% / var(--fine));
+    padding: calc(0.5rem / var(--fine)) calc(0.625rem / var(--fine))
+      calc(0.625rem / var(--fine));
     line-height: 1.15;
     hyphens: auto;
     hyphenate-limit-chars: 10 4 3;
@@ -206,13 +240,14 @@
   }
 
   .landing-open {
-    font-size: 0.875rem;
+    height: calc(100% / var(--fine));
+    font-size: calc(0.875rem / var(--fine));
     color: var(--soft);
     background: var(--open);
   }
 
   .landing-open b {
-    font-size: 2.25rem;
+    font-size: calc(var(--open-size, 1.625rem) / var(--fine));
     font-weight: 300;
     font-stretch: 112%;
     line-height: 1;
@@ -220,7 +255,7 @@
   }
 
   .landing-open small {
-    font-size: 1rem;
+    font-size: calc(1rem / var(--fine));
     font-weight: 500;
   }
 
@@ -229,24 +264,17 @@
   }
 
   .landing-top {
-    height: 100%;
-    font-size: 0.875rem;
+    height: calc(100% / var(--fine));
+    font-size: calc(0.875rem / var(--fine));
     font-weight: 500;
     color: var(--on-piece);
     background: var(--piece);
   }
 
-  .landing-top b {
-    font-family: var(--font-shoulders), var(--font-anek), sans-serif;
-    font-size: min(2.75rem, 12.2cqi);
-    font-weight: 900;
-    line-height: 0.86;
-  }
-
   .landing-piece[data-basic] .landing-top {
     color: var(--ink);
     background: var(--page);
-    box-shadow: inset 0 0 0 2px var(--ink);
+    box-shadow: inset 0 0 0 calc(2px / var(--fine)) var(--ink);
   }
 
   .landing-rivals {
@@ -270,6 +298,7 @@
   @media (min-width: 40rem) {
     .landing-opening {
       --row: 8rem;
+      --open-size: 2.25rem;
       --apart: 1.25rem;
       --to-x: calc(400% + 2 * var(--between) + 2 * var(--apart));
       --to-y: 0rem;
@@ -315,15 +344,6 @@
     .landing-term h3 span {
       font-size: min(0.9375rem, 2.5cqi);
     }
-
-    .landing-open,
-    .landing-top {
-      padding: 0.5rem 0.5rem 0.625rem;
-    }
-
-    .landing-top b {
-      font-size: 4.3cqi;
-    }
   }
 
   @media (min-width: 64rem) {
@@ -335,12 +355,9 @@
 
     .landing-open,
     .landing-top {
-      padding: 0.625rem 0.75rem 0.75rem;
-      font-size: clamp(0.9375rem, 1.15cqi, 1.125rem);
-    }
-
-    .landing-top b {
-      font-size: 3.6cqi;
+      padding: calc(0.625rem / var(--fine)) calc(0.75rem / var(--fine))
+        calc(0.75rem / var(--fine));
+      font-size: calc(clamp(0.9375rem, 1.15cqi, 1.125rem) / var(--fine));
     }
   }
 }
@@ -350,7 +367,7 @@
  * moves to its other term. It is told once, by the clock, with transform and opacity alone. What appears and goes at a
  * stroke does it by visibility: opacity would press a block flat for as long as it has a say.
  */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
   .landing-opening:not([data-still]) {
     --story: 7s;
     /* From how high a course comes down: as high as it can without passing over a term's name. */
@@ -376,9 +393,10 @@
         landing-appear 0.15s var(--at) backwards;
     }
 
-    /* The course in the first place would come down over the name. */
-    [data-term="7"] h3 {
-      animation: landing-appear 0.15s 0.65s backwards;
+    /* The course in a term's first place would come down over the name. */
+    h3 {
+      animation: landing-appear 0.15s calc(0.65s + var(--index) * 0.5s)
+        backwards;
     }
 
     .landing-rivals {
@@ -442,6 +460,7 @@
 }
 
 .landing-half .landing-top {
+  padding-inline: 0.375rem;
   color: var(--on-clash);
   white-space: nowrap;
   background: var(--clash);
@@ -634,13 +653,15 @@
     .landing-stage {
       position: sticky;
       top: var(--head);
-      padding-bottom: 0;
     }
 
     .landing-stage h2 {
       position: absolute;
       bottom: 100%;
       margin-block: 0 1.25rem;
+    }
+
+    .landing-stage > :is(h2, .landing-key) {
       animation: landing-appear linear backwards;
       animation-timeline: --words;
       animation-range: exit 88% exit 100%;
@@ -677,13 +698,19 @@
       transform-style: preserve-3d;
     }
 
+    .landing-top,
+    .landing-open {
+      transform: translateZ(var(--up)) scale(var(--fine));
+      transform-origin: 0 0;
+    }
+
     .landing-top {
-      transform: translateZ(var(--thick));
+      --up: var(--thick);
     }
 
     /* In the very same plane as the board behind it, the board would take some of the presses. */
     .landing-open {
-      transform: translateZ(1px);
+      --up: 1px;
     }
 
     /* The front of a course, and the side that is seen from the middle. */
@@ -763,22 +790,25 @@
       --title: min((100vw - 5rem) * 0.0775, 7.35rem);
       /* How much nearer the camera stands at first. The rows are as high as lets the fourth be seen whole then. */
       --start: 1.1;
+      /*
+       * Letters in perspective are drawn at the nearest whole size and then enlarged: on an ordinary screen they were
+       * soft. So a piece is laid out smaller and enlarged by this much more, which makes the browser draw it at twice
+       * the size.
+       */
+      --fine: 1.4;
       --row: clamp(6.25rem, (100svh - 14.5rem) / 5.32 - 0.375rem, 10rem);
-
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
 
       @media (min-height: 47.5rem) {
         --start: 1.2;
       }
     }
 
+    /* They lie over the plan, which takes its place in the page as if they weren't there. */
     .landing-words {
-      grid-area: 1 / 1;
       grid-template-rows: auto 1fr;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-self: start;
       min-height: 88svh;
+      margin-bottom: -88svh;
       padding-block: calc(var(--top) + 1rem) 2rem;
       pointer-events: none;
       animation: landing-leave linear both;
@@ -831,15 +861,12 @@
 
     .landing-stage {
       top: 0;
-      grid-area: 1 / 1 / 3;
-      align-self: start;
-      min-height: 100svh;
       padding-top: var(--top);
     }
 
+    /* As far as the words go, and a little more to look at the plan. */
     .landing-opening::after {
-      grid-row: 2;
-      height: 118svh;
+      height: calc(88svh + 6rem);
     }
 
     .landing-stage h2 {
@@ -847,6 +874,9 @@
       height: var(--title);
       margin-block: 0 2.25rem;
       font-size: var(--title);
+    }
+
+    .landing-stage > :is(h2, .landing-key) {
       animation-range: exit 80% exit 94%;
     }
 

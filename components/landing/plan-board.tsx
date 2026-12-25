@@ -45,7 +45,7 @@ function CoursePiece({
       }
     >
       <p className="landing-top">
-        <b>{course.id}</b> <span>{course.name}</span>
+        <b className="code">{course.id}</b> <span>{course.name}</span>
       </p>
     </div>
   );
@@ -73,7 +73,7 @@ function Rivals({ piece }: { piece: Piece }) {
           key={id}
         >
           <p className="landing-top">
-            <b>{id}</b>
+            <b className="code">{id}</b>
           </p>
         </div>
       ))}
@@ -87,7 +87,12 @@ export function PlanBoard() {
   return (
     <div className="landing-board">
       {terms.map(({ open, pieces, term }, termIndex) => (
-        <section className="landing-term" data-term={term} key={term}>
+        <section
+          className="landing-term"
+          data-term={term}
+          key={term}
+          style={{ "--index": termIndex } as CSSProperties}
+        >
           <h3>
             Term {term} <span>{catalogue.terms[term]}</span>
           </h3>

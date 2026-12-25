@@ -4,7 +4,7 @@ import {
   type Place,
   placeKey,
 } from "@/components/plan/places";
-import { getCourse, listedCourses } from "@/lib/catalogue";
+import { getCourse, getProgramme, listedCourses } from "@/lib/catalogue";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { occasionsIn } from "@/lib/course-occasions";
 import {
@@ -185,7 +185,7 @@ export const buildExample = () =>
 
 /** The search on the page: each step asks for one thing more, and the planner answers the same to the same address. */
 const STEPS: { ask: Partial<CourseQuery>; words: string }[] = [
-  { ask: {}, words: "in my programme" },
+  { ask: {}, words: `in ${getProgramme(EXAMPLE.programme)?.name}` },
   {
     ask: { level: "avancerad nivå", term: 9 },
     words: "avancerad nivå, in term 9",

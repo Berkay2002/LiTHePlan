@@ -40,16 +40,12 @@ export function useExample() {
   return value;
 }
 
-/** Two names in a place stay within two lines. */
-const ROOM = 42;
-
-/** One or two short names of the courses that fit. */
-const shortNames = (courses: Candidate[]) => {
-  const [first = "", second = ""] = courses
+/** "Abstract Algebra and 2 more": the shortest name, since a place is small. */
+const nameSome = (courses: Candidate[]) => {
+  const [first] = courses
     .map(({ name }) => name)
     .sort((a, b) => a.length - b.length || a.localeCompare(b));
-  const both = `${first}, ${second}`;
-  return second && both.length <= ROOM ? both : first;
+  return courses.length > 1 ? `${first} and ${courses.length - 1} more` : first;
 };
 
 export const ONE_PLACE = "one-place";
@@ -117,6 +113,8 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
   const where = `term ${term}, period ${period}, block ${block}`;
   const onClick = (event: { preventDefault: () => void }) => {
     event.preventDefault();
+    // So that Back leads to the plan again
+    window.history.pushState(null, "", `#${ONE_PLACE}`);
     show(key);
   };
   return course ? (
@@ -127,7 +125,7 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
       style={{ gridColumn: period, gridRow: block }}
     >
       <a className="landing-top" href={`#${ONE_PLACE}`} onClick={onClick}>
-        <b>{course.id}</b> <span>{course.name}</span>
+        <b className="code">{course.id}</b> <span>{course.name}</span>
         <span className="sr-only">, {where}</span>
       </a>
     </div>
@@ -142,7 +140,7 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
         {courses.length} <small>fit</small>
       </b>{" "}
       <span className="sr-only">in {where}: </span>
-      <span>{shortNames(courses)}</span>
+      <span>{nameSome(courses)}</span>
     </a>
   );
 }

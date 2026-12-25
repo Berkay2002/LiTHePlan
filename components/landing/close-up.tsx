@@ -16,7 +16,7 @@ export function CloseUp() {
     <section className="deep dark">
       <div className="wrap">
         <p className="deep-course">
-          <b>{course.id}</b> {course.name}
+          <b className="code">{course.id}</b> {course.name}
         </p>
         <CourseAfter
           course={listedById.get(CLOSE) ?? course}

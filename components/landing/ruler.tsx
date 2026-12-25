@@ -84,13 +84,12 @@ export function Ruler() {
           the degree, so courses give 60. In {joinWords(early)} 54 is enough.
         </p>
         <p>
-          Every programme has rules of its own as well. This one asks for
-          TDDD89, a course in optimisation and a whole profile, and the plan has
-          them: the profile is {profile?.name}.{" "}
+          Every programme has rules of its own as well. {programme?.name} asks
+          for TDDD89, a course in optimisation and a whole profile. The example
+          plan has them all, and its profile is {profile?.name}.{" "}
           <Link className="text-link" href={`/programme/${programme?.code}`}>
             Read the rules beside the courses
           </Link>
-          , and ask your study counsellor before you apply.
         </p>
       </div>
     </section>
