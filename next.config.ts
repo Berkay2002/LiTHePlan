@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
   env: {
     COLOURS_DARK: JSON.stringify(coloursIn(".dark")),
     COLOURS_LIGHT: JSON.stringify(coloursIn(":root")),
+    LOGO: readFileSync("assets/logo.svg", "utf8").replace(/\s*\n\s*/g, ""),
   },
   // A shared plan's own noindex can arrive after the head, once the database has answered.
   headers: () =>

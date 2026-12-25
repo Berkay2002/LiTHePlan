@@ -137,22 +137,25 @@ export function ListHead({
           )}
         </p>
         {isWide ? null : (
-          <fieldset className="list-terms">
-            <legend>Term</legend>
-            {MASTER_PROGRAM_TERMS.map((term) => (
-              <button
-                aria-label={`Term ${nameTerm(term)}`}
-                aria-pressed={query.term === term}
-                className="list-term"
-                key={term}
-                onClick={() =>
-                  onChange({ term: query.term === term ? null : term })
-                }
-                type="button"
-              >
-                {nameTerm(term)}
-              </button>
-            ))}
+          <fieldset className="filter-group filter-numbers list-terms">
+            <legend className="sr-only">Term</legend>
+            <span aria-hidden="true">Term</span>
+            <div className="toggles">
+              {MASTER_PROGRAM_TERMS.map((term) => (
+                <button
+                  aria-label={`Term ${nameTerm(term)}`}
+                  aria-pressed={query.term === term}
+                  className="toggle"
+                  key={term}
+                  onClick={() =>
+                    onChange({ term: query.term === term ? null : term })
+                  }
+                  type="button"
+                >
+                  {nameTerm(term)}
+                </button>
+              ))}
+            </div>
           </fieldset>
         )}
         {hasPlan ? (

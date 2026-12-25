@@ -1,10 +1,12 @@
-/** The mark: LiTH in bold, the e in the logo's own colour, Plan in light, on one line. */
-export function Logo({ size = "1.625rem" }: { size?: string }) {
+/** The logo is assets/logo.svg, for the header, the footer, print and the share pictures (lib/share-picture.tsx). */
+export function Logo() {
   return (
-    <span className="logo" style={{ fontSize: size }}>
-      <b>LiTH</b>
-      <span className="logo-e">e</span>
-      Plan
-    </span>
+    <span
+      aria-label="LiTHePlan"
+      className="logo"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: our own file, read when the site is built
+      dangerouslySetInnerHTML={{ __html: process.env.LOGO ?? "" }}
+      role="img"
+    />
   );
 }

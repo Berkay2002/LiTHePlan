@@ -17,7 +17,6 @@
  *              seen from another course
  *   piece      a course on avancerad nivå, with --on-piece on it
  *   clash      two courses at the same time: the pieces themselves, and the words that say so. Nothing else.
- *   logo-e     the e in the logo
  */
 :root {
   --ground: #e4e4e2;
@@ -34,7 +33,6 @@
   /* A shade darker than the dark theme's, so that the words reach 4.5:1 on the ground. */
   --clash: #bf2f18;
   --on-clash: #fff;
-  --logo-e: #bf2f18;
   --chosen: var(--ink);
   --focus: var(--ink);
   --backdrop: rgb(20 20 20 / 0.55);
@@ -59,7 +57,6 @@
   --on-piece: #1b1b1b;
   --clash: #ff5a36;
   --on-clash: #1b1b1b;
-  --logo-e: #ff5a36;
   --backdrop: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }

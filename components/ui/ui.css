@@ -1,5 +1,4 @@
 @layer components {
-  .logo,
   .code-title,
   .sheet-title {
     font-stretch: 112%;
@@ -7,21 +6,12 @@
   }
 
   .logo {
-    display: inline-block;
-    font-weight: 300;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    border-bottom: 0.1em solid;
+    display: block;
+    width: fit-content;
   }
 
-  .logo b {
-    font-weight: 750;
-  }
-
-  .logo-e {
-    font-weight: 750;
-    color: var(--logo-e);
+  .logo svg {
+    display: block;
   }
 
   .icon-button {

@@ -28,10 +28,18 @@ const show = (message: Message | null) => {
 /** Says what just happened, at the top of the window, with a way back when there is one. A new message replaces the last. */
 export const showToast = (
   text: string,
-  { action }: { action?: Message["action"] } = {}
+  {
+    action,
+    isAlwaysSeen = false,
+  }: { action?: Message["action"]; isAlwaysSeen?: boolean } = {}
 ) => {
   count += 1;
-  show({ action, id: count, isQuiet: Date.now() < quietUntil, text });
+  show({
+    action,
+    id: count,
+    isQuiet: !isAlwaysSeen && Date.now() < quietUntil,
+    text,
+  });
 };
 
 /** Call just before a change whose result is seen where it was pressed: the next message is then only read out. */
