@@ -42,6 +42,12 @@ describe("what a programme asks for", () => {
     ).toBe(false);
   });
 
+  it("names a struck-out course once, however many profiles have it", () => {
+    const codes = getProgrammeRules("6CKEB")?.notGiven.map(({ code }) => code);
+    expect(codes).toContain("TEIO94");
+    expect(new Set(codes).size).toBe(codes?.length);
+  });
+
   it("names the amounts from the data", () => {
     const degree = getProgrammeRules("6CDDD")?.groups[0].rules;
     expect(degree?.map(({ label }) => label)).toEqual([

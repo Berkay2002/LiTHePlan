@@ -206,7 +206,7 @@ export function getProgrammeRules(code: string): RulesView | null {
       },
     ],
     name: listed.name,
-    // Once, however many profiles have it
+    // Two profiles can have the same course struck through in the same term.
     notGiven: (programme.notGiven ?? [])
       .filter(
         (one, index, all) =>

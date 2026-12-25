@@ -21,7 +21,8 @@ describe("readGoals", () => {
   it("gives every civilingenjör programme 90, 60 and 30", () => {
     for (const code of codes("civilingenjör")) {
       expect(goals[code], code).toMatchObject({
-        advanced: 60,
+        // A compulsory course in term 6 already gives 6 of them.
+        advanced: code === "6CKEB" || code === "6CTMA" ? 54 : 60,
         area: 30,
         longerThesis: false,
         total: 90,

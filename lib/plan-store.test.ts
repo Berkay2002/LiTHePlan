@@ -91,6 +91,43 @@ describe("plan store", () => {
     expect(store.getSnapshot().saved).toBe(false);
     expect(store.getSnapshot().plan.terms[8]).toHaveLength(1);
   });
+
+  it("neither gives up a plan that had no room, nor puts it over what another tab has stored", () => {
+    const storage = createStorage();
+    const store = createPlanStore(() => storage);
+    const other = createPlanStore(() => storage);
+    const { setItem } = storage;
+    storage.setItem = () => {
+      throw new Error("quota");
+    };
+    store.update((plan) => addCourseToProfile(plan, course, 8));
+    storage.setItem = setItem;
+    other.update((plan) =>
+      addCourseToProfile(plan, { ...course, id: "OTHER1" }, 8)
+    );
+    const theirs = storage.getItem(PLAN_STORAGE_KEY);
+
+    store.reload();
+    expect(store.getSnapshot().plan.terms[8][0]?.id).toBe("TSBK07");
+    store.update((plan) => plan);
+    expect(store.getSnapshot().saved).toBe(false);
+    expect(storage.getItem(PLAN_STORAGE_KEY)).toBe(theirs);
+
+    // Cleared on purpose: then it goes here too
+    other.forget();
+    store.reload();
+    expect(store.getSnapshot()).toMatchObject({ saved: true });
+    expect(store.getSnapshot().plan.terms[8]).toHaveLength(0);
+  });
+
+  it("gives a plan without an id the same one each time", () => {
+    const { id: _, ...plan } = JSON.parse(planFromFirstVersion);
+    const read = () =>
+      createPlanStore(() =>
+        createStorage({ [PLAN_STORAGE_KEY]: JSON.stringify(plan) })
+      ).getSnapshot().plan.id;
+    expect(read()).toBe(read());
+  });
 });
 
 describe("refreshPlan", () => {

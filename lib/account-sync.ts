@@ -1,3 +1,4 @@
+import { REPLACED_PLAN_KEY } from "@/lib/plan-backup";
 import { type PlanStore, parseSavedPlan, readsWhole } from "@/lib/plan-store";
 import {
   MASTER_PROGRAM_TERMS,
@@ -14,6 +15,8 @@ import { createEmptyProfile, type StudentProfile } from "@/types/profile";
  * - An update hits only the version that was read. If somebody else has changed it, no row matches.
  * - The link below remembers what browser and account last agreed on. Only when one side has changed since then is
  *   the other brought up to date by itself; otherwise the student is asked.
+ * - A plan the browser had no room for lives in one tab, and then so does its link. The stored link always tells of
+ *   the stored plan: otherwise an old plan would look like the newer one after a reload.
  * - The plan the student turns down is put aside in the browser.
  */
 
@@ -26,6 +29,8 @@ export interface AccountRow {
   /** The saved plan as it stands in the database. */
   data: unknown;
   id: string;
+  /** Saved on the old site, where every plan can be opened by its link, also after a change. */
+  isPublic?: boolean;
   /** Exactly the text the database sent: it goes back in the condition of the next update. */
   updatedAt: string | null;
 }
@@ -49,12 +54,15 @@ export interface AccountCloud {
 
 interface AccountPlan {
   id: string;
+  isPublic?: boolean;
   plan: StudentProfile;
   text: string;
   updatedAt: string | null;
 }
 
 export interface AccountState {
+  /** Strangers can open the account's plan through its old link. */
+  isPublic: boolean;
   /** The browser had no room for the copy of the plan that was turned down. The same answer again goes on without. */
   noRoomForCopy: boolean;
   /** The student wants to decide later. Nothing is saved to the account until then. */
@@ -86,6 +94,8 @@ const MAX_PLANS_ASIDE = 5;
 const RETRY_MS = [5000, 30_000, 120_000];
 /** So many times in a row the account may change between reading and writing before it counts as a fault. */
 const MAX_MISSES = 5;
+/** A second press sooner than this is the end of a double press, not an answer to what has just been said. */
+const DOUBLE_PRESS_MS = 1000;
 
 type LinkStorage = Pick<Storage, "getItem" | "removeItem" | "setItem">;
 
@@ -186,10 +196,13 @@ const isLink = (value: unknown): value is Link => {
 
 class UnreadablePlan extends Error {}
 
-const readRow = ({ data, id, updatedAt }: AccountRow): AccountPlan => {
+const readRow = ({ data, ...row }: AccountRow): AccountPlan => {
   const text = JSON.stringify(data);
   try {
-    return { id, plan: parseSavedPlan(text), text, updatedAt };
+    const plan = parseSavedPlan(text);
+    // Throws when the times of a course aren't times
+    planKey(plan);
+    return { ...row, plan, text };
   } catch {
     throw new UnreadablePlan();
   }
@@ -219,7 +232,10 @@ function decide(
   return mine === link.base ? "take" : "ask";
 }
 
-/** One tab at a time, where the browser can arrange it. Without it the conditions on each write still hold. */
+/**
+ * One tab at a time, where the browser can arrange it (every browser since 2022). Without it an update still only hits
+ * the version that was read, but two tabs that change the plan at the same moment can lose one of the changes.
+ */
 const inTurn = async (work: () => Promise<void>): Promise<void> => {
   if (typeof navigator !== "undefined" && navigator.locks) {
     await navigator.locks.request("litheplan-account", work);
@@ -229,6 +245,7 @@ const inTurn = async (work: () => Promise<void>): Promise<void> => {
 };
 
 export const ACCOUNT_OFF: AccountState = {
+  isPublic: false,
   noRoomForCopy: false,
   postponed: false,
   problem: null,
@@ -250,21 +267,25 @@ const SAVED = {
 export function createAccountSync({
   cloud,
   getStorage,
+  isSignedIn = () => true,
   store,
 }: {
   cloud: AccountCloud;
   getStorage: () => LinkStorage;
+  /** Is the browser's session still that person's? Another tab can have signed them out a moment ago. */
+  isSignedIn?: (userId: string) => boolean;
   store: PlanStore;
 }) {
   let state = ACCOUNT_OFF;
   /** The account's plan as last seen by this tab; undefined until it has been read. */
   let known: AccountPlan | null | undefined;
-  /** Used when the browser refuses to store the link. */
-  let linkInMemory: Link | null = null;
+  /** The link of a plan that the browser refused to store. Null while this tab shows the stored plan. */
+  let own: { link: Link | null } | null = null;
   let running: Promise<void> | null = null;
   let isWanted = false;
   let failures = 0;
   let misses = 0;
+  let warnedAt = 0;
   /** True while the account's plan is put in the browser: that is no change of the student's. */
   let isTakingOver = false;
   let retry: ReturnType<typeof setTimeout> | undefined;
@@ -279,16 +300,25 @@ export function createAccountSync({
 
   const isCurrent = (user: AccountUser) => state.user?.id === user.id;
 
-  const readLink = (): Link | null => {
+  /** Before anything is written down as this person's. */
+  const checkSession = (user: AccountUser) => {
+    if (!(isCurrent(user) && isSignedIn(user.id))) {
+      throw new Error("Nobody, or somebody else, is signed in now");
+    }
+  };
+
+  const readStoredLink = (): Link | null => {
     try {
       const link: unknown = JSON.parse(
         getStorage().getItem(LINK_KEY) ?? "null"
       );
-      return isLink(link) ? link : linkInMemory;
+      return isLink(link) ? link : null;
     } catch {
-      return linkInMemory;
+      return null;
     }
   };
+
+  const readLink = (): Link | null => (own ? own.link : readStoredLink());
 
   /** What this browser's plan and that account have agreed on, if anything. */
   const linkOf = (user: AccountUser): Link | null => {
@@ -303,16 +333,42 @@ export function createAccountSync({
   const isUnsaved = (user: AccountUser): boolean =>
     planKey(store.getSnapshot().plan) !== (linkOf(user)?.base ?? EMPTY);
 
-  const writeLink = (link: Link | null) => {
-    linkInMemory = null;
+  const removeStoredLink = () => {
     try {
-      if (link) {
-        getStorage().setItem(LINK_KEY, JSON.stringify(link));
-      } else {
-        getStorage().removeItem(LINK_KEY);
-      }
+      getStorage().removeItem(LINK_KEY);
     } catch {
-      linkInMemory = link;
+      // Then nothing could be stored either
+    }
+  };
+
+  const writeLink = (link: Link | null) => {
+    own = store.getSnapshot().saved ? null : { link };
+    if (link && own) {
+      return;
+    }
+    if (!link) {
+      removeStoredLink();
+      return;
+    }
+    try {
+      getStorage().setItem(LINK_KEY, JSON.stringify(link));
+    } catch {
+      // Better none than an old one: without a link the student is asked
+      removeStoredLink();
+    }
+  };
+
+  /** The link goes with its plan: into this tab when the browser refuses the plan, and back when there is room again. */
+  const followPlan = () => {
+    const { plan, saved } = store.getSnapshot();
+    if (!saved) {
+      own ??= { link: readStoredLink() };
+    } else if (own) {
+      const { link } = own;
+      own = null;
+      if (link?.planId === plan.id && !isTakingOver) {
+        writeLink(link);
+      }
     }
   };
 
@@ -320,9 +376,12 @@ export function createAccountSync({
   const putAside = (from: PlanAside["from"], text: string): boolean => {
     try {
       const storage = getStorage();
+      if (readStoredAside(storage).some((other) => other.text === text)) {
+        return true;
+      }
       const aside = [
         { at: new Date().toISOString(), from, text },
-        ...readStoredAside(storage).filter((other) => other.text !== text),
+        ...readStoredAside(storage),
       ];
       storage.setItem(
         PLANS_ASIDE_KEY,
@@ -334,10 +393,11 @@ export function createAccountSync({
     }
   };
 
+  /** Whatever can't be read in the account's plan is gone at the next save, so all of it is kept here first. */
+  const keepWhole = (row: AccountPlan | null): boolean =>
+    !row || readsWhole(row.text) || putAside("account", row.text);
+
   const agree = (user: AccountUser, row: AccountPlan | null) => {
-    if (row && !readsWhole(row.text)) {
-      putAside("account", row.text);
-    }
     writeLink({
       base: row ? planKey(row.plan) : EMPTY,
       planId: store.getSnapshot().plan.id,
@@ -383,10 +443,14 @@ export function createAccountSync({
       return;
     }
     misses = 0;
-    if (!isCurrent(user)) {
-      return;
-    }
-    known = { id: target.id, plan, text: JSON.stringify(plan), updatedAt };
+    checkSession(user);
+    known = {
+      id: target.id,
+      isPublic: row?.isPublic,
+      plan,
+      text: JSON.stringify(plan),
+      updatedAt,
+    };
     writeLink({
       base: key,
       planId: plan.id,
@@ -397,12 +461,12 @@ export function createAccountSync({
   };
 
   /** The account's plan, read again unless this tab made the latest change to it. */
-  const look = async (user: AccountUser): Promise<boolean> => {
+  const look = async (user: AccountUser): Promise<void> => {
     if (
       known !== undefined &&
       known?.updatedAt === readLink()?.row?.updatedAt
     ) {
-      return true;
+      return;
     }
     if (state.status !== "ask") {
       publish({
@@ -410,25 +474,26 @@ export function createAccountSync({
       });
     }
     const row = await cloud.load(user.id);
-    if (!isCurrent(user)) {
-      return false;
-    }
+    checkSession(user);
     known = row && readRow(row);
-    return true;
+    publish({ isPublic: known?.isPublic === true });
   };
 
   /** Brings browser and account one step closer. */
   const step = async (user: AccountUser) => {
-    if (!(await look(user))) {
-      return;
-    }
+    await look(user);
+    checkSession(user);
     // From here to the first write nothing waits, so nobody can change the plan in between
     store.refresh();
     const { plan: mine } = store.getSnapshot();
     const theirs = known ?? null;
     const link = linkOf(user);
+    const choice = decide(planKey(mine), link, theirs);
+    if (choice !== "ask" && !keepWhole(theirs)) {
+      throw new UnreadablePlan();
+    }
 
-    switch (decide(planKey(mine), link, theirs)) {
+    switch (choice) {
       case "same":
         // Kept in the storage even when empty, so that the link still fits after a reload
         takeOver(mine);
@@ -492,6 +557,7 @@ export function createAccountSync({
     writeLink(null);
   }
   store.subscribe(() => {
+    followPlan();
     if (
       state.user &&
       !isTakingOver &&
@@ -508,7 +574,10 @@ export function createAccountSync({
     /** The student's answer to `question`. The plan that isn't chosen is put aside in this browser. */
     answer(choice: "mine" | "theirs") {
       const { noRoomForCopy, question, user } = state;
-      if (!(question && user)) {
+      if (
+        !(question && user) ||
+        (noRoomForCopy && Date.now() - warnedAt < DOUBLE_PRESS_MS)
+      ) {
         return;
       }
       store.refresh();
@@ -516,11 +585,12 @@ export function createAccountSync({
       const mine = store.getSnapshot().plan;
       const isKept =
         choice === "theirs"
-          ? putAside("browser", JSON.stringify(mine))
+          ? putAside("browser", JSON.stringify(mine)) && keepWhole(theirs)
           : !theirs ||
             planKey(theirs.plan) === EMPTY ||
             putAside("account", theirs.text);
       if (!(isKept || noRoomForCopy)) {
+        warnedAt = Date.now();
         publish({ noRoomForCopy: true });
         return;
       }
@@ -537,7 +607,7 @@ export function createAccountSync({
 
     getState: () => state,
 
-    /** At sign-out. `forget` also takes the plan, and those put aside, out of this browser. */
+    /** At sign-out. `forget` also takes the plan, and every copy of an earlier one, out of this browser. */
     leave({ forget }: { forget: boolean }) {
       this.setUser(null);
       writeLink(null);
@@ -545,6 +615,7 @@ export function createAccountSync({
         store.forget();
         try {
           getStorage().removeItem(PLANS_ASIDE_KEY);
+          getStorage().removeItem(REPLACED_PLAN_KEY);
         } catch {
           // Nothing could have been stored either
         }
@@ -571,6 +642,10 @@ export function createAccountSync({
       failures = 0;
       misses = 0;
       state = ACCOUNT_OFF;
+      if (user && (readLink()?.userId ?? user.id) !== user.id) {
+        // The plan changes under this person now, and the other one may come back to it
+        writeLink(null);
+      }
       publish(
         user ? { status: "loading", unsaved: isUnsaved(user), user } : {}
       );

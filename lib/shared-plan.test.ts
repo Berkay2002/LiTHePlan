@@ -102,6 +102,11 @@ describe("a plan in the database", () => {
     {},
     { terms: 4 },
     { terms: { 7: [null] } },
+    { terms: { 7: [{ block: null, credits: 6, id: "TDDC17", period: 5 }] } },
+    { terms: { 7: [{ credits: 6, id: "TDDC17", offerings: "x" }] } },
+    {
+      terms: { 7: [{ block: 3, credits: 6, id: "ZZZZ98", offerings: [null] }] },
+    },
   ])("doesn't throw on %j", (data) => {
     expect(() => planFromRow(rowOf(data))).not.toThrow();
   });

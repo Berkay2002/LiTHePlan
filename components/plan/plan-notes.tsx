@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { describeNotGiven } from "@/lib/not-given";
 import type { PlanChange } from "@/lib/plan-changes";
-import { findClashesWith, type PlanIssue } from "@/lib/plan-checks";
+import {
+  findClashesWith,
+  findPlanIssues,
+  type PlanIssue,
+} from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import { kindOf } from "@/lib/term-names";
 import type { ListedCourse, RemovedCourse } from "@/types/course";
-import { describeTime, joinWords } from "./places";
+import { expectCourses } from "./expected-courses";
+import { describeTime } from "./places";
 import { usePlan } from "./plan-provider";
 import { useIsWide } from "./use-wide";
 
@@ -21,6 +28,8 @@ export type RemovedCourses = Record<
 
 interface Note {
   action?: ReactNode;
+  /** Known without the course list. */
+  isSure?: boolean;
   key: string;
   text: ReactNode;
 }
@@ -64,12 +73,23 @@ const describeSide = (
 
 /** What the student has to know about the plan as a whole. Clashes are told where they are, in their own term. */
 export function PlanNotes({ removed }: { removed: RemovedCourses }) {
-  const planning = usePlan();
+  const current = usePlan();
   const isWide = useIsWide();
-  const { acceptChanges, changes, plan } = planning;
+  const { acceptChanges, changes, courses, coursesFailed, plan, programme } =
+    current;
   if (!plan) {
     return null;
   }
+  // Until the course list comes, the notes it will most likely give keep their room, unseen.
+  const isWaiting = !(courses || coursesFailed);
+  const expected = isWaiting ? expectCourses(plan, programme, removed) : null;
+  const planning = expected
+    ? {
+        ...current,
+        courses: expected,
+        issues: findPlanIssues(plan, expected),
+      }
+    : current;
   const notes = [
     ...planning.issues.flatMap((issue) => noteFor(issue, planning, removed)),
     ...findCourseNotes(planning),
@@ -80,21 +100,21 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
     <>
       {notes.length > 0 ? (
         <section aria-label="To check" className="plan-notes">
-          <NoteList notes={first} />
+          <NoteList isWaiting={isWaiting} notes={first} />
           {rest.length > 0 ? (
-            <details>
+            <details className={isWaiting ? "invisible" : undefined}>
               <summary>
                 {rest.length} more {rest.length === 1 ? "thing" : "things"} to
                 check
               </summary>
-              <NoteList notes={rest} />
+              <NoteList isWaiting={isWaiting} notes={rest} />
             </details>
           ) : null}
         </section>
       ) : null}
       {changes.length > 0 ? (
         <section aria-label="Changed courses" className="plan-notes">
-          <h2>The university has changed courses since you saved them</h2>
+          <h2>Some courses are different from when you saved them</h2>
           <ul>
             {changes.map((change) => (
               <li key={change.courseId}>
@@ -117,11 +137,14 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
   );
 }
 
-function NoteList({ notes }: { notes: Note[] }) {
+function NoteList({ isWaiting, notes }: { isWaiting: boolean; notes: Note[] }) {
   return (
     <ul>
-      {notes.map(({ action, key, text }) => (
-        <li key={key}>
+      {notes.map(({ action, isSure, key, text }) => (
+        <li
+          className={isWaiting && !isSure ? "invisible" : undefined}
+          key={key}
+        >
           <div>{text}</div>
           {action ? <div className="note-actions">{action}</div> : null}
         </li>
@@ -130,11 +153,13 @@ function NoteList({ notes }: { notes: Note[] }) {
   );
 }
 
-type Planning = ReturnType<typeof usePlan>;
+type Planning = Omit<ReturnType<typeof usePlan>, "courses"> & {
+  courses: ReadonlyMap<string, ListedCourse> | null;
+};
 
 function noteFor(
   issue: PlanIssue,
-  { courses, move, plan, remove, termNumber }: Planning,
+  { courses, move, plan, programme, remove, termNumber }: Planning,
   removed: RemovedCourses
 ): Note[] {
   if (issue.type === "clash" || !plan) {
@@ -148,6 +173,7 @@ function noteFor(
             Remove {id}
           </TextButton>
         )),
+        isSure: true,
         key: issue.courseIds.join(),
         text: (
           <>
@@ -196,7 +222,6 @@ function noteFor(
   const free = issue.givenIn.filter(
     (to) => course && findClashesWith(plan, course, to).length === 0
   );
-  const listed = joinWords(issue.givenIn.map(termNumber));
   return [
     {
       action: (free.length > 0 ? free : issue.givenIn).map((to) => (
@@ -207,8 +232,15 @@ function noteFor(
       key: `term-${courseId}`,
       text: (
         <>
-          <b>{courseId}</b> is given in term {listed}, not term{" "}
-          {termNumber(term)}.
+          <b>{courseId}</b>{" "}
+          {describeNotGiven(course, issue, {
+            name: termNumber,
+            programme: programme
+              ? { code: programme, kind: kindOf(programme) }
+              : null,
+            whose: "your",
+          })}
+          .
           {issue.otherAutumn
             ? " Ask your study counsellor whether you can take it then."
             : ""}
@@ -219,21 +251,23 @@ function noteFor(
 }
 
 /** Things the courses themselves say that a student must know before choosing them. */
-function findCourseNotes({ courses, plan }: Planning): Note[] {
+function findCourseNotes({ courses, plan, programme }: Planning): Note[] {
   return MASTER_PROGRAM_TERMS.flatMap((term) =>
     (plan?.terms[term] ?? []).flatMap(({ id }): Note[] => {
       const course: ListedCourse | undefined = courses?.get(id);
       const notes: Note[] = [];
       if (course && NOTE_SAYS_NOT_GIVEN[id] === term) {
-        const words = course.planNotes?.find(({ text }) =>
-          IS_GIVEN.test(text)
+        // The note is one programme's own. Others can have the course then.
+        const words = course.planNotes?.find(
+          ({ programmes, text }) =>
+            programme && programmes.includes(programme) && IS_GIVEN.test(text)
         )?.text;
         if (words) {
           notes.push({
             key: `note-${id}`,
             text: (
               <>
-                <b>{id}</b> may not be given then. The programme plan says:{" "}
+                <b>{id}</b> may not be given then. Your programme’s plan says:{" "}
                 <q lang="sv">{words}</q>
               </>
             ),

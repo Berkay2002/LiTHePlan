@@ -47,7 +47,7 @@ export function SignIn({ problem }: { problem?: string }) {
   }) => {
     const found: Faults = {
       email: checkEmail(email),
-      password: password ? undefined : "Write your password.",
+      password: password ? undefined : "Enter your password.",
     };
     setFaults(found);
     if (found.email || found.password) {
@@ -76,7 +76,7 @@ export function SignIn({ problem }: { problem?: string }) {
         </Fault>
         <GoogleButton />
       </div>
-      <hr className="account-or" />
+      <p className="account-or">or</p>
       <AccountForm
         busy={isBusy ? "Signing in" : null}
         fault={faults.form}

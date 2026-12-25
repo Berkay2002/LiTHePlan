@@ -45,6 +45,13 @@ export function LargeBoard({
       onPlace={onPlace}
       term={term}
     >
+      <span
+        aria-hidden="true"
+        className="large-label large-blocks"
+        style={{ gridColumn: "blocks", gridRow: "names" }}
+      >
+        Block
+      </span>
       {STUDY_PERIODS.map((period) => (
         <span
           aria-hidden="true"
@@ -58,7 +65,7 @@ export function LargeBoard({
       {STUDY_BLOCKS.map((block) => (
         <span
           aria-hidden="true"
-          className="large-label large-block"
+          className="large-label large-blocks large-block"
           key={block}
           style={{ gridColumn: "blocks", gridRow: `b${block}` }}
         >
@@ -90,7 +97,7 @@ export function LargeBoard({
           ))}
           {continuing.map(({ course, periods }) => (
             <p key={course.id} style={columns(periods)}>
-              {course.id} goes on here from the term before,{" "}
+              {course.id} continues here from the term before,{" "}
               {describeCredits(course, true)}.
             </p>
           ))}
