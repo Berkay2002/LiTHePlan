@@ -1,0 +1,147 @@
+{
+  "programme": "6CMMM",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CMMM/5740",
+  "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i maskinteknik, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser samt valfria kurser ur programplanen inklusive examensarbete så att 300 hp uppnås.",
+      "en": "The degree needs 300 hp of passed courses: all compulsory courses, courses of your choice from the programme plan, and the thesis.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen … examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen",
+      "en": "At least 90 hp must be at avancerad nivå. The 30 hp thesis counts towards the 90.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde of the master's degree. The thesis comes on top of these.",
+      "minAdvancedCredits": 30,
+      "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 18 hp på avancerad nivå inom huvudområdet Maskinteknik",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 18 hp at avancerad nivå in the huvudområde Maskinteknik (Mechanical Engineering).",
+      "minAdvancedCredits": 18,
+      "mainFields": ["Maskinteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen som krävs för civilingenjörsexamen inom civilingenjörsprogrammet för maskinteknik är: … elektroteknik … energi- och miljöteknik … flygteknik … industriell ekonomi … maskinteknik",
+      "en": "The master's degree that is part of the engineering degree can be taken in one of these huvudområden: Elektroteknik, Energi- och miljöteknik, Flygteknik, Industriell ekonomi or Maskinteknik.",
+      "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Under termin 7-9 skall den studerande vid utbildningsprogrammet följa en av masterprofilerna om minst 60 hp. … masterprofil om minst 60 hp inom samma masterprofil (inkl. projektkurs)",
+      "en": "In terms 7 to 9 you must follow one of the master profiles: at least 60 hp within the same profile, including its project course.",
+      "minCredits": 60
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["KVAL"],
+      "sv": "För masterprofiler där det i programplanen finns kurser markerade med O/V gäller att minst en av kurserna skall ingå i examen.",
+      "en": "Quality Management: at least one of the courses marked O/V (compulsory/elective) in the profile must be in the degree.",
+      "courses": ["TMQU04", "TMQU13"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["MEKA"],
+      "sv": "För masterprofiler där det i programplanen finns kurser markerade med O/V gäller att minst en av kurserna skall ingå i examen.",
+      "en": "Mechatronics: at least one of the courses marked O/V (compulsory/elective) in the profile must be in the degree.",
+      "courses": ["TMPM06", "TSRT28"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["TEME"],
+      "sv": "För masterprofiler där det i programplanen finns kurser markerade med O/V gäller att minst en av kurserna skall ingå i examen.",
+      "en": "Engineering Mechanics: at least one of the courses marked O/V (compulsory/elective) in the profile must be in the degree.",
+      "courses": ["TMHL62", "TMMV08"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["FLYG"],
+      "sv": "För masterprofilen Flygteknik gäller att O/V-kursen om 12hp alternativt båda O/V-kurserna om 6hp ska ingå i examen. … TMPM10 alternativt TMAL07+TMAL08 måste ingå i examen.",
+      "en": "Aeronautical Engineering: either TMPM10 (12 hp) or both TMAL07 and TMAL08 (6 hp each) must be in the degree.",
+      "courses": ["TMPM10", "TMAL07", "TMAL08"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "sv": "För masterprofilen Konstruktionsmaterial gäller att minst två av fyra kurser markerade med O/V ska ingå i examen.",
+      "en": "For the master profile Konstruktionsmaterial (engineering materials), at least two of four courses marked O/V (compulsory/elective) must be in the degree. The plan for this admission has no profile with that name."
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "Däri skall ingå: … examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen … kraven för godkänt examensarbete examinerat vid Tekniska högskolan vid Linköpings universitet.",
+      "en": "A 30 hp thesis at avancerad nivå in the huvudområde of the master's degree, passed and examined at the Institute of Technology at Linköping University (LiTH).",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För civilingenjörsexamen bör examensarbete väljas som motsvarar masterprofilens inriktning.",
+      "en": "The thesis should be chosen to match the direction of your master profile."
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "At least 45 hp in total from courses at grundnivå (G1, G2) and avancerad nivå (A) in mathematics or applications of mathematics. The programme's compulsory courses cover this.",
+      "minCredits": 45
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is in the prerequisites of the thesis course's syllabus."
+    }
+  ],
+  "remarks": [
+    "The text and the plan disagree about the profiles. The text names Industriell produktion and Konstruktionsmaterial, which are not in the HT 2024 plan; the plan has Avancerad industrialisering (AVIN) and Materialteknik (MATT), which are not in the text. In the HT 2023 plan the two were INPR and KMAT.",
+    "Konstruktionsmaterial, \"at least two of four O/V\": probably meant for what is now Materialteknik (MATT), but that is a guess, so the rule has no specialisation, no courses and no choose. MATT has no O/V course in terms 7 to 9. In the HT 2023 plan KMAT had TMKO01, TMKO03, TMKO04 and TMKO06 marked O/V in term 8.",
+    "AVIN and MATT have courses in term 7 only, 36 hp each, so the 60 hp in one profile can't be reached with the plan as it stands. Terms 8 and 9 of these two look unfinished on the page.",
+    "FLYG: no choose, because one of the three codes is not enough when it is TMAL07 or TMAL08. At least 12 hp out of the three codes says exactly the same thing.",
+    "KVAL: TMQU13 is struck through in the plan (not given spring 2028), so in practice TMQU04 is the only choice. The row note says \"en av\" where the text says \"minst en av\".",
+    "TMMV08 is O/V in TEME but compulsory in FLYG.",
+    "The text does not tie the profiles to huvudområden, so no profile has such a rule.",
+    "The 18 hp in Maskinteknik hold whatever huvudområde the degree has. The text does not say whether the same courses may count for both the 18 and the 30 hp when that is Maskinteknik.",
+    "The 60 hp in the profile are courses in terms 7 to 9; the text does not say that the thesis counts, so includesThesis is not set.",
+    "PhD courses can count after an application to the programme board; no number, so not a rule."
+  ]
+}

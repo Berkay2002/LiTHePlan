@@ -1,0 +1,221 @@
+{
+  "programme": "6CTBI",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CTBI/5751",
+  "mainFields": ["Teknisk biologi"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser kompletterat med valbara kurser ur programplanen (inklusive kandidatprojekt och examensarbete) så att 300 hp uppnås.",
+      "en": "For the degree you must pass all compulsory courses and elective courses from the programme plan, bachelor project and thesis included, so that 300 hp is reached.",
+      "minCredits": 300
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser … kraven för godkänt kandidatprojekt",
+      "en": "You must pass all compulsory courses and the bachelor project."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … examensarbete på 30 hp på avancerad nivå inom huvudområdet",
+      "en": "You must pass at least 90 hp at avancerad nivå. The thesis (30 hp) is included in them.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde (main field) of the degree, besides the thesis.",
+      "mainFields": ["Teknisk biologi"],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … examensarbete på 30 hp på avancerad nivå inom huvudområdet … kraven för godkänt examensarbete examinerat vid tekniska fakulteten vid Linköpings universitet.",
+      "en": "You must pass a thesis of 30 hp at avancerad nivå in the main field, examined at the Faculty of Science and Engineering at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Examensarbetet ska utföras inom huvudområdet för vald masterprofil. Tillåtet huvudområde för examensarbete på avancerad nivå är teknisk biologi om inte annat individuellt beslut fattats av programnämnden.",
+      "en": "The thesis must be done in the main field of the chosen master profile: Teknisk biologi (Engineering Biology), unless the programme board has decided otherwise in an individual case.",
+      "mainFields": ["Teknisk biologi"]
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "You must pass at least 45 hp of mathematics or applications of mathematics, at any level. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … följt programplanen för en masterprofil alternativt följt en godkänd individuell masterprofil.",
+      "en": "You must have followed the programme plan of a master profile, or an approved individual master profile."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Profilerna utgörs av ett antal obligatoriska och valbara kurser om totalt 120 hp, inklusive examensarbetet.",
+      "en": "A profile is 120 hp of compulsory and elective courses in total, including the thesis.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Varje profil innehåller en ämnesspecifik projektkurs på avancerad nivå.",
+      "en": "Every profile contains a project course in its subject at avancerad nivå."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "sv": "Inom vald profil ska ytterligare en kurs i matematik/tillämpning av matematik omfattande minst 6 hp inkluderas. Förslag på lämpliga kurser är TANA21, TAOP88, TSRT92, TATM38, TAMS81 och TBMT42, och anges med o/v i programplanen. Även annan matematikkurs kan väljas efter beslut av programnämnden. … I de obligatoriska kurserna ingår att välja en extra kurs i matematik ur utbudet markerade o/v i programplanen.",
+      "en": "The chosen profile must include one more course in mathematics or applications of mathematics, at least 6 hp. Suggested courses, marked O/V in the plan: TANA21 Scientific Computing; TAOP88 Engineering Optimization; TSRT92 Modelling and Learning for Dynamical Systems; TATM38 Mathematical Models in Biology; TAMS81 Experimental Design; TBMT42 Systems Biology, Digital Twins and AI. Another mathematics course can be chosen after a decision by the programme board.",
+      "minCredits": 6,
+      "courses": ["TANA21", "TAOP88", "TSRT92", "TATM38", "TAMS81", "TBMT42"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["TBBI"],
+      "sv": "Inom vald profil ska dessutom en kurs som ger affärsmässiga och industriella perspektiv omfattande minst 6 hp inkluderas. Dessa kurser anges med o/v i programplanen. Även annan kurs inom detta område kan väljas efter beslut av programnämnden. … För profilen Bioengineering ska en av följande kurser väljas: TEAE01, TMQU46, TMQU03, TEIO94, TEIO29, TPPE82.",
+      "en": "The profile must also include a course on business and industrial perspectives, at least 6 hp. One of these must be chosen: TEAE01 Industrial Economics, Basic Course; TMQU46 Quality Management; TMQU03 Quality Management and Engineering; TEIO94 Entrepreneurship and Idea Development; TEIO29 Leadership and Organisation; TPPE82 Manufacturing Planning and Control. Another course in the area can be chosen after a decision by the programme board.",
+      "minCredits": 6,
+      "courses": ["TEAE01", "TMQU46", "TMQU03", "TEIO94", "TEIO29", "TPPE82"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["TBIB"],
+      "sv": "Inom vald profil ska dessutom en kurs som ger affärsmässiga och industriella perspektiv omfattande minst 6 hp inkluderas. Dessa kurser anges med o/v i programplanen. Även annan kurs inom detta område kan väljas efter beslut av programnämnden. … För profilen Industriella bioprocesser ska en av följande kurser väljas: TEAE01, TEIO94, TEIO29, TPPE82, TEIO90, TMQU12, TMQU31.",
+      "en": "The profile must also include a course on business and industrial perspectives, at least 6 hp. One of these must be chosen: TEAE01 Industrial Economics, Basic Course; TEIO94 Entrepreneurship and Idea Development; TEIO29 Leadership and Organisation; TPPE82 Manufacturing Planning and Control; TEIO90 Innovation Management; TMQU12 Lean Production; TMQU31 Statistical Quality Control. Another course in the area can be chosen after a decision by the programme board.",
+      "minCredits": 6,
+      "courses": [
+        "TEAE01",
+        "TEIO94",
+        "TEIO29",
+        "TPPE82",
+        "TEIO90",
+        "TMQU12",
+        "TMQU31"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": ["TBBI"],
+      "sv": "Inom profilen Bioengineering har studenterna också möjlighet att välja ett kurspaket om tre kurser inom området e-hälsa, TBMI04, TBMI32 och TBMI28. TBMI32 ersätter krav på kurs inom profilen som ger affärsmässiga och industriella perspektiv. TBMI28 ersätter krav på annan projektkurs inom profilen.",
+      "en": "You can choose a package of three eHealth courses: TBMI04 eHealth: Aims and Applications, TBMI32 eHealth: from Idea to Impact and TBMI28 eHealth Project. TBMI32 then replaces the profile's business course, and TBMI28 replaces its other project course.",
+      "courses": ["TBMI04", "TBMI32", "TBMI28"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 8 VT 2028",
+      "specialisations": ["TBBI"],
+      "sv": "Termin 8 VT 2028 … För de som läser strimman om e-Hälsa är kursen TBMI28 obligatorisk, för övriga på profilen är kursen TFTB56 obligatorisk.",
+      "en": "TBMI28 eHealth Project is compulsory for those who take the eHealth package, TFTB56 Project Course in Nanotechnology for everyone else in the profile.",
+      "courses": ["TBMI28", "TFTB56"]
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Termin 8 VT 2028",
+      "specialisations": ["TBBI"],
+      "sv": "Termin 8 VT 2028 … För de som läser strimman om e-Hälsa är kursen TBMI32 obligatorisk.",
+      "en": "TBMI32 eHealth: from Idea to Impact is compulsory for those who take the eHealth package.",
+      "courses": ["TBMI32"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Det finns även möjlighet att läsa kurser utifrån en individuell masterprofil. En individuell masterprofil upprättas i samråd med studievägledningen och beslut fattas av programnämnd efter ansökan. Observera att en individuell masterprofil ska ha en annorlunda inriktning än de ordinarie profilerna. Individuell masterprofil i samband med utlandsstudier upprättas i samråd med utbildningsledaren.",
+      "en": "You can apply for an individual master profile. It is drawn up with the study counsellors, or with the director of studies when it is tied to studies abroad, it must have another direction than the regular profiles, and the programme board decides."
+    },
+    {
+      "kind": "profile",
+      "heading": "Särskilda kurskrav för individuell profil",
+      "sv": "I en individuell profil skall följande programobligatoriska kurser ingå: … Projektkurs TFTB52 eller motsvarande, minst 6 hp … TAMS41 Statistisk modellering med regressionsmetoder … En ytterligare kurs i matematik/tillämpning av matematik ur utbudet markerade o/v i programplanen, eller motsvarande, minst 6 hp … En kurs i affärsmässighet och industriella perspektiv ur utbudet markerade o/v i programplanen, eller motsvarande, minst 6 hp … I övrigt gäller examenskraven för programmet.",
+      "en": "An individual profile must include: the project course TFTB52 or the equivalent, at least 6 hp; TAMS41 Statistical Modelling with Regression Methods; one more course in mathematics or applications of mathematics from the ones marked O/V, or the equivalent, at least 6 hp; and one course on business and industrial perspectives from the ones marked O/V, or the equivalent, at least 6 hp. Otherwise the programme's degree requirements apply."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Även noteringen o/v kan förekomma och innebär att någon av ett antal kurser ska väljas.",
+      "en": "Where courses are marked O/V in the programme plan, one of a group of courses must be chosen."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara. Dessa valbara kurser ska vara relevanta för programmets inriktning.",
+      "en": "Other courses can count as electives after a decision by the programme board. They must be relevant to the programme."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivilliga kurser får ej inräknas i examen.",
+      "en": "Voluntary courses (marked F) can't be counted in the degree."
+    },
+    {
+      "kind": "limit",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "I examen får en individuell projektkurs omfattande max 6 hp inräknas.",
+      "en": "One individual project course of at most 6 hp can be counted in the degree.",
+      "maxCredits": 6
+    },
+    {
+      "kind": "outside",
+      "heading": "Forskarutbildningskurser",
+      "sv": "Forskarutbildningskurser och forskningsförberedande kurser kan räknas med i civilingenjörsexamen efter ansökan till programnämnden, dock får endast en individuell projektkurs omfattande 6 hp inräknas i examen.",
+      "en": "PhD courses and courses that prepare for research can be counted in the degree after an application to the programme board, but only one individual project course of 6 hp can be counted."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt. Om kurser delvis överlappar varandra kan del av kurs få räknas in. Beslut i dessa fall tas av programnämnden.",
+      "en": "Courses whose content overlaps can't be counted in the degree together. If they overlap in part, part of a course may be counted; the programme board decides."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "För studier inom tekniska fakultetens utbytesprogram görs en helhetsbedömning att motsvarande nivå uppnåtts. Detta innebär inga specifika kurskrav, men kurserna skall läsas i linje med programmets inriktning.",
+      "en": "Exchange studies are judged as a whole, on whether the corresponding level is reached. No specific courses are required, but the courses must be in line with the programme."
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you start the master's thesis is in the entry requirements of the thesis course's own syllabus."
+    }
+  ],
+  "remarks": [
+    "The six mathematics courses are suggestions (\"Förslag på lämpliga kurser\"), and in both one-of rules another course is possible after a decision by the programme board. So `courses` is not a closed list.",
+    "TEIO94 is named among the business courses, but is struck through in the plan (term 8), its only term.",
+    "The 120 hp of a profile are the courses of terms 7 to 9 together with the thesis. The text doesn't say how many of them must come from the profile's own table.",
+    "\"Minst en kurs som ger affärsmässiga och industriella perspektiv ska väljas\" under \"Innehåll\", and the bullet on business courses under \"Examenskrav\", say the same as the rules from \"Profiler\" and have no rules of their own. So do the notes on rows about the mathematics and business courses.",
+    "The text on the thesis (\"bör en processanalys inkluderas\") is about the thesis itself, not the choice of courses, and is left out.",
+    "The plan has a third code, TBSM \"Sensorer och material i biomedicin\", with only the thesis in term 10. The syllabus doesn't name it; it seems to be an older name of the profile Bioengineering (TBBI), which has no thesis row of its own. No rule uses TBSM.",
+    "The note on TBMI04 in term 7 (TBBI) uses that older profile name and says that TBMI04 is compulsory in the eHealth package and TFYA30 for the others: \"För de som läser strimman om eHälsa inom profilen Sensorer och material i biomedicin (TB) är kursen TBMI04 obligatorisk, för övriga på profilen är kursen TFYA30 obligatorisk.\" TFYA30 isn't in the plan and the syllabus doesn't name it, so there is no rule from it.",
+    "The eHealth courses have O/V in the TBBI table, but form a package (all three) by the syllabus, not a choice of one.",
+    "TBBI in term 9: the notes on the mathematics courses say \"Ingår i alternativobligatorium i profilen\", like the business courses. The syllabus makes clear that they belong to the mathematics list.",
+    "Individual profile: TFTB52 isn't in the plan. The profiles' project courses there are TFTB56 or TBMI28 (TBBI) and TFTB60 (TBIB).",
+    "The syllabus has no language requirement and no limit of 18 hp outside the plan."
+  ]
+}

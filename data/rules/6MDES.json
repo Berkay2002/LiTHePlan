@@ -1,0 +1,88 @@
+{
+  "programme": "6MDES",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MDES/6605",
+  "mainFields": [
+    "Design"
+  ],
+  "remarks": [
+    "Most of the Swedish page's syllabus is in English, Examenskrav included, so the quotes are English. The English page states the same rules.",
+    "O/V: the plan marks TDDE38, TMKA10 and TNM104 in term 2, and TDDE72, TMKA09 and TNM106 in term 3, as O/V, but neither the syllabus nor the rows say how many must be chosen. One in each term would give 30 hp in term 2, and 24 hp in term 3 before electives. That is only arithmetic, so it is not made a rule.",
+    "TDDE88 Studio 3 (12 hp, term 3) has an empty O/V/F cell in the plan, in both languages, and on its own course page. The syllabus says that three studio courses are the core of the programme, so it is probably compulsory, but the source doesn't mark it. The app must not show it as elective without checking with the university.",
+    "TDDE38 has the note \"Inställd VT20\" (cancelled spring 2020) in the plan for spring 2028. It looks like an old note: the row isn't struck through.",
+    "TNM101 stands twice: compulsory in term 1 and elective in term 3.",
+    "The 90 hp: here the thesis is a point of its own and not listed under the 90 hp, as it is in the other master's programmes. `includesThesis` is set because the thesis is itself at avancerad nivå (A2E in the plan) and the brief asks for it; the words alone don't say it.",
+    "Left out: some PhD courses can be part of the degree after a formal decision by the programme board's executive committee (no number in the text).",
+    "Left out: \"Examensarbetet ska baseras på … vetenskapligt innehåll … och genomföras i nära kontakt med de forskningsgrupper …\". It is about how the thesis is done, not about courses or credits.",
+    "Left out: the bachelor's degree that Examenskrav asks for. It is the admission requirement to the programme, not a rule about courses.",
+    "The 90 hp rule: the syllabus lists the thesis beside the 90 hp, not under it, so includesThesis is left out."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "course requirements for a total of 120 ECTS credits from courses from the curriculum of the programme, or after special decision from the programme board, and thesis work.",
+      "en": "The degree is 120 hp: courses from the programme plan, and the thesis.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "course requirements for a total of 120 ECTS credits from courses from the curriculum of the programme, or after special decision from the programme board, and thesis work.",
+      "en": "Courses from outside the programme plan can be part of the 120 hp after a special decision by the programme board."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "passed the requirements for all compulsory courses",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "courses on advancement level A (advanced) 90 ECTS credits including at least 30 ECTS credits courses from the major subject (Design)",
+      "en": "The degree needs 90 hp at avancerad nivå, including at least 30 hp of courses in the huvudområde Design.",
+      "minAdvancedCredits": 90
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "courses on advancement level A (advanced) 90 ECTS credits including at least 30 ECTS credits courses from the major subject (Design)",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Design.",
+      "mainFields": [
+        "Design"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "a 30 ECTS credits Master's Thesis in the major subject (Design) presented and passed as per Linköping Institute of Technology degree regulations.",
+      "en": "The degree needs a 30 hp master's thesis in the huvudområde Design, presented and passed under the degree rules of the Institute of Technology.",
+      "mainFields": [
+        "Design"
+      ],
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "language",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Huvudområdet för examensarbetet ska vara Design och det ska skrivas och presenteras på engelska.",
+      "en": "The thesis must be in the huvudområde Design, and be written and presented in English."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
+      "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Courses used for the Bachelor's degree can never be included in the Master's degree.",
+      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "programme": "6CMEN",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CMEN/5712",
+  "mainFields": ["Medieteknik", "Datateknik"],
+  "remarks": [
+    "No profile is required: the syllabus says that students can (\"kan\") turn towards visualisation, computer graphics and game programming, or techniques for audio and image media, or choose a direction of their own from the courses. The plan has the same three as specialisations (MTVS, MTDS, MTLB), without rules, so no profile has a rule on credits.",
+    "TNM107 is marked compulsory for everyone in term 9, and TDDD89 is O/V in MTDS. A check that all compulsory courses are in a plan must accept TDDD89 instead of TNM107 for MTDS. The rule has no `choose`, because the words say \"can replace\" and give no number.",
+    "The note calls the specialisation \"Spelprogrammeringsinriktning\"; its name in the plan is \"Datorgrafik och spelprogrammering (Termin 9 Campus Valla)\". Read as the same one, because the row stands in that specialisation's table.",
+    "Examenskrav says \"valfria kurser ur programplanen\", while Undervisnings- och arbetsformer says that courses marked frivilliga (F) can't count. Read as: \"valfria\" means the electives (V).",
+    "TINT02's row note only points to the course's syllabus; what that syllabus requires was not read.",
+    "Left out: PhD courses can be counted after an application to the programme board (no number in the text)."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att erhålla civilingenjörsexamen i medieteknik, 300 hp, skall studenten ha fullgjort: Kursfordringar med godkänt resultat omfattande samtliga obligatoriska kurser och valfria kurser ur programplanen inklusive examensarbete så att 300 hp uppnås.",
+      "en": "The degree is 300 hp: all compulsory courses, and optional courses from the programme plan, passed, with the thesis included in the 300 hp.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "De obligatoriska kurserna måste ingå i examen, de valbara får ingå i examen medan frivilliga inte kan räknas in i examen från medieteknikprogrammet.",
+      "en": "Compulsory courses (O) must be part of the degree and elective courses (V) may be. Voluntary courses (F) can't count towards the degree."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "Kursfordringar om minst 90 hp på avancerad nivå. Där ska ingå: kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen. examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen.",
+      "en": "At least 90 hp must be at avancerad nivå. They must include at least 30 hp of courses in the huvudområde of your master's degree and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Där ska ingå: kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen.",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde of your master's degree. The thesis comes on top of them.",
+      "mainFields": ["Medieteknik", "Datateknik"],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För att kunna ta ut den masterexamen som krävs för att få civilingenjörsexamen från programmet, är de tillåtna huvudområdena medieteknik eller datateknik.",
+      "en": "The master's degree you need for the civilingenjör degree from this programme can be taken in these huvudområden: Medieteknik or Datateknik.",
+      "mainFields": ["Medieteknik", "Datateknik"]
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen. Examensarbete examinerat på Tekniska högskolan vid Linköpings universitet.",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde of your master's degree, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "Minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls via obligatoriska kurser på programmet.",
+      "en": "At least 45 hp must be in mathematics or applications of mathematics, at grundnivå and avancerad nivå together. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får inte ingå i examen samtidigt. Om kurser delvis överlappar varandra kan del av kurs få räknas in. Beslut i dessa fall görs av programnämnden.",
+      "en": "Courses whose content overlaps can't both count towards the degree. If they overlap in part, part of a course may be counted. The programme board decides in these cases."
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "Andra kurser kan, efter särskilt beslut av programnämnden, inräknas.",
+      "en": "Other courses than those in the programme plan can be counted after a special decision by the programme board."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "För studier inom Tekniska högskolans utbytesprogram görs en helhetsbedömning så att motsvarande nivå uppnåtts. Detta innebär inga specifika kurskrav, kurserna skall läsas i linje med programmets inriktning.",
+      "en": "Studies in the Institute of Technology's exchange programmes are assessed as a whole, so that an equivalent level is reached. No specific courses are required, but the courses must be in line with the programme's direction."
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs kurser om minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't have them must make an individual plan with the study counsellor, in which the unfinished courses from terms 1 to 6 come first; the planning must follow the programme board's guidelines.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is stated under the entry requirements in the thesis course's syllabus."
+    },
+    {
+      "kind": "access",
+      "heading": "Termin 8 VT 2028",
+      "sv": "TINT02 Interkulturell kompetens och interkulturell kommunikation, fortsättningskurs … Se förkunskapskrav i kursplan kring utlandsstudier eller motsvarande.",
+      "en": "TINT02 Intercultural Competence and Intercultural Communication, Continued Course: see the entry requirements in the course syllabus about studies abroad or the equivalent.",
+      "courses": ["TINT02"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 9 HT 2028",
+      "specialisations": ["MTDS"],
+      "sv": "TDDD89 Vetenskaplig metod … Civilingenjör medieteknik som läser Spelprogrammeringsinriktning kan ersätta TNM107 med denna kurs.",
+      "en": "Computer Graphics and Game Programming: students who take this specialisation can replace TNM107 Scientific Method with TDDD89 Scientific Method.",
+      "courses": ["TDDD89", "TNM107"]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "programme": "6MELE",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/en/program/6MELE/6577",
+  "mainFields": [
+    "Elektroteknik"
+  ],
+  "remarks": [
+    "The Swedish page has no degree rules: it says \"Var god se den engelska versionen för en komplett utbildningsplan.\" All quotes come from the English page, so `url` is the English page and the headings are the English page's. The full build in scripts/catalogue/rules.ts compares `url` with the Swedish address and will stop on this file until it allows that.",
+    "Compulsory courses per specialisation: the syllabus and the plan disagree. Embedded digital systems: the plan also marks THEN24 as compulsory. Micro electronics: the plan also marks THEN24 and TSEK07 as compulsory. The syllabus leaves the answer to the plan (\"are given by the Curriculum\").",
+    "\"VLSI Project\" has no code in the rules, because no course in the plan has exactly that title. It is almost certainly TSEK09 Project Course in VLSI Design, compulsory in both specialisations.",
+    "The English syllabus asks for \"30 ECTS courses\" in the main field, without \"at least\".",
+    "Neither the Swedish nor the English syllabus says whether courses from the bachelor's degree may be used again (6MAER, 6MCYS and 6MDES forbid it). Not made a rule.",
+    "TNE112 Wireless Sensor Networks is struck through in term 2 (Embedded digital systems): it is not given then.",
+    "Left out: the thesis \"should be … in the area of the profile chosen by the students\" (should, no course or credit requirement). The language of the thesis isn't stated.",
+    "Left out: the bachelor's degree under Degree requirements. It is the admission requirement to the programme, not a rule about courses."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Degree requirements",
+      "sv": "All compulsory and elective courses from the curriculum completed so that 120 ECTS is reached",
+      "en": "The degree is 120 hp of compulsory and elective courses from the programme plan.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Degree requirements",
+      "sv": "All compulsory and elective courses from the curriculum completed so that 120 ECTS is reached",
+      "en": "All compulsory courses in the programme plan must be completed. Elective courses from the plan fill the degree up to 120 hp."
+    },
+    {
+      "kind": "profile",
+      "heading": "Education profiles",
+      "sv": "During the second and third semester it is compulsory for the student to follow one of the two specializations: … Embedded digital systems with focus on digital system-on-chip design and embedded systems … Micro electronics with emphasis on design of mixed analogue/digital and radio-frequency integrated circuits",
+      "en": "In terms 2 and 3 you must follow one of the two specialisations: Embedded digital systems or Micro electronics.",
+      "specialisations": [
+        "ELID",
+        "ELME"
+      ]
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Education profiles",
+      "specialisations": [
+        "ELID"
+      ],
+      "sv": "A specialization consists of a set of compulsory courses, and the compulsory courses for each specialization are given by the Curriculum. For the Embedded digital systems specialization the compulsory courses are: … VLSI Project … Application-Specific Integrated Circuits",
+      "en": "Embedded digital systems: the programme plan says which courses are compulsory. The syllabus names the VLSI project and TSTE87 Application-Specific Integrated Circuits.",
+      "courses": [
+        "TSTE87"
+      ]
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Education profiles",
+      "specialisations": [
+        "ELME"
+      ],
+      "sv": "A specialization consists of a set of compulsory courses, and the compulsory courses for each specialization are given by the Curriculum. … and for the Micro electronics specialization the compulsory courses are: … VLSI Project … Advanced integrated circuits … Radio Frequency Integrated Circuits",
+      "en": "Micro electronics: the programme plan says which courses are compulsory. The syllabus names the VLSI project, TSEK13 Advanced Integrated Circuits and TSEK03 Radio Frequency Integrated Circuits.",
+      "courses": [
+        "TSEK13",
+        "TSEK03"
+      ]
+    },
+    {
+      "kind": "advanced",
+      "heading": "Degree requirements",
+      "sv": "At least 90 ECTS on advanced level including 30 ECTS courses from the main field of study Electrical Engineering and 30 ECTS master's thesis in the main field of study Electrical Engineering",
+      "en": "At least 90 hp must be at avancerad nivå. They include 30 hp of courses in the huvudområde Elektroteknik (Electrical Engineering) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Degree requirements",
+      "sv": "At least 90 ECTS on advanced level including 30 ECTS courses from the main field of study Electrical Engineering",
+      "en": "30 hp of courses at avancerad nivå must be in the huvudområde Elektroteknik (Electrical Engineering). The thesis comes on top of them.",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Degree requirements",
+      "sv": "Master's thesis (30 ECTS) on advanced level, in the main field of study Electrical Engineering, examined at the Faculty of Science and Engineering",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Elektroteknik (Electrical Engineering), examined at the Faculty of Science and Engineering.",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "not-together",
+      "heading": "Degree requirements",
+      "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
+      "en": "Courses that overlap each other in content are not allowed in the degree."
+    }
+  ]
+}

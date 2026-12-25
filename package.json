@@ -104,7 +104,7 @@
     "test:chromium": "playwright test --project=chromium",
     "test:report": "playwright show-report",
     "fix": "ultracite fix",
-    "data:build": "bun scripts/catalogue/build.ts",
+    "data:build": "bun scripts/catalogue/build.ts && bun scripts/catalogue/rules.ts",
     "data:check": "bun scripts/catalogue/check.ts"
   },
   "version": "1.0.0",

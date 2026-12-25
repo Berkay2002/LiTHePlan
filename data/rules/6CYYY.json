@@ -1,0 +1,560 @@
+{
+  "programme": "6CYYY",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CYYY/5741",
+  "mainFields": [
+    "Elektroteknik",
+    "Datateknik",
+    "Medicinsk teknik",
+    "Teknisk fysik",
+    "Tillämpad matematik"
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
+      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
+      "minCredits": 300
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … samtliga obligatoriska kurser på programmet",
+      "en": "You must pass all the programme's compulsory courses."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp)",
+      "en": "You must pass at least 90 hp at avancerad nivå, including the thesis (30 hp).",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "Of the 90 hp at avancerad nivå, 60 hp (courses and thesis together) must be in the huvudområde (main field) of the degree.",
+      "mainFields": [
+        "Elektroteknik",
+        "Datateknik",
+        "Medicinsk teknik",
+        "Teknisk fysik",
+        "Tillämpad matematik"
+      ],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … ett examensarbete omfattande 30 hp på avancerad nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet",
+      "en": "You must pass a thesis of 30 hp at avancerad nivå, or the equivalent, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … minst 45 hp sammantaget från kurser på grundläggande nivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "You must pass at least 45 hp of mathematics or applications of mathematics, at any level. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen i teknisk fysik och elektroteknik är teknisk fysik, elektroteknik, tillämpad matematik, datateknik samt medicinsk teknik.",
+      "en": "The master's degree can be taken in one of these main fields: Teknisk fysik (Applied Physics), Elektroteknik (Electrical Engineering), Tillämpad matematik (Applied Mathematics), Datateknik (Computer Science and Engineering) or Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Elektroteknik",
+        "Datateknik",
+        "Medicinsk teknik",
+        "Teknisk fysik",
+        "Tillämpad matematik"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "För utbildningen gäller att: … den studerande fr o m termin 7 följer en masterprofil … kurser som är obligatoriska för masterprofilen anges i programplanen … utöver obligatoriska kurser skall ett antal valbara kurser läsas, så att examensfordringarna uppfylls.",
+      "en": "From term 7 you follow a master profile. Its compulsory courses are the ones in the programme plan; beside them you must take elective courses so that the degree requirements are met."
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … en masterprofil med tillhörande obligatoriska och valbara kurser",
+      "en": "For the degree you must complete a master profile with its compulsory and elective courses."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "En masterprofil omfattar 42-54 hp och består av obligatoriska och valbara kurser.",
+      "en": "A master profile has 42 to 54 hp of compulsory and elective courses.",
+      "minCredits": 42
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDSA",
+        "YIDS",
+        "YKOR",
+        "YMEK",
+        "YYME",
+        "YSIS"
+      ],
+      "sv": "Huvudområde elektroteknik: … Datorseende och signalanalys … Inbyggda digitala system … Kommunikations- och radarsystem … Mekatronik … Mikroelektronik … Styr- och informationssystem",
+      "en": "This profile belongs to the main field Elektroteknik (Electrical Engineering).",
+      "mainFields": [
+        "Elektroteknik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDAM"
+      ],
+      "sv": "Huvudområde datateknik: … Datadriven analys och maskinintelligens",
+      "en": "This profile belongs to the main field Datateknik (Computer Science and Engineering).",
+      "mainFields": [
+        "Datateknik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMED"
+      ],
+      "sv": "Huvudområde medicinsk teknik: … Medicinsk teknik",
+      "en": "This profile belongs to the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Medicinsk teknik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YFOT",
+        "YMNF",
+        "YTMD"
+      ],
+      "sv": "Huvudområde teknisk fysik: … Fotonik och kvantteknologi … Teknisk fysik - Material- och nanofysik … Teknisk fysik - Teori, modellering och datorberäkningar",
+      "en": "This profile belongs to the main field Teknisk fysik (Applied Physics).",
+      "mainFields": [
+        "Teknisk fysik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YFMA",
+        "YTMA"
+      ],
+      "sv": "Huvudområde tillämpad matematik: … Finansiell matematik … Teknisk matematik",
+      "en": "This profile belongs to the main field Tillämpad matematik (Applied Mathematics).",
+      "mainFields": [
+        "Tillämpad matematik"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDSA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Datorseende och signalanalys … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YIDS"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Inbyggda digitala system … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 18 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 18 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 18
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YKOR"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Kommunikations- och radarsystem … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMEK"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Mekatronik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen. Bland de valbara kurserna ska 24 hp väljas enligt följande:",
+      "en": "The profile's compulsory courses are the ones in the programme plan. Of its elective courses 24 hp must be chosen, from two lists with at least 12 hp from each.",
+      "minElectiveCredits": 24
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMEK"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Mekatronik … Bland de valbara kurserna ska 24 hp väljas enligt följande: … Minst 12 hp bland kurserna: Feldetektion och diagnos av tekniska system, Industriell reglerteknik, Optimal styrning, Reglerteori, Sensorfusion, Modellering och inlärning för dynamiska system, Digital signalbehandling, Autonoma farkoster - planering, reglering och lärande system.",
+      "en": "First list, at least 12 hp: TSFS22 Fault detection and diagnosis of technical systems; TSRT07 Industrial Control Systems; TSRT08 Optimal Control; TSRT09 Control Theory; TSRT14 Sensor Fusion; TSRT92 Modelling and Learning for Dynamical Systems; TSRT78 Digital Signal Processing; TSFS12 Autonomous Vehicles - Planning, Control, and Learning Systems.",
+      "minCredits": 12,
+      "courses": [
+        "TSFS22",
+        "TSRT07",
+        "TSRT08",
+        "TSRT09",
+        "TSRT14",
+        "TSRT92",
+        "TSRT78",
+        "TSFS12"
+      ]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMEK"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Mekatronik … Bland de valbara kurserna ska 24 hp väljas enligt följande: … Minst 12 hp bland kurserna: Fordonsdynamik med reglering, Fordons-framdrivningssystem, Modellering och reglering av motorer och drivlinor, Elektriska drivsystem, Analytisk mekanik, Flygmekanik, Flerkroppsmekanik och robotik, Strömningslära och värmeöverföring.",
+      "en": "Second list, at least 12 hp: TSFS02 Vehicle Dynamics and Control; TSFS03 Vehicle Propulsion Systems; TSFS09 Modelling and Control of Engines and Drivelines; TSFS04 Electrical Drives; TFYA40 Analytical Mechanics; TMME50 Flight Mechanics; TMMS30 Multi Body Dynamics and Robotics; TMMV11 Fluid Mechanics and Heat Transfer.",
+      "minCredits": 12,
+      "courses": [
+        "TSFS02",
+        "TSFS03",
+        "TSFS09",
+        "TSFS04",
+        "TFYA40",
+        "TMME50",
+        "TMMS30",
+        "TMMV11"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMEK"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Mekatronik … Kurserna ska väljas så att minst 18 hp på avancerad nivå inom huvudområdet Elektroteknik uppnås bland de valbara kurserna.",
+      "en": "The elective courses must be chosen so that at least 18 hp of them are at avancerad nivå in the main field Elektroteknik (Electrical Engineering).",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minAdvancedCredits": 18
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YYME"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Mikroelektronik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YSIS"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Styr- och informationssystem … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YSIS"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Styr- och informationssystem … Bland de obligatoriska kurserna ska en av kurserna Databasteknik eller Datorteknik och realtidssystem … väljas.",
+      "en": "Among the compulsory courses, one of TDDD12 Database Technology and TSEA81 Computer Engineering and Real-time Systems must be chosen.",
+      "courses": [
+        "TDDD12",
+        "TSEA81"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YSIS"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Styr- och informationssystem … Bland de obligatoriska kurserna ska … en av kurserna Projektkurs i reglerteknik eller Projektkurs i tillämpad matematik väljas.",
+      "en": "Among the compulsory courses, one of the project courses TSRT28 Project Course in Automatic Control and TATA85 Project Course in Applied Mathematics must be chosen.",
+      "courses": [
+        "TSRT28",
+        "TATA85"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDAM"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Datadriven analys och maskinintelligens … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDAM"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Datadriven analys och maskinintelligens … Bland de obligatoriska kurserna ska en av kurserna Projektkurs i Bilder och grafik eller Projektkurs i signalbehandling, kommunikation och nätverk väljas.",
+      "en": "Among the compulsory courses, one of the project courses TSBB22 Project Course in Images and Graphics and TSKS25 Project Course in Signal Processing, Communications and Networking must be chosen.",
+      "courses": [
+        "TSBB22",
+        "TSKS25"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDAM"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Datadriven analys och maskinintelligens … En av kurserna Konstruktion och analys av algoritmer och Algoritmisk problemlösning ska väljas.",
+      "en": "One of TDDD20 Design and Analysis of Algorithms and TDDD95 Algorithmic Problem Solving must be chosen.",
+      "courses": [
+        "TDDD20",
+        "TDDD95"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YDAM"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Datadriven analys och maskinintelligens … En av kurserna Maskininlärning och Neuronnät och lärande system ska väljas.",
+      "en": "One of TDDE01 Machine Learning and TBMI26 Neural Networks and Learning Systems must be chosen.",
+      "courses": [
+        "TDDE01",
+        "TBMI26"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMED"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicinsk teknik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YFOT"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Fotonik och kvantteknologi … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YMNF"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk fysik - Material- och nanofysik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa skall minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YTMD"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk fysik - Teori, modellering och datorberäkningar … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa skall minst 18 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 18 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 18
+    },
+    {
+      "kind": "not-together",
+      "heading": "Profiler",
+      "specialisations": [
+        "YTMD"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk fysik - Teori, modellering och datorberäkningar … Endast en av av kurserna Maskininlärning och Neuronnät och lärande system får räknas inom profilen.",
+      "en": "Only one of TDDE01 Machine Learning and TBMI26 Neural Networks and Learning Systems can be counted within the profile.",
+      "courses": [
+        "TDDE01",
+        "TBMI26"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YFMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Finansiell matematik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa skall minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "YTMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk matematik … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa skall minst 12 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 12 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 12
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "YTMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk matematik … Utöver ovanstående kurser ska en av kurserna Projektkurs i tillämpad matematik eller Projektkurs i reglerteknik väljas.",
+      "en": "Besides the compulsory courses and the 12 hp of electives, one of the project courses TATA85 Project Course in Applied Mathematics and TSRT28 Project Course in Automatic Control must be chosen.",
+      "courses": [
+        "TATA85",
+        "TSRT28"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "YTMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Teknisk matematik … Valet av kursen Projektkurs i tillämpad matematik, medför att kravet på 30 hp på avancerad nivå inom huvudområdet tillämpad matematik är uppfyllt. Val av Projektkurs i reglerteknik, medför att studenten på annat sätt måste uppfylla kraven på tillräcklig mängd kurser på avancerad nivå inom huvudområdet.",
+      "en": "With the project course TATA85 Project Course in Applied Mathematics the requirement of 30 hp at avancerad nivå in the main field Tillämpad matematik (Applied Mathematics) is met. With TSRT28 Project Course in Automatic Control you must reach enough advanced courses in the main field in another way.",
+      "mainFields": [
+        "Tillämpad matematik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Det finns möjlighet att läsa kurser efter en individuell masterprofil. Individuell masterprofil upprättas i samråd med studievägledningen och beslut fattas av programnämnden efter ansökan. Ansökan om att få följa individuell masterprofil skall vara välmotiverad. Individuell masterprofil i samband med utlandsstudier upprättas i samråd med utbildningsledaren.",
+      "en": "You can apply for an individual master profile. It is drawn up with the study counsellors, or with the director of studies when it is tied to studies abroad, the application must be well motivated, and the programme board decides."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Även noteringen o/v kan förekomma och innebär att någon av ett antal kurser ska väljas.",
+      "en": "Where courses are marked O/V in the programme plan, one of a group of courses must be chosen."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivilliga kurser får läsas, men ej räknas med i de 300 hp som krävs för examen.",
+      "en": "Voluntary courses (marked F) may be taken, but don't count towards the 300 hp of the degree."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara.",
+      "en": "Other courses can count as electives after a decision by the programme board."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't be counted in the degree together."
+    },
+    {
+      "kind": "other",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Alla kurser i Y-programmets programplan (utom frivilliga kurser ) för termin 7-9 får läsas som valbara av samtliga studerande vid programmet oberoende av masterprofil.",
+      "en": "All courses in the programme plan for terms 7 to 9, except voluntary ones, may be taken as electives by every student of the programme, whatever the master profile."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan) … Samhälleliga villkor inklusive ekonomiskt, socialt och ekologiskt hållbar utveckling (MTS) skall minst 6 hp vara godkända av följande kurser; … TKMJ24 Miljöteknik … TKMJ15 Miljömanagement … TGTU94 Teknik och etik … TGTU84 Mångfald och genus inom teknikutveckling … TFYA85 Alternativa energikällor och deras tillämpningar … TGT100 Åtgärder för att möta den globala klimatförändringen",
+      "en": "At least 6 hp must be passed from this list on society and sustainable development: TKMJ24 Environmental Engineering; TKMJ15 Environmental Management Strategies; TGTU94 Technology and Ethics; TGTU84 Diversity and Gender in Engineering; TFYA85 Alternative Energy Sources and their Applications; TGT100 Responding to Global Climate Change.",
+      "minCredits": 6,
+      "courses": [
+        "TKMJ24",
+        "TKMJ15",
+        "TGTU94",
+        "TGTU84",
+        "TFYA85",
+        "TGT100"
+      ]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan) … Företags- och affärsmässiga villkor skall minst 6 hp vara godkända av följande kurser … TEAE01 Industriell ekonomi … TEAE05 Resursteori",
+      "en": "At least 6 hp must be passed from this list on business: TEAE01 Industrial Economics, Basic Course; TEAE05 Resource Theory.",
+      "minCredits": 6,
+      "courses": [
+        "TEAE01",
+        "TEAE05"
+      ]
+    },
+    {
+      "kind": "language",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan) … Att kommunicera på främmande språk skall något av följande krav vara uppfyllt … Godkänt examensarbete skrivet på engelska … Godkänd kurs i engelska (eller annat främmande språk) om minst 6hp … Godkända utlandsstudier knutna till utbildningen under minst ett halvt år i icke-skandinaviskt land. Minst 30hp skall ha tillgodoräknats inom Y-programmet",
+      "en": "To show that you can communicate in a foreign language, one of these must be met: a passed thesis written in English; a passed course of at least 6 hp in English or another foreign language; or studies abroad, tied to the programme, for at least half a year in a non-Scandinavian country, with at least 30 hp credited within the programme."
+    },
+    {
+      "kind": "limit",
+      "heading": "Särskilda kurskrav",
+      "sv": "Maximalt kan 18hp av kurser utanför programplanen, inom språk, ekonomi, ledarskap eller annat område relevant för utbildningen, räknas med i examen.",
+      "en": "At most 18 hp of courses from outside the programme plan can count towards the degree, in languages, economics, leadership or another field relevant to the programme.",
+      "maxCredits": 18
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you start the master's thesis is in the entry requirements of the thesis course's own syllabus."
+    }
+  ],
+  "remarks": [
+    "minCredits on a profile's rule from \"Kurskrav för dessa masterprofiler\" is the least amount of the profile's ELECTIVE courses, on top of its compulsory (and O/V) ones, not the size of the whole profile.",
+    "YMEK, second list: the text spells TSFS03 \"Fordons-framdrivningssystem\", the plan \"Fordonsframdrivningssystem\".",
+    "YMEK: TSFS19 Batterisystem is elective in the plan but stands in neither of the two lists.",
+    "YMEK: TSFS22 Feldetektion och diagnos av tekniska system is on the first list, but is struck through in the plan (term 8), its only term.",
+    "YDAM: the plan gives 30 hp compulsory (TDDD89 included), 24 hp in O/V pairs and the text at least 6 hp electives: 60 hp, more than the \"42-54 hp\" of the text.",
+    "YKOR: the plan has rows for this profile in term 7 only: 24 hp compulsory and three electives (18 hp). With the 6 hp of electives the text asks for that makes 30 hp, less than \"42-54 hp\", and the project course that every profile has according to the text (\"I varje masterprofil ingår en projektkurs\") is missing.",
+    "Compulsory but struck through in the plan (term 8), with no other term: TSIT12 in YFOT and TBMT09 in YMED.",
+    "TEAE01 is O/V in term 6 too, so a student may have met the business list before term 7.",
+    "The notes on course rows in terms 7 to 9 (YDAM: TDDE01/TBMI26, TDDD20/TDDD95, TSBB22/TSKS25; YSIS: TDDD12/TSEA81, TATA85/TSRT28; YTMA: TATA85/TSRT28; the MTS and business lists) say the same as the syllabus and have no rules of their own.",
+    "Notes on rows that are not requirements and are left out: which courses in the same timetable module are coordinated (TATA27/TATA66, TATA54/TATA64, TATA78/TATB10), and TAOP04 \"Kursen ges jämna år\", though the plan has it in autumn 2027.",
+    "\"varav 60 hp (kurser + examensarbete) inom huvudområdet\" has no \"minst\"; read as a minimum.",
+    "The goals also say that the profile is \"kurser (42-54 hp) ... där en av kurserna är en projektkurs\". Not a rule of its own."
+  ]
+}

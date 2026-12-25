@@ -1,0 +1,84 @@
+{
+  "programme": "6MDSI",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MDSI/6659",
+  "mainFields": [
+    "Elektroteknik"
+  ],
+  "remarks": [
+    "The thesis language (English) stands only in the Swedish syllabus, not in the English one.",
+    "The English syllabus has \"including 30 ECTS credits courses from the main field\" where the Swedish one says \"minst 30 hp\".",
+    "Neither the Swedish nor the English syllabus says whether courses from the bachelor's degree may be used again (6MAER, 6MCYS and 6MDES forbid it). Not made a rule.",
+    "The plan has no specialisations, no O/V marks and no notes on its rows.",
+    "Left out: \"Examensarbetet ska baseras på … vetenskapligt innehåll … och genomföras i nära kontakt med de forskningsgrupper …\". It is about how the thesis is done, not about courses or credits.",
+    "Left out: the bachelor's degree that Examenskrav asks for. It is the admission requirement to the programme, not a rule about courses."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "alla obligatoriska och valbara kurser från programplanen avslutade så att kravet på 120 hp är uppfyllt.",
+      "en": "The degree is 120 hp of compulsory and elective courses from the programme plan.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "alla obligatoriska och valbara kurser från programplanen avslutade så att kravet på 120 hp är uppfyllt.",
+      "en": "All compulsory courses in the programme plan must be completed. Elective courses from the plan fill the degree up to 120 hp."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp kurser på avancerad nivå A varav: … minst 30 hp kurser från huvudområdet elektroteknik … 30 hp examensarbete inom huvudområdet elektroteknik",
+      "en": "At least 90 hp must be at avancerad nivå. They include at least 30 hp of courses in the huvudområde Elektroteknik (Electrical Engineering) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp kurser på avancerad nivå A varav: … minst 30 hp kurser från huvudområdet elektroteknik",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Elektroteknik (Electrical Engineering). The thesis comes on top of them.",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "30 hp examensarbete inom huvudområdet elektroteknik … examensarbete (30 hp) inom huvudområdet elektroteknik presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Elektroteknik (Electrical Engineering), presented and passed under the rules of the Institute of Technology (LiTH).",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "language",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Examensarbetet ska skrivas och presenteras på engelska.",
+      "en": "The thesis must be written and presented in English."
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet krävs att studenten är antagen till programmet och har minst 60 hp från kurser ur programplanen, varav minst 30 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the thesis you must be admitted to the programme and have at least 60 hp from courses in the programme plan, of which at least 30 hp at avancerad nivå in the huvudområde Elektroteknik (Electrical Engineering).",
+      "mainFields": [
+        "Elektroteknik"
+      ],
+      "minCredits": 60,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra avseende innehåll får inte ingå i examen.",
+      "en": "Courses that overlap each other in content are not allowed in the degree."
+    }
+  ]
+}

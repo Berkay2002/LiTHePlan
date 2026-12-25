@@ -1,0 +1,181 @@
+{
+  "programme": "6MIND",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MIND/6604",
+  "mainFields": [
+    "Industriell ekonomi"
+  ],
+  "remarks": [
+    "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
+    "The plan names the profiles in English on both pages. Matched to the syllabus: INIM Innovation Management = Innovationsledning, INOM Operations Management = Produktionsledning, INQM Quality Management = Kvalitetsledning.",
+    "Quality Management: the row note calls the profile \"Kvalitets- och verksamhetsutveckling\", the syllabus \"Kvalitetsledning\".",
+    "Quality Management: of the two O/V courses, TMQU13 is struck through in the plan for term 2 (spring 2028), so it isn't given then. In practice only TMQU04 is left.",
+    "Innovation Management has no course marked O/V in the plan, although the syllabus describes O/V for every profile.",
+    "\"Varje profil omfattar 90 hp\" (each profile comprises 90 hp) includes the thesis: 60 hp of courses in terms 2 and 3 and the 30 hp thesis.",
+    "The syllabus writes O/V \"i läroplanen\"; it means the programme plan. The English page writes M/E, while the plan there shows C/E.",
+    "The English syllabus says that the thesis should be \"in the area of the profile chosen by the student\". The Swedish one says it under each profile, which is what the three thesis rules quote.",
+    "The degree requirements bar courses from \"kandidatexamen, högskoleingenjörsexamen eller motsvarande\"; the English page names only the bachelor's degree.",
+    "Left out: the thesis must be based on scientific content of high quality and be done in close contact with the research groups. It limits no course and no credits."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "The degree is 120 hp in total, thesis included.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "The 120 hp come from the programme plan, or from other courses after a special decision by the programme board."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "godkänt på alla obligatoriska kurser, vilket omfattar obligatoriska kurser för samtliga programstudenter obligatoriska kurser inom vald profil",
+      "en": "All compulsory courses must be passed: those for every student in the programme and those in the profile you choose."
+    },
+    {
+      "kind": "profile",
+      "heading": "Innehåll",
+      "sv": "Från andra terminen väljer studenterna en profil inom området industriell ekonomi. Varje profil består av obligatoriska och valbara kurser. Profilen avslutas med ett examensarbete om 30 hp i termin fyra.",
+      "en": "From term 2 you choose one profile, with compulsory and elective courses. It ends with a 30 hp thesis in term 4."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Varje profil omfattar 90 hp, inklusive obligatoriska, valbara och villkorligt valbara kurser samt examensarbetet.",
+      "en": "A profile is 90 hp: compulsory courses, elective courses, courses marked O/V and the thesis.",
+      "minCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "sv": "Villkorliga valbara kurser är markerade O/V i läroplanen vilket innebär att en av kurserna är obligatorisk.",
+      "en": "Where courses in a profile are marked O/V in the programme plan, one of them is compulsory."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 2 VT 2028",
+      "specialisations": [
+        "INOM"
+      ],
+      "sv": "En av kurserna markerade O/V är obligatorisk i masterprofilen Operations Management.",
+      "en": "Operations Management: one of TPMM04 Operations Strategy and TPPE78 Quantitative Models and Analysis in Operations Management is compulsory.",
+      "courses": [
+        "TPMM04",
+        "TPPE78"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 2 VT 2028",
+      "specialisations": [
+        "INQM"
+      ],
+      "sv": "En av kurserna som markeras med o/v i programplanen för masterprofilen Kvalitets- och verksamhetsutveckling skall ingå i examen.",
+      "en": "Quality Management: one of TMQU04 Six Sigma Quality and TMQU13 Customer Focused Product and Service Development must be part of the degree.",
+      "courses": [
+        "TMQU04",
+        "TMQU13"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (industriell ekonomi) 30 hp examensarbete inom huvudområdet (industriell ekonomi)",
+      "en": "90 hp must be at avancerad nivå. They must include at least 30 hp of courses in the huvudområde Industriell ekonomi (Industrial Engineering and Management) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (industriell ekonomi)",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Industriell ekonomi (Industrial Engineering and Management). The thesis comes on top of them.",
+      "mainFields": [
+        "Industriell ekonomi"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "30 hp examensarbete inom huvudområdet (industriell ekonomi) ett examensarbete i huvudområdet industriell ekonomi och godkänt i enlighet med LiTH:s bestämmelser.",
+      "en": "The degree needs a 30 hp thesis in the huvudområde Industriell ekonomi (Industrial Engineering and Management), passed according to the rules of the Institute of Technology.",
+      "mainFields": [
+        "Industriell ekonomi"
+      ],
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Innovationsledning",
+      "specialisations": [
+        "INIM"
+      ],
+      "sv": "Profilen och programmet avslutas med ett examensarbete på 30 hp inom området innovationsledning.",
+      "en": "Innovation Management: the profile ends with a 30 hp thesis in the area of innovation management.",
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Produktionsledning",
+      "specialisations": [
+        "INOM"
+      ],
+      "sv": "Profilen och programmet avslutas med ett examensarbete på 30 hp inom området produktionsledning.",
+      "en": "Operations Management: the profile ends with a 30 hp thesis in the area of operations management.",
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Kvalitetsledning",
+      "specialisations": [
+        "INQM"
+      ],
+      "sv": "Profilen och programmet avslutas med ett examensarbete på 30 hp inom området kvalitetsledning.",
+      "en": "Quality Management: the profile ends with a 30 hp thesis in the area of quality management.",
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "language",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Examensarbetet ska skrivas och presenteras på engelska.",
+      "en": "The thesis must be written and presented in English."
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet krävs att studenten är antagen till programmet och har minst 60 hp från kurser ur programplanen, varav minst 30 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the thesis you must be admitted to the programme and have at least 60 hp of courses from the programme plan, of which at least 30 hp must be at avancerad nivå in the huvudområde.",
+      "mainFields": [
+        "Industriell ekonomi"
+      ],
+      "minCredits": 60,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't both count towards the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kurser från kandidatexamen, högskoleingenjörsexamen eller motsvarande får aldrig ingå i masterexamen.",
+      "en": "Courses from your bachelor's degree, högskoleingenjör degree or the equivalent can never be part of the master's degree."
+    }
+  ]
+}
