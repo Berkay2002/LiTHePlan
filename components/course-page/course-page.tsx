@@ -21,13 +21,14 @@ import {
   leadOf,
   listWays,
   type Neighbour,
+  nameSpecialisations,
   noticeOf,
   type ProgrammePart,
   type ProgrammeRow,
   partInWords,
   rankHours,
   readLines,
-  shorten,
+  sayName,
   splitNamed,
   splitText,
   sumUpProgrammes,
@@ -77,14 +78,14 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
   const listed = listedCourses.find(({ id }) => id === course.id) ?? course;
   const details = courseDetails(course.id);
   const specialisations = Object.fromEntries(
-    catalogue.programmes.flatMap(({ specialisations }) =>
-      specialisations
+    catalogue.programmes.flatMap((programme) =>
+      nameSpecialisations(programme)
         .filter(({ code }) =>
           course.inProgrammes.some(
             ({ specialisation }) => specialisation === code
           )
         )
-        .map(({ code, name }) => [code, shorten(name)])
+        .map((one) => [one.code, sayName(one)])
     )
   );
   const later = listLater(findListed(details.opens));

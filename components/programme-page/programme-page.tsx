@@ -1,6 +1,6 @@
 import { ProgrammeRules } from "@/components/rules/programme-rules";
 import { catalogue, listedCourses } from "@/lib/catalogue";
-import { shorten } from "@/lib/course-page";
+import { nameSpecialisations } from "@/lib/course-page";
 import { listPlanned } from "@/lib/programme-page";
 import { getProgrammeRules } from "@/lib/programme-rules";
 import { termNumber } from "@/lib/term-names";
@@ -11,7 +11,7 @@ import "./programme-page.css";
 const NOTHING_PLANNED: ReadonlySet<string> = new Set();
 
 export function ProgrammePage({ programme }: { programme: Programme }) {
-  const { code, kind, name, nameSv, specialisations } = programme;
+  const { code, kind, name, nameSv } = programme;
   const courses = listPlanned(listedCourses, code);
   const rules = getProgrammeRules(code);
   const terms = [...new Set(courses.map(({ term }) => term))].sort();
@@ -21,10 +21,7 @@ export function ProgrammePage({ programme }: { programme: Programme }) {
       <ProgrammePlan
         code={code}
         courses={courses}
-        specialisations={specialisations.map((one) => ({
-          code: one.code,
-          name: shorten(one.name),
-        }))}
+        specialisations={nameSpecialisations(programme)}
         terms={terms.map((term) => ({
           number: termNumber(term, kind),
           season: catalogue.terms[term].toLowerCase(),

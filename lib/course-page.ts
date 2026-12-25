@@ -226,18 +226,52 @@ export interface ProgrammeRow {
 export const shorten = (specialisation: string) =>
   specialisation.replace(/^(Specialization|Master Profile( in)?) /, "");
 
+/** The two kinds that some programmes have side by side: there a student chooses one of each. */
+const KINDS = [
+  { kind: "technical specialisation", start: /^Specialization / },
+  { kind: "master profile", start: /^Master Profile / },
+] as const;
+
+export interface NamedSpecialisation {
+  code: string;
+  /** Null in a programme with one kind only. */
+  kind: (typeof KINDS)[number]["kind"] | null;
+  name: string;
+}
+
+/** A programme's specialisations by name, and of which kind each is where there are two. */
+export function nameSpecialisations({
+  specialisations,
+}: Pick<Programme, "specialisations">): NamedSpecialisation[] {
+  const kindOf = (name: string) =>
+    KINDS.find(({ start }) => start.test(name))?.kind ?? null;
+  const hasTwo =
+    new Set(specialisations.map(({ name }) => kindOf(name))).size > 1;
+  return specialisations.map(({ code, name }) => ({
+    code,
+    kind: hasTwo ? kindOf(name) : null,
+    name: shorten(name),
+  }));
+}
+
+/** In a sentence: two of different kinds can have the same name. */
+export const sayName = ({ kind, name }: NamedSpecialisation) =>
+  kind ? `the ${kind} ${name}` : name;
+
 /** "Bioengineering, term 9", or nothing for a note that stands wherever the course does. */
 function whereInPlan(
   rows: { specialisation: string | null; term: StudyTerm }[],
-  { kind, specialisations }: Programme
+  programme: Programme
 ): string {
   if (rows.length === 0) {
     return "";
   }
-  const names = specialisations
+  const names = nameSpecialisations(programme)
     .filter(({ code }) => rows.some((row) => row.specialisation === code))
-    .map(({ name }) => shorten(name));
-  const terms = [...new Set(rows.map(({ term }) => termNumber(term, kind)))];
+    .map(sayName);
+  const terms = [
+    ...new Set(rows.map(({ term }) => termNumber(term, programme.kind))),
+  ];
   return [...names, `term ${terms.sort().join(" and ")}`].join(", ");
 }
 
@@ -253,6 +287,9 @@ export function groupProgrammes(
       return [];
     }
     const places = course.inProgrammes.filter((place) => place.code === code);
+    const saidNames = new Map(
+      nameSpecialisations(programme).map((one) => [one.code, sayName(one)])
+    );
     const general = new Set(
       places.filter((p) => p.specialisation === null).map((p) => p.ecv)
     );
@@ -265,11 +302,9 @@ export function groupProgrammes(
         return [{ ecv, specialisations: [] }];
       }
       const names = new Set(
-        same.map(({ specialisation }) =>
-          shorten(
-            programme.specialisations.find((s) => s.code === specialisation)
-              ?.name ?? `${specialisation}`
-          )
+        same.map(
+          ({ specialisation }) =>
+            saidNames.get(`${specialisation}`) ?? `${specialisation}`
         )
       );
       return [{ ecv, specialisations: [...names].sort() }];

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
 import { joinWords } from "@/components/plan/places";
 import { ButtonLink } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
+import { type NamedSpecialisation, sayName } from "@/lib/course-page";
 import {
   countCourses,
   isFor,
@@ -15,7 +17,7 @@ import {
   type ScheduleRow,
   specialPart,
 } from "@/lib/programme-page";
-import type { Programme, StudyTerm } from "@/types/course";
+import type { StudyTerm } from "@/types/course";
 
 interface Term {
   /** The student's own number: 1 to 3 in a master's programme. */
@@ -37,16 +39,22 @@ export function ProgrammePlan({
   children: ReactNode;
   code: string;
   courses: PlannedCourse[];
-  specialisations: Programme["specialisations"];
+  specialisations: NamedSpecialisation[];
   terms: Term[];
 }) {
-  const [chosen, setChosen] = useState("");
-  const chosenName = specialisations.find((one) => one.code === chosen)?.name;
+  /** One of each kind, where the programme has two kinds. */
+  const [chosen, setChosen] = useState<string[]>([]);
+  const groups = groupSpecialisations(specialisations);
+  const chosenName = joinWords(
+    specialisations.filter((one) => chosen.includes(one.code)).map(sayName)
+  );
+  // The planner looks for one at a time: with two chosen it opens with the programme alone
+  const [only] = chosen.length === 1 ? chosen : [];
   const shown = useMemo(
     () => courses.filter((course) => isFor(course, chosen)),
     [chosen, courses]
   );
-  const planner = `/courses?programme=${code}${chosen ? `&spec=${chosen}` : ""}`;
+  const planner = `/courses?programme=${code}${only ? `&spec=${only}` : ""}`;
   const musts = shown.filter((course) => isMust(course, chosen));
   const [first, last] = [terms[0].number, terms.at(-1)?.number];
 
@@ -62,7 +70,9 @@ export function ProgrammePlan({
               : `in its plan for terms\u00a0${first}\u00a0${terms.length > 2 ? "to" : "and"}\u00a0${last}`}
           </p>
           <ButtonLink href={planner} prefetch={false}>
-            Plan with these courses
+            {chosen.length > 1
+              ? "Plan with this programme"
+              : "Plan with these courses"}
           </ButtonLink>
         </div>
       </header>
@@ -72,27 +82,49 @@ export function ProgrammePlan({
         data-choice={specialisations.length > 0 ? "" : undefined}
       >
         {specialisations.length > 0 ? (
-          <fieldset className="degree-choice">
-            <legend>
-              {specialisations.length === 1
-                ? "One specialisation"
-                : `${specialisations.length} specialisations`}
-            </legend>
-            {[{ code: "", name: "All courses" }, ...specialisations].map(
-              (one) => (
-                <label key={one.code}>
-                  <input
-                    checked={one.code === chosen}
-                    className="sr-only"
-                    name="specialisation"
-                    onChange={() => setChosen(one.code)}
-                    type="radio"
+          <div className="degree-choices">
+            {groups.map(({ any, legend, options }) => {
+              const own =
+                options.find(({ code: one }) => chosen.includes(one))?.code ??
+                "";
+              const choose = (one: string) =>
+                setChosen([
+                  ...chosen.filter((other) => other !== own),
+                  ...(one ? [one] : []),
+                ]);
+              return (
+                <Fragment key={legend}>
+                  <fieldset className="degree-choice">
+                    <legend>{legend}</legend>
+                    {[{ code: "", name: any }, ...options].map((one) => (
+                      <label key={one.code}>
+                        <input
+                          checked={one.code === own}
+                          className="sr-only"
+                          name={legend}
+                          onChange={() => choose(one.code)}
+                          type="radio"
+                        />
+                        {one.name}
+                      </label>
+                    ))}
+                  </fieldset>
+                  {/* A phone has no room for the names beside the drawing, or above it */}
+                  <Select
+                    any={any}
+                    className="degree-list"
+                    label={legend}
+                    onChange={(one) => choose(one ?? "")}
+                    options={options.map((one) => ({
+                      label: one.name,
+                      value: one.code,
+                    }))}
+                    value={own || null}
                   />
-                  {one.name}
-                </label>
-              )
-            )}
-          </fieldset>
+                </Fragment>
+              );
+            })}
+          </div>
         ) : null}
         <div className="degree-terms">
           {terms.map(({ number, term }) => (
@@ -135,6 +167,23 @@ export function ProgrammePlan({
   );
 }
 
+const groupSpecialisations = (specialisations: NamedSpecialisation[]) => {
+  // The technical specialisation is chosen first
+  const kinds = [...new Set(specialisations.map(({ kind }) => kind))].sort(
+    (a, b) => (b ?? "").localeCompare(a ?? "")
+  );
+  return kinds.map((kind) => {
+    const options = specialisations.filter((one) => one.kind === kind);
+    return {
+      any: kind ? "Not chosen" : "All courses",
+      legend: kind
+        ? `${kind[0].toUpperCase()}${kind.slice(1)}`
+        : `${options.length} specialisation${options.length === 1 ? "" : "s"}`,
+      options,
+    };
+  });
+};
+
 const PLACES = [
   { key: "both", name: "Both periods", period: 1 },
   { key: "first", name: "Period 1", period: 1 },
@@ -146,7 +195,7 @@ function TermDrawing({
   courses,
   number,
 }: {
-  chosen: string;
+  chosen: string[];
   courses: PlannedCourse[];
   number: number;
 }) {
@@ -189,11 +238,11 @@ function TermNames({
   specialisations,
   term: { number, season },
 }: {
-  chosen: string;
+  chosen: string[];
   courses: PlannedCourse[];
   /** Its first block stands open on a phone too, so that a visitor meets names and not only folds. */
   isFirst: boolean;
-  specialisations: Programme["specialisations"];
+  specialisations: NamedSpecialisation[];
   term: Term;
 }) {
   const { loose, rows } = listTerm(courses);
@@ -231,8 +280,8 @@ const countInWords = ({ length }: unknown[]) =>
   `${length} ${length === 1 ? "course" : "courses"}`;
 
 interface Lists {
-  chosen: string;
-  specialisations: Programme["specialisations"];
+  chosen: string[];
+  specialisations: NamedSpecialisation[];
 }
 
 /** One block of a term. On a phone it is folded, and says how much there is in it. */
@@ -283,8 +332,8 @@ function Names({
         const notes = [
           specialPart(
             course,
-            chosen
-              ? specialisations.filter(({ code }) => code === chosen)
+            chosen.length > 0
+              ? specialisations.filter(({ code }) => chosen.includes(code))
               : specialisations
           ),
           restOfTime(course, period, block),
