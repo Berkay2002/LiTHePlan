@@ -63,9 +63,7 @@ test.describe("a course page", () => {
     ).toBeVisible();
     await page.goto("/course/TANA24");
     const sums = page.getByRole("region", { name: "Your plan with it" });
-    await expect(sums).toContainText(
-      "TANA21 and TANA24 can’t both count in one degree."
-    );
+    await expect(sums).toContainText("only one of TANA21 and TANA24 counts");
     await expect(sums).toContainText("6 of 90 hp");
     // It can't be a maybe once it is in the plan
     await expect(page.getByRole("button", { name: "Maybe" })).toBeVisible();
@@ -83,6 +81,28 @@ test.describe("a course page", () => {
     await expect(after).toContainText("only in master’s programmes");
     // The sentence stands once on the page
     await expect(page.getByText(/comes? after/)).toHaveCount(1);
+  });
+
+  test("speaks to an engineer until a programme is chosen", async ({
+    page,
+  }) => {
+    // Term 7 is only in a master's programme's plan
+    await page.goto("/course/TDDD61");
+    const [first, second] = [
+      page.locator(".way").first(),
+      page.locator(".way").last(),
+    ];
+    await expect(first).toContainText(
+      "Only in the plans of master’s programmes"
+    );
+    await expect(second).not.toContainText("Only in the plans");
+    await expect(
+      page.getByRole("heading", { name: "What fits beside it in term 9" })
+    ).toBeVisible();
+    // Only master's programmes have it: their own numbers, and nothing to except
+    await page.goto("/course/TAMS11");
+    await expect(page.locator(".way-head").first()).toContainText("Term 1");
+    await expect(page.locator(".ways")).not.toContainText("Only in the plans");
   });
 
   test("draws a clash in the plan as two pieces pushed apart", async ({

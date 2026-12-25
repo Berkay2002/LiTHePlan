@@ -42,6 +42,7 @@ import {
 import { EMPTY_QUERY, findCourses, writeQuery } from "@/lib/course-query";
 import { readGoals } from "@/lib/plan-goals";
 import { listCompulsory } from "@/lib/plan-with";
+import { offeringsFor } from "@/lib/programme-offerings";
 import { type CourseRule, getRulesNaming } from "@/lib/programme-rules";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type {
@@ -77,7 +78,9 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
     .map(({ term }) => term)
     .filter((term) => !forEngineers.some(({ terms }) => terms.includes(term)));
   const ways = listWays(course);
-  const [{ offering }] = ways;
+  // An engineer's first time, where the course stands earlier in a master's programme
+  const given = offeringsFor(course, null).map(({ term }) => term);
+  const { offering } = ways.find((way) => given.includes(way.term)) ?? ways[0];
   const isMasterOnly = forEngineers.length === 0;
   const term = isMasterOnly ? offering.term - 6 : offering.term;
   const listed = listedCourses.find(({ id }) => id === course.id) ?? course;

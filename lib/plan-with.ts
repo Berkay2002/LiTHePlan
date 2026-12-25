@@ -16,10 +16,7 @@ import {
 import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
-/**
- * The plan's sums with a course in it and without it, whether it is there already or not. Of courses that can't both
- * count in one degree only this one does: `insteadOf` are the plan's own that it is counted in place of.
- */
+/** The plan's sums with a course in it and without it, whether it is there already or not. */
 export function weighCourse(
   plan: StudentProfile,
   course: Course,
@@ -27,23 +24,18 @@ export function weighCourse(
 ): {
   after: ProfileEvaluation;
   before: ProfileEvaluation;
-  insteadOf: string[];
-  /** False for one that gives no credits in a degree. */
-  isCounted: boolean;
+  /** The plan's own courses that can't count together with it. The sums leave out one side, as on My plan. */
+  rivals: string[];
 } {
   const without = isCourseInProfile(plan, course.id)
     ? removeCourseFromProfile(plan, course.id)
     : plan;
-  const insteadOf = MASTER_PROGRAM_TERMS.flatMap((one) => without.terms[one])
-    .filter((other) => doCoursesConflict(course, other))
-    .map(({ id }) => id);
-  const room = insteadOf.reduce(removeCourseFromProfile, without);
-  const after = evaluateProfile(addCourseToProfile(room, course, term));
   return {
-    after,
+    after: evaluateProfile(addCourseToProfile(without, course, term)),
     before: evaluateProfile(without),
-    insteadOf,
-    isCounted: after.totalCredits > evaluateProfile(room).totalCredits,
+    rivals: MASTER_PROGRAM_TERMS.flatMap((one) => without.terms[one])
+      .filter((other) => doCoursesConflict(course, other))
+      .map(({ id }) => id),
   };
 }
 
