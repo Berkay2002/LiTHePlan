@@ -98,8 +98,11 @@ export function PlanStrip({
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsShut(!entry.isIntersecting && entry.boundingClientRect.top < 1)
+    // Shut a few pixels early: a scroll that stops at the list ends on the very line, and may stop a fraction before it.
+    const observer = new IntersectionObserver(
+      ([{ boundingClientRect, isIntersecting }]) =>
+        setIsShut(!isIntersecting && boundingClientRect.top < 8),
+      { rootMargin: "-4px 0px 0px" }
     );
     if (end.current) {
       observer.observe(end.current);

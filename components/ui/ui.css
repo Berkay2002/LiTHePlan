@@ -355,11 +355,6 @@
     margin-top: -0.5rem;
   }
 
-  .sheet-head > div {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
   .sheet-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -375,16 +370,18 @@
     padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
     border-top: 1px solid var(--rule);
   }
-  /* A message takes the header's place, never a row's. --message moves what sticks at the top down by as much. */
-  html:has(.toast[data-open]) {
-    --message: 3.5rem;
-  }
 
-  /* Moved out of sight, never `visibility: hidden`: a screen reader only reads what was there before the words. */
+  /*
+   * A message takes the place of what stands at the top of the window: the header, or what stays there while the page
+   * scrolls. Nothing moves for it, and it can be closed. Moved out of sight, never `visibility: hidden`: a screen reader only reads what was there before the
+   * words.
+   */
   .toast {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
+    display: grid;
+    align-items: center;
     min-height: 3.5rem;
     color: var(--on-ink);
     background: var(--ink);
@@ -398,24 +395,34 @@
 
   .toast-content {
     display: flex;
-    gap: 1rem;
     align-items: center;
-    justify-content: space-between;
-    min-height: 3.5rem;
+    line-height: 1.2;
     overflow-wrap: anywhere;
+  }
+
+  .toast-content p {
+    flex: 1;
+    min-width: 0;
   }
 
   .toast-action {
     flex: none;
     min-height: 2.75rem;
     padding-inline: 1rem;
-    margin-right: -1rem;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
+  .toast .icon-button {
+    margin-right: -0.75rem;
+  }
+
   @media (min-width: 48rem) {
+    .toast {
+      min-height: 4rem;
+    }
+
     .sheet-viewport {
       align-items: center;
     }

@@ -43,11 +43,10 @@
 
   .strip {
     position: sticky;
-    top: calc(var(--message, 0px) - var(--plan-height));
+    top: calc(var(--plan-height) * -1);
     z-index: 20;
     height: calc(var(--plan-height) + var(--row));
     pointer-events: none;
-    transition: top 200ms var(--ease-out);
   }
 
   .strip-panel {
@@ -75,6 +74,9 @@
   }
 
   .strip-small-sum {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
     font-size: 0.9375rem;
     white-space: nowrap;
   }
@@ -218,6 +220,12 @@
     }
   }
 
+  html {
+    --pad-shut: 0.375rem;
+    --label-shut: 1.125rem;
+    --place-shut: 0.875rem;
+  }
+
   @media (min-width: 64rem) {
     .strip-head,
     .strip,
@@ -226,11 +234,8 @@
       --sum: clamp(4rem, 6vw, 5.5rem);
       --facts: calc(var(--sum) * 0.9 + 1rem);
       --label: 1.75rem;
-      --label-shut: 1.125rem;
       --pad: 0.75rem;
-      --pad-shut: 0.375rem;
       --place-open: clamp(3.75rem, 8vh, 5.5rem);
-      --place-shut: 0.875rem;
       --row-shut: 3.375rem;
       --shrink: calc(
         2 *
@@ -391,8 +396,11 @@
       contain: layout style;
     }
 
+    /* In columns: a name that doesn't fit under its code goes to the next column, outside the piece. Never half a name. */
     .strip .piece {
-      padding: calc(0.4375rem * (1 - var(--p))) 0.625rem 0;
+      flex-wrap: wrap;
+      place-content: flex-start;
+      padding: calc(0.375rem * (1 - var(--p))) 0.625rem 0;
     }
 
     .strip .piece-code {
@@ -401,10 +409,7 @@
     }
 
     .strip .piece-name {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      -webkit-line-clamp: 2;
+      width: 100%;
       line-height: 1.15;
       opacity: calc(1 - var(--p) * 2.5);
     }
@@ -531,7 +536,7 @@
     }
 
     .strip {
-      top: var(--message, 0px);
+      top: 0;
     }
 
     @supports (animation-timeline: view()) {
@@ -545,6 +550,22 @@
     html:has(.strip) {
       scroll-padding-top: 10rem;
     }
+
+    /* A message takes the shut plan's place, once the course has landed there. The search row stays as it is. */
+    html:has(.strip[data-shut]) .toast {
+      min-height: calc(
+        2 *
+        var(--pad-shut) +
+        var(--label-shut) +
+        4 *
+        var(--place-shut) +
+        9px
+      );
+    }
+
+    html:has(.strip[data-shut]) .toast[data-open] {
+      transition-delay: 500ms;
+    }
   }
 
   /* The plan stays in place, but there is no room to draw it small. */
@@ -552,12 +573,6 @@
     (min-width: 64rem) and (prefers-reduced-motion: reduce) {
     .strip-reopen:not([hidden]) {
       display: none;
-    }
-  }
-
-  @media (min-width: 64rem) and (max-height: 53rem) {
-    .strip .piece-name {
-      -webkit-line-clamp: 1;
     }
   }
 }
