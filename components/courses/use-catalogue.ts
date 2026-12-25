@@ -26,18 +26,6 @@ import type { StudentProfile } from "@/types/profile";
 
 const ADDRESS_WAITS_MS = 300;
 
-/** Whether a click opens another of the site's pages in this window. */
-const opensAnotherPage = (event: MouseEvent) => {
-  const link = event.target instanceof Element && event.target.closest("a");
-  return (
-    link &&
-    link.target === "" &&
-    link.origin === window.location.origin &&
-    link.pathname !== window.location.pathname &&
-    !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-  );
-};
-
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -56,7 +44,6 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   const [wantsAll, setWantsAll] = useState(false);
   const [sort, setSort] = useState<CourseSort | null>(null);
   const [isAddressRead, setIsAddressRead] = useState(false);
-  const isLeaving = useRef(false);
 
   const query = useMemo(
     () => ({ ...filters, programme }),
@@ -89,26 +76,15 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     }
   }, [chosen, isKnown, setProgramme]);
 
-  // The last letters typed can reach `query` after a link was pressed. Next drops the way to a page for any later
-  // change of the address, so from that press on there is none.
   useEffect(() => {
-    const notice = (event: MouseEvent) => {
-      isLeaving.current = Boolean(opensAnotherPage(event));
-    };
-    window.addEventListener("click", notice, true);
-    return () => window.removeEventListener("click", notice, true);
-  }, []);
-
-  useEffect(() => {
-    if (!isAddressRead || isLeaving.current) {
+    if (!isAddressRead) {
       return;
     }
-    const write = () => {
+    const write = (text = query.text) => {
       // For an address that turned out to ask for nothing.
       delete document.documentElement.dataset.list;
       clearTimeout(timer);
-      window.removeEventListener("click", write, true);
-      const params = writeQuery(query);
+      const params = writeQuery({ ...query, text });
       const demo = new URLSearchParams(window.location.search).get("demo");
       if (fits) {
         params.set("fits", "1");
@@ -123,15 +99,20 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
         params.set("demo", demo);
       }
       const search = params.toString();
-      window.history.replaceState(null, "", search ? `/?${search}` : "/");
+      const address = search ? `/?${search}` : "/";
+      if (address !== window.location.pathname + window.location.search) {
+        window.history.replaceState(null, "", address);
+      }
     };
     // Safari takes a hundred of these in half a minute, so it waits. But never into the middle of a pressed link's
-    // way to its page: Next would drop that for this.
+    // way to its page: Next would drop that for this. The field can be a letter ahead of `query` then.
+    const writeNow = () =>
+      write(document.querySelector<HTMLInputElement>("#search")?.value);
     const timer = setTimeout(write, ADDRESS_WAITS_MS);
-    window.addEventListener("click", write, true);
+    window.addEventListener("click", writeNow, true);
     return () => {
       clearTimeout(timer);
-      window.removeEventListener("click", write, true);
+      window.removeEventListener("click", writeNow, true);
     };
   }, [query, fits, sort, wantsAll, isAddressRead]);
 
