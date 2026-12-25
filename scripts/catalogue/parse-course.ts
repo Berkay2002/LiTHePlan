@@ -1,6 +1,6 @@
 import type { CourseDetails } from "@/lib/course-details";
 import type { ExamModule, Hours } from "@/types/course";
-import { readLiterature, readOutcomes } from "./details";
+import { readContinues, readLiterature, readOutcomes } from "./details";
 import { cells, paragraphs, required, text } from "./html";
 
 /** One line of the course page's own "Course offered for" table. */
@@ -23,6 +23,8 @@ export interface OfferedRow {
 export interface CoursePage {
   code: string;
   content: string;
+  /** The courses to go on with, in the page's own words. */
+  continues: string;
   credits: number;
   director: string;
   /** "The course is disused…" with its replacement, or that every occasion is cancelled, when the page says so. */
@@ -145,6 +147,7 @@ export function parseCourse(html: string): CoursePage {
   return {
     code,
     content: section("Course content", "Kursinnehåll"),
+    continues: readContinues(section("Other information", "Övrig information")),
     credits: number(amount),
     director: fact(
       "Director of studies or equivalent",

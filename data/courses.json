@@ -15319,6 +15319,9 @@
    ],
    "prerequisites": "Object-oriented programming",
    "content": "C#, .NET Framework, Visual Studio.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TDDD49"
   },
   {
@@ -17396,6 +17399,9 @@
    ],
    "prerequisites": "Designstudio I",
    "content": "Students will engage with service systems that presents design challenges interconnected across adaptive systems, policy, user/citizen engagement, co-production, and resource integration. Examples of such challenges can be collected from welfare, wellbeing, healthcare and migration.\nThe content of the course entails synchron and dischron visualization technuiques, static and dynamic prototyping tools, facilitation practices, modelling in service development, cocreation of values, resource integration, social innovation, design critique, responsible design, judgment of design work.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TDDE03"
   },
   {
@@ -23539,6 +23545,10 @@
    ],
    "prerequisites": "Grundläggande kurser inom industriell ekonomi och marknadsföring.",
    "content": "Kursen fokuserar på ett antal teman. Dessa inbegriper bland annat:\n• Digitala strategier och affärsmodeller (t ex subscription, freemium, XaaS och sharing) och digital transformation\n• Digitala plattformar – ensidiga och tvåsidiga\n• Digital kundinteraktion (t ex kundanpassning vs standardisering)\n• Digitala erbjudanden (t ex informationsprodukter vs fysiska produkter)\n• Byteskostnader och nätverkseffekter (digitala marknader)\n• Inlåsningseffekter och retention\n• Uppskalning av digitala affärer",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TDEI73"
   },
   {
@@ -23859,6 +23869,9 @@
    "prerequisites": "Digital Business Models, Business Analytics, Enterprise Systems, fundamental courses in Industrial Engineering and Marketing.",
    "content": "Kursen fokuserar på ett antal teman. Dessa inbegriper bland annat:\n• Digital affärsutveckling och värdeskapande\n• Digital innovation\n• Dataanvändning för affärsbeslut\n• Marknadsskapande för digitala erbjudanden\n• AI i organisationer\n• Digital transformation\n• Business analytics\n• Visualisering av stora datamängder/Business intelligence",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TDEI75"
   },
   {
@@ -23937,6 +23950,9 @@
    ],
    "prerequisites": "Course in Industrial Economics",
    "content": "Affärssystem (eng. enterprise systems) står för en betydande del av organisationers informationsförsörjning och ligger till grund för verksamhetens flöden, beslutsfattande och styrning. I kursen behandlas affärssystem ur flera perspektiv såsom teknik, användare, organisering och affärsnytta. Målet med kursen är att skapa en förståelse av hur affärssystem bidrar till affärsnytta, och hur det går till att välja, implementera och använda dessa system. Under kursen behandlas teman kopplat till affärssystem, inklusive organisering, data governance, implementering, samt val och utvärdering av affärssystemslösningar. Teoretiska perspektiv kopplas ihop med empiriska fall genom analys och diskussion.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TDEI76"
   },
   {
@@ -25257,6 +25273,9 @@
    ],
    "prerequisites": "",
    "content": "Kursen inleds med en introduktion till juridiken ur ett miljörättsligt perspektiv. Därefter behandlas miljöbalken och annan relevant miljölagstiftning, innefattande bl.a. det rättsliga skyddet mot förorening och andra störningar, mot skador på biologisk mångfald och andra naturmiljövärden, den rättsliga kontrollen av kemikalier och avfallshantering, användningen av och hushållningen med mark, naturresurser och energi. Kursen fokuserar på den svenska miljörätten, medan internationell miljörätt och EU:s miljörätt behandlas översiktligt.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TEAE09"
   },
   {
@@ -26010,6 +26029,9 @@
    ],
    "prerequisites": "Matematisk grundkurs För FL, SL: Matematik",
    "content": "The course aims to give students knowledge and understanding of how companies work and make decisions, focusing on industrial companies (companies that often manufacture products and sell to other companies). The course gives students orientation on the contexts in which companies operate, how companies set prices, how companies book and report, and how companies can be analyzed from key figures or sustainability perspectives.\n• The firm and its environment\n• Cost and revenue concepts\n• Product profitability calculations\n• Investment calculations\n• Financial and sustainability reporting\n• Budgeting\n• Cash flow analysis\n• Fundamental analysis",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TEIE53"
   },
   {
@@ -27259,6 +27281,9 @@
    "prerequisites": "",
    "content": "I takt med ökad globalisering, att företagande sker över nationella gränser, i och genom internationella nätverk på arbetsplatser ställs också ökade krav på kunskap och kompetens i interkulturell kommunikation och människors olika värdesystem. Syftet med kursen är att därför att utveckla förståelse för hur människors kulturella bakgrund påverkar i olika kommunikationssituationer. Kursen skall öka deltagarnas färdigheter i interkulturell kommunikation i både affärsmässiga och sociala sammanhang såsom marknadsföring, produktutveckling och företagsledning. Kursen skall också förstärka den analytiska förmågan när det gäller den kulturella medvetenheten och kommunikationen mellan människor från olika kulturer i både affärsmässiga och sociala sammanhang.\nTeorier och begrepp inom kultur och kommunikation. Enkla och multidimensionella modeller för kulturell analys. Kulturens struktur och effekt på kommunikation. Kulturens inverkan inom ett företags olika verksamhetsområden. I kursen belyses kulturella mönster inom olika regioner i världen ur ett kulturkontrastivt perspektiv. I kursen belyses också mönster för kommunikation, kulturell mångfald och anpassning.",
    "specificInformation": "Får ej ingå i examen samtidigt som TEIM03 eller TINT01.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TEIM13"
   },
   {
@@ -27338,6 +27363,10 @@
    "prerequisites": "Grundkurs i företagsekonomi (tex Industriell ekonomi) eller marknadsföring (tex marknadskommunikation och analys).",
    "content": "Grunder i strategi med begrepp och modeller. En aktuell syn på strategi som ämne ges med kopplingar till väsentliga områden för att skapa konkurrensfördelar för företaget; logistik, teknikstrategier och teknikutveckling, marknadsföring, affärsmodeller och olika typer av förändringsprocesser.",
    "specificInformation": "Kursen får ej ingå i examen samtidigt som TEIE72.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TEIN01"
   },
   {
@@ -36558,6 +36587,9 @@
    "prerequisites": "",
    "content": "• Grundläggande koncept inom interkulturell kommunikation, etnocentrism och stereotyper samt olika faser i det interkulturella mötet\n• Introducera och reflektera över konceptet av ”Cultural Embeddedness” i människors sociala agerande\n• Introducera och reflektera över konceptet av ”Doing Culture” i interaktiva kommunikationssituationer\n• Introducera och reflektera över konceptet av ”Swedishness” och dess särdrag ur ett kontrastivt perspektiv\n• Reflektera över det individuella beteendet vs. de kollektiva och kulturella förväntningarna",
    "specificInformation": "Kursen är främst till för den som planerar utlandsstudier/utlandsvistelse inom ramen för sin utbildning och kan läsas antingen höst eller vår. Tillfället på hösten ges på distans och tillfället på våren ges på campus.\nFår ej ingå i examen samtidigt som TEIM13.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TINT01"
   },
   {
@@ -36769,6 +36801,9 @@
    "prerequisites": "",
    "content": "• Teorier och begrepp inom olika kulturella och kommunikativa teorier och modeller\n• Enkla och multidimensionella modeller för kulturell analys\n• Fördjupning och reflektion över olika språk- och kulturområden runtom i världen\n• Analys av de egna erfarenheterna från utlandsåret\n• Kulturens struktur och effekt på kommunikation\n• Kulturens inverkan inom olika affärsområden samt t ex på organisationer och marknadsföring, m.m.\n• Olika exempel och belysning av olika kulturella mönster inom olika regioner i världen ur ett kulturkontrastivt perspektiv",
    "specificInformation": "The course is part of Certificate of International Merits.",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TINT02"
   },
   {
@@ -38499,6 +38534,9 @@
    ],
    "prerequisites": "Miljömanagement, Integrerad projektledning, Affärsstrategier, Industriell marknadsföring, Policy och styrmedel inom energi och miljöområdet",
    "content": "The course constitutes of a project of reasonable size which is from either an industrial or a research context. The project is finished with a written report and oral presentation.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TKMJ56"
   },
   {
@@ -41941,6 +41979,10 @@
    ],
    "prerequisites": "Kurser motsvarande en kandidatexamen inom området produktutveckling kopplade till ämnen som design, formgivning, CAD, ergonomi och användardriven produktutveckling. Studenterna bör även vara förtrogna med att jobba i projekt.",
    "content": "Skissteknik, iterativ formutveckling (lermodeller - 3D-skanner – Rapid Prototyping), formanalys, product branding (Visual branding), design intent, design manualer, designhistoria, materialestetik (färg/struktur/yta/djup), avancerad färg och formlära, förståelse för ytfinish (inklusive avancerad ytmodellering i 3D/VR), presentationstekniker och designkritik.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMKA01"
   },
   {
@@ -44686,6 +44728,10 @@
    ],
    "prerequisites": "Uthålliga energisystem, Byggnaders energisystem, Effektiva industriella energisystem.",
    "content": "Kursen handlar om tekniska lösningar för småskalig förnybar energiproduktion med fokus på vindkraft, fotovoltaik (sol-el) och sol-värme. Med utgångspunkt i dagens tekniska lösningar av system och delsystem identifieras tekniska framgångsfaktorer för en fortsatt utveckling och exploatering, exempelvis vingprofilens betydelse för vindkraftverk, hur man med anpassar ytan på solvärmepaneler så att en fördelaktig absorption/emission av strålning erhålls och möjligheter att ackumulera energi i batterier och värmelager. Tyngdpunkten kommer att ligga på utveckling, analys och värdering av tekniska lösningar för småskalig energiomvandling.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMKT83"
   },
   {
@@ -44769,6 +44815,9 @@
    ],
    "prerequisites": "Kursen förutsätter att den studerande uppfyller kraven för studier i högre årskurser på civilingenjörsprogrammet i design och produktutveckling. Grundläggande kurser med formgivning och datorn som designverktyg.”",
    "content": "Visualisation of CAD-data, Creative Brief, Real-time rendering or animation, planning of a digital workflow, portfolio, visual project planning through for instance; storyboard, graphic design, layout, sketching, etc.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMKT96"
   },
   {
@@ -48259,6 +48308,10 @@
    "prerequisites": "För projektet relevanta kunskaper från tidigare kurser under utbildningen.",
    "content": "Kursen utgörs av ett projekt som avser framtagningen av ett vägfordon för tävlingsbruk enligt ett givet reglemente. Projektet bedrivs självständigt av studenterna med stöd från lärare och omfattar olika faser av produktutveckling, från problemformulering, produktmodellering, dimensionering och optimering utifrån ett reglemente och andra krav, till byggnation och testning av fordonet. Förutom alla teknikdiscipliner som ingår i utveckling av ett fordon beaktar projektarbetet även aspekter så som, projektplanering, marknadsföring, ledarskap, finansiering, gruppdynamik, kommunikation mm.",
    "specificInformation": "The course is not available for exchange students.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMPP02"
   },
   {
@@ -48335,6 +48388,10 @@
    ],
    "prerequisites": "Projektarbetet förutsätter speciellt kunskaper i design och produktutvecklingsmetodik, mekanik, mekanisk värmeteori och strömningslära, miljöteknik, maskinelement, hållfasthetslära, konstruktionsmaterial, produktionsteknik, industriell ekonomi, industriell organisation och projektledning.",
    "content": "Kursen utgörs av ett projekt hämtat från industrin eller ett aktuellt forskningsområde. Projektet bedrivs av studenterna i samarbete med uppdragsgivaren och omfattar olika faser av produktutveckling. Projektet avslutas med en skriftlig rapport och en muntlig presentation.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMPP03"
   },
   {
@@ -48545,6 +48602,9 @@
    ],
    "prerequisites": "Ingenjören och CAD-verktyget",
    "content": "Planning of CAD projects. Model structure. The choice of nomenclature. Integration of CAD ​​system / PDM systems. Product data management with PDM systems.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TMPR03"
   },
   {
@@ -56600,6 +56660,9 @@
    "prerequisites": "Grunder i industriell ekonomi och logistik, samt kunskaper i matematisk modellering med AMPL.",
    "content": "The course creates an understanding of the current situation by describing facts, trends and statistics for the logistics area and its development based on a historical retrospective, and shows how the changing world affects the logistics system and its sustainability. The environmental impact of supply chains and the logistics system is reviewed. Opportunities and difficulties in calculating an organization's economic, environmental and social sustainability are discussed. Various methods for changing the environmental impact of transport are reviewed, both with regard to existing transport needs and by changing transport needs with the help of logistics solutions.",
    "specificInformation": "May not be included in the same degree as TETS36.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TNSL15"
   },
   {
@@ -57765,6 +57828,10 @@
    ],
    "prerequisites": "Corporate Finance samt önskvärd Finansiella Marknader och Instrument.",
    "content": "Kursen är inriktad mot företagsfinansiering och -värdering i företagets alla utvecklingsfaser. Detta innebär att följande delområden kan identifieras:\n• Förståelse för riskkapital och riskkapitalmarknaden, denna del fokuserar på hur den svenska riskkapitalmarknaden fungerar och behandlar frågor som: Hur värderar riskkapitalister helt unga företag? På vilka sätt bidrar riskkapitalisterna till portföljföretagens utveckling? Hur arbetar ”investment managers” i riskkapitalbolagen?\n• Fördjupade kunskaper i aktievärdering och aktiemarknaden, denna del behandlar de väsentligaste modellerna vid värdering av aktier och företag. Denna del av kursen inriktas mot börsnoterade företag varför speciell uppmärksamhet ägnas hur aktiemarknaden fungerar. Här behandlas vilka andra faktorer än värderingsresultatet som styr utvecklingen av en akties värdering.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TPPE66"
   },
   {
@@ -63029,6 +63096,9 @@
    ],
    "prerequisites": "Senior highschool physics. Basic mathematical abilities. Derivatives and integrals. Complex numbers.",
    "content": "Kursen inkluderar moment om grundläggande ellära, transformatorn växelströmsmaskiner, och kraftelektronik som används för lik- och växelriktning.\nMer specifikt kommer följande delar att inkluderas i kursen:\n• Grundläggande samband mellan ström, spänning, och effekt för både lik- och växelspänning\n• Symmetriska och osymmetriska trefassystem\n• Trefas krafttransformatorn\n• Asynkronmaskinen inklusive varvtalsreglering\n• Synkronmaskinen\n• Faskompensering\n• Elsäkerhet",
+   "swedish": [
+    "content"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TSFS16"
   },
   {
@@ -63113,6 +63183,10 @@
    ],
    "prerequisites": "Kurs i Elkraftteknik eller motsvarande",
    "content": "Kursen inkluderar moment om elproduktion, elöverföring, elanvändning, och ellagring, i syfte att förstå hur det övergripande elsystemet fungerar. Mer specifikt kommer följande delar att inkluderas i kursen:\n• Baskraft (exempelvis kärnkraft, vattenkraft, kraftvärme) och förnybar elproduktion (exempelvis vindkraft och solproduktion) med fokus på hur de olika elproduktionsanläggningarna påverkar det övergripande elsystemet.\n• Batterier inkluderande hur batteripack fungerar på systemnivå inkluderande åldrande\n• Potentialen av att använda olika typer av energilager (exempelvis batterier, vätgas, vattenmagasin) för att stabilisera framtidens elsystem.\n• Introduktion till framtidens elanvändning och vilka möjligheter det finns till användarflexibilitet för att stabilisera elsystemet.\n• Beräkningar på kraftöverföring och elnätssimuleringar.\n• Elnätsstabilitet och hur den påverkas av olika delar av elmarknaden.",
+   "swedish": [
+    "content",
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TSFS17"
   },
   {
@@ -63332,6 +63406,9 @@
    "entryRequirements": "This course concludes a master profile for the EMM programme and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Tre av följande fyra kurser: Effektelektronik, Elektriska drivsystem, Batterisystem, Fordonsframdrivningsystem",
    "content": "The focus of the project within this course is on the technology that shall contribute to sustainable transition. The project work can contain a combination of problem analyses and more advanced calculations within the area of electrical power. The project can be performed in close collaboration with industry, other local actor or be a part of an ongoing research project within the divisions of Vehicular Systems. The work is presented in a written report and orally on a seminar. Part of the course is also to perform a written and oral opposition on another project group.",
+   "swedish": [
+    "prerequisites"
+   ],
    "url": "https://studieinfo.liu.se/en/kurs/TSFS23"
   },
   {

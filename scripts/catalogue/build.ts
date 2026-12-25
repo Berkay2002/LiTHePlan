@@ -21,7 +21,12 @@ import {
   parseAdmissions,
   parseProgramme,
 } from "./parse-programme";
-import { type Named, namedCourses, refuseCircles } from "./prerequisites";
+import {
+  inSupplementary,
+  type Named,
+  namedCourses,
+  refuseCircles,
+} from "./prerequisites";
 import { readRestrictions } from "./restrictions";
 
 // Term 7 of the one and term 1 of the other are the same autumn
@@ -335,6 +340,9 @@ function toCourse(
   const own = programmes.filter((programme) =>
     inProgrammes.some((entry) => entry.code === programme.code)
   );
+  const swedish = (["content", "prerequisites"] as const).filter(
+    (field) => !en[field] && sv[field]
+  );
   const notes = [
     ...group(
       rows.flatMap((row) => row.notes.map((text) => ({ row, text }))),
@@ -415,6 +423,7 @@ function toCourse(
     prerequisites: en.prerequisites || sv.prerequisites,
     content: en.content || sv.content,
     ...(specificInformation && { specificInformation }),
+    ...(swedish.length > 0 && { swedish }),
     url: `${SOURCE}/en/kurs/${code}`,
   };
 }
@@ -449,9 +458,14 @@ function toDetails(
   );
   refuseCircles(buildsOn);
   // Where the English page leaves something out, the Swedish one is better than nothing
-  const outcomesOf = (code: string) => {
-    const [en, sv] = both(code).map(({ outcomes }) => outcomes);
-    return en.intro || en.points.length > 0 ? en : sv;
+  const has = {
+    // TMHL22 ends with "Solid Mechanics, advance level:" and only the Swedish page goes on with the list
+    continues: ({ continues }: CoursePage) =>
+      Boolean(continues) && !continues.endsWith(":"),
+    literature: ({ literature }: CoursePage) => literature.length > 0,
+    outcomes: ({ outcomes }: CoursePage) =>
+      Boolean(outcomes.intro) || outcomes.points.length > 0,
+    teaching: ({ teaching }: CoursePage) => Boolean(teaching),
   };
   const alike = findAlike(
     // English and Swedish words are never the same, so a Swedish text is close to nothing
@@ -465,13 +479,29 @@ function toDetails(
   return Object.fromEntries(
     courses.map(({ id }) => {
       const [en, sv] = both(id);
+      const swedish = (
+        ["outcomes", "teaching", "literature", "continues"] as const
+      ).filter((field) => !has[field](en) && has[field](sv));
+      const from = (field: keyof typeof has) =>
+        swedish.includes(field) ? sv : en;
       return [
         id,
         {
-          outcomes: outcomesOf(id),
-          teaching: en.teaching || sv.teaching || null,
-          literature: en.literature.length > 0 ? en.literature : sv.literature,
+          outcomes: from("outcomes").outcomes,
+          teaching: from("teaching").teaching || null,
+          literature: from("literature").literature,
+          ...(swedish.length > 0 && { swedish }),
           buildsOn: buildsOn.get(id) ?? [],
+          continues: {
+            ids: namedCourses(
+              id,
+              [en.continues, sv.continues],
+              known,
+              ids,
+              inSupplementary
+            ),
+            text: from("continues").continues,
+          },
           opens: courses
             .filter((other) => buildsOn.get(other.id)?.includes(id))
             .map((other) => other.id),
@@ -487,10 +517,15 @@ function showNewPairs(details: Record<string, CourseDetails>) {
   const before: Record<string, CourseDetails> = JSON.parse(
     readFileSync(DETAILS, "utf8")
   );
-  for (const [id, { buildsOn }] of Object.entries(details)) {
+  for (const [id, { buildsOn, continues }] of Object.entries(details)) {
     for (const other of buildsOn) {
       if (!before[id]?.buildsOn.includes(other)) {
         console.log(`  look: do the prerequisites of ${id} mean ${other}?`);
+      }
+    }
+    for (const other of continues.ids) {
+      if (!before[id]?.continues?.ids.includes(other)) {
+        console.log(`  look: do the next courses of ${id} mean ${other}?`);
       }
     }
   }

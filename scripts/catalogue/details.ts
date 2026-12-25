@@ -72,6 +72,14 @@ export function readOutcomes(html: string): Outcomes {
   return { intro: intro.join("\n") || null, points };
 }
 
+/** "Supplementary courses" in "Other information": the lines under it, up to the next heading. */
+export const readContinues = (information: string): string =>
+  information
+    .match(
+      /^(?:Supplementary courses?|Påbyggnadskurs(?:er)?)\s*:?\s*([\s\S]*?)(?=\n(?:About teaching and examination language|Om undervisnings- och examinationsspråk)|(?![\s\S]))/im
+    )?.[1]
+    .trim() ?? "";
+
 const GROUPS: Record<string, string> = {
   Articles: "article",
   Artiklar: "article",
