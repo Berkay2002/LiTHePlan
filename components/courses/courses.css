@@ -308,9 +308,9 @@
       overflow: hidden;
     }
 
-    .list-head[data-text] > .list-title .text-link,
-    .list-head[data-text] > .list-terms,
-    .list-head[data-text] > .switch {
+    .list-head[data-text] .list-title .text-link,
+    .list-head[data-text] .list-terms,
+    .list-head[data-text] .switch {
       display: none;
     }
   }
@@ -803,17 +803,20 @@
     justify-content: space-between;
     width: 100%;
     min-height: 2.75rem;
-    padding-inline: 0.625rem;
-    margin-inline: -0.625rem;
+    padding-inline: 0.75rem;
     line-height: 1.2;
     text-align: left;
+    background: var(--sheet);
     border-radius: var(--corner);
   }
 
-  .options-across {
+  .options {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    gap: 0 0.75rem;
+    gap: 2px;
+  }
+
+  .options-across {
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
   }
 
   .options-across .option {
@@ -842,48 +845,42 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .options .option {
-    width: calc(100% + 1.25rem);
-  }
-
   .time-picker {
     display: grid;
     grid-template-rows: auto repeat(4, minmax(2.75rem, auto));
     grid-template-columns: auto repeat(2, minmax(0, 1fr));
-    gap: 3px min(0.875rem, 3vw);
+    gap: 2px;
   }
 
   .time-head,
   .time-side {
     min-height: 2.75rem;
-    padding-right: min(0.75rem, 1vw);
+    padding-inline: min(0.75rem, 2vw);
     text-align: left;
+    background: var(--sheet);
     border-radius: var(--corner);
-  }
-
-  .time-head {
-    padding-left: min(0.5rem, 2vw);
   }
 
   .time-head[aria-pressed="true"],
   .time-side[aria-pressed="true"] {
     font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--chosen);
   }
 
   .time-place {
-    padding-left: 0.5rem;
+    padding-left: min(0.75rem, 2vw);
     font-size: 1.375rem;
     font-weight: 300;
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
     text-align: left;
-    box-shadow: inset 0 -1px 0 var(--rule);
+    background: var(--sheet);
+    border-radius: var(--corner);
     transition: background-color 160ms ease;
   }
 
   .time-place[aria-pressed="true"] {
     font-weight: 700;
-    border-radius: var(--corner);
     box-shadow: inset 0 0 0 2px var(--chosen);
   }
 
@@ -899,6 +896,8 @@
     .row-add[aria-pressed="false"]:hover,
     .filter-selects .select:hover,
     .option:not(:disabled):hover,
+    .time-head:hover,
+    .time-side:hover,
     .time-place:hover,
     .filter-button:hover {
       background: var(--hover);
@@ -907,12 +906,6 @@
     .toggle:hover,
     .sort .select:hover {
       background-color: var(--hover);
-    }
-
-    .time-head:hover,
-    .time-side:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
     }
   }
 
