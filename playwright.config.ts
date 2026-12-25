@@ -20,6 +20,7 @@ export default defineConfig({
   reporter: isCI ? [["github"], ["list"]] : "list",
   retries: isCI ? 1 : 0,
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   use: {
     baseURL: `http://localhost:${PORT}`,
     screenshot: "only-on-failure",

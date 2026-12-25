@@ -81,12 +81,20 @@ test("two courses in the same block clash: said in the list and in the plan", as
 
 test("a link pressed right after typing", async ({ page }) => {
   const me = student(page);
-  // The site writes the search into the address a moment later; that must not swallow the press.
-  for (const pause of [100, 200, 250]) {
+  // The site writes the search into the address a moment later; that must not swallow the press. A slow answer
+  // makes sure that the moment comes while the browser is on its way.
+  await page.route(/\/profile\/edit\?_rsc/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue().catch(() => undefined);
+  });
+  for (const pause of [0, 100, 200]) {
     await me.openCourses();
     await me.search("TSBK07");
     await page.waitForTimeout(pause);
     await me.followToPlan();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "My plan" })
+    ).toBeVisible();
   }
 });
 
