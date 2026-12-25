@@ -203,7 +203,12 @@ function Parts({ course }: { course: CatalogueCourse }) {
     <section className="course-part">
       <h2>How it is examined</h2>
       <div>
-        <ul className="parts">
+        <ul
+          className="parts"
+          style={
+            { "--hp": `${Math.min(2, 14 / sum)}rem` } as React.CSSProperties
+          }
+        >
           {parts.map(({ code, credits, grading, name }) => (
             <li
               data-empty={credits === 0 ? "" : undefined}

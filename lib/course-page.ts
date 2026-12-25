@@ -179,6 +179,10 @@ export interface ProgrammeRow {
   terms: StudyTerm[];
 }
 
+/** The words two programmes put before every one of their specialisations. */
+const shorten = (specialisation: string) =>
+  specialisation.replace(/^(Specialization|Master Profile( in)?) /, "");
+
 /** "Bioengineering, term 9", or nothing for a note that stands wherever the course does. */
 function whereInPlan(
   rows: { specialisation: string | null; term: StudyTerm }[],
@@ -189,7 +193,7 @@ function whereInPlan(
   }
   const names = specialisations
     .filter(({ code }) => rows.some((row) => row.specialisation === code))
-    .map(({ name }) => name);
+    .map(({ name }) => shorten(name));
   const terms = [...new Set(rows.map(({ term }) => termNumber(term, kind)))];
   return [...names, `term ${terms.sort().join(" and ")}`].join(", ");
 }
@@ -218,10 +222,11 @@ export function groupProgrammes(
         return [{ ecv, specialisations: [] }];
       }
       const names = new Set(
-        same.map(
-          ({ specialisation }) =>
+        same.map(({ specialisation }) =>
+          shorten(
             programme.specialisations.find((s) => s.code === specialisation)
               ?.name ?? `${specialisation}`
+          )
         )
       );
       return [{ ecv, specialisations: [...names].sort() }];
