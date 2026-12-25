@@ -444,6 +444,7 @@
   .pair-sum a {
     display: block;
     padding-block: 0.25rem;
+    font-size: min(1em, 6vw);
     hyphens: auto;
     text-decoration: underline;
     text-decoration-thickness: 1px;

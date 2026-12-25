@@ -138,6 +138,19 @@
     padding-bottom: 5rem;
   }
 
+  /* Where nothing is told there is nothing to play again; in a low window the plan is below the edge. */
+  @media (prefers-reduced-motion: reduce) {
+    .landing-story {
+      display: none;
+    }
+  }
+
+  @media (max-height: 29.99rem) {
+    .landing-telling {
+      display: none;
+    }
+  }
+
   .landing-key {
     display: flex;
     flex-wrap: wrap;
@@ -369,8 +382,8 @@
 
 /*
  * The story: courses come down into their places, a second one wants a place where one already stands, and one of the two
- * moves to its other term. It is told once, by the clock, with transform and opacity alone. What appears and goes at a
- * stroke does it by visibility: opacity would press a block flat for as long as it has a say.
+ * moves to its other term. It is told once, by the clock. Everything moves, or appears and goes at a stroke by
+ * visibility: a word that fades is hard to read on its way, and opacity would press a block flat.
  */
 @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
   .landing-opening:not([data-still]) {
@@ -395,13 +408,12 @@
     .landing-piece {
       animation:
         landing-land 0.6s var(--at) backwards,
-        landing-appear 0.15s var(--at) backwards;
+        landing-wait 1ms var(--at) backwards;
     }
 
-    /* The course in a term's first place would come down over the name. */
+    /* The first courses of a term would come down over its name. */
     h3 {
-      animation: landing-appear 0.15s calc(0.65s + var(--index) * 0.5s)
-        backwards;
+      animation: landing-wait 1ms calc(0.85s + var(--index) * 0.5s) backwards;
     }
 
     .landing-rivals {
@@ -415,8 +427,7 @@
       visibility: hidden;
       animation:
         landing-move var(--story) both,
-        landing-move-seen var(--story),
-        landing-appear 0.15s 0.2s backwards;
+        landing-move-seen var(--story);
     }
 
     .landing-rivals > .landing-half {
@@ -523,13 +534,15 @@
 }
 
 @keyframes landing-move-seen {
-  0%,
+  2.9%,
   41.4%,
   71.5%,
   99.9% {
     visibility: visible;
   }
 
+  0%,
+  2.8%,
   41.5%,
   71.4%,
   100% {
@@ -547,13 +560,13 @@
 /* Has the place to itself only when the other one has left it: never under it. */
 @keyframes landing-rival-seen {
   0%,
-  87% {
-    opacity: 0;
+  87.9% {
+    visibility: hidden;
   }
 
-  89%,
+  88%,
   100% {
-    opacity: 1;
+    visibility: visible;
   }
 }
 
@@ -599,38 +612,49 @@
   }
 }
 
+@keyframes landing-wait {
+  from {
+    visibility: hidden;
+  }
+}
+
 @keyframes landing-say {
   0%,
   41.4%,
-  71%,
+  71.5%,
   100% {
     opacity: 0;
   }
 
-  43%,
-  69% {
+  41.5%,
+  71.4% {
     opacity: 1;
   }
 }
 
 @keyframes landing-say-next {
   0%,
-  72%,
+  71.4%,
   96%,
   100% {
     opacity: 0;
   }
 
-  74%,
-  94% {
+  71.5%,
+  95.9% {
     opacity: 1;
   }
 }
 
 @keyframes landing-say-last {
   0%,
-  97% {
+  95.9% {
     opacity: 0;
+  }
+
+  96%,
+  100% {
+    opacity: 1;
   }
 }
 
