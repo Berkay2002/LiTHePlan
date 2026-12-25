@@ -6,7 +6,7 @@ import programmeRules from "@/data/programme-rules.json";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedById, listedCourses } from "@/lib/catalogue";
 import { compareHref, MOST_COMPARED } from "@/lib/compare";
-import { listLater } from "@/lib/course-after";
+import { idsAfter, listLater } from "@/lib/course-after";
 import { type CourseDetails, courseDetails } from "@/lib/course-details";
 import {
   cutSlabs,
@@ -21,13 +21,14 @@ import {
   leadOf,
   listWays,
   type Neighbour,
+  nameSpecialisations,
   noticeOf,
   type ProgrammePart,
   type ProgrammeRow,
   partInWords,
   rankHours,
   readLines,
-  shorten,
+  sayName,
   splitNamed,
   splitText,
   sumUpProgrammes,
@@ -77,17 +78,17 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
   const listed = listedCourses.find(({ id }) => id === course.id) ?? course;
   const details = courseDetails(course.id);
   const specialisations = Object.fromEntries(
-    catalogue.programmes.flatMap(({ specialisations }) =>
-      specialisations
+    catalogue.programmes.flatMap((programme) =>
+      nameSpecialisations(programme)
         .filter(({ code }) =>
           course.inProgrammes.some(
             ({ specialisation }) => specialisation === code
           )
         )
-        .map(({ code, name }) => [code, shorten(name)])
+        .map((one) => [one.code, sayName(one)])
     )
   );
-  const later = listLater(findListed(details.opens));
+  const later = listLater(findListed(idsAfter(course.id, details)));
   const known = (
     <Known
       course={course}
@@ -116,7 +117,10 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           )}
           <div className="course-aside">
             <p className="course-worth">
-              <b>{course.credits} hp</b> <span lang="sv">{course.level}</span>
+              <b>{course.credits} hp</b>{" "}
+              <span lang="sv">
+                {course.level} ({course.levelCode})
+              </span>
             </p>
             {course.hours?.scheduled ? (
               <p>
@@ -159,26 +163,36 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           course={listed}
           isMasterOnly={isMasterOnly}
           later={later}
+          source={
+            <AfterSource all={later.length} details={details} id={course.id} />
+          }
           terms={catalogue.terms}
         >
           {known}
         </CourseAfter>
       ) : null}
-      <CourseHours
-        hours={course.hours}
-        isAdvanced={course.level === "avancerad nivå"}
-        rank={rankHours(course, catalogue.courses)}
-      />
       <div className="course-pair">
-        <Contents course={course} details={details}>
-          {later.length > 0 ? null : known}
-        </Contents>
+        <div className="course-main">
+          <Contents course={course} details={details}>
+            {later.length > 0 ? null : (
+              <>
+                <section className="course-part">{known}</section>
+                <GoOn details={details} />
+              </>
+            )}
+          </Contents>
+          <Programmes courseId={course.id} rows={programmes} />
+        </div>
         <div className="course-side">
+          <CourseHours
+            hours={course.hours}
+            isAdvanced={course.level === "avancerad nivå"}
+            rank={rankHours(course, catalogue.courses)}
+          />
           <Parts course={course} />
           <Facts course={course} />
         </div>
       </div>
-      <Programmes courseId={course.id} rows={programmes} />
       <Close alike={details.alike} course={course} excluded={excluded} />
       <Beside
         course={course}
@@ -199,6 +213,67 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
 const findListed = (ids: string[]) =>
   ids.flatMap((id) => listedById.get(id) ?? []);
 
+/** The page's own words about what to go on with, on one line however they are listed there. */
+function Continues({
+  details: { continues, swedish },
+}: {
+  details: CourseDetails;
+}) {
+  return (
+    <q lang={swedish?.includes("continues") ? "sv" : undefined}>
+      {readLines(continues.text).flat().join(", ").replace(/\.$/, "")}
+    </q>
+  );
+}
+
+/** Who says that the courses build on this one: its own page, or theirs. */
+function AfterSource({
+  all,
+  details,
+  id,
+}: {
+  all: number;
+  details: CourseDetails;
+  id: string;
+}) {
+  const named = details.continues.ids.filter((one) => one !== id).length;
+  const others = all - named;
+  return (
+    <p className="after-source">
+      {named > 0 ? (
+        <>
+          {others > 0
+            ? `The course’s own page names ${named === 1 ? "one" : named} of them to go on with: `
+            : "The course’s own page names what to go on with: "}
+          <Continues details={details} />.{" "}
+        </>
+      ) : null}
+      {others > 0
+        ? `${sayOthers(others, named)} ${id} as something to know before. `
+        : null}
+      That is advice from the university, not a requirement.
+    </p>
+  );
+}
+
+const sayOthers = (others: number, named: number) => {
+  if (others === 1) {
+    return named > 0 ? "The other one names" : "It names";
+  }
+  return named > 0 ? `The other ${others} name` : "They name";
+};
+
+/** Some pages name only older courses or subjects to go on with, and nothing in the catalogue. */
+const GoOn = ({ details }: { details: CourseDetails }) =>
+  details.continues.text ? (
+    <section className="course-part">
+      <h2>What to go on with</h2>
+      <p className="course-text">
+        <Continues details={details} />
+      </p>
+    </section>
+  ) : null;
+
 /** What the university wants a student to know before, with the courses it names there as links. */
 function Known({
   course: { id, prerequisites },
@@ -214,24 +289,13 @@ function Known({
       <Heading>What you should know before</Heading>
       <div className="course-text">
         {prerequisites ? (
-          <p lang={languageOf(prerequisites)}>
-            {splitNamed(prerequisites, named).map(
-              ({ id: code, words }, index) =>
-                code ? (
-                  <Link
-                    className="named"
-                    href={`/course/${code}`}
-                    // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed text
-                    key={index}
-                    prefetch={false}
-                  >
-                    {words}
-                  </Link>
-                ) : (
-                  words
-                )
-            )}
-          </p>
+          <div lang={languageOf(prerequisites)}>
+            {/* Some have the points of a list in the middle of a line */}
+            <Lines
+              say={(line) => <Named named={named} text={line} />}
+              text={prerequisites.replaceAll("•", "\n•")}
+            />
+          </div>
         ) : (
           <p>Not stated</p>
         )}
@@ -256,35 +320,42 @@ function Close({
   }
   // As many as can be compared with it at once
   const closest = alike.slice(0, MOST_COMPARED - 1);
+  const gone = excluded.filter(({ onSite }) => !onSite);
   return (
     <section className="course-part close">
       <h2>Close to it</h2>
       <ul className="close-list">
         {/* The university says this of one course and another, never of the others among themselves: only this one is named. */}
-        {excluded.map(({ id, name, onSite }) => (
-          <li data-excluded="" key={id}>
-            {onSite ? (
+        {excluded
+          .filter(({ onSite }) => onSite)
+          .map(({ id, name }) => (
+            <li data-excluded="" key={id}>
               <Link href={`/course/${id}`} prefetch={false}>
                 <b>{id}</b>
               </Link>
-            ) : (
-              <b>{id}</b>
-            )}
-            <span>{name ?? "Not in terms 7 to 9"}</span>
-            <strong>Can’t count in the same degree as {course.id}</strong>
-          </li>
-        ))}
+              <span>{name}</span>
+              <strong>Can’t count in the same degree as {course.id}</strong>
+            </li>
+          ))}
         {closest.map(({ id, words }) => (
           <li key={id}>
             <Link href={`/course/${id}`} prefetch={false}>
               <b>{id}</b>
             </Link>
             <span>{listedById.get(id)?.name}</span>
-            <small>Both speak of {joinWords(words)}</small>
+            <small>Shares the words {joinWords(words)}</small>
             <FitNote id={id} />
           </li>
         ))}
       </ul>
+      {gone.length > 0 ? (
+        <p className="close-gone">
+          {joinWords(gone.map(({ id, name }) => (name ? `${id} ${name}` : id)))}{" "}
+          can’t count in the same degree as {course.id}.{" "}
+          {gone.length === 1 ? "It isn’t" : "They aren’t"} given in terms 7 to
+          9.
+        </p>
+      ) : null}
       {closest.length > 0 ? (
         <Link
           className="text-link"
@@ -298,18 +369,44 @@ function Close({
   );
 }
 
-const Lines = ({ text }: { text: string }) =>
-  readLines(text).map((part) =>
-    typeof part === "string" ? (
-      <p key={part}>{part}</p>
+/** A text with the courses it names as links. */
+const Named = ({ named, text }: { named: ListedCourse[]; text: string }) =>
+  splitNamed(text, named).map(({ id, words }, index) =>
+    id ? (
+      <Link
+        className="named"
+        href={`/course/${id}`}
+        // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed text
+        key={index}
+        prefetch={false}
+      >
+        {words}
+      </Link>
     ) : (
-      <ul key={part[0]}>
-        {part.map((point) => (
-          <li key={point}>{point}</li>
+      words
+    )
+  );
+
+/* biome-ignore-start lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
+const Lines = ({
+  say = (line) => line,
+  text,
+}: {
+  say?: (line: string) => ReactNode;
+  text: string;
+}) =>
+  readLines(text).map((part, index) =>
+    typeof part === "string" ? (
+      <p key={index}>{say(part)}</p>
+    ) : (
+      <ul key={index}>
+        {part.map((point, at) => (
+          <li key={at}>{say(point)}</li>
         ))}
       </ul>
     )
   );
+/* biome-ignore-end lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
 
 function LongText({ lead, text }: { lead?: boolean; text: string }) {
   const first = lead ? leadOf(text) : "";
@@ -331,7 +428,7 @@ function LongText({ lead, text }: { lead?: boolean; text: string }) {
 function Contents({
   children,
   course,
-  details: { literature, outcomes, teaching },
+  details: { literature, outcomes, swedish = [], teaching },
 }: {
   children: ReactNode;
   course: CatalogueCourse;
@@ -346,14 +443,14 @@ function Contents({
     },
   ].filter((one): one is { text: string; title: string } => Boolean(one.text));
   return (
-    <div className="course-main">
+    <>
       {content ? (
         <section className="course-part">
           <h2>What it is about</h2>
           <LongText lead text={content} />
         </section>
       ) : null}
-      {children ? <section className="course-part">{children}</section> : null}
+      {children}
       {texts.map(({ text, title }) => (
         <section className="course-part" key={title}>
           <h2>{title}</h2>
@@ -362,7 +459,10 @@ function Contents({
       ))}
       <div className="course-folds">
         {outcomes.points.length > 0 ? (
-          <Fold title="What you can do afterwards">
+          <Fold
+            isSwedish={swedish.includes("outcomes")}
+            title="What you can do afterwards"
+          >
             {outcomes.intro ? <p>{outcomes.intro}</p> : null}
             <ul>
               {outcomes.points.map((point) => (
@@ -372,12 +472,18 @@ function Contents({
           </Fold>
         ) : null}
         {teaching ? (
-          <Fold title="How it is taught">
+          <Fold
+            isSwedish={swedish.includes("teaching")}
+            title="How it is taught"
+          >
             <Lines text={teaching} />
           </Fold>
         ) : null}
         {literature.length > 0 ? (
-          <Fold title="What you read">
+          <Fold
+            isSwedish={swedish.includes("literature")}
+            title="What you read"
+          >
             <ul>
               {literature.map(({ author, note, title, year }) => (
                 <li key={`${author}${title}${year}`}>
@@ -391,16 +497,29 @@ function Contents({
           </Fold>
         ) : null}
       </div>
-    </div>
+    </>
   );
 }
 
-const Fold = ({ children, title }: { children: ReactNode; title: string }) => (
+const Fold = ({
+  children,
+  isSwedish,
+  title,
+}: {
+  children: ReactNode;
+  isSwedish: boolean;
+  title: string;
+}) => (
   <details className="course-fold">
     <summary>
       <h2>{title}</h2>
     </summary>
-    <div className="course-text">{children}</div>
+    {isSwedish ? (
+      <p className="fold-note">The university has this only in Swedish.</p>
+    ) : null}
+    <div className="course-text" lang={isSwedish ? "sv" : undefined}>
+      {children}
+    </div>
   </details>
 );
 
@@ -645,7 +764,11 @@ function Beside({
     <details className="course-part course-fold beside-part">
       <summary>
         <h2>
-          What fits beside it <span>in term {term}</span>
+          What fits beside it{" "}
+          <span>
+            in term{"\u00a0"}
+            {term}
+          </span>
         </h2>
       </summary>
       <div className="beside">
@@ -727,7 +850,6 @@ const readOn = new Intl.DateTimeFormat("en-GB", {
 
 function Facts({ course }: { course: CatalogueCourse }) {
   const facts = [
-    { name: "Level", value: `${course.level} (${course.levelCode})` },
     {
       name: "Huvudområde",
       value: joinWords(course.huvudomraden) || "Inget huvudområde",

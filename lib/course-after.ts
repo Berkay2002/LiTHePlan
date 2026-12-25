@@ -30,6 +30,13 @@ export interface LaterCourse {
   starts: Moment[];
 }
 
+/** What to go on with: the courses this one's own page names first, then those that name it as something to know before. */
+export const idsAfter = (
+  id: string,
+  { continues, opens }: { continues: { ids: string[] }; opens: string[] }
+): string[] =>
+  [...new Set([...continues.ids, ...opens])].filter((other) => other !== id);
+
 /** The courses by the last time they are given, so that each has one place however the student chooses. */
 export const listLater = (
   courses: Pick<ListedCourse, "id" | "inProgrammes" | "name" | "offerings">[]
@@ -69,6 +76,14 @@ export function sayAfter(count: number, all: number): string {
   return count === all
     ? `all ${all} come after it`
     : `${count} of the ${all} ${count === 1 ? "comes" : "come"} after it`;
+}
+
+/** And for a course with one time only, where some of them are given too early. */
+export function sayGiven(count: number, all: number): string {
+  if (count === 0) {
+    return all === 1 ? "but not after it" : "but none is given after it";
+  }
+  return `${count} ${count === 1 ? "is" : "are"} given after it`;
 }
 
 /** The same said on its own, beside a term. */

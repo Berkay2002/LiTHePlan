@@ -55,7 +55,7 @@ describe("a programme's plan", () => {
     const graphics = termOf("6CDDD", 8).find(({ id }) => id === "TSBK07");
     expect(thesis && isMust(thesis)).toBe(true);
     expect(graphics && isMust(graphics)).toBe(false);
-    expect(graphics && isMust(graphics, "DSPE")).toBe(true);
+    expect(graphics && isMust(graphics, ["DSPE"])).toBe(true);
   });
 
   it("names a course that takes the whole day once", () => {

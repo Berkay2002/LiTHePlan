@@ -1,12 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { LazyQuestions } from "@/components/plan/lazy-questions";
 import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { useFreshPlan, usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
-import { keepQuiet, showToast } from "@/components/ui/toast";
+import { keepQuiet } from "@/components/ui/toast";
 import {
   countAfter,
   endOf,
@@ -36,30 +36,6 @@ import {
 import type { Course, ListedCourse } from "@/types/course";
 import { EarlyPress } from "./early-press";
 import { type Rival, TimeBoard } from "./time-board";
-
-// Only when there is something to ask: most visitors never open it
-/** Its code never came, so nobody can answer: the course isn't added, and the page says why. */
-function LostQuestion() {
-  const { cancel } = usePlan().answer;
-  useEffect(() => {
-    showToast(
-      "The course wasn’t added: a part of the page didn’t load. Load the page again, then try once more.",
-      { isAlwaysSeen: true }
-    );
-    cancel();
-  }, [cancel]);
-  return null;
-}
-
-// `loading` gives it its own boundary: without one, nothing on the page can change while it is on its way.
-const PlanQuestions = dynamic(
-  () =>
-    import("@/components/plan/plan-questions").then(
-      (m) => m.PlanQuestions,
-      () => LostQuestion
-    ),
-  { loading: () => null }
-);
 
 const rivalsIn = (
   courses: Course[],
@@ -117,7 +93,7 @@ export function CourseWays({
   specialisations: Record<string, string>;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { plan, programme, question, termOf } = useFreshPlan();
+  const { plan, programme, termOf } = useFreshPlan();
   const buttons = useRef<HTMLDivElement>(null);
   const isReady = plan !== null;
   const isPlanned = termOf(course.id) !== null;
@@ -213,7 +189,7 @@ export function CourseWays({
         ))}
       </div>
       <EarlyPress />
-      {question && plan ? <PlanQuestions terms={terms} /> : null}
+      <LazyQuestions terms={terms} />
     </>
   );
 }
