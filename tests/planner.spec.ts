@@ -385,9 +385,10 @@ test("the count says how many still fit when the plan has changed", async ({
   const [all] = ((await count(page).textContent()) ?? "").match(/\d+/) ?? [];
   await expect(count(page)).toHaveText(`${all} courses fit`);
   await me.add("TDDE02");
-  await expect(count(page)).toHaveText(`0 of ${all} courses still fit`);
+  // TEAE01 can be taken in another place too
+  await expect(count(page)).toHaveText(`1 of ${all} courses still fits`);
   const box = page.getByRole("checkbox", { name: "Fits my plan" }).first();
   await expect(box).not.toBeChecked();
   await box.click();
-  await expect(count(page)).toHaveText("0 courses fit");
+  await expect(count(page)).toHaveText("1 course fits");
 });
