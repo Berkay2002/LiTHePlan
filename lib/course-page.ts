@@ -593,34 +593,49 @@ export function sayRank(
     : `About as much scheduled as in most courses with ${total} hours: ${fewer} have less, ${more} have more.`;
 }
 
-/** Cuts a text where it first names each of these courses, by code or name: words, and the course those words mean. */
+const wordsLike = (words: string[], flags: string) =>
+  new RegExp(
+    `(?<![\\p{L}\\d])(${words
+      .sort((a, b) => b.length - a.length)
+      .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|")})(?![\\p{L}\\d])`,
+    flags
+  );
+
+/**
+ * Cuts a text where it first names each of these courses: words, and the course those words mean. `whole` is the text
+ * this one is a line of. "Machine learning" can be a skill or the course, so a course is known by its code if that
+ * stands there, else by its name as it is written, and only then by the same words in small letters.
+ */
 export function splitNamed(
   text: string,
-  named: { id: string; name: string }[]
+  named: { id: string; name: string }[],
+  whole = text
 ): { id: string | null; words: string }[] {
   const byWord = new Map(
-    named.flatMap(({ id, name }): [string, string][] => [
-      [id.toLowerCase(), id],
-      [name.toLowerCase(), id],
-    ])
+    named.flatMap(({ id, name }): [string, string][] => {
+      const found = whole.match(wordsLike([id, name], "giu")) ?? [];
+      const best =
+        found.find((words) => words.toUpperCase() === id) ??
+        found.find((words) => words === name) ??
+        found[0];
+      return best ? [[best, id]] : [];
+    })
   );
   if (byWord.size === 0) {
     return [{ id: null, words: text }];
   }
-  const words = [...byWord.keys()]
-    .sort((a, b) => b.length - a.length)
-    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const seen = new Set<string>();
   return text
-    .split(
-      new RegExp(`(?<![\\p{L}\\d])(${words.join("|")})(?![\\p{L}\\d])`, "giu")
-    )
+    .split(wordsLike([...byWord.keys()], "gu"))
     .filter(Boolean)
-    .map((part) => {
-      const id = byWord.get(part.toLowerCase()) ?? null;
-      const isFirst = id !== null && !seen.has(id);
-      seen.add(id ?? "");
-      return { id: isFirst ? id : null, words: part };
+    .map((words) => {
+      const id = byWord.get(words);
+      if (!id || seen.has(id)) {
+        return { id: null, words };
+      }
+      seen.add(id);
+      return { id, words };
     });
 }
 

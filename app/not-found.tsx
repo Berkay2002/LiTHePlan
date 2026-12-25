@@ -7,14 +7,16 @@ import { LostWords } from "@/components/states/lost-words";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { catalogue, listedCourses } from "@/lib/catalogue";
-import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+import { EMPTY_QUERY, findCourses, forProgramme } from "@/lib/course-query";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import "@/components/states/states.css";
 
 export const metadata: Metadata = { title: "Page not found" };
 
+/** As the list has them for somebody who hasn't chosen a programme. */
+const courses = listedCourses.map((course) => forProgramme(course, null));
 const terms = MASTER_PROGRAM_TERMS.map((term) => ({
-  count: findCourses(listedCourses, { ...EMPTY_QUERY, term }).length,
+  count: findCourses(courses, { ...EMPTY_QUERY, term }).length,
   season: catalogue.terms[term].toLowerCase(),
   term,
 }));

@@ -320,6 +320,12 @@
     border-block: 2px solid transparent;
   }
 
+  /* Its outline goes over the one beside it. */
+  .toggle:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
   .toggle:first-child {
     border-radius: 3px 0 0 3px / 5px 0 0 5px;
   }
@@ -833,6 +839,19 @@
         "figure level add"
         "figure when add";
       grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
+  /* A small phone with its text at 200 %: the words need the whole width. */
+  @container (max-width: 10rem) {
+    .rows > .row {
+      grid-template-areas:
+        "figure . add"
+        "name name name"
+        "code code code"
+        "credits credits credits"
+        "level level level"
+        "when when when";
     }
   }
 

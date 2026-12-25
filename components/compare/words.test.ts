@@ -212,3 +212,12 @@ describe("terms laid over each other", () => {
     ]);
   });
 });
+
+it("draws each course only in the term the answer puts it in", () => {
+  const four = pick("TDDE01", "TSBK07", "TAMS17", "TEAE01");
+  const { courses } = forStudent(four, null);
+  const drawn = drawTerms(courses).answer.flatMap((part) =>
+    part.courses.map(({ id }) => id)
+  );
+  expect(drawn.toSorted()).toEqual(four.map(({ id }) => id).toSorted());
+});

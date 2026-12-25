@@ -200,3 +200,19 @@ test("the theme button leads back to the device's own", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(html).toHaveClass(/dark/);
 });
+
+test("the page for a wrong address counts the courses its links show", async ({
+  page,
+}) => {
+  for (const term of [7, 9]) {
+    await page.goto("/nope");
+    const link = page.getByRole("link", {
+      name: new RegExp(`courses in term ${term}`),
+    });
+    const count = await link.locator(".state-count").innerText();
+    await link.click();
+    await expect(page.locator(".list-count")).toHaveText(
+      new RegExp(`^${count}\\s*courses`)
+    );
+  }
+});

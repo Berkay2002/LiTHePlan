@@ -193,17 +193,19 @@ export function drawTerms<C extends Course>(
   }
   const isAgainst = ({ ways }: (typeof laid)[number]) =>
     findClashingPairs(ways).length > 0;
+  // When it matters which one stands where, only the terms in `ways` are promised, so only those are drawn
+  const isFree = findFreeTerms(together) !== null;
   return {
     against: foldTerms(laid.filter(isAgainst)),
     answer: foldTerms(
       laid
         .map((part) =>
-          isAgainst(part)
-            ? {
+          isFree
+            ? part
+            : {
                 ...part,
                 ways: together.ways.filter(({ term }) => term === part.term),
               }
-            : part
         )
         .filter(({ ways }) => ways.length > 0)
     ),

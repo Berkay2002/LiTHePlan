@@ -8,7 +8,7 @@ const coloursIn = (theme: string) =>
   Object.fromEntries(
     [
       ...css
-        .slice(css.indexOf(`\n${theme} {`))
+        .slice(css.indexOf(`${theme} {`))
         .split("}")[0]
         .matchAll(/--([\w-]+): (#\w+);/g),
     ].map(([, role, colour]) => [

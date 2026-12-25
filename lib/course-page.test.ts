@@ -18,6 +18,7 @@ import {
   readLines,
   sayName,
   sayRank,
+  splitNamed,
   splitText,
   sumUpProgrammes,
   teachingInWords,
@@ -388,5 +389,23 @@ describe("sumUpProgrammes", () => {
     expect(sumUpProgrammes(groupProgrammes(get("TDDE01"), programmes))).toBe(
       "Compulsory in a specialisation in 4 programmes, in 2 you choose it from a group, elective in 2"
     );
+  });
+});
+
+describe("the courses a text names", () => {
+  const course = { id: "TDDE01", name: "Machine Learning" };
+  const linked = (text: string) =>
+    splitNamed(text, [course]).flatMap(({ id, words }) => (id ? words : []));
+
+  it("links the course and not the skill, once", () => {
+    expect(
+      linked(
+        "A first course in machine learning, e.g., Machine Learning, to train a machine learning model"
+      )
+    ).toEqual(["Machine Learning"]);
+    expect(linked("machine learning (such as TDDE01)")).toEqual(["TDDE01"]);
+    expect(linked("Knowledge of machine learning")).toEqual([
+      "machine learning",
+    ]);
   });
 });

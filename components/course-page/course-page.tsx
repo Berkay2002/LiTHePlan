@@ -296,7 +296,9 @@ function Known({
           <div lang={languageOf(prerequisites)}>
             <OnlySwedish text={prerequisites} />
             <Lines
-              say={(line) => <Named named={named} text={line} />}
+              say={(line) => (
+                <Named named={named} text={line} whole={prerequisites} />
+              )}
               text={prerequisites}
             />
           </div>
@@ -374,8 +376,17 @@ function Close({
 }
 
 /** A text with the courses it names as links. */
-const Named = ({ named, text }: { named: ListedCourse[]; text: string }) =>
-  splitNamed(text, named).map(({ id, words }, index) =>
+const Named = ({
+  named,
+  text,
+  whole,
+}: {
+  named: ListedCourse[];
+  text: string;
+  /** The text this is a line of. */
+  whole: string;
+}) =>
+  splitNamed(text, named, whole).map(({ id, words }, index) =>
     id ? (
       <Link
         className="named"

@@ -43,22 +43,32 @@
   color-scheme: light;
 }
 
-.dark {
-  --ground: #1e1e1e;
-  --sheet: #2c2c2c;
-  --gap: #4a4a4a;
-  --hover: #393939;
-  --taken: #8a8a8a;
-  --ink: #f4f4f3;
-  --on-ink: #1b1b1b;
-  --soft: #bdbdbd;
-  --rule: #4c4c4c;
-  --piece: #f4f4f3;
-  --on-piece: #1b1b1b;
-  --clash: #ff5a36;
-  --on-clash: #1b1b1b;
-  --backdrop: rgb(0 0 0 / 0.6);
-  color-scheme: dark;
+/* Paper is white in every theme. */
+@media not print {
+  .dark {
+    --ground: #1e1e1e;
+    --sheet: #2c2c2c;
+    --gap: #4a4a4a;
+    --hover: #393939;
+    --taken: #8a8a8a;
+    --ink: #f4f4f3;
+    --on-ink: #1b1b1b;
+    --soft: #bdbdbd;
+    --rule: #4c4c4c;
+    --piece: #f4f4f3;
+    --on-piece: #1b1b1b;
+    --clash: #ff5a36;
+    --on-clash: #1b1b1b;
+    --backdrop: rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+@media print {
+  :root {
+    --ground: #fff;
+    print-color-adjust: exact;
+  }
 }
 
 /* The same names for Tailwind: bg-ground, text-soft, border-rule. */

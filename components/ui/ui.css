@@ -503,3 +503,11 @@
     animation: none !important;
   }
 }
+
+/* Nothing on paper can be pressed. */
+@media print {
+  .button,
+  .icon-button {
+    display: none;
+  }
+}
