@@ -1,3 +1,4 @@
+import { joinWords } from "@/components/plan/places";
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { CourseFigure } from "@/components/ui/figure";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
@@ -85,7 +86,7 @@ export function TermOptions({
               </span>
               {clashesWith.length > 0 ? (
                 <span className="mark">
-                  Clashes with {clashesWith.join(" and ")}
+                  Clashes with {joinWords(clashesWith)}
                 </span>
               ) : null}
             </span>

@@ -308,6 +308,10 @@
       overflow: hidden;
     }
 
+    .early-head[data-text] .list-count {
+      min-height: 1.625rem;
+    }
+
     .list-head[data-text] .list-title .text-link,
     .list-head[data-text] .list-terms,
     .list-head[data-text] .switch {
@@ -391,10 +395,6 @@
 
   .row-credits[data-more] {
     font-weight: 700;
-  }
-
-  .row-level[data-level="avancerad nivå"] {
-    display: none;
   }
 
   .row-when {
@@ -501,14 +501,27 @@
     display: none;
   }
 
-  /* As high as the list's head, so that the rows stay where they are when it comes. */
   [data-list="courses"] .early-rows {
     display: block;
-    padding-top: 7.6rem;
   }
 
-  [data-list="all"] .undecided {
-    padding-top: 6.525rem;
+  /* As high as the head that follows, so that the rows stay where they are when it comes. */
+  .list-head.early-head {
+    display: none;
+  }
+
+  [data-list] .list-head.early-head {
+    display: flex;
+  }
+
+  .early-head .text-link {
+    visibility: hidden;
+  }
+
+  .early-head .list-count {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   [data-list="all"] .undecided > :not(.elsewhere),
@@ -562,16 +575,27 @@
 
     .list-top > .list-count {
       flex: none;
-      margin-right: auto;
+    }
+
+    /* Not by the count's margin: at nothing found the count is only there for a screen reader. */
+    .list-top > p + * {
+      margin-left: auto;
     }
 
     .list-head[data-text] .list-count {
       flex: 0 1 auto;
     }
 
-    [data-list="courses"] .early-rows,
-    [data-list="all"] .undecided {
-      padding-top: 9.52rem;
+    /* Beside the name: Sort. */
+    .early-head .list-top {
+      padding-right: 14rem;
+    }
+
+    /* The two rows of filters. */
+    .early-head::after {
+      flex: 1 0 100%;
+      height: calc(5.5rem + 4px);
+      content: "";
     }
 
     .list-top > .switch,
@@ -596,6 +620,37 @@
     container-type: inline-size;
   }
 
+  /* Code, credits and level on one line, also on a small phone. */
+  @container (max-width: 22rem) {
+    .rows > .row,
+    .row-facts {
+      column-gap: 0.5rem;
+    }
+  }
+
+  /* The narrowest phones: the level has a line of its own. */
+  @container (max-width: 19rem) {
+    .rows > .row {
+      grid-template-areas:
+        "figure name name add"
+        "figure code credits add"
+        "figure level level add"
+        "figure when when add";
+    }
+
+    .row-facts {
+      display: contents;
+    }
+
+    .row-credits {
+      grid-area: credits;
+    }
+
+    .row-level {
+      grid-area: level;
+    }
+  }
+
   @container (max-width: 14rem) {
     .strip[data-shut] .strip-row .strip-chip {
       width: 0;
@@ -606,7 +661,8 @@
       grid-template-areas:
         "figure name add"
         "figure code add"
-        "figure facts add"
+        "figure credits add"
+        "figure level add"
         "figure when add";
       grid-template-columns: auto minmax(0, 1fr) auto;
     }
@@ -739,6 +795,24 @@
     font-size: 1.125rem;
     font-weight: 600;
     overflow-wrap: anywhere;
+  }
+
+  .all-courses {
+    columns: 22rem auto;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+  }
+
+  .all-courses li {
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+
+  .all-code {
+    margin-left: auto;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
   }
 
   .programme-count {
@@ -952,10 +1026,6 @@
     .list-terms {
       gap: 0.25rem;
     }
-
-    .row-facts {
-      column-gap: 0.625rem;
-    }
   }
 
   @media (min-width: 48rem) {
@@ -1018,10 +1088,6 @@
     .row-facts {
       display: grid;
       grid-template-columns: 4rem 1fr;
-    }
-
-    .row-level[data-level="avancerad nivå"] {
-      display: block;
     }
   }
 }

@@ -44,6 +44,13 @@ describe("a row and the plan", () => {
     });
   });
 
+  it("names three rivals as people do", () => {
+    const plan = planWith(7, "TDDD04", "TDTS08", "TDDE01");
+    expect(stateOf("TDDD38", plan, 7).clashesWith).toBe(
+      "TDDD04, TDTS08 and TDDE01"
+    );
+  });
+
   it("knows where a planned course stands, and its clashes there", () => {
     expect(stateOf("TDDE01", planWith(7, "TDDE01", "TDDD12"))).toMatchObject({
       clashesWith: "TDDD12",

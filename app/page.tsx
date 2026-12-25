@@ -8,6 +8,9 @@ import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 
 const FIRST_ROWS = 12;
 
+const WITHOUT_SCRIPTS =
+  ".strip,.strip-track,.undecided>:not(.elsewhere),.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
+
 const unique = (values: string[]) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
 
@@ -48,6 +51,10 @@ export default function Home() {
   return (
     <SitePage>
       <EarlyChoice />
+      <noscript>
+        {/* What only works with scripts isn't shown without them. */}
+        <style>{WITHOUT_SCRIPTS}</style>
+      </noscript>
       <Catalogue
         firstCourses={findCourses(listedCourses, EMPTY_QUERY).slice(
           0,

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { joinWords } from "@/components/plan/places";
 import {
   type PlanContextValue,
   usePlan,
@@ -118,14 +119,13 @@ function renderCourse(
           excluded={excluded}
           own={own}
           planned={planned}
-          programmes={programmes}
         />
       ) : null}
     </Sheet>
   );
 }
 
-/** What decides whether the student may read it, so it comes before the buttons that add it. */
+/** What decides whether the student may read it, so it comes before the buttons that add it. Notes from other programmes' plans stand on the course page. */
 function Conditions({
   course,
   own,
@@ -161,23 +161,14 @@ function Details({
   excluded,
   own,
   planned,
-  programmes,
 }: {
   course: ListedCourse;
   excluded: string[];
   own: ProgrammeOption | undefined;
   planned: ReadonlySet<string>;
-  programmes: ProgrammeOption[];
 }) {
   const parts = describePart(course, own);
   const clash = excluded.filter((id) => planned.has(id));
-  // Those of the student's own programme stand above, in `Conditions`.
-  const notes = (course.planNotes ?? []).filter(
-    ({ programmes: codes }) => !(own && codes.includes(own.code))
-  );
-  const noteList = notes.map((note) => (
-    <Note key={note.text} note={note} programmes={programmes} />
-  ));
   const exams = course.examination
     .map((exam, index) => {
       const name = EXAMS[exam] ?? exam;
@@ -209,13 +200,15 @@ function Details({
               {excluded.join(", ")}
               {clash.length > 0 ? (
                 <p>
-                  <b>{clash.join(" and ")} is in your plan.</b>
+                  <b>
+                    {joinWords(clash)} {clash.length > 1 ? "are" : "is"} in your
+                    plan.
+                  </b>
                 </p>
               ) : null}
             </dd>
           </div>
         ) : null}
-        {own ? null : noteList}
         {exams ? (
           <div>
             <dt>Examination</dt>
@@ -235,12 +228,6 @@ function Details({
           </div>
         ) : null}
       </dl>
-      {own && notes.length > 0 ? (
-        <details className="more">
-          <summary>Notes in other programmes’ plans</summary>
-          <dl className="facts">{noteList}</dl>
-        </details>
-      ) : null}
       <p className="course-links">
         <Link className="text-link" href={`/course/${course.id}`}>
           Contents and entry requirements
@@ -279,7 +266,7 @@ function Note({
     <div>
       <dt>
         Note in the plan of {names.join(", ")}
-        {terms.length > 0 ? `, term ${terms.join(" and ")}` : ""}
+        {terms.length > 0 ? `, term ${joinWords(terms)}` : ""}
       </dt>
       <dd>{text}</dd>
     </div>

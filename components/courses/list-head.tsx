@@ -3,7 +3,7 @@
 import { XIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
-import { type Place, placeKey } from "@/components/plan/places";
+import { joinWords, type Place, placeKey } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { useIsWide } from "@/components/plan/use-wide";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -190,8 +190,8 @@ export function ListHead({
       {filledBy.length > 0 && selected ? (
         <p className="list-filled">
           <b>
-            {filledBy.join(" and ")} {filledBy.length > 1 ? "are" : "is"} in
-            this place now.
+            {joinWords(filledBy)} {filledBy.length > 1 ? "are" : "is"} in this
+            place now.
           </b>
           {next ? (
             <button

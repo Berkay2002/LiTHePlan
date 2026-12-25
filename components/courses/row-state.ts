@@ -1,3 +1,4 @@
+import { joinWords } from "@/components/plan/places";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { findFits, type PlanIssue } from "@/lib/plan-checks";
 import {
@@ -17,7 +18,7 @@ export interface RowState {
   term: MasterProgramTerm;
 }
 
-const codes = (ids: Iterable<string>) => [...new Set(ids)].join(" and ");
+const codes = (ids: Iterable<string>) => joinWords([...new Set(ids)]);
 
 /** How a course stands to the plan: the term asked for, else the first one where it fits. */
 export function findRowState(

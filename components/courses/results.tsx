@@ -57,6 +57,7 @@ export function Results({
   const { coursesFailed } = usePlan();
   const courses = found ?? waiting;
   const { programme } = list;
+  const filters = listFilters(query, programme, nameTerm);
   const text = query.text.trim();
   const named = findProgrammes(programmes, text).filter(
     ({ code }) => code !== query.programme
@@ -117,9 +118,10 @@ export function Results({
       {found?.length === 0 && hits === 0 ? (
         <NothingFound
           countWith={countWith}
-          filters={listFilters(query, programme, nameTerm)}
+          filters={filters}
           fits={fits}
-          isPlace={selected !== null && !text}
+          // Its term, and its period with its block.
+          isPlace={selected !== null && !text && filters.length === 2}
           onChange={change}
           onFits={setFits}
           onReset={reset}
