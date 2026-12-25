@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Piece } from "@/components/plan/places";
 import { catalogue, getCourse } from "@/lib/catalogue";
 import type { StudyBlock, StudyPeriod } from "@/lib/term-plan-schedule";
 import { buildExample, EXAMPLE } from "./example";
+import { BoardPlace } from "./example-plan";
 
 const { moved } = EXAMPLE;
 
@@ -92,20 +92,8 @@ export function PlanBoard() {
             Term {term} <span>{catalogue.terms[term]}</span>
           </h3>
           <div className="landing-places">
-            {open.map(({ block, count, names, period }) => (
-              <Link
-                aria-label={`${count} courses fit in term ${term}, period ${period}, block ${block}`}
-                className="landing-open"
-                href={`/courses?term=${term}&period=${period}&block=${block}&fits=1`}
-                key={`${period}-${block}`}
-                prefetch={false}
-                style={placeStyle(period, block)}
-              >
-                <b>
-                  {count} <small>fit</small>
-                </b>
-                <span>{names}</span>
-              </Link>
+            {open.map((place) => (
+              <BoardPlace key={place.key} place={place} />
             ))}
             {pieces
               .filter(({ course }) => course.id === moved.rival)
@@ -125,6 +113,3 @@ export function PlanBoard() {
     </div>
   );
 }
-
-export const countOpen = () =>
-  buildExample().reduce((sum, { open }) => sum + open.length, 0);
