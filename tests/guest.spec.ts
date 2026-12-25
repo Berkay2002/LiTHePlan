@@ -24,12 +24,7 @@ test("finds a course by programme and place, and adds it", async ({ page }) => {
 
   await me.openCourses();
   await me.chooseProgramme(programmeName(COMPUTER_SCIENCE));
-  await page.getByRole("button", { name: /^Filters/ }).click();
-  const filters = page.getByRole("dialog", { name: "Filters" });
-  await filters.getByRole("button", { name: /^Term 8/ }).click();
-  await filters.getByRole("button", { name: /^Period 1, block 4/ }).click();
-  await filters.getByRole("button", { name: /^Show \d+ course/ }).click();
-  await expect(filters).toBeHidden();
+  await me.filterByPlace(place);
 
   const codes = page.locator('main li a[href^="/course/"]');
   await expect(codes).toHaveCount(expected.length);
