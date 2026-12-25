@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
     COLOURS_LIGHT: JSON.stringify(coloursIn(":root")),
     LOGO: readFileSync("assets/logo.svg", "utf8").replace(/\s*\n\s*/g, ""),
   },
+  // A shared plan's own noindex can arrive after the head, once the database has answered.
+  headers: () =>
+    Promise.resolve([
+      {
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        source: "/profile/:id",
+      },
+    ]),
   redirects: () =>
     Promise.resolve([
       // Addresses the old site gave out: to search engines, installed copies and in its own links.

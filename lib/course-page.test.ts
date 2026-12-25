@@ -8,6 +8,7 @@ import {
   findExcluded,
   findNeighbours,
   groupProgrammes,
+  joinAlike,
   listWays,
   noticeOf,
   splitText,
@@ -128,6 +129,35 @@ describe("groupProgrammes", () => {
         codes.size
       );
     }
+  });
+});
+
+describe("joinAlike", () => {
+  it("joins programmes where the course is the same thing, and loses none", () => {
+    const joined = joinAlike(groupProgrammes(get("TSBK07"), programmes));
+    expect(joined.map(({ names }) => names)).toContainEqual([
+      "Computer Science and Engineering",
+      "Computer Science and Software Engineering",
+      "Information Technology",
+    ]);
+    for (const course of courses) {
+      const rows = groupProgrammes(course, programmes);
+      expect(
+        joinAlike(rows)
+          .flatMap(({ names }) => names)
+          .sort(),
+        course.id
+      ).toEqual(rows.map(({ name }) => name).sort());
+    }
+  });
+
+  it("says where in the plan a note stands", () => {
+    const [row] = groupProgrammes(get("TBMI26"), programmes).filter(
+      ({ code }) => code === "6CYYY"
+    );
+    expect(row.notes.map(({ where }) => where)).toEqual([
+      "Data Science and Machine Intelligence, term 8",
+    ]);
   });
 });
 

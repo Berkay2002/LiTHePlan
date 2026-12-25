@@ -1,10 +1,9 @@
+import { SITE_URL } from "@/lib/site";
 import type { CatalogueCourse } from "@/types/course";
-
-const SITE = process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
 
 /** The course for search engines: only what the university's page says. */
 export function CourseData({ course }: { course: CatalogueCourse }) {
-  const url = `${SITE}/course/${course.id}`;
+  const url = `${SITE_URL}/course/${course.id}`;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -34,7 +33,7 @@ export function CourseData({ course }: { course: CatalogueCourse }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", item: SITE, name: "Courses", position: 1 },
+          { "@type": "ListItem", item: SITE_URL, name: "Courses", position: 1 },
           {
             "@type": "ListItem",
             item: url,

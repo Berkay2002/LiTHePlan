@@ -16,10 +16,6 @@ import { COLOURS } from "@/lib/colours";
 import { SITE_URL } from "@/lib/site";
 import { anek } from "./fonts";
 
-const MASTER_CODES = catalogue.programmes
-  .filter(({ kind }) => kind === "master")
-  .map(({ code }) => code);
-
 const TITLE = "LiTHePlan: course planner for engineering students at LiU";
 const DESCRIPTION = `Choose your courses for terms 7, 8 and 9 at Linköping University: ${catalogue.courses.length} courses with credits, level and timetable block. Free, unofficial, no account needed.`;
 
@@ -70,7 +66,7 @@ export default function RootLayout({
             <OfflineNote />
             <PlanToasts />
             <Finder />
-            <AccountRoot masterCodes={MASTER_CODES} />
+            <AccountRoot />
           </PlanProvider>
           <Toaster />
         </ThemeProvider>

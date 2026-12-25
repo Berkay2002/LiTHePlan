@@ -295,6 +295,50 @@ export function findCourses(
     .map(({ course }) => course);
 }
 
+export type CourseSort = "code" | "name" | "time";
+
+const SORTS: readonly CourseSort[] = ["code", "name", "time"];
+
+export const readSort = (text: string | null) =>
+  SORTS.find((sort) => sort === text) ?? null;
+
+/** When it starts, as one number: term, period, block. A course with no set block comes last in its period. */
+const startOf = (course: ListedCourse, term: StudyTerm | null) =>
+  Math.min(
+    ...course.offerings
+      .filter((offering) => !term || offering.term === term)
+      .map(({ periods, term: given }) => {
+        const period = periods[1] ? 1 : 2;
+        return (
+          given * 100 + period * 10 + Math.min(...(periods[period] ?? []), 9)
+        );
+      })
+  );
+
+/** The student's own order. Without one, the order of `findCourses` stands. */
+export function sortCourses(
+  courses: ListedCourse[],
+  sort: CourseSort | null,
+  term: StudyTerm | null
+): ListedCourse[] {
+  if (!sort) {
+    return courses;
+  }
+  const byName = (a: ListedCourse, b: ListedCourse) =>
+    a.name.localeCompare(b.name);
+  if (sort === "time") {
+    const start = new Map(
+      courses.map((course) => [course, startOf(course, term)])
+    );
+    return [...courses].sort(
+      (a, b) => (start.get(a) ?? 0) - (start.get(b) ?? 0) || byName(a, b)
+    );
+  }
+  return [...courses].sort(
+    sort === "name" ? byName : (a, b) => a.id.localeCompare(b.id)
+  );
+}
+
 /** The course as this programme has it: its own terms, and its own time where a course is given twice in a term. */
 export function forProgramme(
   course: ListedCourse,

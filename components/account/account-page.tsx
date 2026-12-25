@@ -13,22 +13,18 @@ import {
   readPlansAside,
 } from "@/lib/account-sync";
 import { getAccountSync, signOut } from "@/lib/browser-account";
-import { encodePlan } from "@/lib/plan-link";
-import type { StudentProfile } from "@/types/profile";
+import { codesOf, encodePlan } from "@/lib/plan-link";
 import { AccountState } from "./account-state";
 import { Fault } from "./form";
+import { PlanAmount } from "./plan-amount";
 import { useAccount } from "./use-account";
 import "./account.css";
 
 const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
-const linkTo = ({ terms }: StudentProfile) => {
-  const codes = (term: 7 | 8 | 9) => terms[term].map(({ id }) => id);
-  return `/profile/${encodePlan({ 7: codes(7), 8: codes(8), 9: codes(9) })}`;
-};
-
 /** The plans that lost against another one. They open like a shared plan, and can be copied from there. */
 function PlansAside() {
+  const { programme } = usePlan();
   const { status } = useAccount();
   const [plans, setPlans] = useState<PlanAside[]>([]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: an answer to "Which plan" can put one more aside
@@ -46,33 +42,40 @@ function PlansAside() {
   return (
     <section>
       <h2>Plans put aside</h2>
-      <p>Kept in this browser when you chose another plan.</p>
-      <ul className="aside-plans">
-        {plans.map(({ at, from, plan }) => (
-          <li key={at}>
-            <span>
-              <b>{plan.metadata.total_credits} hp</b> from{" "}
-              {from === "account" ? "your account" : "this browser"},{" "}
-              {day.format(new Date(at))}
-            </span>
-            {plan.metadata.total_credits > 0 ? (
-              <Link className="text-link" href={linkTo(plan)}>
-                Open
-              </Link>
-            ) : null}
-            <button
-              className="text-link"
-              onClick={() => {
-                dropPlanAside(window.localStorage, at);
-                setPlans(plans.filter((other) => other.at !== at));
-              }}
-              type="button"
-            >
-              Remove
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div>
+        <p>Kept in this browser when you chose another plan.</p>
+        <ul className="aside-plans">
+          {plans.map(({ at, from, plan }) => (
+            <li key={at}>
+              <span>
+                <b>{plan.metadata.total_credits} hp</b> from{" "}
+                {from === "account" ? "your account" : "this browser"},{" "}
+                {day.format(new Date(at))}
+              </span>
+              <div className="aside-actions">
+                {plan.metadata.total_credits > 0 ? (
+                  <Link
+                    className="text-link"
+                    href={`/profile/${encodePlan(codesOf(plan.terms), programme)}`}
+                  >
+                    Open
+                  </Link>
+                ) : null}
+                <button
+                  className="text-link"
+                  onClick={() => {
+                    dropPlanAside(window.localStorage, at);
+                    setPlans(plans.filter((other) => other.at !== at));
+                  }}
+                  type="button"
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -162,13 +165,15 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   return (
     <section>
       <h2>Delete the account</h2>
-      <p>
-        Removes your address and the plan saved in the account, for good and at
-        once. The plan in this browser stays.
-      </p>
-      <Button onClick={() => setIsAsking(true)} quiet>
-        Delete my account
-      </Button>
+      <div>
+        <p>
+          Removes your address and the plan saved in the account, for good and
+          at once. The plan in this browser stays.
+        </p>
+        <Button onClick={() => setIsAsking(true)} quiet>
+          Delete my account
+        </Button>
+      </div>
       <Sheet
         description="This can’t be undone."
         footer={
@@ -186,8 +191,8 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
         title="Delete your account?"
       >
         <p>
-          If you have shared a plan with the old site’s link, that link stops
-          working. Links that carry the plan itself go on working.
+          If you shared this plan with a link from the old site, that link stops
+          working.
         </p>
         <Fault>{fault}</Fault>
       </Sheet>
@@ -197,8 +202,8 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
 
 /** Everything about the account in one place. Also shows what a guest has put aside. */
 export function AccountPage() {
-  const { evaluation, plan } = usePlan();
-  const { status, unsaved, user } = useAccount();
+  const { evaluation } = usePlan();
+  const { status, user } = useAccount();
   const [isDeleted, setIsDeleted] = useState(false);
 
   if (isDeleted) {
@@ -236,22 +241,25 @@ export function AccountPage() {
   }
   return (
     <div className="wrap account-page">
-      <header>
-        <h1>Your account</h1>
-        <p className="account-email">{user.email}</p>
-      </header>
-      <div className="account-plan">
-        <p className="where">
-          <b>{plan ? evaluation.totalCredits : 0} hp</b>
-          {unsaved ? "in this browser" : "in this browser and your account"}
-        </p>
-        {status === "saved" ? null : <AccountState />}
-      </div>
-      <div className="account-actions">
-        <SignOut />
-        <Link className="text-link" href="/new-password">
-          Choose a new password
-        </Link>
+      <div className="account-top">
+        <header>
+          <h1>Your account</h1>
+          <p className="account-email">{user.email}</p>
+          <div className="account-actions">
+            <SignOut />
+            <Link className="text-link" href="/new-password">
+              Choose a new password
+            </Link>
+          </div>
+        </header>
+        <div>
+          <PlanAmount>
+            {status === "saved"
+              ? "in this browser and your account"
+              : "in this browser"}
+          </PlanAmount>
+          {status === "saved" ? null : <AccountState />}
+        </div>
       </div>
       <PlansAside />
       <DeleteAccount onDeleted={() => setIsDeleted(true)} />

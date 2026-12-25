@@ -4,10 +4,7 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import {
-  evaluateProfile,
-  withEvaluatedProfileMetadata,
-} from "@/lib/profile-evaluation";
+import { withEvaluatedProfileMetadata } from "@/lib/profile-evaluation";
 import { createEmptyTerms, type StudentProfile } from "@/types/profile";
 
 type ProfileCourse = StudentProfile["terms"][MasterProgramTerm][number];
@@ -216,21 +213,4 @@ export function clearProfile(profile: StudentProfile): StudentProfile {
   };
 
   return withEvaluatedProfileMetadata(updatedProfile);
-}
-
-/**
- * Get profile summary statistics
- */
-export function getProfileSummary(profile: StudentProfile) {
-  const evaluation = evaluateProfile(profile);
-
-  return {
-    advancedCredits: evaluation.advancedCredits,
-    errors: evaluation.errors,
-    isComplete: evaluation.isComplete,
-    meetsAdvancedRequirement: evaluation.meetsAdvancedRequirement,
-    totalCourses: evaluation.totalCourses,
-    totalCredits: evaluation.totalCredits,
-    warnings: evaluation.warnings,
-  };
 }

@@ -1,10 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import {
-  SERVICE_KEY,
-  startStandin,
-  stopStandin,
-} from "./helpers/supabase-standin";
+import { SERVICE_KEY } from "./helpers/standin-address";
+import { startStandin, stopStandin } from "./helpers/supabase-standin";
 
 // The account tests are worth no more than the stand-in is, so it is tried here with the real client library.
 let address: string;

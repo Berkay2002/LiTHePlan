@@ -39,7 +39,7 @@ export function PlanToasts() {
     const term = inTerm && termNumber(inTerm);
     let message = `${removed.length} courses removed`;
     if (isSwap) {
-      message = `${id} is in term ${term}, ${removed.join(" and ")} is out`;
+      message = `${id} added to term ${term}, ${removed.join(" and ")} removed`;
     } else if (id) {
       message = `${id} ${old.has(id) ? "moved to" : "added to"} term ${term}`;
     } else if (removed.length === 1) {

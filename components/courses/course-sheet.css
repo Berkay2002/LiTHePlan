@@ -20,6 +20,7 @@
 
   .term-options {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3px;
   }
 
@@ -45,7 +46,12 @@
 
   .term-option .figure {
     flex: none;
-    height: 4rem;
+    height: min(4rem, 18vw);
+  }
+
+  .term-option > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .term-option b {

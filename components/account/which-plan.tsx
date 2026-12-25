@@ -13,13 +13,12 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import { termNumber } from "@/lib/term-names";
+import { kindOf, termNumber } from "@/lib/term-names";
 import { PlanFigure } from "./plan-figure";
 import { useAccount } from "./use-account";
 import "./account.css";
 
 type Question = NonNullable<AccountState["question"]>;
-type TermNumber = (term: MasterProgramTerm) => number;
 
 const answer = (choice: "mine" | "theirs") => () =>
   getAccountSync().answer(choice);
@@ -34,13 +33,11 @@ const showDate = (time: Date | string | null) =>
       }).format(new Date(time))
     : "";
 
-function Shared({
-  numberOf,
-  shared,
-}: {
-  numberOf: TermNumber;
-  shared: PlacedCourse[];
-}) {
+const Term = ({ term }: { term: MasterProgramTerm }) => (
+  <span>Term {termNumber(term, kindOf(usePlan().programme))}</span>
+);
+
+function Shared({ shared }: { shared: PlacedCourse[] }) {
   if (shared.length === 0) {
     return (
       <p className="which-both">The two plans have no course in common.</p>
@@ -53,7 +50,7 @@ function Shared({
         const codes = shared.filter((one) => one.term === term);
         return codes.length > 0 ? (
           <dd key={term}>
-            <span>Term {numberOf(term)}</span>
+            <Term term={term} />
             {codes.map(({ course }) => course.id).join(", ")}
           </dd>
         ) : null;
@@ -65,14 +62,12 @@ function Shared({
 function Side({
   credits,
   date,
-  numberOf,
   only,
   shared,
   title,
 }: {
   credits: number;
   date: string;
-  numberOf: TermNumber;
   only: PlacedCourse[];
   shared: PlacedCourse[];
   title: string;
@@ -87,7 +82,7 @@ function Side({
       <ul>
         {only.map(({ course, term }) => (
           <li key={`${term}-${course.id}`}>
-            <b>{course.id}</b> <span>Term {numberOf(term)}</span>
+            <b>{course.id}</b> <Term term={term} />
             <small>{course.name}</small>
           </li>
         ))}
@@ -128,12 +123,8 @@ const NO_ROOM =
   "This browser has no room to put the other plan aside. Choose once more, and it will be gone.";
 
 /** The one question about saving: this browser and the account have different plans, and only the student knows which counts. */
-export function WhichPlan({ masterCodes }: { masterCodes: readonly string[] }) {
+export function WhichPlan() {
   const { noRoomForCopy, postponed, question } = useAccount();
-  const { programme } = usePlan();
-  const kind =
-    programme && masterCodes.includes(programme) ? "master" : undefined;
-  const numberOf: TermNumber = (term) => termNumber(term, kind);
 
   const draw = () => {
     if (!question || postponed) {
@@ -152,7 +143,9 @@ export function WhichPlan({ masterCodes }: { masterCodes: readonly string[] }) {
             <Button onClick={answer("mine")} quiet>
               Keep this browser’s plan
             </Button>
-            <Button onClick={answer("theirs")}>Use my account’s plan</Button>
+            <Button onClick={answer("theirs")} quiet>
+              Use my account’s plan
+            </Button>
             <button className="text-link" onClick={decideLater} type="button">
               Decide later
             </button>
@@ -163,12 +156,11 @@ export function WhichPlan({ masterCodes }: { masterCodes: readonly string[] }) {
         title="Which plan do you want to keep?"
         wide
       >
-        <Shared numberOf={numberOf} shared={difference.both} />
+        <Shared shared={difference.both} />
         <div className="which-sides">
           <Side
             credits={mine.metadata.total_credits}
             date={`Changed ${showDate(mine.updated_at)}`}
-            numberOf={numberOf}
             only={difference.mine}
             shared={difference.both}
             title="In this browser"
@@ -176,7 +168,6 @@ export function WhichPlan({ masterCodes }: { masterCodes: readonly string[] }) {
           <Side
             credits={theirs.plan.metadata.total_credits}
             date={`Saved ${showDate(theirs.updatedAt)}`}
-            numberOf={numberOf}
             only={difference.theirs}
             shared={difference.both}
             title="In your account"

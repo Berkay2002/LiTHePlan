@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
+import { keepQuiet } from "@/components/ui/toast";
 import {
   keepReplacedPlan,
   planKey,
@@ -36,7 +37,9 @@ export function CopyPlan({
   const plan = usePlan();
   const [isAsking, setIsAsking] = useState(false);
   const [isRefused, setIsRefused] = useState(false);
+  const [isBack, setIsBack] = useState(false);
   const status = useRef<HTMLDivElement>(null);
+  const common = useRef<HTMLParagraphElement>(null);
   const { evaluation, plan: own } = plan;
 
   const shared = MASTER_PROGRAM_TERMS.flatMap((term) => terms[term]);
@@ -58,13 +61,18 @@ export function CopyPlan({
     setIsAsking(false);
     setIsRefused(!isKept && evaluation.totalCourses > 0);
     if (isKept || evaluation.totalCourses === 0) {
+      setIsBack(next !== terms);
+      // This page says it itself.
+      keepQuiet();
       plan.replaceAll(next);
       if (!plan.programme && programme) {
         plan.setProgramme(programme);
       }
     }
     // The button that was pressed is gone by now.
-    requestAnimationFrame(() => status.current?.focus());
+    requestAnimationFrame(() =>
+      (status.current?.textContent ? status : common).current?.focus()
+    );
   };
 
   return (
@@ -103,7 +111,8 @@ export function CopyPlan({
           >
             Copy to my plan
           </Button>
-          <p className="copy-plan-common">
+          <p className="copy-plan-common" ref={common} tabIndex={-1}>
+            {isBack ? "Your old plan is back. " : null}
             {inCommon > 0
               ? `${inCommon} of these ${inCommon === 1 ? "is" : "are"} in your plan too.`
               : null}
