@@ -4,10 +4,12 @@ import removed from "@/data/removed-courses.json";
 import type { Catalogue, RemovedCourse } from "@/types/course";
 import {
   cutSlabs,
+  doubtAbout,
   findExcluded,
   findNeighbours,
   groupProgrammes,
   listWays,
+  noticeOf,
   splitText,
 } from "./course-page";
 
@@ -64,9 +66,33 @@ describe("cutSlabs", () => {
 
 describe("listWays", () => {
   it("has one way per occasion, in the order of the year", () => {
-    const ways = listWays(get("TEAE01").offerings);
+    const ways = listWays(get("TEAE01"));
     expect(ways.map(({ term }) => term)).toEqual([7, 7, 8, 9, 9]);
-    expect(ways[0].periods).toEqual({ 1: [2] });
+    expect(ways[0].offering.periods).toEqual({ 1: [2] });
+  });
+});
+
+describe("noticeOf", () => {
+  it("leaves out the exclusions, which the page draws, and keeps the rest", () => {
+    expect(noticeOf(get("TSBK38").specificInformation)).toBe("");
+    expect(noticeOf(get("TNM067").specificInformation)).toBe("");
+    expect(noticeOf(get("NBID59").specificInformation)).toBe(
+      "The course is not available for exchange students"
+    );
+    for (const { excludes, id, specificInformation } of courses) {
+      const words = noticeOf(specificInformation);
+      expect(excludes.filter((code) => words.includes(code)), id).toEqual([]);
+    }
+  });
+});
+
+describe("doubtAbout", () => {
+  it("rests on notes that are still in the plans", () => {
+    const words = (id: string) => JSON.stringify(get(id).planNotes);
+    expect(words("TDEI74")).toContain("Från och med 2028 ges alltså inget VT");
+    expect(words("TMMS21")).toContain("HT24 och senare ligger kursen i termin 6");
+    expect(doubtAbout("TDEI74", 8)).not.toBeNull();
+    expect(doubtAbout("TDEI74", 7)).toBeNull();
   });
 });
 

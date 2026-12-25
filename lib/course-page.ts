@@ -1,4 +1,5 @@
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
+import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import {
   STUDY_BLOCKS,
   STUDY_PERIODS,
@@ -7,6 +8,7 @@ import {
 } from "@/lib/term-plan-schedule";
 import type {
   CatalogueCourse,
+  Course,
   Offering,
   Programme,
   RemovedCourse,
@@ -65,11 +67,72 @@ export function cutSlabs(periods: Periods, credits: number): Slab[] {
   );
 }
 
-/** Every way to take the course, in the order of the year. A course given twice in a term is taken once: each occasion is a way. */
-export const listWays = (offerings: Offering[]): Offering[] =>
-  [...offerings].sort(
-    (a, b) => a.term - b.term || Number(!a.periods[1]) - Number(!b.periods[1])
+/** One way to take a course: a term, and one of its times there. */
+export interface Way<C extends Course = Course> {
+  /** The course with this time first, as the plan wants it. */
+  course: C;
+  offering: Offering;
+  term: StudyTerm;
+}
+
+/** Every way to take the course, in the order of the year. One given twice in a term is taken once: each time is a way. */
+export const listWays = <C extends Course>(course: C): Way<C>[] =>
+  termsOf(course).flatMap((term) =>
+    occasionsIn(course, term)
+      .flatMap((occasion) => {
+        const offering = occasion.offerings?.find((one) => one.term === term);
+        return offering ? [{ course: occasion, offering, term }] : [];
+      })
+      .sort(
+        (a, b) =>
+          Number(!a.offering.periods[1]) - Number(!b.offering.periods[1])
+      )
   );
+
+/** "Taught in Linköping, in English". The internships are "Distans" in the source, but at a workplace. */
+export function teachingInWords(
+  course: Pick<CatalogueCourse, "language" | "name" | "offerings">
+): string {
+  const places = [...new Set(course.offerings.map(({ campus }) => campus))];
+  const isInternship = course.name.startsWith("Internship");
+  const away = isInternship ? "At a workplace" : "Taught at a distance";
+  const place = places.includes("Distans")
+    ? away
+    : `Taught in ${places.join(" and ")}`;
+  const languages: Record<string, string> = {
+    English: ", in English",
+    Swedish: ", in Swedish",
+    "Swedish/English":
+      ", in Swedish, or in English when someone in the group needs it",
+  };
+  return place + (languages[course.language ?? ""] ?? "");
+}
+
+const SAYS_NOTHING = /^\W*$/;
+const EXCLUSION =
+  /^Overlapping|overlaps with|spring semester 2020|\b(degree|diploma|examen)\b.*[A-Z]{3,4}\d{2,3}|[A-Z]{3,4}\d{2,3}.*\bexamen\b/i;
+
+/** What the course page's own notice says besides the exclusions, which are drawn. */
+export const noticeOf = (text = ""): string =>
+  text
+    .split(/(?<=[.!?])\s+|\n+/)
+    .filter((part) => !(SAYS_NOTHING.test(part) || EXCLUSION.test(part)))
+    .join(" ");
+
+/** Notes in a programme's plan that go against the plan's own table, in our words, by the term they are about. */
+const DOUBTS: Record<string, { term: StudyTerm; text: string }> = {
+  TDEI74: {
+    term: 8,
+    text: "A note in the plan for Industrial Engineering and Management says it moves to term 7 and isn’t given in spring 2028. Ask before you count on it.",
+  },
+  TMMS21: {
+    term: 8,
+    text: "A note in the plan says students admitted in autumn 2024 or later have it in term 6. Ask before you count on it.",
+  },
+};
+
+export const doubtAbout = (id: string, term: StudyTerm): string | null =>
+  DOUBTS[id]?.term === term ? DOUBTS[id].text : null;
 
 /** Splits a long text after a whole sentence, so that a page can show the start and fold the rest. */
 export function splitText(text: string, wanted = 600): [string, string] {
@@ -109,13 +172,15 @@ export interface ProgrammeRow {
   code: string;
   isMaster: boolean;
   name: string;
+  /** What this programme's plan says about the course, in the university's words. */
+  notes: string[];
   parts: ProgrammePart[];
   terms: StudyTerm[];
 }
 
 /** One row per programme: what the course is there, and for which specialisations it is something else. */
 export function groupProgrammes(
-  course: Pick<CatalogueCourse, "inProgrammes">,
+  course: Pick<CatalogueCourse, "inProgrammes" | "planNotes">,
   programmes: Programme[]
 ): ProgrammeRow[] {
   const codes = [...new Set(course.inProgrammes.map(({ code }) => code))];
@@ -150,6 +215,9 @@ export function groupProgrammes(
         code,
         isMaster: programme.kind === "master",
         name: programme.name,
+        notes: (course.planNotes ?? [])
+          .filter((note) => note.programmes.includes(code))
+          .map(({ text }) => text),
         parts,
         terms: [...new Set(places.map(({ term }) => term))].sort(),
       },

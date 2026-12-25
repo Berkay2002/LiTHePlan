@@ -6,7 +6,14 @@ import { capitalise, describeTime } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
-import { findFits } from "@/lib/plan-checks";
+import { timeKey } from "@/lib/course-occasions";
+import {
+  doubtAbout,
+  listWays,
+  partInWords,
+  type Way,
+} from "@/lib/course-page";
+import { findOccasions } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -15,8 +22,7 @@ import {
   getCourseBlocksForPeriod,
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
-import type { ListedCourse, Offering } from "@/types/course";
-import type { StudentProfile } from "@/types/profile";
+import type { Course, ListedCourse } from "@/types/course";
 import { type Rival, TimeBoard } from "./time-board";
 
 // Only when there is something to ask: most visitors never open it
@@ -25,102 +31,143 @@ const PlanQuestions = dynamic(() =>
 );
 
 const rivalsIn = (
-  plan: StudentProfile,
+  courses: Course[],
   term: MasterProgramTerm,
-  id: string
+  clashesWith: string[]
 ): Rival[] =>
-  plan.terms[term]
-    .filter((other) => other.id !== id)
-    .flatMap((other) =>
-      STUDY_PERIODS.flatMap((period) =>
-        getCourseBlocksForPeriod(other, period, term).map((block) => ({
-          block,
-          code: other.id,
-          period,
-        }))
-      )
-    );
+  courses.flatMap((other) =>
+    STUDY_PERIODS.flatMap((period) =>
+      getCourseBlocksForPeriod(other, period, term).map((block) => ({
+        block,
+        code: other.id,
+        isClash: clashesWith.includes(other.id),
+        period,
+      }))
+    )
+  );
+
+const EMPTY = "Starts your plan, no account needed";
 
 /** Every term the course is given in, drawn as the time it takes there, with your own plan around it. */
 export function CourseWays({
   course,
-  isMasterOnly,
+  masterTerms,
   terms,
-  ways,
 }: {
   course: ListedCourse;
-  /** Read only by master's students, whose terms are numbered 1 to 3. */
-  isMasterOnly: boolean;
+  /** Terms the course only has in the plans of master's programmes. */
+  masterTerms: MasterProgramTerm[];
   terms: Record<MasterProgramTerm, string>;
-  ways: Offering[];
 }) {
-  const { plan, question } = usePlan();
+  const { plan, programme, question } = usePlan();
+  const ways = listWays(course);
+  const isEmpty = !MASTER_PROGRAM_TERMS.some(
+    (term) => plan && plan.terms[term].length > 0
+  );
+  const own = new Set(
+    course.inProgrammes
+      .filter(({ code }) => code === programme)
+      .map(({ ecv }) => partInWords(ecv))
+  );
+  let yours = ways.length > 1 && isEmpty ? EMPTY : "";
+  if (programme && plan) {
+    yours =
+      own.size > 0
+        ? `${[...own].join(" or ")} in your programme`
+        : "Not in your programme’s plan";
+  }
   return (
     <>
       <div className="ways" data-count={Math.min(ways.length, 3)}>
-        {ways.map((offering) => (
-          <Way
-            course={course}
-            isMasterOnly={isMasterOnly}
-            key={JSON.stringify(offering)}
-            offering={offering}
-            season={terms[offering.term]}
+        {ways.map((way) => (
+          <WayToTake
+            isForMasters={masterTerms.includes(way.term)}
+            isMasterOnly={masterTerms.length === course.term.length}
+            isOnly={ways.length === 1}
+            key={`${way.term}-${JSON.stringify(way.offering)}`}
+            season={terms[way.term]}
+            way={way}
           />
         ))}
       </div>
+      <p className="ways-yours">{yours}</p>
       {question && plan ? <PlanQuestions terms={terms} /> : null}
     </>
   );
 }
 
-function Way({
-  course,
+function WayToTake({
+  isForMasters,
   isMasterOnly,
-  offering,
+  isOnly,
   season,
+  way: { course, offering, term },
 }: {
-  course: ListedCourse;
+  isForMasters: boolean;
   isMasterOnly: boolean;
-  offering: Offering;
+  isOnly: boolean;
   season: string;
+  way: Way<ListedCourse>;
 }) {
-  const { add, move, plan, remove, termOf } = usePlan();
-  const { term } = offering;
-  const asGiven = { ...course, offerings: [offering] };
-  const name = `term ${isMasterOnly ? term - 6 : term}`;
+  const { add, move, plan, programme, remove, termNumber, termOf } = usePlan();
+  const number = isMasterOnly && !programme ? term - 6 : termNumber(term);
   const inTerm = termOf(course.id);
-  const isHere = inTerm === term;
+  const planned = plan?.terms[term].find(({ id }) => id === course.id);
+  const isHere =
+    planned !== undefined && timeKey(planned, term) === timeKey(course, term);
+  const doubt = doubtAbout(course.id, term);
+  const clashes =
+    (plan &&
+      findOccasions(plan, course, term).find(
+        (one) => timeKey(one.course, term) === timeKey(course, term)
+      )?.clashesWith) ||
+    [];
+  const others = plan?.terms[term].filter(({ id }) => id !== course.id) ?? [];
 
   return (
     <section className="way">
-      <h2 className="way-head">
-        {capitalise(name)} <span>{season}</span>
-      </h2>
-      <TimeBoard
-        code={course.id}
-        credits={course.credits}
-        isAdvanced={course.level === "avancerad nivå"}
-        isSeated={isHere}
-        offering={offering}
-        rivals={plan ? rivalsIn(plan, term, course.id) : undefined}
-      />
+      <div className="way-figure">
+        <h2 className="way-head">
+          Term {number} <span>{season}</span>
+        </h2>
+        <TimeBoard
+          code={course.id}
+          credits={course.credits}
+          isAdvanced={course.level === "avancerad nivå"}
+          isSeated={isHere}
+          offering={offering}
+          rivals={rivalsIn(others, term, clashes)}
+        />
+      </div>
       <div className="way-text">
-        <p className="way-time">
-          {capitalise(describeTime(asGiven, term))}
-          {offering.continues ? ", and on into the next term" : ""}
+        <p className={isOnly ? "sr-only" : "way-time"}>
+          {capitalise(describeTime(course, term))}
         </p>
-        <Standing course={asGiven} plan={plan} term={term} />
+        {offering.continues ? <p>Goes on into the next term</p> : null}
+        {isForMasters && !isMasterOnly ? (
+          <p>Only in the plans of master’s programmes</p>
+        ) : null}
+        {doubt ? <p>{doubt}</p> : null}
+        <Standing
+          clashes={clashes}
+          course={course}
+          isHere={isHere}
+          isOnly={isOnly}
+        />
         {isHere ? (
           <Button onClick={() => remove(course.id)} quiet>
-            Take out of {name}
+            Take out of term {number}
           </Button>
         ) : (
           <Button
             onClick={() =>
-              inTerm ? move(course.id, term) : add(asGiven, term)
+              inTerm
+                ? move(course.id, term, course)
+                : add(course, term, true)
             }
+            quiet={!isOnly}
           >
-            {inTerm ? "Move" : "Add"} to {name}
+            {inTerm ? "Move" : "Add"} to term {number}
           </Button>
         )}
       </div>
@@ -130,27 +177,25 @@ function Way({
 
 /** How the course stands to the plan in this browser, in one line. */
 function Standing({
+  clashes,
   course,
-  plan,
-  term,
+  isHere,
+  isOnly,
 }: {
+  clashes: string[];
   course: ListedCourse;
-  plan: StudentProfile | null;
-  term: MasterProgramTerm;
+  isHere: boolean;
+  isOnly: boolean;
 }) {
+  const { plan } = usePlan();
   const planned = MASTER_PROGRAM_TERMS.flatMap(
     (one) => plan?.terms[one] ?? []
   ).filter(({ id }) => id !== course.id);
-  const isHere = plan?.terms[term].some(({ id }) => id === course.id);
-  const clashes = plan
-    ? (findFits(plan, course).find((fit) => fit.term === term)?.clashesWith ??
-      [])
-    : [];
   const excluded = planned.filter((other) => doCoursesConflict(course, other));
 
   if (excluded.length > 0) {
     return (
-      <p className="way-standing mark">
+      <p className="way-standing">
         Not together with {excluded.map(({ id }) => id).join(" and ")}, which
         you have
       </p>
@@ -168,11 +213,8 @@ function Standing({
       </p>
     );
   }
-  return (
-    <p className="way-standing">
-      {planned.length > 0
-        ? "Fits your plan"
-        : "Starts your plan, no account needed"}
-    </p>
-  );
+  if (planned.length > 0) {
+    return <p className="way-standing">Fits your plan</p>;
+  }
+  return <p className="way-standing">{isOnly ? EMPTY : ""}</p>;
 }

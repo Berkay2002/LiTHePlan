@@ -11,6 +11,8 @@ import type { Offering } from "@/types/course";
 export interface Rival {
   block: StudyBlock;
   code: string;
+  /** False for two courses the university lets you read together in one block. */
+  isClash: boolean;
   period: 1 | 2;
 }
 
@@ -84,37 +86,38 @@ export function TimeBoard({
       {rivals.map((rival) => (
         <span
           className="time-rival"
-          data-clash={isTaken(rival) ? "" : undefined}
+          data-clash={rival.isClash && isTaken(rival) ? "" : undefined}
+          data-half={isTaken(rival) ? "" : undefined}
           key={`${rival.code}-${rival.period}-${rival.block}`}
           style={{ gridColumn: rival.period + 1, gridRow: rival.block + 1 }}
         >
           {rival.code}
         </span>
       ))}
-      {slabs.map((slab) => (
-        <span
-          className={`time-slab time-slab-${kind}`}
-          data-clash={
-            rivals.some(
-              (rival) =>
-                isTaken(rival) &&
-                (slab.span === 2 || rival.period === slab.period) &&
-                rival.block >= slab.from &&
-                rival.block <= slab.to
-            )
-              ? ""
-              : undefined
-          }
-          key={`${slab.period}-${slab.from}`}
-          style={{
-            gridColumn: `${slab.period + 1} / span ${slab.span}`,
-            gridRow: `${slab.from + 1} / ${slab.to + 2}`,
-          }}
-        >
-          <b>{code}</b>
-          {slab.credits ? <span>{slab.credits} hp</span> : null}
-        </span>
-      ))}
+      {slabs.map((slab) => {
+        const inThere = rivals.filter(
+          (rival) =>
+            isTaken(rival) &&
+            (slab.span === 2 || rival.period === slab.period) &&
+            rival.block >= slab.from &&
+            rival.block <= slab.to
+        );
+        return (
+          <span
+            className={`time-slab time-slab-${kind}`}
+            data-clash={inThere.some(({ isClash }) => isClash) ? "" : undefined}
+            data-half={inThere.length > 0 ? "" : undefined}
+            key={`${slab.period}-${slab.from}`}
+            style={{
+              gridColumn: `${slab.period + 1} / span ${slab.span}`,
+              gridRow: `${slab.from + 1} / ${slab.to + 2}`,
+            }}
+          >
+            <b>{code}</b>
+            {slab.credits ? <span>{slab.credits} hp</span> : null}
+          </span>
+        );
+      })}
       {isStep ? (
         <span className="time-step">
           {ends[1].map((end) => (
