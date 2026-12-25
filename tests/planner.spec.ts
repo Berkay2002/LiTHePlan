@@ -312,7 +312,10 @@ test("nothing in the plan moves by itself with reduced motion", async ({
       await new Promise(requestAnimationFrame);
       for (const animation of document.getAnimations()) {
         const { target } = animation.effect as KeyframeEffect;
-        names.add((target as Element).className);
+        // This one only waits, and then shows the words "Reading your plan"
+        if ((animation as CSSAnimation).animationName !== "reading") {
+          names.add((target as Element).className);
+        }
       }
     }
     return [...names];

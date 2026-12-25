@@ -106,8 +106,9 @@ test("the number of courses stands clear of the name above it", async ({
 }) => {
   for (const address of [`${PROGRAMME}&maybe=1`, "?all=1&maybe=1", PROGRAMME]) {
     await student(page).openCourses(address);
-    const name = await page.locator(".list-top h2").boundingBox();
+    // The number first: it is there once the list has loaded, the name before that
     const count = await page.locator(".list-count b").first().boundingBox();
+    const name = await page.locator(".list-top h2").boundingBox();
     // The boxes have a little air of their own over and under the letters
     expect((count?.y ?? 0) + 4, address).toBeGreaterThanOrEqual(
       (name?.y ?? 0) + (name?.height ?? 0)
