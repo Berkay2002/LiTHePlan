@@ -17,6 +17,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Environmental protection and impact assessments (EIA), Ecotoxicology"
+  },
   "opens": [],
   "alike": [
    {
@@ -53,6 +57,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -79,6 +87,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -105,6 +117,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -173,6 +189,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -230,6 +250,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -282,6 +306,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -311,6 +339,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -353,6 +385,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -395,6 +431,10 @@
   "teaching": "Lectures, seminaries, computer labs. Seminars and computer labs are compulsory.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -460,6 +500,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -505,6 +549,10 @@
   "buildsOn": [
    "NBID87"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "NBID89"
   ],
@@ -543,6 +591,10 @@
   "teaching": "The student must spend at least 4 consecutive weeks (full-time) at the workplace. To ensure the fulfillment of the learning objectives the workplace is expected to provide continuous interaction with colleagues. This means that solitary work is not suitable for the internship. The experiences from the internship, including a weekly description of the performed work, must be thoroughly documented in a professionally written internship report that clearly reflects the goals of the course. The report must include the scientific use of information sources.\nAfter the completion of the internship period, the workplace supervisor must confirm the student's attendance and active participation in the assigned internship tasks and issue a certificate according to a prescribed template. Templates for the internship plan and supervisor's certificate will be provided by the examiner.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -596,6 +648,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "NBID85",
    "NBID89"
@@ -666,6 +722,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -713,6 +773,10 @@
    "NBID85",
    "NBID87"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -778,6 +842,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -849,6 +917,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -898,6 +970,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -995,6 +1071,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "NKED23",
    "NKED29"
@@ -1080,6 +1160,10 @@
   "buildsOn": [
    "NKED22"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1152,6 +1236,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1229,6 +1317,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1260,6 +1352,10 @@
   "teaching": "The course is divided into different theory and project blocks to provide an opportunity for more in-depth and coherent studies of different sections. Theory teaching takes place in lectures and lessons. In lessons, 3-dimensional structures are studied of proteins as well as computer simulation of various structures.\nDuring the project part, genetically mutated human proteins, cloned into bacteria, are expressed. In the characterization of the mutated protein variants, student groups plan their experiments in detail, based on a project description. This planning process takes place interactively through meetings between the groups and teachers. The groups will independently evaluate their measurement results. Obtained results are presented in a report written in English.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1329,6 +1425,10 @@
   "buildsOn": [
    "NKED22"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1394,6 +1494,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1436,6 +1540,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1508,6 +1616,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1579,6 +1691,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1650,6 +1766,10 @@
   "buildsOn": [
    "TAMS32"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1717,6 +1837,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TAMS29",
+    "TBMT01",
+    "TSRT09"
+   ],
+   "text": "Probability theory, advanced course. Stochastic processes applied to finance. Control theory. Biomedical signal processing. Classification and decision support."
+  },
   "opens": [
    "TAMS29"
   ],
@@ -1796,6 +1924,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1870,6 +2002,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -1934,6 +2070,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2005,6 +2145,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2048,6 +2192,10 @@
   "teaching": "The teaching consists of lectures, seminars and project work. Participation in project work and other integrated teaching is mandatory.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2117,6 +2265,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2161,6 +2313,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2241,6 +2397,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TANA15",
+    "TANA31"
+   ],
+   "text": "Numerical linear algebra, Computational Methods for Ordinary and Partial Differential Equations"
+  },
   "opens": [],
   "alike": [
    {
@@ -2287,6 +2450,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TANA15"
+   ],
+   "text": "Numerical Linear Algebra"
+  },
   "opens": [],
   "alike": [
    {
@@ -2354,6 +2523,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2412,6 +2585,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2488,6 +2665,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TAOP04",
+    "TAOP24"
+   ],
+   "text": "Optimization, advanced course, Applied optimization - project course, Mathematical optimization."
+  },
   "opens": [
    "TAOP24"
   ],
@@ -2560,6 +2744,12 @@
   "buildsOn": [
    "TAOP34"
   ],
+  "continues": {
+   "ids": [
+    "TAOP04"
+   ],
+   "text": "Mathematical Optimization"
+  },
   "opens": [],
   "alike": [
    {
@@ -2639,6 +2829,12 @@
   "buildsOn": [
    "TAOP07"
   ],
+  "continues": {
+   "ids": [
+    "TAOP04"
+   ],
+   "text": "Mathematical optimization."
+  },
   "opens": [],
   "alike": [
    {
@@ -2718,6 +2914,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2792,7 +2992,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TAOP18"
+   ],
+   "text": "Supply chain optimization."
+  },
   "opens": [
    "TAOP18"
   ],
@@ -2862,6 +3071,10 @@
   "buildsOn": [
    "TAOP88"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -2933,6 +3146,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TAOP18",
+    "TAOP34"
+   ],
+   "text": "Large Scale Optimization, Supply Chain Optimization."
+  },
   "opens": [
    "TAOP63",
    "TMES43"
@@ -3028,6 +3248,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3100,6 +3324,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TATA78",
    "TATM85"
@@ -3162,6 +3390,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TATA45"
+   ],
+   "text": "Complex Analysis, Fourier Analysis"
+  },
   "opens": [],
   "alike": [
    {
@@ -3198,6 +3432,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TATA78"
+   ],
+   "text": "Fourier analysis, Complex analysis second course"
+  },
   "opens": [
    "TATA75",
    "TATA78"
@@ -3247,6 +3487,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3310,6 +3554,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3355,6 +3603,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3418,6 +3670,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3489,6 +3745,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3559,6 +3819,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TATA75"
   ],
@@ -3620,6 +3884,10 @@
    "TATM85",
    "TFYA40"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3715,6 +3983,10 @@
    "TATA34",
    "TATA45"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3763,6 +4035,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3790,6 +4066,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3865,6 +4145,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3908,6 +4192,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -3972,6 +4260,13 @@
   "buildsOn": [
    "TATA34"
   ],
+  "continues": {
+   "ids": [
+    "TATA27",
+    "TATA66"
+   ],
+   "text": "Partial differential equations, Fourier and Wavelet Analysis"
+  },
   "opens": [
    "TATA75"
   ],
@@ -4013,6 +4308,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4083,6 +4382,16 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBME08",
+    "TBMI19",
+    "TBMT01",
+    "TBMT26",
+    "TBMT59"
+   ],
+   "text": "• Biomedical Signal Processing\n• Medical Imaging\n• Physiological Pressures and Flows\n• Technology in Intensive Care and Surgery\n• Medical Information Systems\n• Biomedical Modeling and Simulation"
+  },
   "opens": [],
   "alike": [
    {
@@ -4126,6 +4435,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4198,6 +4511,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4243,7 +4560,14 @@
   },
   "teaching": "The course is given as a distance learning course with scheduled activities.\nThe course is designed from a student-centered and problem-based perspective on learning where participants take their own responsibility for their learning through an active and processing approach to learning tasks. The role of the teacher is to support students in this process.\nThe teaching and working methods – lectures, project work, seminars, and tutorial groups – challenge students to independently formulate questions for learning, seek knowledge, and in dialogue with others appraise and evaluate the knowledge acquired. Students work together on reality-based situations to develop their own learning, contribute to the fellow students’ learning, and to practice cooperation. Oral presentation of group work is included in the report module.\nThe course is jointly taught by the Faculty of Medicine and Health Sciences and the Faculty of Science and Engineering. Interprofessional learning, that is, different professions learning together with, about, and from each other, is an important aspect of the course.",
   "literature": [],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "E-hälsa:innovation och entreprenörskap, E-hälsa:projekt"
+  },
   "opens": [
    "TBMI28",
    "TBMI32"
@@ -4312,6 +4636,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4363,7 +4691,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Medicinskt beslutsstöd"
+  },
   "opens": [
    "TDDE09",
    "TDDE91"
@@ -4454,10 +4789,17 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TBMI04",
    "TBMI32"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4514,6 +4856,10 @@
   "buildsOn": [
    "TBMI04"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TBMI28"
   ],
@@ -4586,6 +4932,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBME08",
+    "TBMT59"
+   ],
+   "text": "• Medical Imaging\n• Biomedical Modeling and Simulation"
+  },
   "opens": [
    "TBMT57",
    "TBMT59"
@@ -4645,6 +4998,10 @@
   "teaching": "The course comprises lectures, study visits, project work with associated seminar, and two lab exercises.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4684,6 +5041,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4728,6 +5089,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4781,6 +5146,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -4839,6 +5208,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBMT01",
+    "TSBB08"
+   ],
+   "text": "Biomedical Signal Processing, Digital Image Processing etc"
+  },
   "opens": [],
   "alike": [
    {
@@ -4922,6 +5298,12 @@
    "TBMT01",
    "TBMT59"
   ],
+  "continues": {
+   "ids": [
+    "TBMT39"
+   ],
+   "text": "Biomedical Engineering - Project Course (CDIO)"
+  },
   "opens": [],
   "alike": [
    {
@@ -4995,6 +5377,14 @@
    "TBMT01",
    "TSDT14"
   ],
+  "continues": {
+   "ids": [
+    "TBMI02",
+    "TBMI26",
+    "TBMT57"
+   ],
+   "text": "Neural networks and learning systems, Medical Image Analysis, Biomedical Optics."
+  },
   "opens": [
    "TBMT57"
   ],
@@ -5069,6 +5459,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDE05",
+    "TDDE19"
+   ],
+   "text": "AI Robotics, Advanced Project Course - AI and Machine Learning"
+  },
   "opens": [
    "TDDE78",
    "TDDE91",
@@ -5142,6 +5539,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5161,6 +5562,10 @@
   "teaching": "The course contains lectures and seminars – in the classroom and a project. The seminaries are related to the literature in use and are conducted by participants. Most of the teaching is concentrated into 4-hour modules where we mix lectures, seminaries, and discussions of literature.\nA project report is developed during this course. In the project students analyze and evaluate the economic, organizational as well as the technical aspects, effects and consequences of the implementation and use of state of the art IT ventures. The results of the project are presented in a final seminary .The interaction between workgroups during the final seminary form central parts of the course.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -5191,6 +5596,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD23",
+    "TDDD53",
+    "TSBK03"
+   ],
+   "text": "Design and Programming of Computer Games, Techniques for Advanced Computer Games, Advaced Interaction Design"
+  },
   "opens": [],
   "alike": [
    {
@@ -5222,6 +5635,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Advanced courses in Software Engineering"
+  },
   "opens": [],
   "alike": [
    {
@@ -5259,6 +5676,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5304,6 +5725,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -5340,6 +5765,10 @@
   "buildsOn": [
    "TDDE68"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5401,6 +5830,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5448,6 +5881,12 @@
   "buildsOn": [
    "TDDE22"
   ],
+  "continues": {
+   "ids": [
+    "TDDD43"
+   ],
+   "text": "Advanced Data Models and Databases; data mining"
+  },
   "opens": [],
   "alike": [
    {
@@ -5498,6 +5937,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TATA55",
+    "TDDD08",
+    "TDDD20",
+    "TDDE66"
+   ],
+   "text": "Data Structures, algorithms and Programming Paradigms, Abstract Algebra, Logic Programming, Compiler Construction, Construction and Analysis of Algorithms"
+  },
   "opens": [
    "TDDE66"
   ],
@@ -5529,6 +5977,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD95"
+   ],
+   "text": "Algorithmic Problem Solving"
+  },
   "opens": [
    "TDDD95"
   ],
@@ -5567,6 +6021,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5612,6 +6070,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5655,6 +6117,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5704,6 +6170,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5759,6 +6229,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5809,6 +6283,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5868,6 +6346,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDE19"
+   ],
+   "text": "Advanced project course: AI and machine learning"
+  },
   "opens": [],
   "alike": [
    {
@@ -5909,7 +6393,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching",
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -5934,6 +6427,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -5968,6 +6465,10 @@
   "teaching": "The course circles around a sequence of assignments and design work that are concluded with seminars and examination sessions. Individual feedback on design work is given to support students' development beyond the basic level. Lectures are primarily used to introduce new areas. Some sessions are mandatory.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6013,6 +6514,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6049,10 +6554,19 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TDDE22",
    "TDDE68"
   ],
+  "continues": {
+   "ids": [
+    "TDDE65"
+   ],
+   "text": "Programming of parallel computers - methods and tools is complementary to this course. Both address parallel computing, where this course emphasizes thread programming and GPU programming while TDDC78 focuses on OpenMP and message passing as required for programming larger clusters."
+  },
   "opens": [],
   "alike": [
    {
@@ -6114,6 +6628,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6166,6 +6684,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -6190,6 +6712,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD08"
+   ],
+   "text": "Logikprogrammering"
+  },
   "opens": [],
   "alike": [
    {
@@ -6234,6 +6762,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6266,6 +6798,10 @@
   "teaching": "The course circles around a sequence of assignments and design work that are concluded with seminars and examination sessions. Individual feedback on design work is given to support students' development beyond the basic level. Lectures are primarily used to introduce new areas. Some sessions are mandatory.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6312,6 +6848,10 @@
   "buildsOn": [
    "TDDD20"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6353,6 +6893,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD27"
+   ],
+   "text": "Advanced Web Programming"
+  },
   "opens": [],
   "alike": [
    {
@@ -6412,6 +6958,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDDE07",
    "TDDE09",
@@ -6493,6 +7043,10 @@
   "teaching": "The course is organised in terms of lectures, seminars, and group project work. Lectures introduce parts of the course content. Seminars are used for discussion of case studies and specific elements of the project work. The project culminates in a customer verified idea that solves a genuine problem.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6536,6 +7090,10 @@
   "buildsOn": [
    "TMKA01"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6570,6 +7128,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD48",
+    "TDDE13",
+    "TSRT09",
+    "TSRT14"
+   ],
+   "text": "Automated Planning, Sensor fusion, Computer Vision, Control Theory, Multi-Agents."
+  },
   "opens": [],
   "alike": [
    {
@@ -6637,6 +7204,13 @@
   "buildsOn": [
    "TDDE01"
   ],
+  "continues": {
+   "ids": [
+    "TDDE15",
+    "TDDE16"
+   ],
+   "text": "Advanced Machine Learning, Text Mining, Visual Object Recognition and Detection"
+  },
   "opens": [
    "TDDE15"
   ],
@@ -6707,6 +7281,12 @@
    "TBMI26",
    "TDDE01"
   ],
+  "continues": {
+   "ids": [
+    "TDDE16"
+   ],
+   "text": "Text Mining"
+  },
   "opens": [],
   "alike": [
    {
@@ -6772,7 +7352,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDE22"
+   ],
+   "text": "Datastrukturer och algoritmer"
+  },
   "opens": [],
   "alike": [
    {
@@ -6807,6 +7396,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -6866,6 +7459,12 @@
    "TDDE01",
    "TDDE07"
   ],
+  "continues": {
+   "ids": [
+    "TDDE16"
+   ],
+   "text": "Text Mining, Visual Object Recognition and Detection"
+  },
   "opens": [],
   "alike": [
    {
@@ -6928,6 +7527,12 @@
   "teaching": "The course is given in the form of lectures, computer labs, and supervision in connection with an individual project.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDE09"
+   ],
+   "text": "Natural Language Processing"
+  },
   "opens": [],
   "alike": [
    {
@@ -7013,6 +7618,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD38"
+   ],
+   "text": "Advanced Programming in C++"
+  },
   "opens": [],
   "alike": [
    {
@@ -7080,6 +7691,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7157,6 +7772,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7220,6 +7839,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7279,7 +7902,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD20"
+   ],
+   "text": "Konstruktion och analys av algoritmer. Komplexitetsteori."
+  },
   "opens": [
    "TDDD12",
    "TDDD56",
@@ -7319,6 +7951,10 @@
   "teaching": "The course will be organized around small design experiments and analytic workshops in a studio or living lab setting, supported by lectures, in-depth reading seminars, and critical writing. Experiments are presented and assessed through reframing peer-sessions and structured critique sessions.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7367,6 +8003,10 @@
   "teaching": "The course is organized around practical workshops, coaching seminars, and supporting lectures and literature seminars.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -7392,6 +8032,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7461,6 +8105,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD04",
+    "TDDE66"
+   ],
+   "text": "Compiler Construction, Software Testing, Advanced Software Engineering"
+  },
   "opens": [],
   "alike": [
    {
@@ -7504,6 +8155,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7532,6 +8187,10 @@
   "teaching": "The course circles around a sequence of assignments and design work that are concluded with seminars and examination sessions. Individual feedback on design work is given to support students' development beyond the basic level. Some sessions are mandatory.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -7550,6 +8209,10 @@
    "TMKA01",
    "TMKA08"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7600,6 +8263,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7650,6 +8317,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Courses in Program Architectures and Program Quality completes the course."
+  },
   "opens": [],
   "alike": [
    {
@@ -7686,6 +8357,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD43"
+   ],
+   "text": "Advanced Data Models and Databases; Data mining"
+  },
   "opens": [],
   "alike": [
    {
@@ -7747,7 +8424,16 @@
   },
   "teaching": "Labs, lectures, seminars\nThe course runs over the entire spring semester,",
   "literature": [],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDE52"
+   ],
+   "text": "Programmeringsprojekt med öppen källkod"
+  },
   "opens": [
    "TDDE52"
   ],
@@ -7769,6 +8455,10 @@
   "buildsOn": [
    "TDDE51"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7794,6 +8484,10 @@
   "teaching": "The course has two parts:\nThe first part uses online materials for self-paced study, including quizzes and simple programming exercises (read, interpret and modify existing code in Python).\nThe second part consists of supervision in connection with a group project in which students apply their knowledge to a realistic problem in the field of technology.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -7860,6 +8554,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSIT14"
   ],
@@ -7907,6 +8605,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDDE63"
   ],
@@ -7986,6 +8688,10 @@
   "buildsOn": [
    "TDDE62"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8017,6 +8723,10 @@
   "teaching": "The course comprises a lecture part and a project part. During the lecture part different research topics are discussed. Lectures are given by the teachers, guests as well as students. During the project part the students investigate a course-related topic of their choice under supervision of the teachers.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8079,6 +8789,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD56"
+   ],
+   "text": "Multicore and GPU programming"
+  },
   "opens": [],
   "alike": [
    {
@@ -8128,6 +8844,10 @@
    "TDDD14",
    "TDDE22"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8176,6 +8896,16 @@
   "buildsOn": [
    "TDDE22"
   ],
+  "continues": {
+   "ids": [
+    "TDDD07",
+    "TDDD25",
+    "TDDD56",
+    "TDDE65",
+    "TDTS06"
+   ],
+   "text": "Programming parallel computers - methods and tools, Multicore and GPU Programming, Real-time systems, Distributed systems, Computer networks, Computer architecture."
+  },
   "opens": [
    "TDDD07",
    "TDDD56",
@@ -8221,6 +8951,10 @@
   "teaching": "The teaching consists of lectures, computer labs, and project work with a subsequent seminar. Lectures are used to introduce concepts and theory that the students then use in practical problem solving in computer labs and in project work.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8278,6 +9012,10 @@
   "teaching": "The course is based on literature seminars, reflexive exercises and crit sessions based in real life projects and cases.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -8294,6 +9032,10 @@
   "teaching": "The course is given in the form of lectures, seminars and scenario-based exercises.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8326,6 +9068,10 @@
   "buildsOn": [
    "TDDC17"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8403,6 +9149,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDDD38"
+   ],
+   "text": "Advanced Programming in C++"
+  },
   "opens": [],
   "alike": [
    {
@@ -8460,6 +9212,10 @@
   "teaching": "The course consists of lectures, seminars and project work. In addition, the student should conduct self-study.\nThe course takes place throughout the autumn term.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8520,6 +9276,10 @@
   "teaching": "The course consists of lectures, seminars and project work. In addition, the student should conduct self-study.\nThe course takes place throughout the autumn term.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8582,6 +9342,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8622,6 +9386,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8691,6 +9459,10 @@
    "TDDC17",
    "TDDE01"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8761,7 +9533,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDEI35",
    "TEIM04",
@@ -8804,6 +9583,10 @@
    "TDEI19",
    "TEIE72"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -8838,7 +9621,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDEI75"
   ],
@@ -8870,6 +9661,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDEI75"
   ],
@@ -8929,11 +9724,19 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [
    "TDEI73",
    "TDEI74",
    "TDEI76"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -8956,7 +9759,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDEI75"
   ],
@@ -8987,7 +9798,16 @@
     "year": "2023"
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TDTS21"
+   ],
+   "text": "Kurser inom datasäkerhet och Avancerade nätverk"
+  },
   "opens": [
    "TDTS21"
   ],
@@ -9079,6 +9899,12 @@
   "buildsOn": [
    "TDDE68"
   ],
+  "continues": {
+   "ids": [
+    "TDTS21"
+   ],
+   "text": "Advanced Networking, Individual projects"
+  },
   "opens": [
    "TDTS21"
   ],
@@ -9163,6 +9989,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9200,6 +10030,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9246,6 +10080,10 @@
    "TDTS04",
    "TDTS06"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Thesis or individual project."
+  },
   "opens": [],
   "alike": [
    {
@@ -9323,7 +10161,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Industriell ekonomi, fortsättningskurs"
+  },
   "opens": [],
   "alike": [
    {
@@ -9357,6 +10202,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -9391,7 +10240,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TKMJ50"
   ],
@@ -9423,6 +10280,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9468,6 +10329,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9521,6 +10386,10 @@
   "buildsOn": [
    "TEIE72"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TEIM04"
   ],
@@ -9589,6 +10458,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9646,6 +10519,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9698,7 +10575,14 @@
   },
   "teaching": "Undervisningen sker i form av föreläsningar, med föreläsare från universitetet och näringslivet. Till föreläsningarna förväntas teknologerna ha läst in tillhörande avsnitt från litteraturen. Parallellt med föreläsningarna genomförs laborationer, seminarier och/eller gruppuppgifter där studenterna ska tillämpa de verktyg och kunskapsmaterial som ingår.",
   "literature": [],
+  "swedish": [
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TEIM04"
   ],
@@ -9730,6 +10614,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9769,6 +10657,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDEI35",
    "TEAE18",
@@ -9809,6 +10701,10 @@
   "teaching": "Lectures based on course literature.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9846,6 +10742,10 @@
   "teaching": "The course consists of lectures, seminars, project work and self-study.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9896,6 +10796,10 @@
    "TEIO06",
    "TEIO90"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -9926,6 +10830,10 @@
   "buildsOn": [
    "TEIO90"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -9970,6 +10878,10 @@
    "TEIM09",
    "TEIM10"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10042,6 +10954,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TAMS39",
+    "TEIM04"
+   ],
+   "text": "Industrial Market and Technology Strategies, Multivariate Statistical Methods"
+  },
   "opens": [
    "TEIM04"
   ],
@@ -10084,6 +11003,10 @@
   "buildsOn": [
    "TEIE72"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TEIM04"
   ],
@@ -10143,6 +11066,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TEIM04"
   ],
@@ -10204,7 +11131,20 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TEIE42",
+    "TEIM04",
+    "TEIM07",
+    "TEIM09",
+    "TEIM10"
+   ],
+   "text": "Industriell marknadsanalys, Industriella marknads- och teknikstrategier, Internationellt företagande, Industriell tjänsteutveckling och Industriell försäljning."
+  },
   "opens": [],
   "alike": []
  },
@@ -10235,7 +11175,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -10258,7 +11206,15 @@
     "year": "2012"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -10292,6 +11248,10 @@
    "TDEI19",
    "TEIE72"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10354,6 +11314,10 @@
   "teaching": "Lectures, external consultation, company visits, and written and oral reporting to companies\nThe project runs throughout the spring semester, but the lecture series and the preparatory business analysis are carried out in the first academic period.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10390,6 +11354,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TEIG02"
   ],
@@ -10429,6 +11397,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -10451,6 +11423,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10488,6 +11464,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TEIO13"
+   ],
+   "text": "Leadership and Organizational Change"
+  },
   "opens": [],
   "alike": [
    {
@@ -10513,6 +11495,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10555,6 +11541,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TEIO07",
+    "TEIO13",
+    "TEIO41"
+   ],
+   "text": "Project Based Organization and Management, Leadership and Organizational Change, Corporate Social Responsibility"
+  },
   "opens": [],
   "alike": [
    {
@@ -10592,6 +11586,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10652,6 +11650,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TEIO07"
+   ],
+   "text": "Project-based organisation and management"
+  },
   "opens": [],
   "alike": [
    {
@@ -10700,6 +11704,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Innovation and entrepreneurship, project course"
+  },
   "opens": [
    "TEIG02",
    "TEIG03"
@@ -10744,9 +11752,21 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TETS37"
   ],
+  "continues": {
+   "ids": [
+    "TETS31",
+    "TETS36",
+    "TETS38",
+    "TETS57"
+   ],
+   "text": "Logistics Analysis, Logistics Strategies, Logistics Project, Purchasing, Sustainable Logistics Systems"
+  },
   "opens": [
    "TETS31",
    "TETS38",
@@ -10820,6 +11840,10 @@
    "TETS37",
    "TETS57"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -10890,6 +11914,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TETS31",
+    "TETS38"
+   ],
+   "text": "Advanced courses within Logistics, such as Logistics Project and Logistics Strategies, and within Environmental management"
+  },
   "opens": [
    "TETS38"
   ],
@@ -10955,6 +11986,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TETS27",
+    "TETS36",
+    "TETS57"
+   ],
+   "text": "Purchasing, Supply Chain Logistics, Logistics Analysis, Logistics and Quality Development in Health Care"
+  },
   "opens": [
    "TETS27",
    "TETS31",
@@ -11039,6 +12078,10 @@
    "TETS37",
    "TETS57"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11099,6 +12142,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TETS31",
+    "TETS38"
+   ],
+   "text": "Logistics Project, Logistics Strategies"
+  },
   "opens": [],
   "alike": [
    {
@@ -11159,6 +12209,13 @@
    "TETS27",
    "TETS37"
   ],
+  "continues": {
+   "ids": [
+    "TETS31",
+    "TETS38"
+   ],
+   "text": "Logistics Project, Logistics Strategy"
+  },
   "opens": [
    "TETS31",
    "TETS38"
@@ -11230,6 +12287,10 @@
   "buildsOn": [
    "TETS37"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11268,7 +12329,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11309,6 +12377,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TFYM01",
+    "TFYM04"
+   ],
+   "text": "Solid state physics I, Growth and characterization of nanomaterials."
+  },
   "opens": [],
   "alike": [
    {
@@ -11381,6 +12456,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TFYB02",
+    "TFYB03"
+   ],
+   "text": "Advanced quantum mechanics; Elementary particles and quantum fields."
+  },
   "opens": [
    "TFYA90",
    "TFYB03"
@@ -11476,6 +12558,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11532,6 +12618,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11595,6 +12685,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11665,6 +12759,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11742,6 +12840,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11830,6 +12932,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -11904,6 +13010,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFTB59",
    "TFTB60"
@@ -11993,6 +13103,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFTB60"
   ],
@@ -12062,6 +13176,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12127,6 +13245,10 @@
   "teaching": "The course spans the entire semester. Theory is mainly presented through lectures. Classes are conducted as problem-solving sessions addressing theoretical and practical laboratory issues.\nLearning objectives are assessed continuously through assignments (UPG1).\nThe laboratory component is divided into two parts:\n• Site-Specific Mutagenesis (LAB1). The laboratory work is presented as a scientific article with a peer-review process.\n• Group Project in Molecular Biology with Individual Roles. The project work is presented as an oral presentation (UPG2) and a scientific article (LAB2).\nPlease note that the courses TFKE37 and TFKE75 are not scheduled to a specific timetable module during Ht1, instead they share timetable modules 2+3. As a result, these courses are difficult to combine with other courses.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12196,6 +13318,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12263,6 +13389,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12309,6 +13439,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12361,6 +13495,10 @@
   "buildsOn": [
    "TFTB55"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12424,6 +13562,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -12453,6 +13595,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12527,6 +13673,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12591,6 +13741,10 @@
   "teaching": "Lectures and practical exercises complement each other. Lectures introduce underlying theories and applications, while practical laboratory work illustrates and deepens knowledge of realistic problems and issues.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFTB46"
   ],
@@ -12657,6 +13811,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12711,6 +13869,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12789,6 +13951,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12849,6 +14015,10 @@
   "buildsOn": [
    "TFKE70"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFTB60"
   ],
@@ -12930,6 +14100,10 @@
    "TFTB59",
    "TMQU46"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -12952,6 +14126,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -12993,6 +14171,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFYA36"
   ],
@@ -13082,6 +14264,10 @@
   "buildsOn": [
    "TFYA18"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13128,6 +14314,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13199,6 +14389,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13283,6 +14477,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13359,6 +14557,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TFFY54",
+    "TFYB03"
+   ],
+   "text": "Quantum Mechanics can be followed in parallel, Advanced Quantum Mechanics"
+  },
   "opens": [
    "TATA75"
   ],
@@ -13392,6 +14597,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13463,6 +14672,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TFTB35"
+   ],
+   "text": "Surface science, Biosensor technology, Microsystems and Nanobiology, Biomedical materials."
+  },
   "opens": [],
   "alike": [
    {
@@ -13531,6 +14746,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13576,6 +14795,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSBK03"
+   ],
+   "text": "Automatic control, Advanced Game Programming"
+  },
   "opens": [],
   "alike": [
    {
@@ -13669,6 +14894,10 @@
   "buildsOn": [
    "TFFY54"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13732,7 +14961,22 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBMT57",
+    "TFFM08",
+    "TFYA17",
+    "TFYA36",
+    "TFYA38",
+    "TFYB01",
+    "TFYB13"
+   ],
+   "text": "Kursens avser bland annat vara en länk mellan grundläggande optikkurser och mer specialiserade såsom Experimentell fysik, Avancerad elektromagnetism, Kvantelektronik och kvantoptik, Optoelektronik, Projektlaborationer i fysik, Kaos och icke-linjära fenomen, Projektkurs i teknisk fysik (CDIO), Kvantstrukturer: fotonik och transport samt Biomedicinsk optik."
+  },
   "opens": [],
   "alike": [
    {
@@ -13809,6 +15053,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13886,6 +15134,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -13968,6 +15220,12 @@
   "buildsOn": [
    "TFFY54"
   ],
+  "continues": {
+   "ids": [
+    "TFYB02"
+   ],
+   "text": "Elementary Particles and Quantum Fields"
+  },
   "opens": [],
   "alike": [
    {
@@ -14036,6 +15294,10 @@
   "buildsOn": [
    "TFYB14"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Thin Film Physics, Analytical Methods in Materials Science, Nano Physics"
+  },
   "opens": [],
   "alike": [
    {
@@ -14090,6 +15352,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSBK03",
+    "TSIT03",
+    "TSRT92"
+   ],
+   "text": "Modelling and Learning for Dynamical Systems, Advanced Game Programming, Cryptology"
+  },
   "opens": [],
   "alike": [
    {
@@ -14185,6 +15455,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14233,6 +15507,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TFYB11"
   ],
@@ -14312,6 +15590,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14385,6 +15667,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14444,6 +15730,10 @@
   "teaching": null,
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14481,6 +15771,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -14497,6 +15791,10 @@
   "teaching": "Teaching is conducted in the form of lectures and seminars.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14534,6 +15832,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -14552,6 +15854,10 @@
   "teaching": "The scheduled parts of the course consists in lectures, seminars, instruction for paper writing and a paper seminar.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14574,6 +15880,10 @@
   "teaching": null,
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14642,6 +15952,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -14673,6 +15987,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -14733,7 +16051,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -14762,7 +16088,15 @@
     "year": "2015"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -14787,6 +16121,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TKMJ29",
+    "TKMJ31"
+   ],
+   "text": "Industrial Ecology, Resource efficient products, Projektkurs, Biofuels for transportation, and others"
+  },
   "opens": [
    "TKMJ50",
    "TKMJ56",
@@ -14844,6 +16185,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TKMJ15",
+    "TKMJ29",
+    "TKMJ31",
+    "TKMJ39"
+   ],
+   "text": "Miljömanagement, Industrial Ecology, Resource efficient Products"
+  },
   "opens": [
    "TKMJ31",
    "TKMJ35",
@@ -14902,6 +16252,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Integrated Product Service Engineering"
+  },
   "opens": [],
   "alike": [
    {
@@ -15022,6 +16376,12 @@
   "buildsOn": [
    "TKMJ24"
   ],
+  "continues": {
+   "ids": [
+    "TKMJ29"
+   ],
+   "text": "Industrial Ecology, Management Systems and Sustainability, Resource Efficient Products and Enviromental Systems Analysis - Project Course."
+  },
   "opens": [],
   "alike": [
    {
@@ -15059,6 +16419,10 @@
   "buildsOn": [
    "TKMJ24"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TKMJ38",
    "TKMJ47"
@@ -15109,6 +16473,13 @@
   "buildsOn": [
    "TKMJ35"
   ],
+  "continues": {
+   "ids": [
+    "TKMJ47",
+    "TKMJ48"
+   ],
+   "text": "Environmental systems analysis, Sustainable City Development"
+  },
   "opens": [],
   "alike": []
  },
@@ -15133,6 +16504,10 @@
   "buildsOn": [
    "TKMJ24"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15183,6 +16558,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15222,6 +16601,12 @@
    "TKMJ24",
    "TKMJ35"
   ],
+  "continues": {
+   "ids": [
+    "TKMJ48"
+   ],
+   "text": "Sustainable City Development"
+  },
   "opens": [],
   "alike": [
    {
@@ -15282,6 +16667,10 @@
   "buildsOn": [
    "TKMJ24"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15328,6 +16717,10 @@
    "TEAE09",
    "TKMJ15"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15395,6 +16788,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15464,6 +16861,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15528,6 +16929,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TKMJ15",
+    "TKMJ29"
+   ],
+   "text": "Management systems and sustainability, Resources effcicient products"
+  },
   "opens": [],
   "alike": [
    {
@@ -15567,6 +16975,10 @@
    "TEIE72",
    "TKMJ15"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15611,6 +17023,10 @@
    "TKMJ15",
    "TKMJ24"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15676,6 +17092,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15717,6 +17137,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -15785,6 +17209,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Mechanical Engineering - Project Course"
+  },
   "opens": [],
   "alike": [
    {
@@ -15857,6 +17285,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Industrial Automation - project"
+  },
   "opens": [],
   "alike": [
    {
@@ -15926,6 +17358,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TMAL06",
    "TMAL08",
@@ -15990,6 +17426,10 @@
    "TMME50",
    "TMMV01"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TMAL07"
   ],
@@ -16053,6 +17493,10 @@
   "buildsOn": [
    "TMAL06"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16099,6 +17543,10 @@
    "TMAL51",
    "TMHP03"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16169,6 +17617,10 @@
    "TMME50",
    "TMMV01"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Aircraft Design Project"
+  },
   "opens": [
    "TMAL06",
    "TMAL08"
@@ -16207,11 +17659,18 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TMAL02",
    "TMHP03",
    "TMME50"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16281,6 +17740,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMES21",
+    "TMES45",
+    "TMES53",
+    "TMPE10"
+   ],
+   "text": "TMES21, TMES53, TMES45, TMPE10"
+  },
   "opens": [
    "TMES21",
    "TMES45"
@@ -16346,6 +17814,10 @@
   "buildsOn": [
    "TMES17"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16408,6 +17880,17 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMES41",
+    "TMES45",
+    "TMES51",
+    "TMES53",
+    "TMPE07",
+    "TMPE10"
+   ],
+   "text": "Strategic development of sustainable energy systems, Energy planning and modeling of urban districts, International energy markets, Policy and instruments for energy transition, Energy management, Advanced project course - systems analysis in the energy and environmental systems area, Advanced project course - System tools for sustainable development"
+  },
   "opens": [
    "TMES41",
    "TMES45"
@@ -16472,6 +17955,17 @@
   "buildsOn": [
    "TMES27"
   ],
+  "continues": {
+   "ids": [
+    "TMES43",
+    "TMES45",
+    "TMES51",
+    "TMES53",
+    "TMPE07",
+    "TMPE10"
+   ],
+   "text": "Policy instruments in the energy system area, Energy planning and modeling of urban districts, Analysis and modeling of industrial energy systems, International energy markets, Policy and policy instruments for energy transition, Energy management, Advanced project course - system analysis in the energy and environmental systems area, Advanced project course - System tools for sustainable development."
+  },
   "opens": [],
   "alike": [
    {
@@ -16534,6 +18028,18 @@
   "buildsOn": [
    "TAOP88"
   ],
+  "continues": {
+   "ids": [
+    "TMES41",
+    "TMES45",
+    "TMES51",
+    "TMES52",
+    "TMES53",
+    "TMPE07",
+    "TMPE10"
+   ],
+   "text": "Strategic development of sustainable energy systems, Energy planning and modelling of communities, Policies and instruments for the energy conversion, International energy markets, Energy management, Project Course Advanced - sustainability engineering and management, Project Course Advanced - System Tools for Sustainable Development."
+  },
   "opens": [],
   "alike": [
    {
@@ -16594,10 +18100,17 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TMES17",
    "TMES27"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16641,6 +18154,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16710,6 +18227,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16773,6 +18294,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16835,6 +18360,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -16900,6 +18429,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHL41",
+    "TMHL61"
+   ],
+   "text": "Damage Mechanics and Life Analysis, Continuum Mechanics, Mechanics of Materials, Project course in Solid Mechanics/Engineering Materials, The Finite Element Method- FEM, Mechanical vibrations and fatigue"
+  },
   "opens": [],
   "alike": [
    {
@@ -16961,6 +18497,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17028,7 +18568,22 @@
     "year": "2016"
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHL03",
+    "TMHL19",
+    "TMHL24",
+    "TMHL41",
+    "TMHL61",
+    "TMHL63",
+    "TMME40"
+   ],
+   "text": "Hållfasthetslära - dimensioneringsmetoder, Introduktion till beräkningsmekanik, Hållfasthetslära: Lätta konstruktioner, Finita elementmetoden fk, Skademekanik och livslängdsanalys, Kontinuumsmekanik, Strukturdynamik, Avancerad material- och beräkningsmekanik"
+  },
   "opens": [],
   "alike": [
    {
@@ -17113,6 +18668,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Further courses in the field of Applied Mechanics"
+  },
   "opens": [],
   "alike": [
    {
@@ -17175,6 +18734,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHL62"
+   ],
+   "text": "The finite element method, advanced course, Advanced course i material mechanics, Project course in Solid Mechanics"
+  },
   "opens": [],
   "alike": [
    {
@@ -17246,6 +18811,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17300,6 +18869,10 @@
   "teaching": "Teaching is in the form of lectures, classes and laboratory exercises.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17360,6 +18933,10 @@
   "teaching": "Lectures, teaching classes and laboratory work",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Advanced courses in the field of applied mechanics (engineering mechanics, solid mechanics, heat conduction, fluid mechanics and engineering materials)."
+  },
   "opens": [],
   "alike": [
    {
@@ -17456,6 +19033,13 @@
   "buildsOn": [
    "TMMV11"
   ],
+  "continues": {
+   "ids": [
+    "TMHP51",
+    "TMPM06"
+   ],
+   "text": "TMHP51 - Hydraulic Servo Systems\nTMHP06 - Fluid power systems, advanced course\nTMMS13 - Electro Hydraulic Systems\nTMPM06 - Project Course Advanced - Mechatronics"
+  },
   "opens": [
    "TMHP51"
   ],
@@ -17528,6 +19112,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TMAL08",
    "TMAL56"
@@ -17612,6 +19200,13 @@
   "buildsOn": [
    "TMHP02"
   ],
+  "continues": {
+   "ids": [
+    "TMMS32",
+    "TMPM06"
+   ],
+   "text": "TMHP06 - Fluid power systems, advanced course\nTMMS32 - Modelling and simulation of mechatronic systems\nTMPM06 - Project Course Advanced - Mechatronics"
+  },
   "opens": [],
   "alike": [
    {
@@ -17645,7 +19240,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching",
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDDE03",
    "TDDE39"
@@ -17673,6 +19277,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "TMKT59 - CAD in the Industrial Design Process"
+  },
   "opens": [],
   "alike": [
    {
@@ -17738,6 +19346,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17783,6 +19395,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TDDE39"
   ],
@@ -17814,6 +19430,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17843,6 +19463,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -17885,6 +19509,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17919,6 +19547,10 @@
   "teaching": "Lectures, laboratory work and field studies. Project assignment.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -17953,6 +19585,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Deformation and fracture, New materials, Light materials"
+  },
   "opens": [
    "TMPM11"
   ],
@@ -17991,6 +19627,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHL19",
+    "TMHL61",
+    "TMKO02",
+    "TMKO04"
+   ],
+   "text": "• Engineering Materials and Manufacturing Technology (TMKO02)\n• Composite materials (TMKO04)\n• Damage Mechanics and Life Analysis (TMHL61)\n• Advanced Material and Computational Mechanics (TMHL19)"
+  },
   "opens": [],
   "alike": [
    {
@@ -18044,6 +19689,10 @@
   "teaching": "Teaching is in the form of lectures, seminars and laboratory work.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18110,6 +19759,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18178,6 +19831,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18215,6 +19872,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18268,6 +19929,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18335,6 +20000,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18390,6 +20059,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMKT57",
+    "TMKT79"
+   ],
+   "text": "TMKT57 - Product Modelling\nTMKT79 - Collaborative Multidisciplinary Design Optimization"
+  },
   "opens": [
    "TMKT79"
   ],
@@ -18439,6 +20115,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMKT79"
+   ],
+   "text": "TMKT79 - Collaborative Multidisciplinary Design Optimization"
+  },
   "opens": [
    "TMKT79",
    "TMKU01"
@@ -18480,7 +20162,15 @@
     "year": "2003"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18534,7 +20224,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18562,6 +20259,10 @@
   "teaching": "Teaching is done in lectures, seminars, and by two guide the project work which is performed in groups. The students are expected to take great responsibility for the completion of the project work.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18612,10 +20313,17 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TMKT48",
    "TMKT57"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18668,6 +20376,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMKA13",
+    "TMPR01"
+   ],
+   "text": "TMPR01: Wood – Realisation\nTMKA04: Wood – Innovation"
+  },
   "opens": [],
   "alike": [
    {
@@ -18723,7 +20438,16 @@
     "year": "2006"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching",
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Globalt energiperspektiv\nInternationella marknader för energi\nProjektkurs avancerad - Energi"
+  },
   "opens": [],
   "alike": []
  },
@@ -18741,6 +20465,10 @@
   "teaching": "The Course is organised as a project work, and depending on the numbers of participants, it will be either an individual or a small group project. The teaching will be conducted through lectures, workshops, peer-learning, supervision, self-studies, and design critique. The course extends across two periods.\nWorkflow, Visual results, Technical Quality, and Knowledge Acquisition is all basis for examination. The project is documented in a design journal and a design portfolio.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18789,6 +20517,10 @@
   "buildsOn": [
    "TMKT57"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18857,6 +20589,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -18922,7 +20658,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Maskinteknik projektkurs"
+  },
   "opens": [],
   "alike": [
    {
@@ -18959,6 +20702,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMME11",
+    "TMME50",
+    "TMMS30"
+   ],
+   "text": "Flight Mechanics, Multi Body Dynamics and Robotics, Road Vehicle Dynamics"
+  },
   "opens": [],
   "alike": [
    {
@@ -19037,6 +20788,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHL22",
+    "TMME40",
+    "TMMV11"
+   ],
+   "text": "Mechanics, second course, Vibration analysis of structures, Solid mechanics"
+  },
   "opens": [],
   "alike": [
    {
@@ -19120,6 +20879,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19171,6 +20934,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Courses in aircraft design and in mechatronics."
+  },
   "opens": [
    "TMAL06",
    "TMAL51",
@@ -19243,6 +21010,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19278,6 +21049,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19317,6 +21092,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -19341,6 +21120,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Project course in Mechanical Engineering Systems, Solid Mechanics and Machine Design."
+  },
   "opens": [],
   "alike": [
    {
@@ -19404,6 +21187,16 @@
   "teaching": "The teaching consists of lectures, classroom exercises, laboratory exercises and a project assignment.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMHP51",
+    "TMMS30",
+    "TMMS32",
+    "TMMV08",
+    "TMPM06"
+   ],
+   "text": "TMHP51 - Hydraulic Servo Systems\nTMHP06 - Fluid power systems, advanced course\nTMMS32 - Modelling and simulation of mechatronic systems\nTMMS30 - Multi Body Dynamics and Robotics\nTMMS11 - Models of Mechanics\nTMMV08 - Computational Fluid Dynamics\n​TMPM06 - Project Course Advanced - Mechatronics"
+  },
   "opens": [],
   "alike": [
    {
@@ -19450,6 +21243,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19505,6 +21302,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19561,7 +21362,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMMV08"
+   ],
+   "text": "Aerodynamik fk, Beräkningsmetoder i strömningslära, Beräkningsmetoder i strömningslära fk, projektkurser."
+  },
   "opens": [
    "TMAL06",
    "TMAL51"
@@ -19596,7 +21406,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Projektkurs i CFD"
+  },
   "opens": [
    "TMMV59"
   ],
@@ -19659,6 +21476,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TMMV59"
   ],
@@ -19739,6 +21560,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Courses in Applied Thermodynamics and Fluid Mechanics, Engineering Mechanics, Fluid and Mechanical Engineering Systems and Energy Systems."
+  },
   "opens": [
    "TMHP02",
    "TMMV18",
@@ -19809,6 +21634,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -19872,6 +21701,12 @@
   "buildsOn": [
    "TMMV11"
   ],
+  "continues": {
+   "ids": [
+    "TMMV08"
+   ],
+   "text": "Computational Fluid Dynamics and Computational Fluid Dynamics – advanced course"
+  },
   "opens": [],
   "alike": [
    {
@@ -19937,10 +21772,17 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [
    "TMMV07",
    "TMMV08"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Projektkurs i CFD"
+  },
   "opens": [],
   "alike": [
    {
@@ -20008,6 +21850,12 @@
   "buildsOn": [
    "TMMV11"
   ],
+  "continues": {
+   "ids": [
+    "TMMV08"
+   ],
+   "text": "Computational Methods in Fluid Dynamics (CFD), Computational Methods in Fluid Dynamics (CFD) advanced course, Mechanical engineering System - project course."
+  },
   "opens": [],
   "alike": [
    {
@@ -20076,6 +21924,10 @@
   "buildsOn": [
    "TMMV11"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20104,6 +21956,10 @@
   "teaching": "Seminars and project work.\nThe course runs over the entire autumn semester.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20158,6 +22014,10 @@
   "teaching": "Seminars and project work.\nThe course runs over the entire autumn semester.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20191,6 +22051,10 @@
   "teaching": "The teaching is in the form of a supervised project work, which is performed in groups. The students are expected to take great responsibility for the completion of the project work.\nThe course runs over the entire qutumn semester.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20224,6 +22088,10 @@
   "teaching": "The teaching is in the form of a supervised project work, which is performed in groups. The students are expected to take great responsibility for the completion of the project work.\nThe course takes place throughout the autumn term",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20282,6 +22150,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20320,6 +22192,10 @@
   "teaching": "The students are divided in smaller groups to perform their project. The project is run by the students in collaboration with the project owner and the students are expected to take a large responsibility to finalize the project. Since the course runs over the whole semester, a mid-term report should be handed in and presented orally half-way through the project. The project finishes with a written report and oral presentation. With the aim to practice a critical and constructive inspection of investigations and academic reports within the area of engineering materials each group shall review a report written by another group.\nIn addition, collective seminars/laboratory works may be carried out within the course.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20355,6 +22231,10 @@
   "teaching": "The course is carried as a project with regular meetings. In addition there are lectures in project specific technology. The result from the project is a design of product, a physical demonstrator a written report.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20395,6 +22275,10 @@
   "buildsOn": [
    "TMKM16"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20463,7 +22347,15 @@
     "year": "2012"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -20488,7 +22380,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -20507,6 +22407,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMKA13"
+   ],
+   "text": "TMKA04 - Wood – Innovation"
+  },
   "opens": [],
   "alike": [
    {
@@ -20548,7 +22454,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20610,6 +22523,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20664,6 +22581,10 @@
   "teaching": "The educational subjects will be reviewed during lectures. Laboratory work aims at illustrating theory in practice. If possible, the course will include study visit at relevant companies to deepen the understanding of the production processes and materials in focus of the course. The course also contain a project assignment where the ourse content is put into use to develop a concept suggestion for a given problem.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20727,6 +22648,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20760,6 +22685,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -20838,6 +22767,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMQU04",
+    "TMQU12",
+    "TMQU31"
+   ],
+   "text": "Six Sigma Quality, Statistical Quality Control, Lean production, Customer Focused Product and Service Development"
+  },
   "opens": [
    "TMQU04",
    "TMQU31"
@@ -20901,6 +22838,10 @@
    "TMQU03",
    "TMQU31"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Quality Management Project Course. May lead to Six Sigma Green Belt certification."
+  },
   "opens": [
    "TMQU27"
   ],
@@ -20953,6 +22894,15 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TETS56",
+    "TMQU04",
+    "TMQU12",
+    "TMQU31"
+   ],
+   "text": "Six Sigma Quality, Statistical Quality Control, Lean production, Customer Focused Product and Service Development"
+  },
   "opens": [],
   "alike": [
    {
@@ -21022,6 +22972,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Project course in Quality Development"
+  },
   "opens": [
    "TMQU27"
   ],
@@ -21082,6 +23036,10 @@
    "TMQU12",
    "TMQU31"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21138,6 +23096,13 @@
   "buildsOn": [
    "TMQU03"
   ],
+  "continues": {
+   "ids": [
+    "TMQU04",
+    "TMQU27"
+   ],
+   "text": "Six Sigma Quality, Quality Management - Project Course"
+  },
   "opens": [
    "TMQU04",
    "TMQU27"
@@ -21179,6 +23144,14 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TMQU04",
+    "TMQU12",
+    "TMQU31"
+   ],
+   "text": "Statistical Quality Control, Six Sigma Quality, Lean production, Customer Focused Product and Service Development"
+  },
   "opens": [
    "TFTB60"
   ],
@@ -21228,6 +23201,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21341,6 +23318,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21378,6 +23359,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Artificial Intelligence for Interactive Media"
+  },
   "opens": [],
   "alike": [
    {
@@ -21466,6 +23451,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21506,6 +23495,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21574,6 +23567,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Semiconductor technology, organic electronics"
+  },
   "opens": [],
   "alike": [
    {
@@ -21649,6 +23646,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNE071",
+    "TNE083"
+   ],
+   "text": "Microwave Engineering, Antenna Theory and Techniques, EMC and PCB Design"
+  },
   "opens": [],
   "alike": [
    {
@@ -21735,6 +23739,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21812,6 +23820,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21867,6 +23879,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -21898,6 +23914,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Solar Cell Technology"
+  },
   "opens": [],
   "alike": [
    {
@@ -21960,6 +23980,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNE110"
+   ],
+   "text": "Project Course in Electronic Design, Solar Cell Technology"
+  },
   "opens": [],
   "alike": [
    {
@@ -22035,7 +24061,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22073,6 +24106,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22127,6 +24164,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22170,7 +24211,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22204,6 +24252,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22274,6 +24326,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22338,6 +24394,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22409,6 +24469,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22459,6 +24523,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TNK105"
   ],
@@ -22545,6 +24613,10 @@
   "buildsOn": [
    "TNK104"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22614,6 +24686,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -22652,6 +24728,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Data communication and Internet, Mobile communication."
+  },
   "opens": [
    "TNK115"
   ],
@@ -22721,6 +24801,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNK106"
+   ],
+   "text": "Wireless Communication Systems, Network Simulation, Positioning Systems"
+  },
   "opens": [
    "TNK115"
   ],
@@ -22781,6 +24867,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TNK114"
   ],
@@ -22848,9 +24938,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [
    "TNK112"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Logistiknätverk och transporter, Planering av logistikresurser."
+  },
   "opens": [],
   "alike": [
    {
@@ -22915,6 +25012,10 @@
    "TNK108",
    "TNK110"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23002,6 +25103,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23075,6 +25180,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23160,6 +25269,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23212,6 +25325,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23285,6 +25402,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23383,6 +25504,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Project course in Communications- and transport systems"
+  },
   "opens": [],
   "alike": [
    {
@@ -23459,6 +25584,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23544,6 +25673,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23623,6 +25756,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23716,6 +25853,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23794,6 +25935,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23865,6 +26010,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23911,7 +26060,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -23943,7 +26099,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24017,6 +26180,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNM089",
+    "TNM097"
+   ],
+   "text": "Courses in Image reproduction and image quality, as well as Image Technology, complement this course."
+  },
   "opens": [],
   "alike": [
    {
@@ -24064,6 +26234,10 @@
   "teaching": "Lectures, lab exercises, and an extensive project assignment. Lectures are based on fundamental concepts, while the labs and project presents an opportunity to put these concepts into practice.\nThe course is given over the entire spring semester and combines theory and practice.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TNM116"
   ],
@@ -24151,6 +26325,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24205,6 +26383,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24278,6 +26460,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24349,6 +26535,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Courses in Virtual Reality Techniques and Structural Methods for User Experience (UX) supplement this course."
+  },
   "opens": [],
   "alike": [
    {
@@ -24406,6 +26596,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNM108"
+   ],
+   "text": "Artificial Intelligence for Interactive Media\nMachine Learning for Social Media"
+  },
   "opens": [],
   "alike": [
    {
@@ -24447,6 +26643,10 @@
   "teaching": "The course consists of lectures and laboratory work, followed by a bigger project assignment with oral and written presentation.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24489,6 +26689,10 @@
   "buildsOn": [
    "TNM111"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24553,6 +26757,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24612,6 +26820,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -24628,6 +26840,10 @@
   "teaching": "The course is based on design tasks executed individually or in teams in a studio setting. The design tasks start from rather open briefs; they entail iterative processes of research, ideation, concept development, assessment, and problem framing. Each task is presented and assessed in a structured crit session.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24650,6 +26866,10 @@
   "teaching": "The course is based on design tasks executed individually or in teams in a studio setting. The design tasks start from rather open briefs; they entail iterative processes of research, ideation, concept development, assessment, and problem framing. Each task is presented and assessed in a structured crit session.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24678,6 +26898,10 @@
   "teaching": "The course is conducted as a series of lectures, seminars and hand-in assignments. The course is performed as a preparatory study before a master's thesis project, including formulating research questions, literature review and survey of theoretical reference material, and an initial description of a research method. In the course, scientific aspects of thesis projects are analyzed during seminars. During the course, scientific methods are presented in the main topic areas for students taking the course.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24707,6 +26931,10 @@
   "teaching": "The teaching consists of lectures and computer labs. Lectures are used to introduce concepts and theory which the students then use in practical problem solving in computer labs. During the course, project work is also carried out.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24779,6 +27007,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TNM098"
+   ],
+   "text": "Advanced Visual Data Analysis"
+  },
   "opens": [
    "TNM098"
   ],
@@ -24839,6 +27073,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24905,9 +27143,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TDDC17"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -24970,6 +27215,10 @@
   "buildsOn": [
    "TNM061"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -25001,6 +27250,10 @@
   "teaching": "Lectures, workshops, seminars, programming assignments, and group project work.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -25042,6 +27295,10 @@
   "teaching": "A series of lectures are given to introduce central principles and techniques in sound design, sonic interaction design, and sonification, and to provide both technical and design-oriented perspectives on the use of sound in interactive systems. Practical exercises are included to allow students to apply these principles by designing and implementing sound for typical application areas such as user interfaces, visualization, extended reality, games, and immersive experiences.\nSeminars are used to present and discuss the practical work, and to reflect on design choices and methods. The course ends with a project carried out in pairs, combining practical sound design with a written report and oral presentation.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -25123,6 +27380,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TND004"
+   ],
+   "text": "Data structures, Software Engineering, Design patterns"
+  },
   "opens": [],
   "alike": [
    {
@@ -25181,7 +27444,15 @@
     "year": "2012"
    }
   ],
+  "swedish": [
+   "teaching",
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Fördjupningskurser inom logistik och inom miljöteknik."
+  },
   "opens": [],
   "alike": [
    {
@@ -25240,6 +27511,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Materials Science and Engineering, Polymer Science, Chemistry of Nanomaterials, Organic and Hybrid Electronics"
+  },
   "opens": [],
   "alike": [
    {
@@ -25335,6 +27610,12 @@
   "buildsOn": [
    "TPPE13"
   ],
+  "continues": {
+   "ids": [
+    "TPPE82"
+   ],
+   "text": "Manufacturing planning and control, Analysing and improving manufacturing operations"
+  },
   "opens": [],
   "alike": [
    {
@@ -25386,6 +27667,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TPPE16"
+   ],
+   "text": "Manufacturing Strategies. Production Logistics."
+  },
   "opens": [
    "TPMM04",
    "TPPE16",
@@ -25465,6 +27752,10 @@
   "buildsOn": [
    "TPPE13"
   ],
+  "continues": {
+   "ids": [],
+   "text": "Production Logistics. Analysing and Improving Manufacturing Operations."
+  },
   "opens": [],
   "alike": [
    {
@@ -25509,6 +27800,16 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TPPE29",
+    "TPPE32",
+    "TPPE33",
+    "TPPE53",
+    "TPPE61"
+   ],
+   "text": "Financial markets and instruments, Financial risk management, Financial valuation methodology, Portfolio management, Financial optimization"
+  },
   "opens": [
    "TPPE32",
    "TPPE53",
@@ -25530,7 +27831,19 @@
     "year": "2012"
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TPPE32",
+    "TPPE33",
+    "TPPE53",
+    "TPPE61"
+   ],
+   "text": "Finansiell riskhantering, Finansiell värderingsmetodik, Portföljförvaltning, Finansiell optimering"
+  },
   "opens": [
    "TPPE32",
    "TPPE53",
@@ -25584,6 +27897,14 @@
    "TPPE17",
    "TPPE29"
   ],
+  "continues": {
+   "ids": [
+    "TPPE33",
+    "TPPE53",
+    "TPPE61"
+   ],
+   "text": "Portfolio Management, Financial Valuation Methodology, , Financial Optimization"
+  },
   "opens": [
    "TPPE53"
   ],
@@ -25616,6 +27937,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TPPE61"
+   ],
+   "text": "Financial optimization"
+  },
   "opens": [
    "TPPE61"
   ],
@@ -25659,6 +27986,12 @@
    "TPPE29",
    "TPPE32"
   ],
+  "continues": {
+   "ids": [
+    "TPPE61"
+   ],
+   "text": "Financial optimization"
+  },
   "opens": [
    "TPPE61"
   ],
@@ -25717,6 +28050,10 @@
    "TPPE33",
    "TPPE53"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -25747,10 +28084,18 @@
     "year": "2012"
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [
    "TPPE17",
    "TPPE29"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -25783,6 +28128,10 @@
    "TPPE78",
    "TPPE82"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -25826,6 +28175,10 @@
   "buildsOn": [
    "TPPE13"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TPPE73"
   ],
@@ -25874,6 +28227,13 @@
   "buildsOn": [
    "TPPE13"
   ],
+  "continues": {
+   "ids": [
+    "TPPE74",
+    "TPPE78"
+   ],
+   "text": "Quantitative models and analysis in operations management\nDesign and development of manufacturing operations"
+  },
   "opens": [
    "TPPE73"
   ],
@@ -25915,6 +28275,10 @@
   "buildsOn": [
    "TPPE13"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TPPE73"
   ],
@@ -25985,6 +28349,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TPPE73",
    "TPPE83"
@@ -26062,6 +28430,10 @@
   "buildsOn": [
    "TPPE82"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -26133,6 +28505,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -26200,6 +28576,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -26223,6 +28603,10 @@
   "teaching": "Teaching formats include lectures, seminars and workshops.",
   "literature": [],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -26252,6 +28636,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBMI02",
+    "TBMI26"
+   ],
+   "text": "Computer Vision, Image and Audio Coding, Medical Image Analysis, Neural Networks and Learning Systems, Image Sensors"
+  },
   "opens": [
    "TSBB33"
   ],
@@ -26343,6 +28734,16 @@
   "buildsOn": [
    "TSBB36"
   ],
+  "continues": {
+   "ids": [
+    "TBMI02",
+    "TBMI26",
+    "TSBB06",
+    "TSBB19",
+    "TSBB21"
+   ],
+   "text": "Multidimensional signal analysis, Computer Vision, Computational photography, Image and Audio Coding, Neural Networks and Learning Systems, Medical Image Analysis, Machine Learning for Computer Vision, Project courses regarding images."
+  },
   "opens": [
    "TSBB19"
   ],
@@ -26420,7 +28821,18 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSBB08",
+    "TSBK07",
+    "TSRT08"
+   ],
+   "text": "TSEA56 Electronics Engineering – Bachelor Project\nTSBB09 Image Sensors, TSBB08 Digital Image Processing, TSBB15 Computer Vision, TSRT08 Optimal Control, TSBK07 Computer Graphics"
+  },
   "opens": [],
   "alike": [
    {
@@ -26504,6 +28916,10 @@
   "buildsOn": [
    "TSBB08"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -26582,6 +28998,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Course in computer vision, computer graphics, image coding, and project courses in the image area."
+  },
   "opens": [],
   "alike": [
    {
@@ -26662,6 +29082,10 @@
   "buildsOn": [
    "TSBK07"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -26738,6 +29162,12 @@
   "buildsOn": [
    "TSBB06"
   ],
+  "continues": {
+   "ids": [
+    "TSBB19"
+   ],
+   "text": "Images and Graphics - Project Course CDIO, Machine Learning for Computer Vision"
+  },
   "opens": [],
   "alike": [
    {
@@ -26823,6 +29253,13 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSBB19",
+    "TSBB33"
+   ],
+   "text": "3D Computer Vision, Images and Graphics, Project Course CDIO, Machine learning for computer vision, Thesis"
+  },
   "opens": [],
   "alike": [
    {
@@ -26883,6 +29320,17 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TBMI02",
+    "TBMI26",
+    "TSBB19",
+    "TSBB21",
+    "TSBB33",
+    "TSBB34"
+   ],
+   "text": "3D Computer Vision, Computer Vision for Video Analysis, Machine Learning for Computer Vision, Image and Audio Coding, Medical Image Analysis, Neural Networks and Learning Systems, Computational Photography"
+  },
   "opens": [
    "TSBB08",
    "TSKS25"
@@ -26950,6 +29398,10 @@
   "buildsOn": [
    "TSBK07"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27020,6 +29472,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSBK03"
+   ],
+   "text": "Advanced game programming, Images and graphics project course"
+  },
   "opens": [
    "TSBB22",
    "TSBK03"
@@ -27097,6 +29555,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -27137,6 +29599,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Wireless communication, Data compression, Image and audio coding, Communication systems CDIO."
+  },
   "opens": [
    "TBMT59",
    "TSKS25",
@@ -27209,6 +29675,10 @@
   "buildsOn": [
    "TSTE12"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27250,6 +29720,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27297,6 +29771,10 @@
    "TSTE12",
    "TSTE87"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27376,6 +29854,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27450,6 +29932,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSTE06"
+   ],
+   "text": "Automatic Control, Digital Filters."
+  },
   "opens": [],
   "alike": [
    {
@@ -27523,6 +30011,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Analog Electronic Circuits, Analog and Discrete-Time Integrated Circuits"
+  },
   "opens": [],
   "alike": [
    {
@@ -27565,6 +30057,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSEK03"
+   ],
+   "text": "Radio Frequency Integrated Circuits (TSEK03), Radio Frequency Transceiver Design (TSEK38), VLSI Design Project, CDIO (TSEK06)"
+  },
   "opens": [
    "TSEK03"
   ],
@@ -27643,6 +30141,10 @@
    "TSEK02",
    "TSEK37"
   ],
+  "continues": {
+   "ids": [],
+   "text": "VLSI Design Project, Radio Frequecy Transceiver Design"
+  },
   "opens": [],
   "alike": [
    {
@@ -27712,6 +30214,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -27798,7 +30304,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "continues"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSEK07"
+   ],
+   "text": "Test och mätning av integrerade kretsar."
+  },
   "opens": [],
   "alike": [
    {
@@ -27884,6 +30399,12 @@
   "buildsOn": [
    "TSEK37"
   ],
+  "continues": {
+   "ids": [
+    "TSEK03"
+   ],
+   "text": "VLSI Design Project, Radio Frequency Integrated Circuits"
+  },
   "opens": [],
   "alike": [
    {
@@ -27966,6 +30487,10 @@
   "buildsOn": [
    "TSTE86"
   ],
+  "continues": {
+   "ids": [],
+   "text": "VLSI Design Project"
+  },
   "opens": [
    "TSEK03",
    "TSEK13"
@@ -28043,6 +30568,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28106,6 +30635,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28174,6 +30707,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSFS23"
   ],
@@ -28231,6 +30768,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSFS03"
+   ],
+   "text": "Vehicle Propulsion Systems"
+  },
   "opens": [],
   "alike": [
    {
@@ -28311,6 +30854,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28381,7 +30928,15 @@
     "year": null
    }
   ],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSFS17"
   ],
@@ -28398,9 +30953,17 @@
   },
   "teaching": "Undervisningen planeras att bedrivas i form av föreläsningar, lektioner, och laborationer.",
   "literature": [],
+  "swedish": [
+   "outcomes",
+   "teaching"
+  ],
   "buildsOn": [
    "TSFS16"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -28441,6 +31004,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSFS23"
   ],
@@ -28473,6 +31040,10 @@
    "TSFS19",
    "TSTE28"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28510,6 +31081,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28593,6 +31168,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28669,6 +31248,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28740,6 +31323,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28784,6 +31371,10 @@
    "TDDE01",
    "TSIT11"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28858,6 +31449,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSIT06"
   ],
@@ -28923,6 +31518,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -28948,6 +31547,10 @@
   "buildsOn": [
    "TDDE61"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": []
  },
@@ -28969,7 +31572,16 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSIU51"
+   ],
+   "text": "Project with Microcontroller, Microcomputer, Project Laboratory"
+  },
   "opens": [],
   "alike": [
    {
@@ -28998,7 +31610,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Microcomputer, Project Laboratory"
+  },
   "opens": [],
   "alike": []
  },
@@ -29029,6 +31648,10 @@
   "buildsOn": [
    "TSKS35"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSKS25"
   ],
@@ -29108,6 +31731,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29203,6 +31830,10 @@
   "buildsOn": [
    "TDDE01"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29255,6 +31886,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29349,6 +31984,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29409,11 +32048,18 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TSBB36",
    "TSDT14",
    "TSKS15"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29450,6 +32096,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Courses in computer, information and communication networks, Internet and web technology, social networks, graph theory, machine learning and network analysis."
+  },
   "opens": [],
   "alike": [
    {
@@ -29523,6 +32173,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TSKS36"
+   ],
+   "text": "TSKS36 Digital and Wireless Communications, TSKS14 Multiple antenna communications, TSKS12 Modern channel coding, inference and learning."
+  },
   "opens": [
    "TSKS15",
    "TSKS36"
@@ -29588,6 +32244,10 @@
    "TSDT14",
    "TSKS35"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29642,7 +32302,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29708,6 +32375,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29776,6 +32447,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Automatic Control - Project Course"
+  },
   "opens": [],
   "alike": [
    {
@@ -29829,6 +32504,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "Control Project Laboratory"
+  },
   "opens": [
    "TSRT28"
   ],
@@ -29899,6 +32578,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -29962,6 +32645,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSRT28"
   ],
@@ -30003,6 +32690,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSRT28"
   ],
@@ -30065,12 +32756,19 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TSRT07",
    "TSRT09",
    "TSRT14",
    "TSRT92"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -30136,9 +32834,18 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [
    "TSDT14"
   ],
+  "continues": {
+   "ids": [
+    "TSRT14"
+   ],
+   "text": "Sensor fusion"
+  },
   "opens": [],
   "alike": [
    {
@@ -30218,6 +32925,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSRT28"
   ],
@@ -30270,6 +32981,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -30346,6 +33061,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": "System Design, CDIO"
+  },
   "opens": [
    "TSEA26",
    "TSEA84"
@@ -30425,6 +33144,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -30501,6 +33224,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSFS23"
   ],
@@ -30574,7 +33301,14 @@
     "year": null
    }
   ],
+  "swedish": [
+   "literature"
+  ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -30645,6 +33379,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSEK37"
   ],
@@ -30728,6 +33466,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [
    "TSEA84"
   ],
@@ -30793,6 +33535,10 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
@@ -30861,6 +33607,12 @@
    }
   ],
   "buildsOn": [],
+  "continues": {
+   "ids": [
+    "TVMB26"
+   ],
+   "text": "Cellbiological methodology, Gene technology and molecular genetics, Molecular Virology."
+  },
   "opens": [
    "TVMB26"
   ],
@@ -30937,6 +33689,10 @@
   "buildsOn": [
    "TVMB17"
   ],
+  "continues": {
+   "ids": [],
+   "text": ""
+  },
   "opens": [],
   "alike": [
    {
