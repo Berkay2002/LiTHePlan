@@ -1,6 +1,5 @@
-import { Catalogue } from "@/components/a/catalogue";
-import { SiteFooter } from "@/components/a/site-footer";
-import { SiteHeader } from "@/components/a/site-header";
+import { Catalogue } from "@/components/courses/catalogue";
+import { SitePage } from "@/components/site/site-page";
 import { catalogue, listedCourses } from "@/lib/catalogue";
 
 const FIRST_ROWS = 24;
@@ -25,17 +24,13 @@ const options = {
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
-      <main id="content">
-        <Catalogue
-          firstCourses={byCode.slice(0, FIRST_ROWS)}
-          options={options}
-          terms={catalogue.terms}
-          total={listedCourses.length}
-        />
-      </main>
-      <SiteFooter />
-    </>
+    <SitePage>
+      <Catalogue
+        firstCourses={byCode.slice(0, FIRST_ROWS)}
+        options={options}
+        terms={catalogue.terms}
+        total={listedCourses.length}
+      />
+    </SitePage>
   );
 }
