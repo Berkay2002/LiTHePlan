@@ -188,6 +188,10 @@ function answerAuth(
   if (path === "/recover" || path === "/resend") {
     return { body: {}, status: 200 };
   }
+  // No mail is sent here, so every link in one is an old one.
+  if (path === "/verify") {
+    return refuse(403, "otp_expired", "Email link is invalid or has expired");
+  }
   if (path === "/logout") {
     return { status: 204 };
   }

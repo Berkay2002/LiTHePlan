@@ -154,13 +154,6 @@ test("two different plans: asks which to keep, and puts the other aside", async 
 test("a link for a new password that is too old leads on to a new one", async ({
   page,
 }) => {
-  await page.route("**/auth/v1/verify*", (route) =>
-    route.fulfill({
-      headers: { "access-control-allow-origin": "*" },
-      json: { code: "otp_expired", message: "Token has expired" },
-      status: 403,
-    })
-  );
   await page.goto("/new-password?token_hash=used");
   await page.getByLabel("New password").fill(PASSWORD);
   await page.getByRole("button", { name: "Save the new password" }).click();
