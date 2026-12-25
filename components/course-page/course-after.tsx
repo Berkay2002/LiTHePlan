@@ -24,6 +24,7 @@ import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { offeringsFor } from "@/lib/programme-offerings";
 import { STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { ListedCourse } from "@/types/course";
+import "./course-part.css";
 import "./course-after.css";
 
 /**

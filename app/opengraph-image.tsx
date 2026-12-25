@@ -1,61 +1,102 @@
-import { getCourse } from "@/lib/catalogue";
+import { EXAMPLE, planOf } from "@/components/landing/example";
+import { layoutTerm } from "@/components/plan/places";
 import {
   SHARE_COLOURS,
   SHARE_SIZE,
   ShareLogo,
-  ShareTerm,
   sharePicture,
 } from "@/lib/share-picture";
 
 export const alt =
-  "LiTHePlan: choose your courses for terms 7, 8 and 9. Three terms with courses in their timetable blocks.";
+  "Plan your last three terms. Beside the words the courses of term 7, each in its period and block.";
 export const contentType = "image/png";
 export const size = SHARE_SIZE;
 
-/** A real plan: every code is given in that term, and nothing clashes. */
-const SAMPLE = {
-  7: ["TDDE01", "TDDD04", "TDDE45"],
-  8: ["TAOP88", "TDDD20", "TSBK07"],
-  9: ["TDDE15"],
-} as const;
+const TERM = 7;
+const SEAM = 8;
+const PLACE = { height: 125.5, width: 232 };
 
+const at = (period: number, block: number) => ({
+  height: PLACE.height,
+  left: (period - 1) * (PLACE.width + SEAM),
+  position: "absolute" as const,
+  top: (block - 1) * (PLACE.height + SEAM),
+});
+
+/** The first screen in one picture: the words, and term 7 of the plan on the page. */
 export default function Image() {
+  const { gaps, pieces } = layoutTerm(planOf(EXAMPLE.plan).terms[TERM], TERM);
   return sharePicture(
-    <div style={{ display: "flex", flexDirection: "column", width: "100%" }}>
-      <ShareLogo />
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        width: "100%",
+      }}
+    >
       <div
         style={{
           display: "flex",
           flexDirection: "column",
-          fontSize: 78,
-          letterSpacing: -1,
-          lineHeight: 0.98,
-          marginTop: 26,
+          justifyContent: "space-between",
         }}
       >
-        <span style={{ fontWeight: 700 }}>Choose your courses</span>
-        <span style={{ fontWeight: 300 }}>for terms 7, 8 and 9</span>
+        <ShareLogo />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontFamily: "Shoulders",
+            fontSize: 140,
+            fontWeight: 900,
+            lineHeight: 0.87,
+          }}
+        >
+          <span>PLAN YOUR</span>
+          <span>LAST THREE</span>
+          <span>TERMS.</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 30 }}>
+          <span>See which courses fit together at LiU.</span>
+          <span style={{ color: SHARE_COLOURS.soft }}>Free and unofficial</span>
+        </div>
       </div>
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
-          marginTop: 28,
+          position: "relative",
+          width: PLACE.width * 2 + SEAM,
         }}
       >
-        {([7, 8, 9] as const).map((term) => (
-          <ShareTerm
-            courses={SAMPLE[term].flatMap((id) => getCourse(id) ?? [])}
-            key={term}
-            label={`Term ${term}`}
-            place={41}
-            term={term}
-            width={340}
+        {gaps.map(({ block, period }) => (
+          <div
+            key={`${period}-${block}`}
+            style={{
+              ...at(period, block),
+              background: SHARE_COLOURS.gap,
+              width: PLACE.width,
+            }}
           />
         ))}
-      </div>
-      <div style={{ color: SHARE_COLOURS.soft, fontSize: 30, marginTop: 18 }}>
-        Unofficial course planner for engineering students in Linköping
+        {pieces.map(({ block, course, span, startsIn }) => (
+          <div
+            key={course.id}
+            style={{
+              ...at(startsIn, block),
+              alignItems: "center",
+              background: SHARE_COLOURS.ink,
+              color: SHARE_COLOURS.onInk,
+              display: "flex",
+              fontFamily: "Shoulders",
+              fontSize: 68,
+              fontWeight: 900,
+              justifyContent: "center",
+              width: PLACE.width * span + SEAM * (span - 1),
+            }}
+          >
+            {course.id}
+          </div>
+        ))}
       </div>
     </div>
   );

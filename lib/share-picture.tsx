@@ -18,17 +18,20 @@ export const SHARE_COLOURS = COLOURS.light;
 const MARGIN = 52;
 
 /** 700 and 300 are the slightly wide cut for codes, headings and numbers; 400 is the text. */
-const FONTS = [
-  { file: "AnekLatin-SemiExpanded-Bold.ttf", weight: 700 },
-  { file: "AnekLatin-Regular.ttf", weight: 400 },
-  { file: "AnekLatin-SemiExpanded-Light.ttf", weight: 300 },
-] as const;
+const FONTS: { file: string; name?: string; weight: 300 | 400 | 700 | 900 }[] =
+  [
+    { file: "AnekLatin-SemiExpanded-Bold.ttf", weight: 700 },
+    { file: "AnekLatin-Regular.ttf", weight: 400 },
+    { file: "AnekLatin-SemiExpanded-Light.ttf", weight: 300 },
+    // The letters of the logo, for the start page's own picture
+    { file: "BigShouldersDisplay-Black.ttf", name: "Shoulders", weight: 900 },
+  ];
 
 export async function sharePicture(children: ReactNode) {
   const fonts = await Promise.all(
-    FONTS.map(async ({ file, weight }) => ({
+    FONTS.map(async ({ file, name = "Anek", weight }) => ({
       data: await readFile(join(process.cwd(), "assets/fonts", file)),
-      name: "Anek",
+      name,
       weight,
     }))
   );

@@ -3,7 +3,8 @@ import { leftOut, programmes } from "@/components/courses/programme-list";
 import { EarlyPlan } from "@/components/plan/early-plan";
 import { getCourse, listedCourses } from "@/lib/catalogue";
 import { EXAMPLE } from "./example";
-import { countOpen, PlanBoard } from "./plan-board";
+import { OpenCount } from "./example-plan";
+import { PlanBoard } from "./plan-board";
 import { Start } from "./start";
 import { StoryButton } from "./story-button";
 
@@ -39,7 +40,9 @@ export function Opening() {
             <span aria-hidden="true">
               {getCourse(moved.id)?.name} also runs in term {moved.to}.
             </span>
-            <span>Everything fits. {countOpen()} places are still open.</span>
+            <span>
+              <OpenCount />
+            </span>
           </p>
           <StoryButton />
         </div>

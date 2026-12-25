@@ -118,6 +118,7 @@ for (const viewport of [undefined, { height: 390, width: 844 }]) {
     await page.waitForTimeout(700);
     await page
       .getByRole("link", { name: "Choose your programme" })
+      .first()
       .click({ timeout: 3000 });
     await expect(page.getByRole("dialog")).toBeVisible();
   });
@@ -125,6 +126,10 @@ for (const viewport of [undefined, { height: 390, width: 844 }]) {
 
 test("the start page opens the planner with a programme", async ({ page }) => {
   await page.goto("/");
+  await page
+    .getByRole("link", { name: "Choose your programme" })
+    .first()
+    .click();
   await student(page).chooseProgramme("Computer Science and Engineering");
   await expect(page).toHaveURL(/\/courses\?programme=6CDDD$/);
 });

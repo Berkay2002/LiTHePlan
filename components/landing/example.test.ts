@@ -1,11 +1,30 @@
 import { describe, expect, it, vi } from "vitest";
-import { layoutTerm } from "@/components/plan/places";
-import { getCourse, listedById } from "@/lib/catalogue";
+import {
+  countPerPlace,
+  findFreeTerms,
+  layoutTerm,
+} from "@/components/plan/places";
+import { getCourse, listedById, listedCourses } from "@/lib/catalogue";
+import { idsAfter } from "@/lib/course-after";
+import { doCoursesConflict } from "@/lib/course-conflict-utils";
+import { courseDetails } from "@/lib/course-details";
 import { findPlanIssues } from "@/lib/plan-checks";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import { offeringsFor } from "@/lib/programme-offerings";
-import { buildExample, EXAMPLE, planOf } from "./example";
+import {
+  buildExample,
+  CHOICE,
+  CLOSE,
+  EXAMPLE,
+  FRIENDS,
+  known,
+  narrowDown,
+  openPlaces,
+  PAIR,
+  planOf,
+} from "./example";
+import { measurePlan } from "./ruler";
 
 vi.mock("server-only", () => ({}));
 
@@ -57,9 +76,105 @@ describe("the plan on the landing page", () => {
   it("has open places, and something fits in each", () => {
     const open = buildExample().flatMap((term) => term.open);
     expect(open.length).toBeGreaterThan(0);
-    for (const { count, names } of open) {
-      expect(count).toBeGreaterThan(0);
+    for (const { courses, names } of open) {
+      expect(courses.length).toBeGreaterThan(0);
       expect(names).not.toBe("");
     }
+  });
+
+  it("has as many courses for each place as the planner says", () => {
+    const planned = new Set<string>(Object.values(codes).flat());
+    const counts = countPerPlace(
+      listedCourses,
+      programme,
+      findFreeTerms(plan, listedCourses),
+      planned
+    );
+    expect(
+      Object.fromEntries(
+        openPlaces.map(({ courses, key }) => [key, courses.length])
+      )
+    ).toEqual(
+      Object.fromEntries(openPlaces.map(({ key }) => [key, counts.get(key)]))
+    );
+  });
+
+  it("takes any course that is offered, and no longer those against it", () => {
+    const every = openPlaces.flatMap(({ courses, term }) =>
+      courses.map((course) => ({ ...course, term }))
+    );
+    for (const one of every) {
+      const fuller = structuredClone(plan);
+      fuller.terms[one.term].push(known(one.id));
+      expect(findPlanIssues(fuller, listedById), one.key).toEqual([]);
+    }
+    for (const one of every) {
+      for (const other of every) {
+        expect(one.against.includes(other.key)).toBe(
+          one.key !== other.key && other.against.includes(one.key)
+        );
+      }
+    }
+  });
+
+  it("measures more than the degree asks for", () => {
+    const { area, evaluation, pieces } = measurePlan();
+    expect(area).toBe("Datateknik");
+    expect(evaluation.advancedCredits).toBeGreaterThanOrEqual(60);
+    // The rulers of 30 and 60 hp lie along the first pieces, and all of those have to count
+    expect(pieces).toHaveLength(15);
+    expect(
+      pieces.slice(0, 10).every(({ rank }) => rank === 0),
+      "ten pieces in the huvudområde, avancerad nivå"
+    ).toBe(true);
+  });
+});
+
+describe("the other examples on the landing page", () => {
+  it("gets shorter with every step of the search, and something is left", () => {
+    const { fitting, steps } = narrowDown();
+    const counts = [
+      listedCourses.length,
+      ...steps.map(({ courses }) => courses.length),
+      fitting.length,
+    ];
+    expect(counts).toEqual([...new Set(counts)].sort((a, b) => b - a));
+    // Four stand beside each other
+    expect(fitting).toHaveLength(4);
+  });
+
+  it("has two courses that can't both count and never clash", () => {
+    const [first, second] = PAIR.map(known);
+    expect([...first.excludes, ...second.excludes]).toEqual(
+      expect.arrayContaining([expect.stringMatching(PAIR.join("|"))])
+    );
+    expect(first.credits).toBe(second.credits);
+    expect(doCoursesConflict(first, second)).toBe(true);
+    const terms = PAIR.map((id) => known(id).offerings.map(({ term }) => term));
+    expect(terms[0].filter((term) => terms[1].includes(term))).toEqual([]);
+  });
+
+  it("compares two courses that fit, with different hours", () => {
+    const open = openPlaces.flatMap(({ courses }) =>
+      courses.map(({ id }) => id)
+    );
+    expect(open).toEqual(expect.arrayContaining([...CHOICE]));
+    const [first, second] = CHOICE.map((id) => known(id).hours?.scheduled);
+    expect(first).toBeGreaterThan(0);
+    expect(second).toBeGreaterThan(0);
+    expect(first).not.toBe(second);
+  });
+
+  it("looks closely at a course with two terms, hours, and others after it", () => {
+    const { hours, offerings } = known(CLOSE);
+    expect(new Set(offerings.map(({ term }) => term)).size).toBe(2);
+    expect(hours?.scheduled).toBeGreaterThan(0);
+    expect(idsAfter(CLOSE, courseDetails(CLOSE)).length).toBeGreaterThan(1);
+  });
+
+  it("shares courses with a friend", () => {
+    expect(Object.values(codes).flat()).toEqual(
+      expect.arrayContaining(FRIENDS)
+    );
   });
 });
