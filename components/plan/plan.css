@@ -156,13 +156,13 @@
     box-shadow: none;
   }
 
-  .clash .piece:nth-child(odd) {
+  .clash:where(:not(.together)) .piece:nth-child(odd) {
     margin-right: 22%;
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
 
-  .clash .piece:nth-child(even) {
+  .clash:where(:not(.together)) .piece:nth-child(even) {
     margin-left: 22%;
     border-start-end-radius: 0;
     border-end-end-radius: 0;
@@ -360,6 +360,11 @@
     flex-wrap: wrap;
     gap: 0 1.25rem;
     padding-top: 0.375rem;
+  }
+
+  /* Without a way out under it, the last line would touch the names of the board. */
+  .clash-note p:last-child {
+    padding-bottom: 0.375rem;
   }
 
   .clash-note p {
@@ -688,6 +693,9 @@
     font-size: min(1rem, 18.5cqi);
     line-height: 1.2;
     overflow-wrap: break-word;
+    /* "Electromagnetic" is wider than a piece at 1024 px. Shorter words stay whole. */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 4;
   }
 
   .large .gap {
@@ -734,11 +742,11 @@
     padding-block: 0.375rem;
   }
 
-  .large .clash .piece:nth-child(odd) {
+  .large .clash:where(:not(.together)) .piece:nth-child(odd) {
     margin-right: 12%;
   }
 
-  .large .clash .piece:nth-child(even) {
+  .large .clash:where(:not(.together)) .piece:nth-child(even) {
     margin-left: 12%;
   }
 
@@ -747,7 +755,7 @@
   }
 
   .large .clash .piece-name {
-    font-size: min(0.9375rem, 18.5cqi);
+    font-size: min(0.9375rem, 17.4cqi);
   }
 
   .large-unplaced {
