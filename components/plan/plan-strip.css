@@ -76,7 +76,7 @@
   /* Somebody has a plan (EarlyPlan), but nobody has read it yet: "0 of 90" would look like a lost one. */
   [data-plan="saved"] .strip[data-waiting] {
     :is(.strip-small, .strip-facts) > *,
-    .strip-boards,
+    .strip-credits,
     .strip-chip > * {
       visibility: hidden;
     }
@@ -84,6 +84,7 @@
     :is(.strip-small, .strip-facts)::before {
       position: absolute;
       visibility: hidden;
+      grid-column: 2;
       content: "Reading your plan";
       animation: reading 1s 0.4s forwards;
     }

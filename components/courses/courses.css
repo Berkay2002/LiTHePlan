@@ -1169,6 +1169,16 @@
     }
   }
 
+  /* A phone with its text at 200 %: the word would leave the search no room. */
+  @media (max-width: 15rem) {
+    .filter-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+
   @media (max-width: 22.5rem) {
     .search-field {
       gap: 0.375rem;
