@@ -77,11 +77,19 @@
   }
 
   .compare-courses h2 a {
+    position: relative;
     display: inline-block;
     padding-top: 0.25rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
+  }
+
+  /* 44 px to press */
+  .compare-courses h2 a::after {
+    position: absolute;
+    inset: -0.5rem 0;
+    content: "";
   }
 
   .compare-name,

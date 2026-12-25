@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Catalogue } from "@/components/courses/catalogue";
 import { EarlyChoice } from "@/components/courses/early-choice";
 import { leftOut, programmes } from "@/components/courses/programme-list";
+import { EarlyPlan } from "@/components/plan/early-plan";
 import { SitePage } from "@/components/site/site-page";
 import rules from "@/data/programme-rules.json";
 import { catalogue, listedCourses } from "@/lib/catalogue";
@@ -38,6 +39,7 @@ export default function Planner() {
   return (
     <SitePage>
       <EarlyChoice />
+      <EarlyPlan />
       <noscript>
         {/* What only works with scripts isn't shown without them. */}
         <style>{WITHOUT_SCRIPTS}</style>

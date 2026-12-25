@@ -104,6 +104,7 @@ export function CourseWays({
     }
     // The buttons work from here on; see `EarlyPress`
     buttons.current.onclick = null;
+    delete buttons.current.dataset.waiting;
     const early =
       buttons.current.querySelector<HTMLButtonElement>("[aria-busy]");
     early?.removeAttribute("aria-busy");
@@ -172,7 +173,12 @@ export function CourseWays({
   return (
     <>
       <p className="ways-yours">{yours}</p>
-      <div className="ways" data-count={Math.min(ways.length, 3)} ref={buttons}>
+      <div
+        className="ways"
+        data-count={Math.min(ways.length, 3)}
+        ref={buttons}
+        suppressHydrationWarning
+      >
         {ways.map((way, index) => (
           <WayToTake
             isFirst={index === 0}
@@ -187,7 +193,7 @@ export function CourseWays({
           />
         ))}
       </div>
-      <EarlyPress />
+      <EarlyPress id={course.id} />
       <LazyQuestions terms={terms} />
     </>
   );

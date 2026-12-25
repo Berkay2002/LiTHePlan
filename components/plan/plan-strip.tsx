@@ -194,6 +194,7 @@ export function PlanStrip({
         className="strip"
         data-shut={isShut ? "" : undefined}
         data-tight={isTight ? "" : undefined}
+        data-waiting={plan ? undefined : ""}
         ref={strip}
       >
         <div className="strip-panel">
@@ -299,14 +300,7 @@ export function PlanStrip({
                 {isOver ? null : (
                   <span className="strip-goal"> of {goals.total}</span>
                 )}
-                <span
-                  className={
-                    isOver ? "" : "max-lg:sr-only @max-[60rem]/page:sr-only"
-                  }
-                >
-                  {" "}
-                  hp
-                </span>
+                <span className={isOver ? "" : "strip-unit"}> hp</span>
                 <span className="sr-only">, open your plan</span>
               </span>
             </Link>

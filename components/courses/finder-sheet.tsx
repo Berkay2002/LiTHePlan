@@ -38,6 +38,7 @@ export function FinderSheet({
   const router = useRouter();
   const [text, setText] = useState("");
   const [isOpen, setIsOpen] = useState(true);
+  const [opener] = useState(() => document.activeElement);
   const sought = useDeferredValue(text.trim());
 
   const { corrected, found } = useMemo(() => {
@@ -85,7 +86,7 @@ export function FinderSheet({
   };
 
   return (
-    <Sheet onClose={close} open={isOpen} title={title}>
+    <Sheet onClose={close} open={isOpen} returnTo={opener} title={title}>
       <div className="finder">
         <label className="search-field">
           <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />

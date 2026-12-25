@@ -73,6 +73,22 @@
     height: var(--plan-height);
   }
 
+  /* Somebody has a plan (EarlyPlan), but nobody has read it yet: "0 of 90" would look like a lost one. */
+  [data-plan="saved"] .strip[data-waiting] {
+    :is(.strip-small, .strip-facts) > *,
+    .strip-boards,
+    .strip-chip > * {
+      visibility: hidden;
+    }
+
+    :is(.strip-small, .strip-facts)::before {
+      position: absolute;
+      visibility: hidden;
+      content: "Reading your plan";
+      animation: reading 1s 0.4s forwards;
+    }
+  }
+
   .strip-small .plan-mini {
     flex: 0 1 auto;
     min-width: 0;
@@ -145,6 +161,21 @@
     text-overflow: ellipsis;
   }
 
+  /* "of 90" stands there instead, where there is room for only one of them. */
+  @media (max-width: 63.99rem) {
+    .strip-unit {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+
+  @container page (max-width: 60rem) {
+    .strip-unit {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+  }
+
   .strip[data-shut] .strip-chip {
     width: 10.75rem;
     margin-right: 0;
@@ -162,6 +193,12 @@
     .strip-row:has(#search:not(:placeholder-shown))
       :is(.strip-goal, .strip-chip .plan-mini) {
       display: none;
+    }
+
+    /* A number alone would read as how many courses the search has found. */
+    .strip-row:has(#search:not(:placeholder-shown)) .strip-unit {
+      position: static;
+      clip-path: none;
     }
 
     .strip[data-shut] .strip-row:has(#search:focus) .strip-chip {
@@ -196,6 +233,13 @@
 
     .strip-goal {
       display: none;
+    }
+  }
+
+  @media (min-width: 15.01rem) and (max-width: 22.5rem) {
+    .strip-unit {
+      position: static;
+      clip-path: none;
     }
   }
 

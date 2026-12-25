@@ -14,12 +14,15 @@ export interface Faults {
   password?: string;
 }
 
-/** What is wrong before anything is sent. */
-export const checkEmail = (email: string): string | undefined => {
+/** What is wrong before anything is sent. `isNew`: nobody who makes their first account ever had a user name. */
+export const checkEmail = (
+  email: string,
+  isNew = false
+): string | undefined => {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return;
   }
-  return email && !email.includes("@")
+  return !isNew && email && !email.includes("@")
     ? "Enter your email address. Usernames no longer work here."
     : "Enter your whole email address, like name@example.com.";
 };

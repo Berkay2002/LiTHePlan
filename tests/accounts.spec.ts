@@ -168,6 +168,12 @@ test("a wrong password, a taken address and a short password are explained", asy
   }
 
   await page.goto("/signup");
+  // Whoever is new never had a user name, so the page doesn't speak of one
+  await page.getByLabel("Email address").fill("elin");
+  await page.getByRole("button", { name: "Create an account" }).click();
+  await expect(page.getByRole("main")).toContainText(
+    "Enter your whole email address"
+  );
   await page.getByLabel("Email address").fill(`${randomUUID()}@example.com`);
   await page.getByLabel("New password").fill("short");
   await page.getByRole("button", { name: "Create an account" }).click();

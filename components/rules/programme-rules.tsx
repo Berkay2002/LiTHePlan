@@ -155,6 +155,17 @@ function Profiles({
   });
 }
 
+/** Two programmes have both kinds, by the university's own first word, and a student takes one of each. */
+const countProfiles = (profiles: RulesView["profiles"]) => {
+  const technical = profiles.filter(({ name }) =>
+    name.startsWith("Specialization ")
+  ).length;
+  const others = profiles.length - technical;
+  return technical > 0 && others > 0
+    ? `${technical} specialisations and ${others} master profiles, one of each`
+    : `${profiles.length} to choose from`;
+};
+
 /**
  * Everything the university asks for, folded by subject: our translation beside its own words. It never says whether a
  * rule is met, since the site can't know that.
@@ -192,7 +203,7 @@ export function ProgrammeRules({
         <Fold
           hint={
             key === "profile" && profiles.length > 0
-              ? `${profiles.length} to choose from`
+              ? countProfiles(profiles)
               : describeLabels(rules)
           }
           isOpen={key === "degree"}

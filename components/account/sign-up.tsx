@@ -86,7 +86,7 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
     password: string;
   }) => {
     const found: Faults = {
-      email: checkEmail(email),
+      email: checkEmail(email, true),
       password: checkNewPassword(password),
     };
     setFaults(found);

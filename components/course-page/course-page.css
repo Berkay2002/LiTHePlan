@@ -72,6 +72,11 @@
     gap: 2rem;
   }
 
+  /* The course is in the saved plan, which nobody has read yet; see `EarlyPress` */
+  .ways[data-waiting] button {
+    visibility: hidden;
+  }
+
   .ways-yours {
     min-height: 1.4em;
     font-weight: 600;

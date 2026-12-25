@@ -173,6 +173,34 @@ test("every letter stays while a part of the page still loads", async ({
   await expect(field).toHaveValue("TSBK07");
 });
 
+test("a saved plan never looks lost while the scripts are on their way", async ({
+  context,
+  page,
+}) => {
+  await leavePlan(context, planOf(allCourses, { 7: ["TDDE01"], 8: [], 9: [] }));
+  const { promise: released, resolve: release } = Promise.withResolvers<void>();
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await released;
+    await route.continue().catch(() => undefined);
+  });
+  const sums = page.locator(".strip-small-sum, .strip-sum");
+  await page.goto("/courses", { waitUntil: "commit" });
+  await expect(page.locator(".strip")).toBeVisible();
+  await expect(sums.filter({ visible: true })).toHaveCount(0);
+
+  await page.goto("/course/TDDE01", { waitUntil: "commit" });
+  await expect(page.locator(".way-head").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Add to term/ })).toHaveCount(
+    0
+  );
+  release();
+  await expect(
+    page.getByRole("button", { name: "Remove from term 7" })
+  ).toBeVisible();
+  await page.goto("/courses");
+  await expect(sums.filter({ visible: true }).first()).toContainText("6");
+});
+
 test("courses that exclude each other: keep the old one, or take the new one", async ({
   page,
 }) => {

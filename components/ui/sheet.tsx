@@ -11,6 +11,8 @@ interface SheetProps {
   footer?: ReactNode;
   onClose: () => void;
   open: boolean;
+  /** Where the focus goes afterwards, for a sheet that is open from its first moment and never saw what opened it. */
+  returnTo?: Element | null;
   title: ReactNode;
   /** For something that needs two columns on a computer. */
   wide?: boolean;
@@ -32,6 +34,7 @@ export function Sheet({
   footer,
   onClose,
   open,
+  returnTo,
   title,
   wide,
 }: SheetProps) {
@@ -41,7 +44,12 @@ export function Sheet({
       <Drawer.Portal>
         <Drawer.Backdrop className="sheet-backdrop" />
         <Drawer.Viewport className="sheet-viewport">
-          <Drawer.Popup className={wide ? "sheet sheet-wide" : "sheet"}>
+          <Drawer.Popup
+            className={wide ? "sheet sheet-wide" : "sheet"}
+            finalFocus={
+              returnTo instanceof HTMLElement ? () => returnTo : undefined
+            }
+          >
             <div className="sheet-head">
               <div>
                 <Drawer.Title className="sheet-title">{title}</Drawer.Title>

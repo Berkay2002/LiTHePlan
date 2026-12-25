@@ -36,10 +36,14 @@
 
   .search-hint {
     position: absolute;
+    right: 0;
     left: 2.75rem;
     display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-size: 1.0625rem;
     color: var(--soft);
+    white-space: nowrap;
     pointer-events: none;
   }
 

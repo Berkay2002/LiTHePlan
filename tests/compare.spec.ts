@@ -160,3 +160,15 @@ test("draws the points the university typed as a list", async ({ page }) => {
   );
   await expect(before).not.toContainText("•");
 });
+
+test("closing the search gives the keyboard back to what opened it", async ({
+  page,
+}) => {
+  await page.goto("/compare/TDDE01-TSBK07");
+  const add = page.getByRole("button", { name: "Add a course" });
+  await add.click();
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(add).toBeFocused();
+});
