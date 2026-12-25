@@ -1,6 +1,7 @@
 "use client";
 
 import { FadersHorizontalIcon } from "@phosphor-icons/react";
+import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { setLaunch } from "@/components/plan/flight";
@@ -9,6 +10,7 @@ import { usePlan } from "@/components/plan/plan-provider";
 import { PlanQuestions } from "@/components/plan/plan-questions";
 import { PlanStrip, showList } from "@/components/plan/plan-strip";
 import { usePlaceCounts } from "@/components/plan/use-plan-places";
+import { useIsWide } from "@/components/plan/use-wide";
 import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
@@ -25,6 +27,10 @@ import { Results } from "./results";
 import { SearchField } from "./search-field";
 import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
+
+const FilterSelects = dynamic(() =>
+  import("./filter-selects").then((module) => module.FilterSelects)
+);
 
 export function Catalogue({
   firstCourses,
@@ -45,6 +51,7 @@ export function Catalogue({
   const planning = usePlan();
   const { coursesFailed, plan, retryCourses } = planning;
   const catalogue = useCatalogue(programmes);
+  const isWide = useIsWide();
   const {
     change,
     choosePlace,
@@ -162,6 +169,20 @@ export function Catalogue({
             </b>
           ) : null}
         </button>
+        <div
+          className="filter-selects"
+          data-count={programme?.specialisations.length ? 3 : 2}
+        >
+          {isWide ? (
+            <FilterSelects
+              countWith={countWith}
+              onChange={change}
+              options={options}
+              programme={programme}
+              query={query}
+            />
+          ) : null}
+        </div>
       </PlanStrip>
 
       <div className="wrap browse" id="courses">
