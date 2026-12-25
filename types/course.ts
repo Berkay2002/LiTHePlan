@@ -158,6 +158,8 @@ export interface CatalogueCourse extends Course {
   /** What a programme plan says about the course, in the university's words. */
   planNotes?: { programmes: string[]; text: string }[];
   prerequisites?: string;
+  /** The course page's "Specific information" as it stands: exclusions, but also "not generally selectable from term 7". */
+  specificInformation?: string;
   url: string;
 }
 
@@ -179,6 +181,12 @@ export interface Catalogue {
   source: string;
   terms: Record<StudyTerm, string>;
 }
+
+/** What a page says about where the course data comes from. */
+export type CatalogueAbout = Pick<
+  Catalogue,
+  "admission" | "builtAt" | "source" | "terms"
+>;
 
 /** What the list, the filters and the plan need. Sent to the browser once, as /courses.json. */
 export type ListedCourse = Omit<

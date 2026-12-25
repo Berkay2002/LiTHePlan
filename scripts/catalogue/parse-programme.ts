@@ -82,7 +82,11 @@ function parseRow(
     code: required(/^[A-ZÅÄÖ0-9]{6}$/, code, where)[0],
     credits: Number(amount[1].replace(",", ".")),
     ecv: swedish ? (ECV[ecv] ?? ecv) : ecv,
-    level: required(/^(G1N|G1F|G1E|G2F|G2E|G1X|G2X|GXX|A1N|A1F|A1E|A2E|AXX|A1X|A2X)$/, level, where)[0],
+    level: required(
+      /^(G1N|G1F|G1E|G2F|G2E|G1X|G2X|GXX|A1N|A1F|A1E|A2E|AXX|A1X|A2X)$/,
+      level,
+      where
+    )[0],
     link: row.match(/href="([^"]+)"/)?.[1] ?? null,
     name,
     notes: notes.filter((note) => !SPLIT_NOTE.test(note)),
@@ -105,9 +109,7 @@ export function parseProgramme(html: string): ProgrammePlan {
   const terms: Record<number, string> = {};
   const rows: PlanRow[] = [];
 
-  const sections = html
-    .split(/<h3>(?=(?:Semester|Termin) \d+ )/)
-    .slice(1);
+  const sections = html.split(/<h3>(?=(?:Semester|Termin) \d+ )/).slice(1);
   for (const section of sections) {
     const [, number, label] = required(
       /^(?:Semester|Termin) (\d+) ([^<]+)<\/h3>/,
@@ -121,7 +123,9 @@ export function parseProgramme(html: string): ProgrammePlan {
       .split(/<div class="specialization" data-specialization="/)
       .slice(1)) {
       const code = table.slice(0, table.indexOf('"')) || null;
-      const caption = text(table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1] ?? "");
+      const caption = text(
+        table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1] ?? ""
+      );
       if (code) {
         const name = required(
           /^(?:Specialisation|Inriktning): (.+?)(?: — .*)?$/,
@@ -131,7 +135,9 @@ export function parseProgramme(html: string): ProgrammePlan {
         specialisations.set(code, name);
       }
       for (const body of table.split(/<tbody class="period">/).slice(1)) {
-        const period = Number(required(/Period (\d)<\/th>/, body, code ?? "")[1]);
+        const period = Number(
+          required(/Period (\d)<\/th>/, body, code ?? "")[1]
+        );
         const parts = [
           ...body.matchAll(
             /(<tr class="main-row[\s\S]*?<\/tr>)\s*(<tr class="details-row[\s\S]*?<\/tr>)/g
@@ -141,7 +147,14 @@ export function parseProgramme(html: string): ProgrammePlan {
           throw new Error(`Rows lost in term ${term}, ${code}`);
         }
         for (const [, row, details] of parts) {
-          rows.push(parseRow(row, details, { period, specialisation: code, term }, swedish));
+          rows.push(
+            parseRow(
+              row,
+              details,
+              { period, specialisation: code, term },
+              swedish
+            )
+          );
         }
       }
     }
@@ -155,7 +168,10 @@ export function parseProgramme(html: string): ProgrammePlan {
     code: required(/<p class="subtitle">(6C[A-Z]{3})<\/p>/, html, "code")[1],
     name: label.join(", ").replace(/, Master of Science in Engineering$/, ""),
     rows,
-    specialisations: [...specialisations].map(([code, name]) => ({ code, name })),
+    specialisations: [...specialisations].map(([code, name]) => ({
+      code,
+      name,
+    })),
     terms,
   };
 }
