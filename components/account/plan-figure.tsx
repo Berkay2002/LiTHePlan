@@ -45,7 +45,10 @@ export function PlanFigure({
         return (
           <div key={term}>
             Term {termNumber(term, kind)}
-            <svg viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}>
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}
+            >
               {STUDY_PERIODS.map((period) =>
                 STUDY_BLOCKS.map((block) => {
                   const place = `${period}-${block}`;

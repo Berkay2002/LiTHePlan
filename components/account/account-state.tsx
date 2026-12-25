@@ -10,31 +10,40 @@ const PROBLEMS = {
     "The plan in your account can’t be read, so it has been left as it is.",
 };
 
+const NOT_SAVED =
+  "Not saved to your account. Your plan is saved in this browser.";
+
+const WORDS = {
+  ask: "Your account has another plan, so nothing is saved there now.",
+  loading: "Reading your account",
+  off: "",
+  problem: "",
+  saved: "Saved to your account",
+  saving: "Saving to your account",
+};
+
 /** One line about the plan and the account. Nothing at all for guests. */
 export function AccountState() {
   const { problem, status, unsaved, user } = useAccount();
   if (!user) {
     return null;
   }
-  const words = {
-    ask: "Your account has another plan, so nothing is saved there now.",
-    loading: "Reading your account",
-    off: "",
-    problem: `${unsaved ? "Not saved to your account. Your plan is saved in this browser." : PROBLEMS[problem ?? "unreachable"]}`,
-    saved: "Saved to your account",
-    saving: "Saving to your account",
-  }[status];
+  // Stays through the new attempts, until one has worked
+  const failed = status === "ask" ? null : problem;
+  const words = failed
+    ? (unsaved && NOT_SAVED) || PROBLEMS[failed]
+    : WORDS[status];
 
   return (
     <p className="account-state" role="status">
       {words}{" "}
-      {status === "problem" ? (
+      {failed ? (
         <button
           className="text-link"
           onClick={() => getAccountSync().refresh()}
           type="button"
         >
-          Try again
+          {status === "problem" ? "Try again" : "Trying"}
         </button>
       ) : null}
       {status === "ask" ? (
