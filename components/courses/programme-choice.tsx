@@ -90,7 +90,7 @@ export function ProgrammeChoice({
                           programme.code === chosen ? "true" : undefined
                         }
                         className="programme"
-                        href={`/?programme=${programme.code}`}
+                        href={`/programme/${programme.code}`}
                         onBlur={() => onHover?.(null)}
                         onClick={(event) => {
                           if (

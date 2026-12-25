@@ -8,7 +8,7 @@ import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 const FIRST_ROWS = 12;
 
 const WITHOUT_SCRIPTS =
-  ".strip,.strip-track,.undecided>:not(.elsewhere),.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
+  ".strip,.strip-track,.undecided>.list-title .text-link,.left-out-list .text-link,.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
 
 const unique = (values: string[]) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
