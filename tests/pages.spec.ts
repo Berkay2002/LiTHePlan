@@ -104,6 +104,23 @@ test("the course list is only fetched where it is needed, and once", async ({
   await withPlan.close();
 });
 
+for (const viewport of [undefined, { height: 390, width: 844 }]) {
+  test(`nothing lies over the first screen's button${viewport ? " on a phone lying down" : ""}`, async ({
+    page,
+  }) => {
+    if (viewport) {
+      await page.setViewportSize(viewport);
+    }
+    await page.goto("/");
+    // While the courses fly in, when one of them once covered the whole screen
+    await page.waitForTimeout(700);
+    await page
+      .getByRole("link", { name: "Choose your programme" })
+      .click({ timeout: 3000 });
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
+}
+
 test("the start page opens the planner with a programme", async ({ page }) => {
   await page.goto("/");
   await student(page).chooseProgramme("Computer Science and Engineering");

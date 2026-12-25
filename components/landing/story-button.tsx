@@ -38,6 +38,23 @@ export function StoryButton() {
     waitForEnd();
   }, [waitForEnd]);
 
+  // The arrow keys can reach a term the camera has not come to yet: then go to where all three are seen.
+  useEffect(() => {
+    const element = board.current;
+    const show = ({ target }: FocusEvent) => {
+      const term = (target as Element).closest(".landing-term");
+      const words = opening()?.querySelector(".landing-words");
+      if (term && words && getComputedStyle(term).opacity !== "1") {
+        window.scrollBy({
+          behavior: "instant",
+          top: words.getBoundingClientRect().bottom,
+        });
+      }
+    };
+    element?.addEventListener("focusin", show);
+    return () => element?.removeEventListener("focusin", show);
+  }, [opening]);
+
   return (
     <button
       className="landing-story"
