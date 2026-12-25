@@ -6,6 +6,10 @@ import { SiteHeader } from "./site-header";
 export function SitePage({ children }: { children: ReactNode }) {
   return (
     <>
+      {/* Without scripts neither the theme nor the menu can open; the footer has the links. */}
+      <noscript>
+        <style>{".site-header .icon-button { display: none }"}</style>
+      </noscript>
       <SiteHeader />
       <main id="content">{children}</main>
       <SiteFooter />
