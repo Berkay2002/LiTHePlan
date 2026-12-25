@@ -4,6 +4,7 @@ import { createEmptyProfile, type StudentProfile } from "@/types/profile";
 import {
   type AccountCloud,
   type AccountRow,
+  comparePlans,
   createAccountSync,
   LINK_KEY,
   PLANS_ASIDE_KEY,
@@ -837,5 +838,17 @@ describe("the link between browser and account", () => {
     now.terms[7][0] = { ...now.terms[7][0], credits: 8 } as Course;
     expect(planKey(old)).toBe(planKey(now));
     expect(planKey(old)).not.toBe(planKey(planOf("AAAA01")));
+  });
+
+  it("says what two plans share once, and a course in another term twice", () => {
+    const mine = planOf("AAAA01", "BBBB02", "CCCC03");
+    const theirs = addCourseToProfile(planOf("AAAA01"), course("BBBB02"), 8);
+    const { both, ...only } = comparePlans(mine, theirs);
+    const ids = (list: typeof both) =>
+      list.map((one) => `${one.term} ${one.course.id}`);
+
+    expect(ids(both)).toEqual(["7 AAAA01"]);
+    expect(ids(only.mine)).toEqual(["7 BBBB02", "7 CCCC03"]);
+    expect(ids(only.theirs)).toEqual(["8 BBBB02"]);
   });
 });

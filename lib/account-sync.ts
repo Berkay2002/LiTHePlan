@@ -1,5 +1,9 @@
 import { type PlanStore, parseSavedPlan, readsWhole } from "@/lib/plan-store";
-import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import type { Course } from "@/types/course";
 import { createEmptyProfile, type StudentProfile } from "@/types/profile";
 
 /*
@@ -53,6 +57,8 @@ interface AccountPlan {
 export interface AccountState {
   /** The browser had no room for the copy of the plan that was turned down. The same answer again goes on without. */
   noRoomForCopy: boolean;
+  /** The student wants to decide later. Nothing is saved to the account until then. */
+  postponed: boolean;
   problem: "unreachable" | "unreadable" | null;
   /** Two different plans. `theirs` is null when the account has none yet. */
   question: { mine: StudentProfile; theirs: AccountPlan | null } | null;
@@ -121,6 +127,42 @@ const readStoredAside = (storage: LinkStorage): StoredAside[] => {
   }
 };
 
+export interface PlanDifference {
+  both: PlacedCourse[];
+  mine: PlacedCourse[];
+  theirs: PlacedCourse[];
+}
+
+export interface PlacedCourse {
+  course: Course;
+  term: MasterProgramTerm;
+}
+
+/** Two plans side by side: what they share, said once, and what only one of them has. */
+export function comparePlans(
+  mine: StudentProfile,
+  theirs: StudentProfile
+): PlanDifference {
+  const place = (plan: StudentProfile): PlacedCourse[] =>
+    MASTER_PROGRAM_TERMS.flatMap((term) =>
+      plan.terms[term].map((course) => ({ course, term }))
+    );
+  const isIn = (list: PlacedCourse[], { course, term }: PlacedCourse) =>
+    list.some((other) => other.course.id === course.id && other.term === term);
+  const [here, there] = [place(mine), place(theirs)];
+  return {
+    both: here.filter((one) => isIn(there, one)),
+    mine: here.filter((one) => !isIn(there, one)),
+    theirs: there.filter((one) => !isIn(here, one)),
+  };
+}
+
+/** Takes one of them away for good. */
+export const dropPlanAside = (storage: LinkStorage, at: string) => {
+  const left = readStoredAside(storage).filter((aside) => aside.at !== at);
+  storage.setItem(PLANS_ASIDE_KEY, JSON.stringify(left));
+};
+
 /** The plans the student turned down, newest first. */
 export const readPlansAside = (storage: LinkStorage): PlanAside[] =>
   readStoredAside(storage).flatMap(({ at, from, text }) => {
@@ -186,8 +228,9 @@ const inTurn = async (work: () => Promise<void>): Promise<void> => {
   }
 };
 
-const OFF: AccountState = {
+export const ACCOUNT_OFF: AccountState = {
   noRoomForCopy: false,
+  postponed: false,
   problem: null,
   question: null,
   status: "off",
@@ -197,6 +240,7 @@ const OFF: AccountState = {
 
 const SAVED = {
   noRoomForCopy: false,
+  postponed: false,
   problem: null,
   question: null,
   status: "saved",
@@ -212,7 +256,7 @@ export function createAccountSync({
   getStorage: () => LinkStorage;
   store: PlanStore;
 }) {
-  let state = OFF;
+  let state = ACCOUNT_OFF;
   /** The account's plan as last seen by this tab; undefined until it has been read. */
   let known: AccountPlan | null | undefined;
   /** Used when the browser refuses to store the link. */
@@ -502,6 +546,11 @@ export function createAccountSync({
       }
     },
 
+    /** "Decide later", and the way back to the question. */
+    postpone(postponed: boolean) {
+      publish({ noRoomForCopy: false, postponed });
+    },
+
     /** Reads the account again: when the tab is looked at, the network is back, or the student presses "Try again". */
     refresh() {
       known = undefined;
@@ -516,7 +565,7 @@ export function createAccountSync({
       known = undefined;
       failures = 0;
       misses = 0;
-      state = OFF;
+      state = ACCOUNT_OFF;
       publish(user ? { status: "loading", user } : {});
       sync();
     },

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AccountRoot } from "@/components/account/account-root";
 import { PlanProvider } from "@/components/plan/plan-provider";
 import { PlanToasts } from "@/components/plan/plan-toasts";
 import StructuredData from "@/components/site/structured-data";
@@ -6,6 +7,10 @@ import { ThemeProvider } from "@/components/site/theme-provider";
 import { catalogue } from "@/lib/catalogue";
 import { anek } from "./fonts";
 import "./globals.css";
+
+const MASTER_CODES = catalogue.programmes
+  .filter(({ kind }) => kind === "master")
+  .map(({ code }) => code);
 
 const DESCRIPTION = `Unofficial course planner for engineering students at Linköping University: ${catalogue.courses.length} courses for terms 7, 8 and 9, with credits, levels and timetable blocks. Not affiliated with LiU.`;
 
@@ -96,6 +101,7 @@ export default function RootLayout({
           <PlanProvider>
             {children}
             <PlanToasts />
+            <AccountRoot masterCodes={MASTER_CODES} />
           </PlanProvider>
         </ThemeProvider>
       </body>

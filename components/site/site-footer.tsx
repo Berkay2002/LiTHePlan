@@ -26,6 +26,12 @@ export function SiteFooter() {
             <li>
               <Link href="/login">Sign in</Link>
             </li>
+            <li>
+              <Link href="/privacy">Privacy</Link>
+            </li>
+            <li>
+              <Link href="/terms">Terms</Link>
+            </li>
           </ul>
         </div>
         <div>

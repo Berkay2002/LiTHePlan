@@ -410,6 +410,10 @@
         opacity 220ms var(--ease-out);
     }
 
+    .sheet-wide {
+      max-width: 46rem;
+    }
+
     .sheet[data-starting-style],
     .sheet[data-ending-style] {
       opacity: 0;
