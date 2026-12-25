@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { capitalise, joinWords } from "@/components/plan/places";
+import { CourseRules } from "@/components/rules/course-rules";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedCourses } from "@/lib/catalogue";
 import {
@@ -80,6 +81,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         </div>
       </div>
       <Programmes rows={programmes} />
+      <CourseRules courseId={course.id} />
       {excluded.length > 0 ? (
         <Either course={course} excluded={excluded} />
       ) : null}
