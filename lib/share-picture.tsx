@@ -51,22 +51,24 @@ export async function sharePicture(children: ReactNode) {
   );
 }
 
+const LOGO = (process.env.LOGO ?? "")
+  .replaceAll("currentColor", SHARE_COLOURS.ink)
+  .replaceAll("var(--clash)", SHARE_COLOURS.clash);
+const [, logoWidth, logoHeight] =
+  LOGO.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)?.map(Number) ?? [];
+const logoScale =
+  (Number(LOGO.match(/height="([\d.]+)rem"/)?.[1]) * 29) / logoHeight;
+
 export function ShareLogo() {
   return (
-    <div
-      style={{
-        alignSelf: "flex-start",
-        borderBottom: `4px solid ${SHARE_COLOURS.ink}`,
-        display: "flex",
-        fontSize: 46,
-        letterSpacing: -0.5,
-        lineHeight: 1.1,
-      }}
-    >
-      <span style={{ fontWeight: 700 }}>LiTH</span>
-      <span style={{ color: SHARE_COLOURS.clash, fontWeight: 700 }}>e</span>
-      <span style={{ fontWeight: 300 }}>Plan</span>
-    </div>
+    // biome-ignore lint/performance/noImgElement: drawn into a picture, not on a page
+    <img
+      alt=""
+      height={logoHeight * logoScale}
+      src={`data:image/svg+xml,${encodeURIComponent(LOGO)}`}
+      style={{ alignSelf: "flex-start" }}
+      width={logoWidth * logoScale}
+    />
   );
 }
 
