@@ -371,6 +371,7 @@
 
   .either li {
     display: grid;
+    align-content: start;
     line-height: 1.25;
   }
 
