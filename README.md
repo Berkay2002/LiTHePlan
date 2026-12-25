@@ -1,6 +1,6 @@
 # LiTHePlan
 
-A free, unofficial planner for the last terms of an engineering degree at Linköping University (LiU): find the courses you can take, see when they run, and put together a plan that holds.
+A free, unofficial planner for the last terms of an engineering degree at Linköping University (LiU): find the courses you can take, see when they run, and put together your plan.
 
 **[litheplan.vercel.app](https://litheplan.vercel.app)**. No account needed.
 
@@ -8,7 +8,7 @@ A free, unofficial planner for the last terms of an engineering degree at Linkö
 
 ## What it does
 
-- **Finds courses** by programme, term, period, timetable block, level, huvudområde, campus, examination and language. It covers 15 civilingenjör programmes (terms 7 to 9) and 16 master's programmes (terms 1 to 3).
+- **Finds courses** by programme, term, period, timetable block, level, huvudområde, campus, examination and language. It covers five-year civilingenjör programmes (terms 7 to 9) and two-year master's programmes (terms 1 to 3).
 - **Shows the plan as a timetable.** Each open place says how many courses fit there.
 - **Checks the plan:** 90 hp in total, 60 hp of it avancerad nivå, 30 hp of that in one huvudområde, courses at the same time, and courses that can't count in the same degree.
 - **Shows your programme's own rules** for the degree, in the university's words, beside what your plan holds.
