@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
 import { joinWords } from "@/components/plan/places";
 import { ButtonLink } from "@/components/ui/button";
+import { startWalk } from "@/lib/course-walk";
 import {
   countCourses,
   isFor,
@@ -30,6 +31,7 @@ export function ProgrammePlan({
   children,
   code,
   courses,
+  name,
   specialisations,
   terms,
 }: {
@@ -37,6 +39,7 @@ export function ProgrammePlan({
   children: ReactNode;
   code: string;
   courses: PlannedCourse[];
+  name: string;
   specialisations: Programme["specialisations"];
   terms: Term[];
 }) {
@@ -127,6 +130,7 @@ export function ProgrammePlan({
           courses={shown.filter((course) => course.term === term.term)}
           isFirst={index === 0}
           key={term.term}
+          onOpen={() => startWalk(listShown(), chosenName ?? name)}
           specialisations={specialisations}
           term={term}
         />
@@ -134,6 +138,12 @@ export function ProgrammePlan({
     </>
   );
 }
+
+/** Every course named on the page, in the order it is read. */
+const listShown = () =>
+  [...document.querySelectorAll('.names a[href^="/course/"]')].map(
+    (link) => link.getAttribute("href")?.split("/").pop() ?? ""
+  );
 
 const PLACES = [
   { key: "both", name: "Both periods", period: 1 },
@@ -186,6 +196,7 @@ function TermNames({
   chosen,
   courses,
   isFirst,
+  onOpen,
   specialisations,
   term: { number, season },
 }: {
@@ -193,11 +204,12 @@ function TermNames({
   courses: PlannedCourse[];
   /** Its first block stands open on a phone too, so that a visitor meets names and not only folds. */
   isFirst: boolean;
+  onOpen: () => void;
   specialisations: Programme["specialisations"];
   term: Term;
 }) {
   const { loose, rows } = listTerm(courses);
-  const lists = { chosen, specialisations };
+  const lists = { chosen, onOpen, specialisations };
   return (
     <section className="names" id={`term-${number}`}>
       <h2>
@@ -232,6 +244,8 @@ const countInWords = ({ length }: unknown[]) =>
 
 interface Lists {
   chosen: string;
+  /** Just before the page of a course opens. */
+  onOpen: () => void;
   specialisations: Programme["specialisations"];
 }
 
@@ -270,6 +284,7 @@ function Names({
   block,
   chosen,
   courses,
+  onOpen,
   period,
   specialisations,
 }: Lists & {
@@ -294,6 +309,7 @@ function Names({
             <Link
               data-must={isMust(course, chosen) ? "" : undefined}
               href={`/course/${course.id}`}
+              onClick={onOpen}
               prefetch={false}
             >
               <b>{course.id}</b> <span>{course.name}</span>

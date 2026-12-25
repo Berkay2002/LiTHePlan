@@ -1,5 +1,6 @@
 "use client";
 
+import { BookmarkSimpleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { joinWords } from "@/components/plan/places";
 import {
@@ -8,12 +9,14 @@ import {
 } from "@/components/plan/plan-provider";
 import { Sheet, useLeavingSheet } from "@/components/ui/sheet";
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
+import { startWalk } from "@/lib/course-walk";
 import {
   describeCampus,
   describePart,
   EXAMS,
   LANGUAGES,
 } from "@/lib/course-words";
+import { useMaybe } from "@/lib/maybe-list";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { shortenProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
@@ -24,8 +27,15 @@ import "./course-sheet.css";
 
 type PlanNote = NonNullable<ListedCourse["planNotes"]>[number];
 
+interface WalkedList {
+  courses: { id: string }[] | null;
+  label: string;
+}
+
 interface CourseSheetProps {
   course: Course | null;
+  /** The list it was opened from. Without one it is the plan. */
+  findList?: (id: string) => WalkedList | undefined;
   onClose: () => void;
   programmes: ProgrammeOption[];
   terms: Record<MasterProgramTerm, string>;
@@ -38,7 +48,7 @@ export function CourseSheet(props: CourseSheetProps) {
 
 function renderCourse(
   { add, courses, move, plan, programme, remove, termOf }: PlanContextValue,
-  { course, onClose, programmes, terms }: CourseSheetProps
+  { course, findList, onClose, programmes, terms }: CourseSheetProps
 ) {
   if (!(course && plan)) {
     return null;
@@ -101,6 +111,7 @@ function renderCourse(
       <TermOptions
         course={listed ?? course}
         inTerm={inTerm}
+        isFlying
         nameTerm={nameTerm}
         onChoose={(version, term) => {
           if (inTerm) {
@@ -113,6 +124,23 @@ function renderCourse(
         plan={plan}
         terms={terms}
       />
+      <p className="sheet-ways">
+        {inTerm ? null : <Maybe id={course.id} />}
+        <Link
+          className="sheet-way"
+          href={`/course/${course.id}`}
+          onClick={() => {
+            const list = findList?.(course.id);
+            const walked = list?.courses ?? Object.values(plan.terms).flat();
+            startWalk(
+              walked.map(({ id }) => id),
+              list?.label ?? "Your plan"
+            );
+          }}
+        >
+          More about it
+        </Link>
+      </p>
       {listed ? (
         <Details
           course={listed}
@@ -124,6 +152,36 @@ function renderCourse(
     </Sheet>
   );
 }
+
+/** One press, and the sheet stays: a mark is no decision. */
+function Maybe({ id }: { id: string }) {
+  const { has, toggle } = useMaybe();
+  const isMaybe = has(id);
+  return (
+    <button
+      aria-pressed={isMaybe}
+      className="sheet-way"
+      onClick={() => toggle(id)}
+      type="button"
+    >
+      <BookmarkSimpleIcon
+        aria-hidden="true"
+        size={20}
+        weight={isMaybe ? "fill" : "regular"}
+      />
+      Maybe
+    </button>
+  );
+}
+
+/** The source's own numbers. Nought scheduled means that nothing is planned yet. */
+const describeHours = ({
+  scheduled,
+  self,
+}: NonNullable<ListedCourse["hours"]>) =>
+  scheduled
+    ? `${scheduled} scheduled${self === null ? "" : `, ${self} on your own`}`
+    : `${self ? `${self} in all, ` : ""}none scheduled yet`;
 
 /** What decides whether the student may read it, so it comes before the buttons that add it. Notes from other programmes' plans stand on the course page. */
 function Conditions({
@@ -178,9 +236,9 @@ function Details({
 
   return (
     <>
-      <dl className="facts">
+      <dl className="facts facts-short">
         {own ? (
-          <div>
+          <div className="facts-wide">
             <dt>In your programme</dt>
             <dd>
               {parts.length > 0
@@ -194,7 +252,7 @@ function Details({
           </div>
         ) : null}
         {excluded.length > 0 ? (
-          <div>
+          <div className="facts-wide">
             <dt>Not together with</dt>
             <dd>
               {excluded.join(", ")}
@@ -207,6 +265,12 @@ function Details({
                 </p>
               ) : null}
             </dd>
+          </div>
+        ) : null}
+        {course.hours ? (
+          <div>
+            <dt>Hours</dt>
+            <dd>{describeHours(course.hours)}</dd>
           </div>
         ) : null}
         {exams ? (
@@ -229,9 +293,6 @@ function Details({
         ) : null}
       </dl>
       <p className="course-links">
-        <Link className="text-link" href={`/course/${course.id}`}>
-          Contents and entry requirements
-        </Link>
         <a
           className="text-link"
           href={course.url}

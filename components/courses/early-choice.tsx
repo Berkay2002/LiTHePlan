@@ -36,7 +36,7 @@ export function EarlyHead({ programmes }: { programmes: ProgrammeOption[] }) {
       programmes.map(({ code, name }) => [code, shortenProgramme(name)])
     )
   );
-  const script = `try{const h=document.currentScript.parentNode,p=new URLSearchParams(location.search),n=${names}[p.get("programme")||localStorage.getItem("litheplan-programme")];if(n)h.querySelector("h2").textContent=n;if(p.get("q"))h.dataset.text=""}catch(e){}`;
+  const script = `try{const h=document.currentScript.parentNode,p=new URLSearchParams(location.search),n=${names}[p.get("programme")||localStorage.getItem("litheplan-programme")];if(p.has("maybe")||n)h.querySelector("h2").textContent=p.has("maybe")?"Maybe":n;if(p.get("q"))h.dataset.text=""}catch(e){}`;
   return (
     <div className="list-head early-head" suppressHydrationWarning>
       <div className="list-top">

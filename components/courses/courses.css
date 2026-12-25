@@ -437,8 +437,24 @@
     color: var(--soft);
   }
 
-  .row-when > * {
-    display: block;
+  /* What fits stands on one line; what is about the plan has its own. */
+  .row-when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+  }
+
+  .row-clash,
+  .row-planned {
+    flex-basis: 100%;
+  }
+
+  .row-mark {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ink);
   }
 
   .row-clash {
@@ -451,13 +467,44 @@
     color: var(--ink);
   }
 
-  .row-add {
+  /* A finger pulls a row to the left; the browser keeps scrolling and pinching. */
+  .rows {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .row[data-pull] {
+    content-visibility: visible;
+  }
+
+  /* The word comes in from the side with the row. */
+  .row[data-pull]::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 1rem);
+    display: flex;
+    align-items: center;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    content: attr(data-pull);
+  }
+
+  .row[data-far]::before {
+    font-weight: 700;
+  }
+
+  .row-presses {
     position: relative;
     z-index: 1;
     display: flex;
     grid-area: add;
-    align-items: center;
     align-self: center;
+  }
+
+  .row-add,
+  .row-maybe {
+    display: flex;
+    align-items: center;
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
@@ -467,6 +514,15 @@
       transform 140ms var(--ease-out);
   }
 
+  .row-maybe {
+    display: none;
+  }
+
+  .row-maybe[aria-pressed="false"] {
+    color: var(--soft);
+  }
+
+  .row-maybe:active,
   .row-add:active {
     transform: scale(0.94);
   }
@@ -1031,6 +1087,7 @@
       text-underline-offset: 0.15em;
     }
 
+    .row-maybe:hover,
     .row-add[aria-pressed="false"]:hover,
     .filter-selects .select:hover,
     .option:not(:disabled):hover,
@@ -1105,6 +1162,32 @@
 
     .nothing-count b {
       font-size: 4rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .row-presses {
+      flex-direction: row-reverse;
+      min-width: 5.5rem;
+    }
+
+    .row-maybe {
+      display: flex;
+    }
+
+    .row-mark svg {
+      display: none;
+    }
+  }
+
+  /* With a mouse it waits until somebody looks at the course. */
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+    .row-maybe[aria-pressed="false"] {
+      opacity: 0;
+    }
+
+    .row:is(:hover, :focus-within) .row-maybe {
+      opacity: 1;
     }
   }
 

@@ -11,6 +11,7 @@ import {
 import { usePlan } from "@/components/plan/plan-provider";
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { describePart, findWeightyPart } from "@/lib/course-words";
+import { useMaybe } from "@/lib/maybe-list";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -19,6 +20,7 @@ import type { ListedCourse } from "@/types/course";
 import { CourseRow } from "./course-row";
 import type { ProgrammeOption } from "./programme-choice";
 import { findRowState } from "./row-state";
+import { followRows } from "./row-swipe";
 
 const FIRST = 40;
 const MORE = 24;
@@ -33,6 +35,7 @@ export const CourseList = memo(function List({
   onOpen,
   onToggle,
   programme,
+  showsHours = false,
   specialisation,
   term,
 }: {
@@ -40,17 +43,29 @@ export const CourseList = memo(function List({
   onOpen: (course: ListedCourse) => void;
   onToggle?: (course: ListedCourse, row: HTMLElement | null) => void;
   programme: ProgrammeOption | undefined;
+  /** The list stands in the order of the scheduled hours, so they are said. */
+  showsHours?: boolean;
   specialisation: string | null;
   /** The term the list is about, if it is about one. */
   term: MasterProgramTerm | null;
 }) {
   const { issues, plan } = usePlan();
+  const maybe = useMaybe();
+  const rows = useRef<HTMLUListElement>(null);
   const [shown, setShown] = useState({ count: grownTo, of: courses });
   const end = useRef<HTMLLIElement>(null);
 
   if (shown.of !== courses) {
     setShown({ count: FIRST, of: courses });
   }
+
+  const { toggle } = maybe;
+  const canMark = onToggle !== undefined;
+  useEffect(
+    () =>
+      canMark && rows.current ? followRows(rows.current, toggle) : undefined,
+    [canMark, toggle]
+  );
 
   const isMore = shown.count < courses.length;
   useEffect(() => {
@@ -86,21 +101,24 @@ export const CourseList = memo(function List({
   );
 
   return (
-    <ul className="rows">
+    <ul className="rows" ref={rows}>
       {courses.slice(0, shown.count).map((course) => {
         const state = findRowState(course, plan, issues, term);
         return (
           <CourseRow
             {...state}
             course={course}
+            isMaybe={maybe.has(course.id)}
             key={course.id}
             kind={programme?.kind}
+            onMaybe={maybe.toggle}
             onOpen={onOpen}
             onToggle={onToggle}
             part={findWeightyPart(
               describePart(course, programme, specialisation)
             )}
             programme={programme?.code ?? null}
+            showsHours={showsHours}
             taken={state.inTerm ? "" : taken[state.term]}
           />
         );

@@ -1,6 +1,8 @@
+import { Fragment } from "react";
 import { joinWords } from "@/components/plan/places";
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { CourseFigure } from "@/components/ui/figure";
+import { FlyingPiece } from "@/components/ui/flying-piece";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { describeOccasion } from "@/lib/course-words";
 import { findClashesWith } from "@/lib/plan-checks";
@@ -22,6 +24,7 @@ const describeStep = (isHere: boolean, isSameTerm: boolean) => {
 export function TermOptions({
   course,
   inTerm = null,
+  isFlying,
   nameTerm,
   onChoose,
   plan,
@@ -30,6 +33,8 @@ export function TermOptions({
   course: Course;
   /** Where it stands now, if it is in the plan. */
   inTerm?: MasterProgramTerm | null;
+  /** The first piece goes on to the course's page. */
+  isFlying?: boolean;
   nameTerm: (term: MasterProgramTerm) => number;
   /** Gets the course with the chosen occasion first. */
   onChoose: (course: Course, term: MasterProgramTerm) => void;
@@ -60,21 +65,24 @@ export function TermOptions({
 
   return (
     <div className="term-options">
-      {options.map(({ clashesWith, isHere, term, version }) => {
+      {options.map(({ clashesWith, isHere, term, version }, index) => {
         const time = describeOccasion(version, term);
         const campus = version.offerings?.find(
           (offering) => offering.term === term
         )?.campus;
+        const Piece = isFlying && index === 0 ? FlyingPiece : Fragment;
         const place = (
           <>
-            <CourseFigure
-              course={version}
-              taken={takenPlaces(
-                plan.terms[term].filter(({ id }) => id !== course.id),
-                term
-              )}
-              term={term}
-            />
+            <Piece>
+              <CourseFigure
+                course={version}
+                taken={takenPlaces(
+                  plan.terms[term].filter(({ id }) => id !== course.id),
+                  term
+                )}
+                term={term}
+              />
+            </Piece>
             <span>
               <b>
                 {inTerm ? describeStep(isHere, term === inTerm) : "Add to"} term{" "}

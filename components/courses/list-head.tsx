@@ -2,11 +2,13 @@
 
 import { XIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useMemo } from "react";
 import { joinWords, type Place, placeKey } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { useIsWide } from "@/components/plan/use-wide";
 import { Checkbox } from "@/components/ui/checkbox";
+import { compareHref, MOST_COMPARED } from "@/lib/compare";
 import {
   type CourseQuery,
   type CourseSort,
@@ -50,14 +52,18 @@ const SortSelect = dynamic(
 
 /** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */
 export function ListHead({
+  compared,
   count,
   counts,
   countWith,
   fits,
+  isMaybe,
+  maybeCount,
   nameTerm,
   onChange,
   onChangeProgramme,
   onFits,
+  onMaybe,
   onPlace,
   onReset,
   onSort,
@@ -66,16 +72,22 @@ export function ListHead({
   selected,
   sort,
 }: {
+  /** The Maybe courses in the list, when it holds nothing else. */
+  compared: string[];
   /** Null until the course list is here. */
   count: number | null;
   /** How many courses fit in each open place of the plan. */
   counts: ReadonlyMap<string, number> | null;
   countWith: (change: Partial<CourseQuery>) => number | null;
   fits: boolean;
+  /** Only the courses marked "Maybe". */
+  isMaybe: boolean;
+  maybeCount: number;
   nameTerm: (term: MasterProgramTerm) => number;
   onChange: (change: Partial<CourseQuery>) => void;
   onChangeProgramme: () => void;
   onFits: (fits: boolean) => void;
+  onMaybe: (isMaybe: boolean) => void;
   onPlace: (place: Place) => void;
   onReset: () => void;
   onSort: (sort: CourseSort | null) => void;
@@ -123,19 +135,12 @@ export function ListHead({
   return (
     <div className="list-head" data-text={text ? "" : undefined}>
       <div className="list-top">
-        <div className="list-title">
-          <h2>
-            {programme ? shortenProgramme(programme.name) : "All programmes"}
-          </h2>
-          <button
-            className="text-link"
-            onClick={onChangeProgramme}
-            type="button"
-          >
-            {programme ? "Change" : "Choose yours"}
-            <span className="sr-only"> programme</span>
-          </button>
-        </div>
+        <ListTitle
+          compared={compared}
+          isMaybe={isMaybe}
+          onChange={onChangeProgramme}
+          programme={programme}
+        />
         <p
           aria-live="polite"
           className={count === 0 ? "sr-only" : "list-count"}
@@ -148,7 +153,7 @@ export function ListHead({
             </>
           )}
         </p>
-        {isWide ? null : (
+        {isWide || (isMaybe && maybeCount === 0) ? null : (
           <fieldset className="filter-group filter-numbers list-terms">
             <legend className="sr-only">Term</legend>
             <span aria-hidden="true">Term</span>
@@ -170,14 +175,17 @@ export function ListHead({
             </div>
           </fieldset>
         )}
-        {hasPlan ? (
-          <Checkbox checked={fits} onChange={onFits}>
-            Fits my plan
-          </Checkbox>
-        ) : null}
+        <Narrow
+          fits={fits}
+          hasPlan={hasPlan}
+          isMaybe={isMaybe}
+          maybeCount={maybeCount}
+          onFits={onFits}
+          onMaybe={onMaybe}
+        />
         {isWide ? (
           <SortSelect
-            hasProgramme={programme !== undefined}
+            hasProgramme={programme !== undefined && !isMaybe}
             onChange={onSort}
             sort={sort}
           />
@@ -221,6 +229,79 @@ export function ListHead({
         </p>
       ) : null}
     </div>
+  );
+}
+
+function ListTitle({
+  compared,
+  isMaybe,
+  onChange,
+  programme,
+}: {
+  compared: string[];
+  isMaybe: boolean;
+  onChange: () => void;
+  programme: ProgrammeOption | undefined;
+}) {
+  if (isMaybe) {
+    return (
+      <div className="list-title">
+        <h2>Maybe</h2>
+        {compared.length > 1 ? (
+          <Link
+            className="text-link"
+            href={compareHref(compared)}
+            prefetch={false}
+          >
+            Compare{" "}
+            {compared.length > MOST_COMPARED
+              ? `the first ${MOST_COMPARED}`
+              : "them"}
+          </Link>
+        ) : null}
+      </div>
+    );
+  }
+  return (
+    <div className="list-title">
+      <h2>{programme ? shortenProgramme(programme.name) : "All programmes"}</h2>
+      <button className="text-link" onClick={onChange} type="button">
+        {programme ? "Change" : "Choose yours"}
+        <span className="sr-only"> programme</span>
+      </button>
+    </div>
+  );
+}
+
+/** The two questions about the student's own courses. Each is there when it has an answer. */
+function Narrow({
+  fits,
+  hasPlan,
+  isMaybe,
+  maybeCount,
+  onFits,
+  onMaybe,
+}: {
+  fits: boolean;
+  hasPlan: boolean;
+  isMaybe: boolean;
+  maybeCount: number;
+  onFits: (fits: boolean) => void;
+  onMaybe: (isMaybe: boolean) => void;
+}) {
+  return (
+    <>
+      {hasPlan ? (
+        <Checkbox checked={fits} onChange={onFits}>
+          Fits my plan
+        </Checkbox>
+      ) : null}
+      {maybeCount > 0 || isMaybe ? (
+        <Checkbox checked={isMaybe} onChange={onMaybe}>
+          Maybe{maybeCount > 0 ? ` ${maybeCount}` : ""}
+        </Checkbox>
+      ) : null}
+    </>
   );
 }
 

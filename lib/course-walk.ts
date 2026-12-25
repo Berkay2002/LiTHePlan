@@ -29,6 +29,21 @@ export function readWalk(text: string | null): CourseWalk | null {
   }
 }
 
+/** Called by the page with the list, just before one of its courses opens. */
+export function startWalk(ids: string[], label: string) {
+  const { pathname, search } = window.location;
+  const started: CourseWalk = {
+    from: pathname + search,
+    ids: [...new Set(ids)],
+    label,
+  };
+  try {
+    window.sessionStorage.setItem(WALK_STORAGE_KEY, JSON.stringify(started));
+  } catch {
+    // The course opens all the same, without its neighbours
+  }
+}
+
 export interface Step {
   /** Counted from 1. */
   at: number;
