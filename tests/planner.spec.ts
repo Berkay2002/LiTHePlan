@@ -382,8 +382,8 @@ test("the count says how many still fit when the plan has changed", async ({
 }) => {
   const me = student(page);
   await me.openCourses("?programme=6CMJU&term=7&period=2&block=2&fits=1");
-  const [all] = ((await count(page).textContent()) ?? "").match(/\d+/) ?? [];
-  await expect(count(page)).toHaveText(`${all} courses fit`);
+  await expect(count(page)).toHaveText(/^\d+ courses fit$/);
+  const all = Number.parseInt((await count(page).textContent()) ?? "", 10);
   await me.add("TDDE02");
   // TEAE01 can be taken in another place too
   await expect(count(page)).toHaveText(`1 of ${all} courses still fits`);
