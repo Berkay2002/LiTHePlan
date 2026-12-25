@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { inEnglish } from "@/components/about/admission";
 import { Degree } from "@/components/about/degree";
@@ -98,7 +99,7 @@ export default function About() {
             </p>
             <p>
               In a two-year master’s programme you plan terms 1, 2 and 3. Other
-              rules hold there: read your programme’s own.
+              rules hold there.
             </p>
           </div>
         </section>
@@ -121,8 +122,12 @@ export default function About() {
                 ))}
               </ul>
               <p className="checks-after">
-                Read your programme’s syllabus or ask your study counsellor
-                before you apply.
+                Choose your programme on{" "}
+                <Link className="text-link" href="/profile/edit">
+                  My plan
+                </Link>{" "}
+                to read its own rules. Ask your study counsellor before you
+                apply.
               </p>
             </div>
           </div>

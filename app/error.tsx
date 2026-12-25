@@ -27,7 +27,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           <h1>This page stopped working</h1>
           <p>
             {hasPlan && saved
-              ? "Your plan is still saved in this browser."
+              ? "Your plan is still saved in this browser. If it keeps happening, start from the course list."
               : "Try again. If it keeps happening, start from the course list."}
           </p>
           <div className="state-actions">
