@@ -53,7 +53,7 @@ export function TimeBoard({
   const inBoth = periods[1] !== undefined && periods[2] !== undefined;
   const loose = STUDY_PERIODS.filter((period) => periods[period]?.length === 0);
   // The university states credits for the whole course only, never for one of its periods
-  const inAll = `${credits} hp${inBoth && !(slabs[0]?.span === 2 || loose.length === 2) ? " in all" : ""}`;
+  const inAll = `${credits} hp${inBoth && slabs[0]?.span === 1 ? " in all" : ""}`;
   const ends = STUDY_PERIODS.map((period) =>
     slabs.filter((slab) => slab.period === period && slab.span === 1)
   );
@@ -173,7 +173,9 @@ export function TimeBoard({
           }}
         >
           <b>{code}</b>
-          <span>{inAll}, no set block</span>
+          <span>
+            {slabs.length > 0 ? "No set block" : `${credits} hp, no set block`}
+          </span>
         </span>
       ) : null}
     </div>

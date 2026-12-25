@@ -177,6 +177,8 @@
     display: grid;
     grid-template-rows: auto repeat(4, minmax(var(--open), auto));
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    /* Two halves without a block, one in each period, share a row */
+    grid-auto-flow: dense;
     gap: 3px var(--seam);
   }
 

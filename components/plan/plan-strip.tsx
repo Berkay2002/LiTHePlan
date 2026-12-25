@@ -9,7 +9,11 @@ import {
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
 import { termNumber } from "@/lib/term-names";
-import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import {
+  getCourseBlocksForPeriod,
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+} from "@/lib/term-plan-schedule";
 import type { Course, Programme } from "@/types/course";
 import { land } from "./flight";
 import { layoutTerm, type Place } from "./places";
@@ -26,17 +30,18 @@ const NOTHING: Record<MasterProgramTerm, Course[]> = { 7: [], 8: [], 9: [] };
 const findTravel = () =>
   document.querySelector<HTMLElement>(".strip-end")?.offsetTop ?? 0;
 
-/** A course without a timetable block has no place to stand in, so it is counted beside the sum. */
+/** What has no timetable block, in one period or in both, has no place to stand in, so it is counted beside the sum. */
 const withoutBlock = (courses: Course[], term: MasterProgramTerm) => {
-  const { pieces, unplaced } = layoutTerm(courses, term);
-  const inPart = unplaced.filter(({ course }) =>
-    pieces.some((piece) => piece.course === course)
-  ).length;
-  const whole = unplaced.length - inPart;
-  return [
-    whole > 0 ? `, ${whole} with no set block` : "",
-    inPart > 0 ? `, ${inPart} with a block in one period only` : "",
-  ].join("");
+  const { unplaced } = layoutTerm(courses, term);
+  if (unplaced.length === 0) {
+    return "";
+  }
+  const isDrawn = unplaced.some(({ course }) =>
+    STUDY_PERIODS.some(
+      (period) => getCourseBlocksForPeriod(course, period, term).length > 0
+    )
+  );
+  return `, ${unplaced.length} with ${isDrawn ? "a block missing" : "no set block"}`;
 };
 
 const isCalm = () =>
