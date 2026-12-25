@@ -376,3 +376,18 @@ test("a chosen specialisation can be read whole on a computer", async ({
     .evaluate((name) => name.scrollWidth <= name.clientWidth);
   expect(isWhole).toBe(true);
 });
+
+test("the count says how many still fit when the plan has changed", async ({
+  page,
+}) => {
+  const me = student(page);
+  await me.openCourses("?programme=6CMJU&term=7&period=2&block=2&fits=1");
+  const [all] = ((await count(page).textContent()) ?? "").match(/\d+/) ?? [];
+  await expect(count(page)).toHaveText(`${all} courses fit`);
+  await me.add("TDDE02");
+  await expect(count(page)).toHaveText(`0 of ${all} courses still fit`);
+  const box = page.getByRole("checkbox", { name: "Fits my plan" }).first();
+  await expect(box).not.toBeChecked();
+  await box.click();
+  await expect(count(page)).toHaveText("0 courses fit");
+});
