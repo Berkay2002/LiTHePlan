@@ -151,6 +151,11 @@ export function PlanStrip({
       <a className="skip-link" href="#search">
         Skip to the search
       </a>
+      <noscript>
+        <p className="wrap">
+          Planning needs JavaScript. You can still read about every course.
+        </p>
+      </noscript>
       <div className="wrap strip-head">
         <h1>
           Choose your courses{" "}

@@ -176,6 +176,17 @@
     }
   }
 
+  /* A phone with its text at 200 %: the number alone, so that the field keeps its room. */
+  @media (max-width: 15rem) {
+    .strip[data-shut] .strip-chip {
+      width: 2rem;
+    }
+
+    .strip-chip .plan-figure {
+      display: none;
+    }
+  }
+
   @media (min-width: 48rem) {
     .strip-head {
       padding-block: 1.25rem 0.5rem;

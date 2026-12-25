@@ -110,6 +110,13 @@
     }
   }
 
+  /* The logo goes to the same place, and the menu has it too. */
+  @media (max-width: 15rem) {
+    .site-header .nav-link:first-child {
+      display: none;
+    }
+  }
+
   @media (min-width: 48rem) {
     .site-footer-inner {
       grid-template-columns: repeat(3, minmax(0, 1fr));
