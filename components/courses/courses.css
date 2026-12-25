@@ -575,6 +575,27 @@
     }
   }
 
+  /* A phone with very large text: the field needs the strip's room, and a row's facts a line each. */
+  .strip-row {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 14rem) {
+    .strip[data-shut] .strip-row .strip-chip {
+      width: 0;
+      margin-right: -0.5rem;
+    }
+
+    .rows > .row {
+      grid-template-areas:
+        "figure name add"
+        "figure code add"
+        "figure facts add"
+        "figure when add";
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
   /* Against the head's own width, and in its text size: large text goes on more lines instead. */
   @container (min-width: 74rem) {
     .filter-bar {

@@ -28,6 +28,7 @@ import { PlanQuestions } from "./plan-questions";
 import { hasReached, PlanSums } from "./plan-sums";
 import { PlanTerm } from "./plan-term";
 import { TermTabs } from "./term-tabs";
+import { useArrowKeys } from "./use-arrow-keys";
 import { useKeptFocus } from "./use-kept-focus";
 import { useHasBoard } from "./use-wide";
 
@@ -76,6 +77,13 @@ export function PlanPage({
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
   const board = useRef<HTMLDivElement>(null);
   useKeptFocus(board, plan, openCourse !== null);
+  // The ways out of a clash are no places in the plan: each keeps its own stop.
+  useArrowKeys(
+    board,
+    hasBoard
+      ? ".board button"
+      : "[data-shown] .piece, [data-shown] .period-open button"
+  );
 
   useEffect(() => {
     const [, number] = TERM_IN_ADDRESS.exec(window.location.hash) ?? [];
