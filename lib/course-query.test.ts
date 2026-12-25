@@ -4,6 +4,7 @@ import type { ListedCourse } from "@/types/course";
 import {
   EMPTY_QUERY,
   findCourses,
+  forProgramme,
   readQuery,
   writeQuery,
 } from "./course-query";
@@ -45,12 +46,85 @@ describe("findCourses", () => {
   });
 });
 
+describe("the text of a search", () => {
+  const ids = (text: string) => find({ text }).map(({ id }) => id);
+
+  it("reads a code however it is typed", () => {
+    for (const text of ["TSBK07", "tsbk 07", "TSBK-07", " tsbk07 ", "TSBKO7"]) {
+      expect(ids(text)[0], text).toBe("TSBK07");
+    }
+  });
+
+  it("knows a course by its initials, in both languages", () => {
+    expect(ids("AI")[0]).toBe("TDDC17");
+    expect(ids("ml")).toContain("TDDE01");
+  });
+
+  it("puts whole words before letters in the middle of one", () => {
+    const names = find({ text: "logic" }).map(({ name }) => name);
+    const inWord = names.findIndex((name) => /\Blogic/i.test(name));
+    const asWord = names.findIndex((name) => /\blogic/i.test(name));
+    expect(asWord).toBeLessThan(inWord);
+  });
+
+  it("finds Swedish names with and without their letters", () => {
+    const words = ["överföring", "overforing", "ÖVERFÖRING"].map((text) =>
+      ids(text).join()
+    );
+    expect(words[0]).not.toBe("");
+    expect(new Set(words).size).toBe(1);
+  });
+
+  it("copes with signs and nonsense", () => {
+    expect(ids("c++")).toContain("TDDD38");
+    expect(ids("(")).toHaveLength(courses.length);
+    expect(ids("zzzz")).toEqual([]);
+  });
+});
+
+describe("order and filters", () => {
+  it("starts with what the whole programme must take, then what most specialisations hold", () => {
+    const first = find({ programme: "6CDDD" }).slice(0, 4);
+    expect(first.map(({ id }) => id)).toEqual([
+      "TDDD89",
+      "TSIT02",
+      "TDDC17",
+      "TDDE01",
+    ]);
+  });
+
+  it("finds a course that can be read in English under both languages", () => {
+    const both = courses.find(({ language }) => language === "Swedish/English");
+    for (const language of ["English", "Swedish"] as const) {
+      expect(find({ language })).toContain(both);
+    }
+    expect(find({ language: "English" }).length).toBeLessThan(courses.length);
+  });
+});
+
+describe("a course for one programme", () => {
+  it("has only the terms that programme gives it in, everywhere", () => {
+    const course = courses.find(({ id }) => id === "TDTS08") as ListedCourse;
+    expect(forProgramme(course, "6CDDD").term).toEqual(["7"]);
+    expect(forProgramme(course, null)).toBe(course);
+    for (const { code } of data.programmes) {
+      for (const one of courses.map((item) => forProgramme(item, code))) {
+        expect(one.term.length).toBeGreaterThan(0);
+        expect(new Set(one.offerings.map(({ term }) => `${term}`))).toEqual(
+          new Set(one.term)
+        );
+      }
+    }
+  });
+});
+
 describe("the query in the address", () => {
   it("survives a round trip and ignores nonsense", () => {
     const query = {
       ...EMPTY_QUERY,
       block: 2,
       examsWithout: ["TEN"],
+      language: "English" as const,
       level: "avancerad nivå" as const,
       period: 1 as const,
       programme: "6CMJU",

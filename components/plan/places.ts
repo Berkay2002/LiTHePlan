@@ -53,20 +53,9 @@ export function layoutTerm(
   courses: Course[],
   term: MasterProgramTerm
 ): TermLayout {
-  const blocksOf = new Map(
-    courses.map((course) => [
-      course.id,
-      {
-        1: getCourseBlocksForPeriod(course, 1, term),
-        2: getCourseBlocksForPeriod(course, 2, term),
-      },
-    ])
-  );
   const inPlace = (period: StudyPeriod, block: StudyBlock) =>
-    courses.filter(
-      (course) =>
-        courseAppearsInPeriod(course, period, term) &&
-        blocksOf.get(course.id)?.[period].includes(block)
+    courses.filter((course) =>
+      getCourseBlocksForPeriod(course, period, term).includes(block)
     );
 
   const layout: TermLayout = {
@@ -110,20 +99,18 @@ export function layoutTerm(
 
   layout.pieces.sort((a, b) => a.startsIn - b.startsIn || a.block - b.block);
 
-  for (const course of courses) {
-    const blocks = blocksOf.get(course.id);
-    if (!drawn.has(course.id)) {
-      layout.unplaced.push(course);
-    } else if (
-      blocks?.[1].length === 1 &&
-      blocks[2].length === 1 &&
-      blocks[1][0] !== blocks[2][0]
-    ) {
-      layout.steps.push({ course, from: blocks[1][0], to: blocks[2][0] });
-    }
-  }
+  layout.unplaced = courses.filter(({ id }) => !drawn.has(id));
+  layout.steps = courses.flatMap((course) => findStep(course, term));
 
   return layout;
+}
+
+function findStep(course: Course, term: MasterProgramTerm) {
+  const [from, ...otherFrom] = getCourseBlocksForPeriod(course, 1, term);
+  const [to, ...otherTo] = getCourseBlocksForPeriod(course, 2, term);
+  return from && to && from !== to && otherFrom.length + otherTo.length === 0
+    ? [{ course, from, to }]
+    : [];
 }
 
 export interface PeriodPiece {

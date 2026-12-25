@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef } from "react";
+import Link from "next/link";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import {
   MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
@@ -8,59 +9,78 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import type { Course } from "@/types/course";
+import { termNumber } from "@/lib/term-names";
+import type { Course, Programme } from "@/types/course";
 import { land } from "./flight";
 import type { Place } from "./places";
+import { PlanFigure } from "./plan-figure";
 import { TermBoard } from "./term-board";
-import { useIsWide } from "./use-wide";
+import { useArrowKeys } from "./use-arrow-keys";
 import "./plan.css";
 import "./plan-strip.css";
 
-/** How far the page scrolls while the plan draws together, in pixels. */
-export const findTravel = () => {
-  const track = document.querySelector(".strip-track");
-  return track
-    ? Number.parseFloat(getComputedStyle(track, "::before").height)
-    : 0;
-};
+const NOTHING: Record<MasterProgramTerm, Course[]> = { 7: [], 8: [], 9: [] };
+
+/** How far the page scrolls before only the row at the top is left, in pixels. */
+const findTravel = () =>
+  document.querySelector<HTMLElement>(".strip-end")?.offsetTop ?? 0;
+
+const isCalm = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Brings the head of the list (`#courses`) to just under the row at the top. `atOnce` skips the movement. */
+export function showList(atOnce = false) {
+  const strip = document.querySelector<HTMLElement>(".strip");
+  const list = document.getElementById("courses");
+  if (strip && list) {
+    window.scrollBy({
+      behavior: atOnce || isCalm() ? "instant" : "smooth",
+      top: list.getBoundingClientRect().top - strip.offsetHeight + findTravel(),
+    });
+  }
+}
 
 /**
- * The whole plan. It stands open at the top of the page, draws together to a strip as the list scrolls,
- * and opens again on the way back. CSS does it with a scroll timeline; the effect below only stands in where that is missing.
+ * Everything above the course list: the headline, the plan, and the row that stays at the top while the list scrolls.
+ * On a computer the plan draws together with the scroll, and opens again on the way back. CSS does it with a scroll
+ * timeline; the first effect only stands in where that is missing. On a phone the plan scrolls away with the page.
  */
 export function PlanStrip({
   children,
   counts,
+  kind,
   onCourse,
   onPlace,
-  onTerm,
   selected,
   terms,
 }: {
+  /** The search field (`id="search"`) and what stands beside it. */
   children: ReactNode;
   counts: ReadonlyMap<string, number> | null;
+  /** Of the student's programme: a master's programme has its own term numbers, and no known sums to reach. */
+  kind?: Programme["kind"];
   onCourse: (course: Course) => void;
   onPlace: (place: Place) => void;
-  onTerm: (term: MasterProgramTerm) => void;
   selected: Place | null;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { evaluation, plan, termOf } = usePlan();
-  const isWide = useIsWide();
+  const [isShut, setIsShut] = useState(false);
   const track = useRef<HTMLDivElement>(null);
+  const end = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLElement>(null);
+  const boards = useRef<HTMLDivElement>(null);
+  const goesToPlan = useRef(false);
+  useArrowKeys(boards);
 
   useEffect(() => {
     if (CSS.supports("animation-timeline: view()")) {
       return;
     }
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const follow = () => {
-      const top = track.current?.getBoundingClientRect().top;
-      if (top !== undefined && !still.matches) {
-        const progress = Math.min(1, Math.max(0, -top / findTravel()));
-        strip.current?.style.setProperty("--p", `${progress}`);
-      }
+      const top = track.current?.getBoundingClientRect().top ?? 0;
+      const progress = Math.min(1, Math.max(0, -top / findTravel()));
+      strip.current?.style.setProperty("--p", `${progress}`);
     };
     follow();
     window.addEventListener("scroll", follow, { passive: true });
@@ -71,6 +91,43 @@ export function PlanStrip({
     };
   }, []);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsShut(!entry.isIntersecting && entry.boundingClientRect.top < 1)
+    );
+    if (end.current) {
+      observer.observe(end.current);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  // On a phone the keyboard takes half the window: the field goes to the top, and the list starts right under it.
+  useEffect(() => {
+    const row = strip.current;
+    const makeRoom = (event: FocusEvent) => {
+      const isField = (event.target as HTMLElement).id === "search";
+      if (
+        isField &&
+        window.innerWidth < 1024 &&
+        row?.dataset.shut === undefined
+      ) {
+        showList(true);
+      }
+    };
+    row?.addEventListener("focusin", makeRoom);
+    return () => row?.removeEventListener("focusin", makeRoom);
+  }, []);
+
+  // Whoever pressed the small plan stands in the large one when it is open.
+  useEffect(() => {
+    if (!isShut && goesToPlan.current) {
+      goesToPlan.current = false;
+      boards.current
+        ?.querySelector<HTMLElement>('button[tabindex="0"]')
+        ?.focus({ preventScroll: true });
+    }
+  }, [isShut]);
+
   // The plan is a new object only when a course has been added, moved or removed.
   useEffect(() => {
     if (plan && strip.current) {
@@ -78,55 +135,111 @@ export function PlanStrip({
     }
   }, [plan, termOf]);
 
+  const numbers = MASTER_PROGRAM_TERMS.map((term) => termNumber(term, kind));
+  const isMaster = kind === "master";
+  const { advancedCredits, termEvaluations, totalCredits } = evaluation;
+  const sum = isMaster ? "hp" : `of ${MASTER_PROGRAM_TARGET_CREDITS} hp`;
+
   return (
     <>
-      <div aria-hidden="true" className="strip-track" ref={track} />
-      <section aria-label="Your plan" className="strip" ref={strip}>
+      <a className="skip-link" href="#search">
+        Skip to the search
+      </a>
+      <div className="wrap strip-head">
+        <h1>
+          Choose your courses{" "}
+          <span className="light">
+            for terms {numbers[0]}, {numbers[1]} and {numbers[2]}
+          </span>
+        </h1>
+      </div>
+      <div aria-hidden="true" className="strip-track" ref={track}>
+        <span className="strip-end" ref={end} />
+      </div>
+      <section
+        aria-label="Your plan"
+        className="strip"
+        data-shut={isShut ? "" : undefined}
+        ref={strip}
+      >
         <div className="strip-panel">
+          <Link
+            className="wrap strip-small"
+            href="/profile/edit"
+            inert={isShut}
+          >
+            <span className="strip-small-sum">
+              <b>{totalCredits}</b> {sum}
+            </span>
+            <PlanFigure terms={plan?.terms ?? NOTHING} />
+            <span className="sr-only">Open your plan</span>
+          </Link>
           <div className="wrap strip-plan">
-            <p className="strip-facts">
-              <span className="strip-sum">
-                <b>{evaluation.totalCredits}</b>{" "}
-                <span>of {MASTER_PROGRAM_TARGET_CREDITS} hp</span>
-              </span>{" "}
-              <span className="strip-advanced">
-                <b>{evaluation.advancedCredits}</b> of{" "}
-                {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} avancerad nivå
-              </span>
-            </p>
-            {MASTER_PROGRAM_TERMS.map((term) => {
-              const credits =
-                evaluation.termEvaluations.find((value) => value.term === term)
-                  ?.totalCredits ?? 0;
-              return (
+            <div className="strip-facts">
+              <p className="strip-sum">
+                <b>{totalCredits}</b> <span>{sum}</span>
+              </p>
+              <p className="strip-sum">
+                <b>{advancedCredits}</b>{" "}
+                <span>
+                  {isMaster
+                    ? "hp avancerad nivå"
+                    : `hp avancerad nivå, ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed`}
+                </span>
+              </p>
+            </div>
+            <div className="strip-boards" inert={isShut} ref={boards}>
+              {MASTER_PROGRAM_TERMS.map((term, index) => (
                 <div className="strip-term" key={term}>
                   <p className="strip-label">
-                    <b>Term {term}</b>
-                    <span className="max-lg:hidden">{terms[term]}</span>
-                    <span className="strip-credits max-lg:hidden">
-                      {credits} hp
+                    <b>Term {numbers[index]}</b>
+                    <span>{terms[term]}</span>
+                    <span className="strip-credits">
+                      {termEvaluations.find((value) => value.term === term)
+                        ?.totalCredits ?? 0}{" "}
+                      hp
                     </span>
                   </p>
                   <TermBoard
                     counts={counts}
                     courses={plan?.terms[term] ?? []}
-                    inert={!isWide}
                     onCourse={onCourse}
                     onPlace={onPlace}
                     selected={selected}
                     term={term}
                   />
-                  <button
-                    aria-label={`Open term ${term}, ${credits} hp`}
-                    className="strip-open lg:hidden"
-                    onClick={() => onTerm(term)}
-                    type="button"
-                  />
                 </div>
-              );
-            })}
+              ))}
+            </div>
+            <button
+              className="strip-reopen"
+              hidden={!isShut}
+              onClick={(event) => {
+                // The button goes away on the way up, and a focus that disappears would stop the scroll.
+                event.currentTarget.blur();
+                goesToPlan.current = true;
+                window.scrollTo({
+                  behavior: isCalm() ? "instant" : "smooth",
+                  top: 0,
+                });
+              }}
+              type="button"
+            >
+              <span className="sr-only">Show the whole plan</span>
+            </button>
           </div>
-          {children}
+          <search className="wrap strip-row">
+            <Link className="strip-chip" href="/profile/edit" inert={!isShut}>
+              <PlanFigure terms={plan?.terms ?? NOTHING} />
+              <span>
+                <b>{totalCredits}</b>
+                {isMaster ? "" : ` of ${MASTER_PROGRAM_TARGET_CREDITS}`}
+                <span className={isMaster ? "" : "max-lg:sr-only"}> hp</span>
+                <span className="sr-only">, open your plan</span>
+              </span>
+            </Link>
+            {children}
+          </search>
         </div>
       </section>
     </>

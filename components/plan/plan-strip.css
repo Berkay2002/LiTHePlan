@@ -1,52 +1,32 @@
-@keyframes draw-together {
-  to {
-    --p: 1;
-  }
-}
 @property --p {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
-@layer components {
-  .strip-sum b {
-    font-stretch: 112%;
-    font-variant-numeric: tabular-nums;
+
+@keyframes draw-together {
+  to {
+    --p: 1;
   }
-  .intro {
-    display: grid;
-    gap: 0.875rem;
-    padding-block: 0.75rem 1rem;
+}
+
+/*
+ * Two ways to scroll. Without --p (a phone, a low window, reduced motion) the strip sticks with a negative top, so the
+ * plan scrolls away and only the row stays. On a computer --p goes from 0 to 1 with the scroll, and every height below
+ * goes from its open to its shut size: at most 150 px in all.
+ */
+@layer components {
+  .strip-head {
+    padding-block: 0.75rem 0.5rem;
   }
 
-  /* The first option says the same thing until a programme is chosen. */
-  .intro .field-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+  .strip-head,
   .strip,
   .strip-track {
-    --pad: 0.5rem;
-    --facts: 3.625rem;
-    --sum: min(3.25rem, 17vw);
-    --facts-shut: 1.625rem;
-    --label: 1.625rem;
-    --label-shut: 0rem;
-    --place-open: 1.125rem;
-    --place-shut: 0.4375rem;
-    --search: 3.75rem;
-    --travel: calc(
-      var(--facts) -
-      var(--facts-shut) +
-      var(--label) -
-      var(--label-shut) +
-      4 *
-      (var(--place-open) - var(--place-shut))
-    );
+    /* What scrolls away, and the row that stays. */
+    --plan-height: 5.25rem;
+    --row: 3.5rem;
+    --travel: var(--plan-height);
   }
 
   .strip-track {
@@ -54,265 +34,303 @@
     height: 0;
   }
 
-  .strip-track::before {
-    content: "";
-    height: var(--travel);
-    left: 0;
+  .strip-end {
     position: absolute;
-    top: 0;
-    view-timeline: --strip block;
+    top: var(--travel);
     width: 1px;
-  }
-
-  main {
-    timeline-scope: --strip;
+    height: 1px;
   }
 
   .strip {
-    --place: calc(
-      var(--place-open) -
-      var(--p) *
-      (var(--place-open) - var(--place-shut))
-    );
     position: sticky;
-    top: 0;
+    top: calc(var(--message, 0px) - var(--plan-height));
     z-index: 20;
-    height: calc(
-      var(--pad) *
-      2 +
-      var(--facts) +
-      var(--label) +
-      4 *
-      var(--place-open) +
-      9px +
-      var(--search)
-    );
+    height: calc(var(--plan-height) + var(--row));
     pointer-events: none;
-  }
-
-  @supports (animation-timeline: view()) {
-    .strip {
-      animation: draw-together linear both;
-      animation-range: exit 0% exit 100%;
-      animation-timeline: --strip;
-    }
+    transition: top 200ms var(--ease-out);
   }
 
   .strip-panel {
-    padding-top: var(--pad);
     pointer-events: auto;
     background: var(--ground);
-    box-shadow: 0 1px 0
-      color-mix(in srgb, var(--rule) calc(var(--p) * 100%), transparent);
   }
 
-  .strip-plan {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 1.25rem;
-    padding-bottom: var(--pad);
+  .strip[data-shut] .strip-panel {
+    box-shadow: 0 1px 0 var(--rule);
   }
 
-  /* On a phone: one large number, with what it is part of and the second sum small beside it. */
-  .strip-facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-column: 1 / -1;
-    gap: 0 0.625rem;
-    align-content: start;
-    height: calc(var(--facts) - var(--p) * (var(--facts) - var(--facts-shut)));
-    font-size: min(0.9375rem, 4.2vw);
-    line-height: 1.3;
+  /* On a phone the plan is one picture and one number; a press opens it. */
+  .strip-small {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--plan-height);
+  }
+
+  .strip-small .plan-figure {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 3rem;
+  }
+
+  .strip-small-sum {
+    font-size: 0.9375rem;
     white-space: nowrap;
   }
 
-  .strip-sum {
-    display: contents;
-  }
-
-  .strip-sum b {
-    grid-row: 1 / 3;
-    font-size: calc(var(--sum) - var(--p) * (var(--sum) - 1.5rem));
+  .strip-small-sum b {
+    font-size: 2.75rem;
     font-weight: 700;
-    line-height: 0.9;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
     letter-spacing: -0.03em;
   }
 
-  /* Shut, the text stands on the smaller number's own line. */
-  .strip-sum span {
-    translate: 0 calc(var(--p) * 0.125rem);
-  }
-
-  .strip-advanced {
-    opacity: calc(1 - var(--p) * 2.5);
-  }
-
-  .strip-advanced b {
-    font-weight: 600;
-  }
-
-  .strip-term {
-    position: relative;
-    min-width: 0;
-  }
-
-  .strip-label {
-    display: flex;
-    gap: 0.5em;
-    justify-content: space-between;
-    height: calc(var(--label) - var(--p) * (var(--label) - var(--label-shut)));
-    overflow: hidden;
-    font-size: 0.875rem;
-    line-height: 1.2;
-    white-space: nowrap;
-    opacity: calc(1 - var(--p) * 2);
-  }
-
-  .strip-label b {
-    font-weight: 600;
-  }
-
-  .strip-credits {
-    margin-left: auto;
-  }
-
-  .strip .board {
-    contain: layout style;
-  }
-
-  /* Too small to press here, so only the shapes: a press opens the term with its codes and numbers. */
-  .strip .piece-code,
-  .strip .piece-name,
-  .strip .gap-count,
-  .strip .gap-word,
-  .strip .clash-word {
+  .strip-plan {
     display: none;
   }
 
-  .strip .board {
-    --seam: 0.25rem;
+  .strip-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    height: var(--row);
   }
 
-  .strip .gap {
-    flex-wrap: wrap;
-    align-content: center;
-    background: var(--gap);
-    border-radius: 2px;
-    box-shadow: none;
+  .strip-chip {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    align-items: center;
+    width: 0;
+    height: 3rem;
+    margin-right: -0.5rem;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      width 200ms var(--ease-out),
+      opacity 200ms var(--ease-out);
   }
 
-  .strip .piece {
-    justify-content: center;
-    border-radius: 2px;
+  .strip-chip .plan-figure {
+    flex: none;
+    height: 1.25rem;
   }
 
-  .strip .clash {
-    gap: 1px;
-    padding-block: 1px;
+  .strip-chip b {
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
   }
 
-  .strip-open {
-    position: absolute;
-    inset: -0.25rem -0.3125rem;
+  .strip-row input {
+    text-overflow: ellipsis;
+  }
+
+  .strip[data-shut] .strip-chip {
+    width: 10.75rem;
+    margin-right: 0;
+    opacity: 1;
+  }
+
+  /* While you type on a phone the field has the whole row. */
+  @media (max-width: 47.99rem) {
+    .strip-row:has(#search:focus) .strip-chip {
+      width: 0;
+      margin-right: -0.5rem;
+      opacity: 0;
+    }
+  }
+
+  /* So that the list can always come up to the row, also with one course in it. */
+  #courses {
+    min-height: calc(100dvh - var(--row, 3.5rem));
+  }
+
+  html:has(.strip) {
+    scroll-padding-top: 4.5rem;
+  }
+
+  /* The field stands inside that room itself: with it, every letter you type would scroll the page back up. */
+  html:has(#search:focus) {
+    scroll-padding-top: 0;
+  }
+
+  @media (max-width: 22.5rem) {
+    .strip[data-shut] .strip-chip {
+      width: 6.75rem;
+    }
+
+    .strip-chip .plan-figure {
+      height: 0.9375rem;
+    }
+
+    .strip-chip > span {
+      width: 1.75rem;
+      overflow: hidden;
+    }
   }
 
   @media (min-width: 48rem) {
-    .intro {
-      gap: 1.25rem;
-      padding-block: 1.25rem 1.5rem;
+    .strip-head {
+      padding-block: 1.25rem 0.5rem;
     }
 
+    .strip-head,
     .strip,
     .strip-track {
-      --facts: 4.25rem;
-      --place-open: 1.75rem;
-      --place-shut: 0.5rem;
-      --sum: 4rem;
+      --plan-height: 6.5rem;
+      --row: 4rem;
     }
 
-    .strip-plan {
-      gap: 0 2rem;
+    .strip-small .plan-figure {
+      height: 4rem;
+    }
+
+    .strip-small-sum b {
+      font-size: 4rem;
     }
   }
 
   @media (min-width: 64rem) {
+    .strip-head,
+    .strip,
+    .strip-track {
+      --p: 0;
+      --sum: clamp(4rem, 6vw, 5.5rem);
+      --facts: calc(var(--sum) * 0.9 + 1rem);
+      --label: 1.75rem;
+      --label-shut: 1.125rem;
+      --pad: 0.75rem;
+      --pad-shut: 0.375rem;
+      --place-open: clamp(3.75rem, 8vh, 5.5rem);
+      --place-shut: 0.875rem;
+      --row-shut: 3.375rem;
+      --plan-height: calc(
+        var(--pad) *
+        2 +
+        var(--facts) +
+        var(--label) +
+        4 *
+        var(--place-open) +
+        9px
+      );
+    }
+
+    .strip-small {
+      display: none;
+    }
+
     /* The headline stands in the first term's column, level with the two sums in the other two. */
-    .intro {
+    .strip-head {
       position: relative;
       z-index: 21;
-      padding-block: 0.75rem 0;
-      margin-bottom: calc(var(--facts) * -1);
+      padding-block: var(--pad) 0;
+      margin-bottom: calc((var(--facts) + var(--pad)) * -1);
       pointer-events: none;
     }
 
-    .intro,
-    .strip,
-    .strip-track {
-      --facts: calc(var(--sum) * 0.9 + 1rem);
-      --facts-shut: 1.75rem;
-      --label: 1.75rem;
-      --label-shut: 1.5rem;
-      --pad: 0.75rem;
-      --place-open: clamp(3.75rem, 8vh, 5.5rem);
-      --place-shut: 1.125rem;
-      --search: 4rem;
-      --sum: clamp(4rem, 6vw, 5.5rem);
-    }
-
-    .intro h1 {
+    .strip-head h1 {
       width: calc((100% - 2 * var(--columns)) / 3);
       height: var(--facts);
       font-size: min(2.7vw, 2.5rem);
     }
 
     .strip-plan {
-      gap: 0 var(--columns);
+      position: relative;
+      display: block;
+      padding-block: calc(
+        var(--pad) -
+        var(--p) *
+        (var(--pad) - var(--pad-shut))
+      );
     }
 
-    .strip-facts {
+    .strip-facts,
+    .strip-boards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0 var(--columns);
+    }
+
+    /* The sums fade before they get small: the row takes over the one that matters. */
+    .strip-facts {
+      height: calc(var(--facts) * (1 - var(--p)));
+      overflow: hidden;
       font-size: 1.125rem;
+      opacity: calc(1 - var(--p) * 2);
     }
 
     .strip-sum {
-      display: block;
+      display: flex;
+      gap: 0.5rem;
+      align-items: last baseline;
+      align-self: start;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .strip-sum:first-child {
       grid-column: 2;
     }
 
-    .strip-advanced {
-      grid-column: 3;
-      opacity: 1;
-    }
-
-    .strip-advanced b {
-      font-size: calc(var(--sum) - var(--p) * (var(--sum) - 1.5rem));
+    .strip-sum b {
+      font-size: var(--sum);
       font-weight: 700;
+      font-stretch: 112%;
+      font-variant-numeric: tabular-nums;
       line-height: 0.9;
       letter-spacing: -0.03em;
     }
 
-    .strip-facts b {
-      margin-right: 0.06em;
+    .strip-term {
+      min-width: 0;
     }
 
     .strip-label {
-      justify-content: flex-start;
-      font-size: 1rem;
-      opacity: 1;
+      display: flex;
+      gap: 0.5em;
+      height: calc(
+        var(--label) -
+        var(--p) *
+        (var(--label) - var(--label-shut))
+      );
+      overflow: hidden;
+      font-size: calc(1rem - var(--p) * 0.125rem);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .strip-label b {
+      font-weight: 600;
+    }
+
+    .strip-credits {
+      margin-left: auto;
+    }
+
+    .strip .board {
+      --place: calc(
+        var(--place-open) -
+        var(--p) *
+        (var(--place-open) - var(--place-shut))
+      );
+      --seam: 1.25rem;
+      contain: layout style;
     }
 
     .strip .piece {
-      justify-content: flex-start;
-      padding: calc(0.4375rem - var(--p) * 0.4375rem) 0.625rem 0;
-      border-radius: var(--corner);
+      padding: calc(0.4375rem * (1 - var(--p))) 0.625rem 0;
     }
 
     .strip .piece-code {
-      display: block;
-      font-size: calc(1.375rem - var(--p) * 0.5rem);
-      line-height: calc(1.5rem - var(--p) * 0.375rem);
+      font-size: calc(1.375rem - var(--p) * 0.5625rem);
+      line-height: calc(1.5rem - var(--p) * 0.625rem);
     }
 
     .strip .piece-name {
@@ -324,36 +342,25 @@
       opacity: calc(1 - var(--p) * 2.5);
     }
 
-    .strip .board {
-      --seam: 1.25rem;
-    }
-
     .strip .gap {
-      background: none;
-      border-radius: 0;
-      box-shadow: inset 0 -1px 0 var(--rule);
+      flex-wrap: wrap;
+      align-content: center;
     }
 
+    /* Shut, an open place is only its line: a number there would be too small to press. */
     .strip .gap-count {
-      display: block;
       font-size: calc(2.5rem - var(--p) * 1.625rem);
       font-weight: 300;
       line-height: 1;
+      opacity: calc(1 - var(--p) * 2);
     }
 
     .strip .gap-word {
-      display: block;
       opacity: calc(1 - var(--p) * 2.5);
     }
 
-    .strip .gap:hover,
-    .strip .gap:active {
-      background: var(--hover);
-    }
-
     .strip .clash {
-      gap: 2px;
-      padding-block: 2px;
+      gap: calc(2px * (1 - var(--p)));
     }
 
     .strip .clash .piece {
@@ -361,14 +368,116 @@
       padding-block: 0;
     }
 
+    /* Between open and shut there is no height for both codes. */
     .strip .clash .piece-code {
-      display: block;
-      font-size: calc(1.0625rem - var(--p) * 0.3125rem);
+      font-size: 1.0625rem;
       line-height: 1;
-      opacity: calc(1 - var(--p) * 2.5);
+      opacity: calc(1 - var(--p) * 3);
     }
 
-    .strip .clash .piece-name {
+    .strip .clash .piece-name,
+    .strip .clash-word {
+      display: none;
+    }
+
+    /* Shut, two that clash stand side by side, so that both codes can still be read. */
+    .strip[data-shut] .clash {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      gap: 3px;
+    }
+
+    .strip[data-shut] .clash .piece {
+      padding-inline: 0.375rem;
+      margin-inline: 0;
+      border-radius: 2px;
+    }
+
+    .strip[data-shut] .clash .piece-code {
+      font-size: 0.8125rem;
+      opacity: 1;
+    }
+
+    .strip[data-shut] .piece-open {
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .strip-reopen:not([hidden]) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+    }
+
+    .strip-row {
+      align-items: flex-start;
+      height: calc(var(--row) - var(--p) * (var(--row) - var(--row-shut)));
+    }
+
+    .strip-chip .plan-figure {
+      display: none;
+    }
+
+    .strip[data-shut] .strip-chip {
+      width: 7rem;
+    }
+  }
+
+  @media (min-width: 64rem) and (min-height: 40rem) and (
+      prefers-reduced-motion: no-preference
+    ) {
+    .strip-head,
+    .strip,
+    .strip-track {
+      --travel: calc(
+        2 *
+        (var(--pad) - var(--pad-shut)) +
+        var(--facts) +
+        var(--label) -
+        var(--label-shut) +
+        4 *
+        (var(--place-open) - var(--place-shut)) +
+        var(--row) -
+        var(--row-shut)
+      );
+    }
+
+    .strip-track::before {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: var(--travel);
+      content: "";
+      view-timeline: --strip block;
+      /* Without this the page's scroll-padding counts, and the plan starts half shut. */
+      view-timeline-inset: 0px;
+    }
+
+    main {
+      timeline-scope: --strip;
+    }
+
+    .strip {
+      top: var(--message, 0px);
+    }
+
+    @supports (animation-timeline: view()) {
+      .strip {
+        animation: draw-together linear both;
+        animation-range: exit 0% exit 100%;
+        animation-timeline: --strip;
+      }
+    }
+
+    html:has(.strip) {
+      scroll-padding-top: 10rem;
+    }
+  }
+
+  /* The plan stays in place, but there is no room to draw it small. */
+  @media (min-width: 64rem) and (max-height: 39.99rem),
+    (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+    .strip-reopen:not([hidden]) {
       display: none;
     }
   }
@@ -376,25 +485,6 @@
   @media (min-width: 64rem) and (max-height: 53rem) {
     .strip .piece-name {
       -webkit-line-clamp: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .intro,
-    .strip,
-    .strip-track {
-      --facts: var(--facts-shut);
-      --label: var(--label-shut);
-      --place-open: var(--place-shut);
-    }
-
-    .strip {
-      --p: 1;
-      animation: none;
-    }
-
-    .intro h1 {
-      height: auto;
     }
   }
 }

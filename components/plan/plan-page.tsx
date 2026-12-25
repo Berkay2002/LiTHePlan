@@ -1,99 +1,80 @@
 "use client";
 
-import { LinkSimpleIcon } from "@phosphor-icons/react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { CourseSheet } from "@/components/courses/course-sheet";
-import { usePlan } from "@/components/plan/plan-provider";
-import { showToast } from "@/components/ui/toast";
 import "./plan.css";
-import type { PlanIssue } from "@/lib/plan-checks";
+import { LinkSimpleIcon } from "@phosphor-icons/react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { CourseSheet } from "@/components/courses/course-sheet";
+import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
+import { showToast } from "@/components/ui/toast";
+import type { ClashIssue } from "@/lib/plan-checks";
+import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
 import { encodePlan } from "@/lib/plan-link";
 import {
-  MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
-  MASTER_PROGRAM_MIN_AREA_CREDITS,
-  MASTER_PROGRAM_TARGET_CREDITS,
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import type { Course } from "@/types/course";
-
+import type { Course, Programme } from "@/types/course";
+import { ClashNote } from "./clash-note";
 import { land } from "./flight";
 import { LargeBoard } from "./large-board";
-import type { Place } from "./places";
+import { findContinuing, joinWords, type Place } from "./places";
+import { PlanNotes, type RemovedCourses } from "./plan-notes";
+import { usePlan } from "./plan-provider";
 import { PlanQuestions } from "./plan-questions";
+import { findArea, PlanSums } from "./plan-sums";
+import { TermFigure } from "./term-figure";
+import { TermList } from "./term-list";
 import { usePlaceCounts } from "./use-plan-places";
+import { useHasBoard } from "./use-wide";
 
-const PIECE = 6;
+const TERM_IN_ADDRESS = /^#term-([789])$/;
 
-/** Credits as places of 6 hp: solid for avancerad nivå, outlined for grundnivå, open for what is left. */
-function Credits({
-  children,
-  needed,
-  open = 0,
-  solid,
-}: {
-  children: ReactNode;
-  needed: number;
-  open?: number;
-  solid: number;
-}) {
-  const places = Math.ceil(Math.max(needed, solid + open) / PIECE);
-  return (
-    <div className="credits">
-      <p>
-        <b>{solid + open}</b>
-        <span>{children}</span>
-      </p>
-      <div aria-hidden="true" className="credits-places">
-        {Array.from({ length: places }, (_, index) => {
-          const start = index * PIECE;
-          const rest = start + PIECE <= solid + open ? "open" : "gap";
-          const kind = start + PIECE <= solid ? "solid" : rest;
-          const part = Math.max(0, solid + open - start) / PIECE;
-          return (
-            <span className={`credits-${kind}`} key={start}>
-              {kind === "gap" && part > 0 ? (
-                <i style={{ width: `${part * 100}%` }} />
-              ) : null}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+/** The term a phone showed last, so that a visit to the course list and back ends where it began. */
+let lastTerm: MasterProgramTerm | null = null;
 
-const describeIssue = (issue: PlanIssue): string => {
-  switch (issue.type) {
-    case "clash":
-      return `${issue.courseIds.join(" and ")} share term ${issue.term}, period ${issue.period}, block ${issue.blocks.join(" and ")}.`;
-    case "excluded":
-      return `${issue.courseIds.join(" and ")} can’t both count in a degree.`;
-    case "not-given":
-      return issue.otherAutumn
-        ? `${issue.courseId} is listed for term ${issue.givenIn.join(" and ")}, not term ${issue.term}. Ask whether you can read it then.`
-        : `${issue.courseId} isn’t given in term ${issue.term}.`;
-    default:
-      return `${issue.courseId} isn’t in the course list any more.`;
-  }
+const readTerm = (): MasterProgramTerm | null => {
+  const [, number] = TERM_IN_ADDRESS.exec(window.location.hash) ?? [];
+  return MASTER_PROGRAM_TERMS.find((term) => `${term}` === number) ?? lastTerm;
 };
 
-const issueCourses = (issue: PlanIssue) =>
-  "courseIds" in issue ? issue.courseIds : [issue.courseId];
-
 export function PlanPage({
+  goals: allGoals,
+  programmes,
+  removed,
   terms,
 }: {
+  goals: Record<string, PlanGoals>;
+  programmes: Pick<Programme, "code" | "kind" | "name">[];
+  removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { clear, evaluation, issues, plan, programme, saved, termOf } =
-    usePlan();
+  const {
+    clear,
+    courses,
+    coursesFailed,
+    evaluation,
+    issues,
+    plan,
+    programme,
+    retryCourses,
+    saved,
+    setProgramme,
+    termNumber,
+    termOf,
+    unreadable,
+  } = usePlan();
   const counts = usePlaceCounts();
   const router = useRouter();
+  const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
+  const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
   const board = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setShownTerm(readTerm() ?? 7);
+  }, []);
 
   useEffect(() => {
     if (plan && board.current) {
@@ -101,8 +82,16 @@ export function PlanPage({
     }
   }, [plan, termOf]);
 
-  const goToPlace = ({ block, period, term }: Place) =>
+  const showTerm = (term: MasterProgramTerm) => {
+    board.current?.style.setProperty("--from", term < shownTerm ? "-1" : "1");
+    lastTerm = term;
+    setShownTerm(term);
+  };
+
+  const goToPlace = ({ block, period, term }: Place) => {
+    lastTerm = term;
     router.push(`/?term=${term}&period=${period}&block=${block}&fits=1`);
+  };
 
   const share = async () => {
     if (!plan) {
@@ -120,156 +109,209 @@ export function PlanPage({
       }
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
-        showToast(url, { duration: 20_000 });
+        showToast(url);
       }
     }
   };
 
-  const [bestArea] = evaluation.advancedByArea;
+  const goals = (programme && allGoals[programme]) || COMMON_GOALS;
   const isEmpty = plan !== null && evaluation.totalCourses === 0;
-  const { advancedCredits, remainingCredits, totalCredits } = evaluation;
-  const missingAdvanced = Math.max(
-    0,
-    MASTER_PROGRAM_MIN_ADVANCED_CREDITS - advancedCredits
+  const clashes = issues.filter(
+    (issue): issue is ClashIssue => issue.type === "clash"
   );
-  let left = `${MASTER_PROGRAM_TARGET_CREDITS} hp and ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå are reached.`;
-  if (remainingCredits > 0) {
-    left = `${remainingCredits} hp left`;
-    if (missingAdvanced > 0) {
-      left += `, at least ${missingAdvanced} of them avancerad nivå`;
-    }
-    left += ".";
-  } else if (missingAdvanced > 0) {
-    left = `${missingAdvanced} hp more has to be avancerad nivå.`;
-  }
+  const isReached =
+    evaluation.totalCredits >= goals.total &&
+    evaluation.advancedCredits >=
+      (goals.advanced ?? Number.POSITIVE_INFINITY) &&
+    (findArea(evaluation, goals)?.credits ?? 0) >= goals.area;
 
   return (
-    <>
+    <div className="plan">
       <div className="wrap plan-head">
         <div className="plan-title">
           <h1>My plan</h1>
-          <p>
-            {isEmpty
-              ? "Nothing here yet. Each number below is how many courses fit that place: press one to see them."
-              : left}
-          </p>
-          <div className="plan-actions">
-            {isEmpty ? (
-              <Link className="button" href="/">
-                Find courses
-              </Link>
-            ) : (
-              <button
-                className="button"
-                disabled={!plan}
-                onClick={share}
-                type="button"
-              >
-                <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
-                Share by link
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="plan-credits">
-          <Credits
-            needed={MASTER_PROGRAM_TARGET_CREDITS}
-            open={totalCredits - advancedCredits}
-            solid={advancedCredits}
-          >
-            of {MASTER_PROGRAM_TARGET_CREDITS} hp
-          </Credits>
-          <Credits
-            needed={MASTER_PROGRAM_MIN_ADVANCED_CREDITS}
-            solid={advancedCredits}
-          >
-            of {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} avancerad nivå
-          </Credits>
-          {bestArea ? (
-            <Credits
-              needed={MASTER_PROGRAM_MIN_AREA_CREDITS}
-              solid={bestArea.credits}
-            >
-              of {MASTER_PROGRAM_MIN_AREA_CREDITS} hp in one huvudområde (
-              {bestArea.area})
-            </Credits>
+          {plan && !isEmpty ? (
+            <Button onClick={share} quiet={!hasBoard}>
+              <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
+              Share by link
+            </Button>
           ) : null}
         </div>
+        {plan ? <PlanSums evaluation={evaluation} goals={goals} /> : null}
+        {isEmpty ? (
+          <p className="plan-lead">
+            Nothing here yet.{" "}
+            {hasBoard
+              ? "Each number is how many courses fit in that place"
+              : "The numbers are the timetable blocks that are open"}
+            : press one to see {hasBoard ? "them" : "what fits there"}.
+          </p>
+        ) : null}
+        {isReached ? (
+          <p className="plan-lead">
+            All three sums are reached. Your programme’s own rules still apply.
+          </p>
+        ) : null}
       </div>
 
-      {saved ? null : (
+      <div className="wrap">
+        {saved ? null : (
+          <p className="notice">
+            This browser doesn’t let the page save. Copy the link to keep the
+            plan.
+          </p>
+        )}
+        {unreadable ? (
+          <p className="notice">
+            Something in your saved plan couldn’t be read, and isn’t shown here.
+            This browser keeps a copy of all of it.
+          </p>
+        ) : null}
+        {coursesFailed ? (
+          <p className="notice">
+            The course list didn’t load. Your plan is here as you saved it, but
+            not what fits.{" "}
+            <button className="text-link" onClick={retryCourses} type="button">
+              Try again
+            </button>
+          </p>
+        ) : null}
+        <PlanNotes removed={removed} />
+      </div>
+
+      <noscript>
         <p className="wrap notice">
-          This browser doesn’t let the page save. Copy the link to keep the
-          plan.
+          Your plan is saved in this browser and needs JavaScript to be shown.
         </p>
+      </noscript>
+
+      {hasBoard ? null : (
+        <div className="term-tabs-track">
+          <div className="wrap term-tabs">
+            {MASTER_PROGRAM_TERMS.map((term) => (
+              <button
+                aria-pressed={term === shownTerm}
+                key={term}
+                onClick={() => showTerm(term)}
+                type="button"
+              >
+                <TermFigure courses={plan?.terms[term] ?? []} term={term} />
+                <span>
+                  <b>Term {termNumber(term)}</b>
+                  {clashes.some((clash) => clash.term === term) ? (
+                    <span className="mark">Clash</span>
+                  ) : (
+                    <span>
+                      {evaluation.termEvaluations.find(
+                        (value) => value.term === term
+                      )?.totalCredits ?? 0}{" "}
+                      hp
+                    </span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       )}
-      {issues.length > 0 ? (
-        <ul aria-label="To look at" className="wrap issues">
-          {issues.map((issue) => (
-            <li key={describeIssue(issue)}>
+
+      <div className="wrap plan-terms" ref={board}>
+        {MASTER_PROGRAM_TERMS.map((term) => {
+          const inTerm = plan?.terms[term] ?? [];
+          const here = clashes.filter((clash) => clash.term === term);
+          const shared = {
+            continuing: findContinuing(
+              plan && term > 7
+                ? plan.terms[(term - 1) as MasterProgramTerm]
+                : [],
+              term
+            ),
+            counts,
+            courses: inTerm,
+            onCourse: setOpenCourse,
+            onPlace: goToPlace,
+            term,
+          };
+          return (
+            <section
+              aria-labelledby={`term-${term}`}
+              className="plan-term"
+              data-shown={term === shownTerm ? "" : undefined}
+              key={term}
+            >
+              <div className="plan-term-head">
+                <h2 className="max-[44rem]:sr-only" id={`term-${term}`}>
+                  Term {termNumber(term)}
+                </h2>
+                <p>{terms[term]}</p>
+                <p className="plan-term-credits">
+                  {evaluation.termEvaluations.find(
+                    (value) => value.term === term
+                  )?.totalCredits ?? 0}{" "}
+                  hp
+                </p>
+              </div>
+              {hasBoard ? (
+                <>
+                  <div className="plan-term-notes">
+                    {here.map((issue) => (
+                      <ClashNote issue={issue} key={issue.courseIds.join()} />
+                    ))}
+                  </div>
+                  {plan ? <LargeBoard {...shared} /> : null}
+                </>
+              ) : null}
+              {!hasBoard && plan ? (
+                <TermList clashes={here} {...shared} />
+              ) : null}
+            </section>
+          );
+        })}
+      </div>
+
+      {plan ? (
+        <div className="wrap plan-foot">
+          <div>
+            <p className="plan-key">
+              <i data-kind="solid" /> avancerad nivå <i data-kind="open" />{" "}
+              grundnivå
+            </p>
+            <p>
+              {hasBoard
+                ? `The number in an open place is how many ${programme ? "of your programme’s courses" : "courses"} fit there without a clash.`
+                : "An open number is a timetable block with no course. Press it to see what fits."}
+            </p>
+            {evaluation.uncountedCourses.length > 0 ? (
               <p>
-                <span className="mark">
-                  {issue.type === "clash" ? "Clash" : "Check"}
-                </span>{" "}
-                {describeIssue(issue)}
+                {joinWords(evaluation.uncountedCourses)}{" "}
+                {evaluation.uncountedCourses.length === 1
+                  ? "is voluntary, so it doesn’t"
+                  : "are voluntary, so they don’t"}{" "}
+                count in the degree or in these sums.
               </p>
-              <span className="issue-actions">
-                {issueCourses(issue).map((id) => {
-                  const term = termOf(id);
-                  const course =
-                    term && plan?.terms[term].find((value) => value.id === id);
-                  return course ? (
-                    <button
-                      className="text-link"
-                      key={id}
-                      onClick={() => setOpenCourse(course)}
-                      type="button"
-                    >
-                      Change {id}
-                    </button>
-                  ) : null;
-                })}
-              </span>
-            </li>
-          ))}
-        </ul>
+            ) : null}
+          </div>
+          {isEmpty ? null : (
+            <button className="text-link" onClick={() => clear()} type="button">
+              Empty the plan
+            </button>
+          )}
+        </div>
       ) : null}
 
-      <div className="wrap plan-board" ref={board}>
-        {MASTER_PROGRAM_TERMS.map((term) => (
-          <section aria-labelledby={`term-${term}`} key={term}>
-            <div className="plan-term-head">
-              <h2 id={`term-${term}`}>Term {term}</h2>
-              <p>{terms[term]}</p>
-              <p className="plan-term-credits">
-                {evaluation.termEvaluations.find((value) => value.term === term)
-                  ?.totalCredits ?? 0}{" "}
-                hp
-              </p>
-            </div>
-            <LargeBoard
-              counts={counts}
-              courses={plan?.terms[term] ?? []}
-              onCourse={setOpenCourse}
-              onPlace={goToPlace}
-              term={term}
-            />
-          </section>
-        ))}
-      </div>
-
-      <div className="wrap plan-foot">
-        <p>
-          The number in an open place is how many{" "}
-          {programme ? "of your programme’s courses" : "courses"} fit there
-          without a clash.
-        </p>
-        {isEmpty || !plan ? null : (
-          <button className="text-link" onClick={() => clear()} type="button">
-            Empty the plan
-          </button>
-        )}
-      </div>
+      <section className="wrap plan-programme">
+        <Select
+          any="No programme chosen"
+          label="Your programme"
+          onChange={setProgramme}
+          options={programmes.map(({ code, kind, name }) => ({
+            group: kind === "master" ? "Master’s" : "Civilingenjör",
+            label: name,
+            value: code,
+          }))}
+          value={programme}
+        />
+      </section>
 
       <CourseSheet
         course={openCourse}
@@ -277,6 +319,6 @@ export function PlanPage({
         terms={terms}
       />
       <PlanQuestions terms={terms} />
-    </>
+    </div>
   );
 }
