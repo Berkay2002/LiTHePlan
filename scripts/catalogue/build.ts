@@ -1,5 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import type { CourseDetails } from "@/lib/course-details";
 import type { Catalogue, CatalogueCourse, StudyTerm } from "@/types/course";
+import { findAlike } from "./alike";
 import { toExamination } from "./examination";
 import { fetchedOn, getPage, SOURCE } from "./fetch";
 import { text as plainText, required } from "./html";
@@ -19,6 +21,7 @@ import {
   parseAdmissions,
   parseProgramme,
 } from "./parse-programme";
+import { type Named, namedCourses, refuseCircles } from "./prerequisites";
 import { readRestrictions } from "./restrictions";
 
 // Term 7 of the one and term 1 of the other are the same autumn
@@ -68,6 +71,8 @@ async function readProgrammes() {
   const programmes: Catalogue["programmes"] = [];
   const leftOut: NonNullable<Catalogue["leftOut"]> = [];
   const rows: PlannedRow[] = [];
+  /** Courses of years 1 to 3, which prerequisites name as well. */
+  const early: Named[] = [];
   const terms = {} as Catalogue["terms"];
 
   for (const [code, page] of await findProgrammes()) {
@@ -145,6 +150,11 @@ async function readProgrammes() {
       })),
       url: SOURCE + url,
     });
+    early.push(
+      ...[...plan.rows, ...swedish.rows]
+        .filter(({ term }) => term < TERMS[0])
+        .map((row) => ({ code: row.code, names: [row.name] }))
+    );
     const place = (row: PlanRow) =>
       [row.code, row.term, row.period, row.specialisation].join();
     const swedishNotes = new Map(
@@ -161,7 +171,7 @@ async function readProgrammes() {
       }
     }
   }
-  return { leftOut, programmes, rows, terms };
+  return { early, leftOut, programmes, rows, terms };
 }
 
 /** "Linköping, Valla" is Linköping. A course without a place is "Distans", as in saved plans. */
@@ -409,7 +419,85 @@ function toCourse(
   };
 }
 
-const { leftOut, programmes, rows, terms } = await readProgrammes();
+const DETAILS = "data/course-details.json";
+
+/** What only the course page and the comparison show, in a file of its own. */
+function toDetails(
+  courses: CatalogueCourse[],
+  pages: Map<string, Pages>,
+  early: Named[]
+): Record<string, CourseDetails> {
+  const both = (code: string) => Object.values(pages.get(code) as Pages);
+  const known = [
+    ...early,
+    ...courses.map(({ id, name, nameSv }) => ({
+      code: id,
+      names: [name, nameSv ?? name],
+    })),
+  ];
+  const ids = new Set(courses.map(({ id }) => id));
+  const buildsOn = new Map(
+    courses.map(({ id }) => [
+      id,
+      namedCourses(
+        id,
+        both(id).map(({ prerequisites }) => prerequisites),
+        known,
+        ids
+      ),
+    ])
+  );
+  refuseCircles(buildsOn);
+  // Where the English page leaves something out, the Swedish one is better than nothing
+  const outcomesOf = (code: string) => {
+    const [en, sv] = both(code).map(({ outcomes }) => outcomes);
+    return en.intro || en.points.length > 0 ? en : sv;
+  };
+  const alike = findAlike(
+    // English and Swedish words are never the same, so a Swedish text is close to nothing
+    courses
+      .filter(({ id }) => pages.get(id)?.en.content)
+      .map((course) => ({
+        ...course,
+        outcomes: pages.get(course.id)?.en.outcomes,
+      }))
+  );
+  return Object.fromEntries(
+    courses.map(({ id }) => {
+      const [en, sv] = both(id);
+      return [
+        id,
+        {
+          outcomes: outcomesOf(id),
+          teaching: en.teaching || sv.teaching || null,
+          literature: en.literature.length > 0 ? en.literature : sv.literature,
+          buildsOn: buildsOn.get(id) ?? [],
+          opens: courses
+            .filter((other) => buildsOn.get(other.id)?.includes(id))
+            .map((other) => other.id),
+          alike: alike.get(id) ?? [],
+        },
+      ];
+    })
+  );
+}
+
+/** A name in a prerequisite can be a subject, so a person reads every pair that wasn't there the last time. */
+function showNewPairs(details: Record<string, CourseDetails>) {
+  const before: Record<string, CourseDetails> = JSON.parse(
+    readFileSync(DETAILS, "utf8")
+  );
+  for (const [id, { buildsOn }] of Object.entries(details)) {
+    for (const other of buildsOn) {
+      if (!before[id]?.buildsOn.includes(other)) {
+        console.log(`  look: do the prerequisites of ${id} mean ${other}?`);
+      }
+    }
+  }
+}
+
+const { early, leftOut, programmes, rows, terms } = await readProgrammes();
+const allPages = new Map<string, Pages>();
 const courses: CatalogueCourse[] = [];
 /** Theses. Most are in the term after these; in four master's programmes a longer one starts earlier. */
 const THESIS = /^TQXX/;
@@ -418,6 +506,7 @@ for (const [code, own] of group(
   (row) => row.code
 )) {
   const pages = await readCourse(code);
+  allPages.set(code, pages);
   if (pages.en.disused) {
     console.log(`  look: ${code} is in a plan, but: ${pages.en.disused}`);
   }
@@ -443,6 +532,9 @@ const catalogue: Catalogue = {
 };
 mkdirSync("data", { recursive: true });
 writeFileSync("data/courses.json", `${JSON.stringify(catalogue, null, 1)}\n`);
+const details = toDetails(courses, allPages, early);
+showNewPairs(details);
+writeFileSync(DETAILS, `${JSON.stringify(details, null, 1)}\n`);
 console.log(
   `${courses.length} courses, ${programmes.length} programmes, ${leftOut.length} left out`
 );
