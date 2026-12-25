@@ -1,0 +1,478 @@
+@layer components {
+  .about {
+    display: grid;
+    gap: 3.5rem;
+    padding-block: 1rem 5rem;
+  }
+
+  .about p {
+    max-width: 58ch;
+  }
+
+  .about p + p {
+    margin-top: 0.75rem;
+  }
+
+  /* In a sentence: still easy to hit, without pushing the lines apart. */
+  .about p .text-link {
+    display: inline;
+  }
+
+  .about p {
+    text-wrap: pretty;
+  }
+
+  .about h2 {
+    font-size: 1.625rem;
+    text-wrap: balance;
+  }
+
+  /* ---------- One course in its term ---------- */
+  .about-read {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .about-words {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .about-term {
+    --seam: 0.75rem;
+    --place: 4.25rem;
+    display: grid;
+    grid-template-rows: auto repeat(4, var(--place));
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3px var(--seam);
+    align-self: start;
+  }
+
+  .about-term > * {
+    grid-row: var(--row);
+    grid-column: var(--column);
+  }
+
+  .about-axis {
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .about-axis[data-block] {
+    align-self: center;
+  }
+
+  .about-place {
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .about-piece {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    line-height: 1.15;
+    color: var(--on-piece);
+    background: var(--piece);
+    border-radius: var(--corner);
+  }
+
+  .about-piece b {
+    font-size: 1.25rem;
+    font-stretch: 112%;
+  }
+
+  /* From the middle of one piece to the middle of the other, in the seam between the periods. */
+  .about-step {
+    --bar: 3px;
+    position: relative;
+    justify-self: end;
+    width: var(--seam);
+    margin-block: calc(var(--place) / 2);
+    margin-right: calc(var(--seam) * -1);
+  }
+
+  .about-step::before {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: var(--bar);
+    margin-left: calc(var(--bar) / -2);
+    content: "";
+    background: var(--piece);
+  }
+
+  .about-step::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background:
+      linear-gradient(var(--piece) 0 0) right top / 50% var(--bar) no-repeat,
+      linear-gradient(var(--piece) 0 0) left bottom / 50% var(--bar) no-repeat;
+  }
+
+  .about-key {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 0.625rem 0.875rem;
+    align-items: center;
+  }
+
+  .about-key dt {
+    display: flex;
+    align-items: center;
+    height: 1.25rem;
+  }
+
+  .about-key .key-piece,
+  .about-key .key-clash {
+    width: 100%;
+    height: 1.125rem;
+    border-radius: 2px;
+  }
+
+  .key-piece {
+    background: var(--piece);
+  }
+
+  .key-piece[data-open] {
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .key-clash {
+    display: grid;
+    gap: 2px;
+  }
+
+  .key-clash::before,
+  .key-clash::after {
+    content: "";
+    background: var(--clash);
+    border-radius: 2px;
+  }
+
+  .key-clash::before {
+    margin-right: 22%;
+  }
+
+  .key-clash::after {
+    margin-left: 22%;
+  }
+
+  .key-count {
+    font-size: 1.625rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1;
+  }
+
+  /* ---------- The whole degree ---------- */
+  .degree {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 0.375rem 3px;
+    margin-block: 1.25rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .degree-sum {
+    align-self: end;
+    font-size: 1.75rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .degree-sum[data-planned] {
+    font-weight: 700;
+  }
+
+  .degree-term {
+    display: grid;
+    grid-template-rows: repeat(5, 0.875rem);
+    gap: 3px;
+  }
+
+  .degree-term i {
+    background: var(--gap);
+    border-radius: 2px;
+  }
+
+  .degree-term .key-piece {
+    background: var(--piece);
+  }
+
+  .degree-term .key-piece[data-open] {
+    background: var(--sheet);
+  }
+
+  .degree-thesis {
+    grid-row: 1 / -1;
+  }
+
+  .degree-sum:nth-child(3),
+  .degree-label:last-child {
+    justify-self: end;
+  }
+
+  .degree-words {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .about .degree-words p {
+    margin: 0;
+  }
+
+  /* ---------- Checked, and not ---------- */
+  .checks {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .checks ul {
+    margin-top: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .checks li {
+    padding-block: 0.625rem;
+    font-size: 1.25rem;
+    font-stretch: 106%;
+    line-height: 1.2;
+    text-wrap: balance;
+    border-top: 1px solid var(--rule);
+  }
+
+  .checks-done li {
+    font-weight: 700;
+  }
+
+  .checks-open li {
+    font-weight: 300;
+  }
+
+  .checks-after {
+    margin-top: 1.25rem;
+  }
+
+  /* ---------- The data ---------- */
+  .about-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .about-count b {
+    font-size: 4.5rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+  }
+
+  .about-data p:not(.about-count) {
+    margin-top: 1rem;
+  }
+
+  .left-out {
+    margin-top: 1.5rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .left-out summary {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .left-out summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that becomes a minus. */
+  .left-out summary::after {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.375rem;
+    content: "";
+    background:
+      linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+  }
+
+  .left-out[open] summary::after {
+    background-size:
+      100% 2px,
+      0 0;
+  }
+
+  .left-out li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .left-out li b {
+    font-stretch: 112%;
+  }
+
+  .left-out li span + span {
+    grid-column: 2;
+    color: var(--soft);
+  }
+
+  .about-rest {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .about-rest h2 {
+    margin-bottom: 0.625rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .left-out summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .degree-term {
+      grid-template-rows: repeat(5, 1.5rem);
+    }
+
+    .degree-sum {
+      font-size: 3.5rem;
+    }
+
+    .degree {
+      gap: 0.5rem 0.375rem;
+      font-size: 1rem;
+    }
+
+    .checks,
+    .about-rest {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .left-out li {
+      grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .left-out li span + span {
+      grid-column: 3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about {
+      gap: 6rem;
+      padding-block: 1.25rem 8rem;
+      font-size: 1.125rem;
+    }
+
+    .about h2 {
+      font-size: 2rem;
+    }
+
+    .about-read {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--columns);
+    }
+
+    .about-term {
+      --seam: 1.25rem;
+      --place: 6.5rem;
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .about-piece {
+      padding-inline: 1rem;
+    }
+
+    .about-piece b {
+      font-size: 2rem;
+    }
+
+    .about-step {
+      --bar: 4px;
+    }
+
+    .degree {
+      gap: 0.625rem;
+      margin-block: 1.75rem;
+      font-size: 1.125rem;
+    }
+
+    /* The second text stands under the terms you plan here. */
+    .degree-words {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+
+    .degree-words p:first-child {
+      grid-column: 1 / 6;
+    }
+
+    .degree-words p:last-child {
+      grid-column: 7 / -1;
+    }
+
+    .about-data {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 var(--columns);
+      align-items: end;
+    }
+
+    .about-data .left-out {
+      grid-column: 1 / -1;
+      margin-top: 2.5rem;
+    }
+
+    .degree-sum {
+      font-size: clamp(4.5rem, 6.5vw, 7rem);
+    }
+
+    .degree-term {
+      grid-template-rows: repeat(5, 2.25rem);
+      gap: 4px;
+    }
+
+    .checks,
+    .about-rest {
+      gap: 0 var(--columns);
+    }
+
+    .checks li {
+      padding-block: 0.875rem;
+      font-size: 1.75rem;
+    }
+
+    .about-count {
+      font-size: 2rem;
+    }
+
+    .about-count b {
+      font-size: 8rem;
+    }
+  }
+}
