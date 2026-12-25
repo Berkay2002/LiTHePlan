@@ -196,6 +196,7 @@ async function readCourse(code: string): Promise<Pages> {
   const facts = ({
     credits,
     edition,
+    hours,
     level,
     mainFields,
     modules,
@@ -204,6 +205,7 @@ async function readCourse(code: string): Promise<Pages> {
     JSON.stringify([
       credits,
       edition,
+      hours,
       level,
       mainFields.length,
       modules.map((module) => [module.code, module.credits, module.grading]),
@@ -335,6 +337,7 @@ function toCourse(
     name,
     nameSv: required(/.+/, sv.name, `${code} in Swedish`)[0],
     credits,
+    hours: en.hours,
     level: level.startsWith("A") ? "avancerad nivå" : "grundnivå",
     levelCode: level,
     ...flatten(offerings, split),
