@@ -282,7 +282,7 @@ test("deleting the account removes its plan and keeps the one in the browser", a
 
   // It may be the last copy, so clearing the browser can be taken back.
   await page.getByRole("button", { name: "Clear this browser too" }).click();
-  await expect(page.getByRole("main")).toContainText("0 hp");
+  await expect(page.getByRole("main")).toContainText("Nothing planned");
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByRole("main")).toContainText("6 hp");
   await student(page).expectPlan({ 7: ["TDDE01"] });

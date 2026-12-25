@@ -334,6 +334,7 @@
 
   /* Nobody has read the plan, so there is nothing to draw. */
   @media (scripting: none) {
+    .plan .plan-title > .field,
     .plan .sums,
     .plan .term-tabs-track,
     .plan .plan-terms,
@@ -898,7 +899,7 @@
       .plan-head {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0 var(--columns);
-        padding-block: 1.25rem 2rem;
+        padding-block: 1.25rem;
       }
 
       .plan-title {
@@ -1001,10 +1002,21 @@
 
       /* Three terms on the same lines, so that a place that grows in one grows in all. */
       .plan-terms {
+        position: relative;
         grid-template-rows: auto auto auto repeat(4, minmax(6.25rem, auto)) auto;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 3px var(--columns);
-        padding-top: 0;
+        padding-top: 1rem;
+      }
+
+      /* The sums are the whole plan's, not those of the two terms they stand over. */
+      .plan-terms::before {
+        position: absolute;
+        inset: -1rem 0 auto;
+        grid-row: 1;
+        grid-column: 1 / -1;
+        content: "";
+        border-top: 1px solid var(--rule);
       }
 
       .plan-term {
