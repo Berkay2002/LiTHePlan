@@ -2,6 +2,7 @@ import { addBreadcrumb, captureException } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { authLimiter, getClientIP } from "@/lib/rate-limit";
+import { getSafeRedirectPath } from "@/lib/safe-redirect";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
 
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  const next = getSafeRedirectPath(searchParams.get("next"), origin);
 
   if (code) {
     addBreadcrumb({
