@@ -35,7 +35,7 @@ describe("createProfilePersistence", () => {
 
     const persistence = createProfilePersistence({
       cloudStore: {
-        load: vi.fn(),
+        load: vi.fn().mockResolvedValue(null),
         save: saveCloud,
       },
       localStore: {
@@ -44,6 +44,7 @@ describe("createProfilePersistence", () => {
         save: saveLocal,
       },
     });
+    await persistence.loadProfile({ email: "student@example.com", id: "user-1" });
 
     await persistence.saveProfile(profile, {
       email: "student@example.com",
@@ -55,5 +56,30 @@ describe("createProfilePersistence", () => {
       id: "user-1",
     });
     expect(saveLocal).toHaveBeenCalledWith(profile);
+  });
+
+  it("never replaces a saved plan that could not be loaded", async () => {
+    const user = { email: "student@example.com", id: "user-1" };
+    const saveCloud = vi.fn().mockResolvedValue(undefined);
+    const saveLocal = vi.fn();
+    const persistence = createProfilePersistence({
+      cloudStore: {
+        load: vi
+          .fn()
+          .mockRejectedValueOnce(new Error("cloud unavailable"))
+          .mockResolvedValue(createProfile()),
+        save: saveCloud,
+      },
+      localStore: { clear: vi.fn(), load: () => null, save: saveLocal },
+    });
+
+    await persistence.loadProfile(user);
+    await persistence.saveProfile(createProfile(), user);
+    expect(saveCloud).not.toHaveBeenCalled();
+    expect(saveLocal).toHaveBeenCalledOnce();
+
+    await persistence.loadProfile(user);
+    await persistence.saveProfile(createProfile(), user);
+    expect(saveCloud).toHaveBeenCalledOnce();
   });
 });
