@@ -109,7 +109,12 @@ export function ShareTerm({
   return (
     <div style={{ display: "flex", flexDirection: "column", width }}>
       <div
-        style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, marginBottom: 12 }}
+        style={{
+          fontSize: 32,
+          fontWeight: 700,
+          lineHeight: 1,
+          marginBottom: 12,
+        }}
       >
         {label}
       </div>
@@ -153,7 +158,7 @@ export function ShareTerm({
         {steps.flatMap(({ course, from, to }) =>
           [from, to].map((block, index) => (
             <div
-              key={`${course.id}-${index}`}
+              key={`${course.id}-${block}`}
               style={{
                 background: SHARE_COLOURS.ink,
                 height: LINE,

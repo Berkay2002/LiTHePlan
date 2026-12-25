@@ -30,7 +30,7 @@ const mastersCodes = new Set(
 /** Room for one, two or three terms above each other. */
 const FIGURES = {
   1: { place: 78, width: 500 },
-  2: { place: 41, width: 350 },
+  2: { place: 36, width: 350 },
   3: { place: 25, width: 270 },
 } as const;
 
@@ -53,6 +53,9 @@ export default async function Image({
   const terms = MASTER_PROGRAM_TERMS.filter((term) =>
     course.offerings.some((offering) => offering.term === term)
   );
+  const hasNoBlock = course.offerings.every(({ periods }) =>
+    Object.values(periods).every((blocks) => blocks.length === 0)
+  );
   const isForMasters = course.inProgrammes.every(({ code }) =>
     mastersCodes.has(code)
   );
@@ -62,7 +65,13 @@ export default async function Image({
     FIGURES[Math.min(Math.max(terms.length, 1), 3) as 1 | 2 | 3];
 
   return sharePicture(
-    <div style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        width: "100%",
+      }}
+    >
       <div
         style={{
           display: "flex",
@@ -72,7 +81,12 @@ export default async function Image({
       >
         <ShareLogo />
         <div
-          style={{ fontSize: 76, fontWeight: 700, lineHeight: 1, marginTop: 56 }}
+          style={{
+            fontSize: 76,
+            fontWeight: 700,
+            lineHeight: 1,
+            marginTop: 56,
+          }}
         >
           {course.id}
         </div>
@@ -83,6 +97,7 @@ export default async function Image({
             letterSpacing: -0.5,
             lineHeight: 1.04,
             marginTop: 14,
+            textWrap: "balance",
           }}
         >
           {course.name}
@@ -111,12 +126,14 @@ export default async function Image({
               term={term}
               width={width}
             />
-            {terms.length === 1 ? (
+            {terms.length === 1 || hasNoBlock ? (
               <div
                 style={{
                   color: SHARE_COLOURS.soft,
-                  fontSize: 32,
-                  marginTop: 20,
+                  fontSize: 30,
+                  lineHeight: 1.2,
+                  marginTop: 14,
+                  textWrap: "balance",
                 }}
               >
                 {capitalise(describeTime(course, term))}
