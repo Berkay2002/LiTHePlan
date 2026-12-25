@@ -15,7 +15,10 @@ import {
   noticeOf,
   readLines,
   sayName,
+  sayRank,
   splitText,
+  teachingInWords,
+  timesInWords,
 } from "./course-page";
 
 const { courses, programmes } = data as unknown as Catalogue;
@@ -26,6 +29,15 @@ const get = (id: string) => {
   }
   return course;
 };
+
+describe("sayName", () => {
+  it("says what External and Internal are", () => {
+    const kinds = programmes.filter(({ code }) => code === "6MPRO");
+    expect(
+      kinds.flatMap((one) => nameSpecialisations(one).map(sayName))
+    ).toEqual(["the profile External", "the profile Internal"]);
+  });
+});
 
 describe("cutSlabs", () => {
   it("halves the credits of a course that changes block", () => {
@@ -264,5 +276,45 @@ describe("nameSpecialisations", () => {
       "Supply Chain Planning",
       "Traffic Analysis",
     ]);
+  });
+});
+
+describe("sayRank", () => {
+  it("says more or less only when it holds for over half of them", () => {
+    expect(sayRank({ fewer: 182, more: 167, others: 445 }, 160)).toBe(
+      "About as much scheduled as in most courses with 160 hours: 182 have less, 167 have more."
+    );
+    expect(sayRank({ fewer: 300, more: 100, others: 445 }, 160)).toMatch(
+      /^More scheduled than in 300 of the 445/
+    );
+    expect(sayRank({ fewer: 20, more: 30, others: 50 }, 213)).toMatch(
+      /^Less scheduled than in 30 of the 50/
+    );
+  });
+});
+
+describe("timesInWords", () => {
+  const say = (id: string, term: 7 | 8 | 9) =>
+    timesInWords(get(id), term, (other) => `term ${other}`);
+
+  it("has both times of a course given twice in a term", () => {
+    expect(say("TEAE01", 7)).toBe("period 1 or period 2, block 2");
+    expect(say("NBID86", 8)).toBe("period 1 or period 2, no set block");
+    expect(say("TSBK38", 8)).toBe(
+      "period 1, block 4 in Norrköping, or period 2, block 4 in Linköping"
+    );
+  });
+
+  it("says that a course goes on, and nothing more of an ordinary one", () => {
+    expect(say("NBID72", 8)).toBe(
+      "period 2, no set block, goes on into term 9"
+    );
+    expect(say("TSBK07", 8)).toBe("period 1, block 4, then period 2, block 1");
+  });
+});
+
+describe("what the source leaves out", () => {
+  it("is said about the language", () => {
+    expect(teachingInWords(get("TEIN02"))).toMatch(/, language not stated$/);
   });
 });

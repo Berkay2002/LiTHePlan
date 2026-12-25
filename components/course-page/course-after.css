@@ -78,10 +78,15 @@
     text-underline-offset: 0.2em;
   }
 
+  /* 8 px to the note with the space between them, and none left over where the note has its own line */
+  .after-name a:has(+ small) {
+    margin-right: 0.25rem;
+  }
+
   .after-name small {
+    display: inline-block;
     font-size: 0.9375rem;
     font-weight: 400;
-    white-space: nowrap;
   }
 
   .after-name[data-over] {
@@ -109,8 +114,6 @@
   }
 
   .after-also {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
     font-size: 0.9375rem;
     color: var(--soft);
   }
@@ -124,6 +127,18 @@
     font-size: 1.375rem;
     font-stretch: 112%;
     border-radius: var(--corner);
+  }
+
+  @media (scripting: none) {
+    .after-terms-choice button[aria-pressed="false"] {
+      display: none;
+    }
+
+    .after-terms-choice button[aria-pressed="true"] {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+    }
   }
 
   .after-source {

@@ -38,7 +38,6 @@
     color: var(--soft);
   }
 
-  /* ---------- One line for every hour ---------- */
   /* ---------- One press away ---------- */
   .course-folds {
     border-bottom: 1px solid var(--rule);
@@ -111,6 +110,11 @@
   }
 
   /* ---------- Programmes ---------- */
+  .programmes details[open] .when-shut,
+  .programmes details:not([open]) .when-open {
+    display: none;
+  }
+
   .programmes summary,
   .course-programmes-rule summary {
     width: fit-content;

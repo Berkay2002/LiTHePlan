@@ -6,7 +6,12 @@ import programmeRules from "@/data/programme-rules.json";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedById, listedCourses } from "@/lib/catalogue";
 import { compareHref, MOST_COMPARED } from "@/lib/compare";
-import { idsAfter, listLater } from "@/lib/course-after";
+import {
+  idsAfter,
+  listLater,
+  NAMED_IN_SWEDISH,
+  sayNaming,
+} from "@/lib/course-after";
 import { type CourseDetails, courseDetails } from "@/lib/course-details";
 import {
   cutSlabs,
@@ -37,6 +42,7 @@ import {
 import { EMPTY_QUERY, findCourses, writeQuery } from "@/lib/course-query";
 import { readGoals } from "@/lib/plan-goals";
 import { listCompulsory } from "@/lib/plan-with";
+import { offeringsFor } from "@/lib/programme-offerings";
 import { type CourseRule, getRulesNaming } from "@/lib/programme-rules";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type {
@@ -72,7 +78,9 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
     .map(({ term }) => term)
     .filter((term) => !forEngineers.some(({ terms }) => terms.includes(term)));
   const ways = listWays(course);
-  const [{ offering }] = ways;
+  // An engineer's first time, where the course stands earlier in a master's programme
+  const given = offeringsFor(course, null).map(({ term }) => term);
+  const { offering } = ways.find((way) => given.includes(way.term)) ?? ways[0];
   const isMasterOnly = forEngineers.length === 0;
   const term = isMasterOnly ? offering.term - 6 : offering.term;
   const listed = listedCourses.find(({ id }) => id === course.id) ?? course;
@@ -146,7 +154,6 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         </header>
         <CourseWays
           course={listed}
-          later={later}
           masterTerms={[...new Set(masterTerms)]}
           specialisations={specialisations}
           terms={catalogue.terms}
@@ -164,7 +171,11 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           isMasterOnly={isMasterOnly}
           later={later}
           source={
-            <AfterSource all={later.length} details={details} id={course.id} />
+            <AfterSource
+              details={details}
+              id={course.id}
+              later={later.map(({ id }) => id)}
+            />
           }
           terms={catalogue.terms}
         >
@@ -228,40 +239,32 @@ function Continues({
 
 /** Who says that the courses build on this one: its own page, or theirs. */
 function AfterSource({
-  all,
   details,
   id,
+  later,
 }: {
-  all: number;
   details: CourseDetails;
   id: string;
+  later: string[];
 }) {
-  const named = details.continues.ids.filter((one) => one !== id).length;
-  const others = all - named;
+  const naming = later.filter((one) => details.opens.includes(one)).length;
+  const inSwedish = NAMED_IN_SWEDISH[id];
   return (
     <p className="after-source">
-      {named > 0 ? (
+      {details.continues.text ? (
         <>
-          {others > 0
-            ? `The course’s own page names ${named === 1 ? "one" : named} of them to go on with: `
-            : "The course’s own page names what to go on with: "}
+          The course’s own page names what to go on with:{" "}
           <Continues details={details} />.{" "}
         </>
       ) : null}
-      {others > 0
-        ? `${sayOthers(others, named)} ${id} as something to know before. `
+      {inSwedish ? `The Swedish page also names ${inSwedish}. ` : null}
+      {naming > 0
+        ? `${sayNaming(naming, later.length)} ${id} as something to know before. `
         : null}
       That is advice from the university, not a requirement.
     </p>
   );
 }
-
-const sayOthers = (others: number, named: number) => {
-  if (others === 1) {
-    return named > 0 ? "The other one names" : "It names";
-  }
-  return named > 0 ? `The other ${others} name` : "They name";
-};
 
 /** Some pages name only older courses or subjects to go on with, and nothing in the catalogue. */
 const GoOn = ({ details }: { details: CourseDetails }) =>
@@ -458,17 +461,19 @@ function Contents({
         </section>
       ))}
       <div className="course-folds">
-        {outcomes.points.length > 0 ? (
+        {outcomes.intro || outcomes.points.length > 0 ? (
           <Fold
             isSwedish={swedish.includes("outcomes")}
             title="What you can do afterwards"
           >
-            {outcomes.intro ? <p>{outcomes.intro}</p> : null}
-            <ul>
-              {outcomes.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
+            {outcomes.intro ? <Lines text={outcomes.intro} /> : null}
+            {outcomes.points.length > 0 ? (
+              <ul>
+                {outcomes.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
           </Fold>
         ) : null}
         {teaching ? (

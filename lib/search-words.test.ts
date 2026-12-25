@@ -24,7 +24,7 @@ describe("what a search result says", () => {
     ...programmes.map((one) =>
       describeProgramme(one, {
         courses: 164,
-        specialisations: one.specialisations.length,
+        specialisations: one.specialisations,
         terms: "7 to 9",
       })
     ),
@@ -49,6 +49,23 @@ describe("what a search result says", () => {
     );
     expect(course && describeCourse(course, "spring 2028")).toContain(
       "TSBK07 Computer Graphics (Datorgrafik), 6 hp at LiU. Given in spring 2028."
+    );
+  });
+
+  it("keeps technical specialisations and master profiles apart", () => {
+    const describe6 = (code: string) => {
+      const [one] = programmes.filter((programme) => programme.code === code);
+      return describeProgramme(one, {
+        courses: 164,
+        specialisations: one.specialisations,
+        terms: "7 to 9",
+      });
+    };
+    expect(describe6("6CIII")).toContain(
+      "5 technical specialisations and 9 master profiles."
+    );
+    expect(describe6("6CTMA")).toContain(
+      "2 master profiles and 8 technical specialisations."
     );
   });
 });

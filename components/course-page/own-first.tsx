@@ -27,9 +27,14 @@ export function OwnFirst({
       {others.length > 0 ? (
         <details>
           <summary>
-            {own
-              ? `In ${others.flatMap(({ codes }) => codes).length + own.codes.length - 1} more`
-              : "Show each programme"}
+            <span className="when-shut">
+              {own
+                ? `In ${others.flatMap(({ codes }) => codes).length + own.codes.length - 1} more`
+                : "Show each programme"}
+            </span>
+            <span className="when-open">
+              {own ? "Hide the others" : "Hide each programme"}
+            </span>
           </summary>
           <ul className="course-programmes">{others.map(({ row }) => row)}</ul>
         </details>
