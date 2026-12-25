@@ -20,7 +20,7 @@ const long = (hours: number) => ({ "--hours": hours }) as CSSProperties;
 const levelOf = ({ level }: CatalogueCourse) =>
   level === "avancerad nivå" ? "advanced" : "first";
 
-/** The scheduled hours when the page states them. Many say 0 before the course is planned. */
+/** The scheduled hours, or null for the 0 that many pages say before the course is planned: it never means "no teaching". */
 export const scheduledOf = ({ hours }: CatalogueCourse): number | null =>
   hours?.scheduled || null;
 
@@ -41,7 +41,7 @@ export function HourLengths({ courses }: { courses: CatalogueCourse[] }) {
                   <b className="compare-code">{scheduled}</b> scheduled
                 </span>
               ) : (
-                <span>Scheduled hours not stated</span>
+                <span>No hours scheduled yet</span>
               )}{" "}
               {isKnown ? <span>{self} on your own</span> : null}
             </p>

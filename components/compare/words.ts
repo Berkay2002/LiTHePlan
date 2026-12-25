@@ -18,7 +18,7 @@ export const isPair = (courses: unknown[]) =>
 const NUMBERS = ["", "one", "two", "three", "four"];
 
 /** Without a programme: the terms engineers have, unless all of the courses are for master's students only. */
-const guessProgramme = (courses: ListedCourse[]) =>
+export const guessProgramme = (courses: ListedCourse[]) =>
   courses.every(({ inProgrammes }) =>
     inProgrammes.every(({ code }) => kindOf(code) === "master")
   )

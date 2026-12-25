@@ -52,7 +52,7 @@ export function CompareAnswer({
           return (
             <section key={term}>
               <h2>Term {joinWords(terms.map(nameTerm), "or")}</h2>
-              <ReaderBoard courses={here} term={term} />
+              <ReaderBoard courses={here} isMarked={false} term={term} />
               {clashes.map((issue) => (
                 <p key={JSON.stringify(issue)}>
                   {describeIssue(issue, nameTerm, {

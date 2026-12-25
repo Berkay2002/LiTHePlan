@@ -97,6 +97,35 @@
     margin-right: -0.75rem;
   }
 
+  /* A narrow phone, or large text: the name gets the whole width, and the button its own row */
+  @container (max-width: 20.5rem) {
+    .compare-courses li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .compare-name,
+    .take-one p,
+    .take-one .button {
+      grid-column: 1 / -1;
+    }
+
+    .take-one .button {
+      grid-row: auto;
+      justify-self: start;
+      margin-top: 0.5rem;
+    }
+
+    .compare-out {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .compare .length-words {
+      gap: 0 0.5rem;
+      max-width: none;
+    }
+  }
+
   .compare-ways {
     display: flex;
     flex-wrap: wrap;
@@ -131,6 +160,10 @@
     display: grid;
     gap: 1rem;
     margin-top: 1rem;
+  }
+
+  .lengths + p {
+    margin-top: 0.75rem;
   }
 
   .compare-work > section {
@@ -222,6 +255,10 @@
     display: grid;
     gap: 1rem;
     align-content: start;
+  }
+
+  .compare-facts dd {
+    overflow-wrap: anywhere;
   }
 
   .compare-facts dt {

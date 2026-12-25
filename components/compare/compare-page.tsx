@@ -30,7 +30,7 @@ import { CopyLink } from "./copy-link";
 import { ExamLengths, HOURS_PER_HP, HourLengths, scheduledOf } from "./lengths";
 import { ProgrammeParts } from "./programme-parts";
 import { TakeOne } from "./take-one";
-import { isPair } from "./words";
+import { guessProgramme, isPair } from "./words";
 import "@/components/shared-plan/shared-plan.css";
 import "./compare.css";
 
@@ -42,8 +42,8 @@ const IN_LANGUAGE: Record<string, string> = {
 
 const hoursOf = (course: CatalogueCourse) =>
   scheduledOf(course)
-    ? `${course.hours?.scheduled} h scheduled and ${course.hours?.self} h on your own`
-    : "scheduled hours not stated";
+    ? `${course.hours?.scheduled} h scheduled and ${course.hours?.self} h on your own (preliminary)`
+    : "no hours scheduled yet";
 
 const examsOf = (course: CatalogueCourse) =>
   groupExams(course.modules)
@@ -90,7 +90,7 @@ function headExams(courses: CatalogueCourse[]): [string, string] {
   );
   return without.length > 0 && without.length < courses.length
     ? ["No written exam", `in ${joinWords(without.map(({ id }) => id))}`]
-    : ["Examined", "in parts of this size"];
+    : ["How they are examined", ""];
 }
 
 function Head({ children: [strong, light] }: { children: [string, string] }) {
@@ -364,6 +364,9 @@ function Differences({ courses }: { courses: CatalogueCourse[] }) {
           <section>
             <Head>{headHours(courses)}</Head>
             <HourLengths courses={courses} />
+            <p className="compare-same">
+              Preliminary, as the university’s pages say
+            </p>
           </section>
         )}
         {isSame(courses, examsOf) ? null : (
@@ -422,7 +425,10 @@ export function ComparePage({
                   <Link href={`/course/${course.id}`}>{course.id}</Link>
                 </h2>
                 <p className="compare-name">{course.name}</p>
-                <TakeOne course={course} />
+                <TakeOne
+                  course={course}
+                  forMasters={guessProgramme(listed) === "6M"}
+                />
                 <Link
                   aria-label={`Take ${course.id} out of the comparison`}
                   className="icon-button compare-out"

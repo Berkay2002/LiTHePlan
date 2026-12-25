@@ -53,7 +53,7 @@ test("adds a course, takes one out, and chooses one into the plan", async ({
   await expect(page).toHaveURL(/\/compare\/TBMI26-TSBB34$/);
   await expect(answer(page)).toHaveText("Both fit both in term 8");
 
-  await page.getByRole("button", { name: "Add TBMI26 to term 8" }).click();
+  await page.getByRole("button", { name: "Add to term 8: TBMI26" }).click();
   await expect(page.getByText("In your plan, term 8")).toBeVisible();
   await expect(page.getByText("Fits your plan")).toBeVisible();
   expect(await saved(page)).toContain("TBMI26");
@@ -63,7 +63,7 @@ test("adds a course, takes one out, and chooses one into the plan", async ({
 
 test("asks for the term when a course has several", async ({ page }) => {
   await page.goto("/compare/TDDE01-TBMI26");
-  await page.getByRole("button", { name: "Add TDDE01 to my plan" }).click();
+  await page.getByRole("button", { name: "Add to my plan: TDDE01" }).click();
   await student(page).chooseTerm("TDDE01", 9);
   await expect(page.getByText("In your plan, term 9")).toBeVisible();
 });
@@ -85,6 +85,18 @@ test("says how the courses stand to the plan and the programme", async ({
   await expect(
     page.getByRole("heading", { name: "In your programme" })
   ).toBeVisible();
+});
+
+test("counts terms from 1 for master’s courses, in the drawing and the button", async ({
+  page,
+}) => {
+  await page.goto("/compare/NBID85-NBID89");
+  await expect(answer(page)).toContainText("NBID85 in term 1");
+  await expect(
+    page.getByRole("button", { name: "Add to term 1: NBID85" })
+  ).toBeVisible();
+  // A course without hours in the timetable yet is never said to have no teaching
+  await expect(page.getByText("No hours scheduled yet")).toBeVisible();
 });
 
 test.describe("without JavaScript", () => {

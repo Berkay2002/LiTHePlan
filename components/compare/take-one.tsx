@@ -8,11 +8,22 @@ import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { termsOf } from "@/lib/course-occasions";
 import { forProgramme } from "@/lib/course-query";
 import { findFits } from "@/lib/plan-checks";
+import type { MasterProgramTerm } from "@/lib/profile-constants";
+import { kindOf, termNumber } from "@/lib/term-names";
 import type { ListedCourse } from "@/types/course";
 
 /** Choosing one of the compared courses into the plan, and how it stands to what is there. */
-export function TakeOne({ course: listed }: { course: ListedCourse }) {
-  const { add, plan, programme, remove, termNumber, termOf } = useFreshPlan();
+export function TakeOne({
+  course: listed,
+  forMasters,
+}: {
+  course: ListedCourse;
+  /** All compared courses are for master's students only, so the page counts terms as they do. */
+  forMasters: boolean;
+}) {
+  const { add, plan, programme, remove, termOf } = useFreshPlan();
+  const nameTerm = (term: MasterProgramTerm) =>
+    termNumber(term, kindOf(programme ?? (forMasters ? "6M" : "6C")));
   const course = forProgramme(listed, programme);
   const { id } = course;
   const inTerm = termOf(id);
@@ -23,7 +34,7 @@ export function TakeOne({ course: listed }: { course: ListedCourse }) {
       return "";
     }
     if (inTerm) {
-      return `In your plan, term ${termNumber(inTerm)}`;
+      return `In your plan, term ${nameTerm(inTerm)}`;
     }
     const excluded = planned.filter((other) =>
       doCoursesConflict(course, other)
@@ -44,7 +55,7 @@ export function TakeOne({ course: listed }: { course: ListedCourse }) {
     <div className="take-one needs-script">
       {inTerm ? (
         <Button
-          aria-label={`Remove ${id} from term ${termNumber(inTerm)}`}
+          aria-label={`Remove ${id} from term ${nameTerm(inTerm)}`}
           onClick={() => {
             keepQuiet();
             remove(id);
@@ -55,7 +66,7 @@ export function TakeOne({ course: listed }: { course: ListedCourse }) {
         </Button>
       ) : (
         <Button
-          aria-label={`Add ${id} to ${terms.length === 1 ? `term ${termNumber(terms[0])}` : "my plan"}`}
+          aria-label={`Add to ${terms.length === 1 ? `term ${nameTerm(terms[0])}` : "my plan"}: ${id}`}
           disabled={!plan}
           onClick={() => {
             keepQuiet();
@@ -64,7 +75,7 @@ export function TakeOne({ course: listed }: { course: ListedCourse }) {
           quiet
         >
           {terms.length === 1
-            ? `Add to term ${termNumber(terms[0])}`
+            ? `Add to term ${nameTerm(terms[0])}`
             : "Add to my plan"}
         </Button>
       )}
