@@ -231,7 +231,9 @@ test("quick presses are all answered: on next, and on the plus of an empty plan"
         await page.mouse.down({ clickCount: nth });
         await page.mouse.up({ clickCount: nth });
       }
-      await page.waitForTimeout(250);
+      // Under the half second in which `useSinglePress` takes two presses for one. Much faster than this, a busy
+      // computer is still changing the page, and Safari's engine follows the link by itself.
+      await page.waitForTimeout(400);
     }
   };
   await press(plus, 1);
