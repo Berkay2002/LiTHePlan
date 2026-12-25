@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Entrance } from "@/components/account/entrance";
 import { SignUp } from "@/components/account/sign-up";
 import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
@@ -9,7 +8,12 @@ export const metadata: Metadata = {
   title: "Create an account",
 };
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ token_hash?: string }>;
+}) {
+  const { token_hash: tokenHash } = await searchParams;
   return (
     <Entrance
       intro="With an account your plan is safe if you lose this browser, and you can open it on another device. Planning works without one."
@@ -17,9 +21,7 @@ export default function Page() {
       withPlan
     >
       {accountsEnabled ? (
-        <Suspense>
-          <SignUp />
-        </Suspense>
+        <SignUp tokenHash={tokenHash} />
       ) : (
         <p>{SIGN_IN_UNAVAILABLE}</p>
       )}

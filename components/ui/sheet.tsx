@@ -53,7 +53,13 @@ export function Sheet({
                 <XIcon size={22} weight="bold" />
               </Drawer.Close>
             </div>
-            <Drawer.Content className="sheet-body">{children}</Drawer.Content>
+            <Drawer.Content
+              className="sheet-body"
+              // A long one has to be scrolled by keyboard too, also when nothing in it can be pressed
+              tabIndex={wide ? 0 : undefined}
+            >
+              {children}
+            </Drawer.Content>
             {footer ? <div className="sheet-foot">{footer}</div> : null}
           </Drawer.Popup>
         </Drawer.Viewport>
