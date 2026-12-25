@@ -68,13 +68,18 @@ describe("findPlanIssues", () => {
 
 describe("clashes", () => {
   it("names a pair once, with every place it shares", () => {
-    // Both run through term 7 in block 3 in both periods.
-    const plan = toPlan({ 7: ["TATA55", "TAMS11"], 8: [], 9: [] });
-    const clashes = findPlanIssues(plan, null);
-    for (const issue of clashes) {
-      expect(issue.type).toBe("clash");
-    }
-    expect(clashes.length).toBeLessThan(2);
+    const plan = toPlan({ 7: ["TATA55", "TDDE29"], 8: [], 9: [] });
+    expect(findPlanIssues(plan, null)).toEqual([
+      {
+        courseIds: ["TATA55", "TDDE29"],
+        places: [
+          { block: 3, period: 1 },
+          { block: 3, period: 2 },
+        ],
+        term: 7,
+        type: "clash",
+      },
+    ]);
   });
 
   it("lets coordinated courses share their block", () => {

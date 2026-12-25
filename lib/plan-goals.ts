@@ -4,6 +4,7 @@ import {
   MASTER_PROGRAM_MIN_AREA_CREDITS,
   MASTER_PROGRAM_TARGET_CREDITS,
 } from "./profile-constants";
+import { kindOf } from "./term-names";
 
 /** The credits the courses in the plan have to give, when the thesis gives the rest. */
 export interface PlanGoals {
@@ -29,7 +30,6 @@ export const COMMON_GOALS: PlanGoals = {
 const THESIS = 30;
 /** Years 1 to 3 of a civilingenjör programme. */
 const FIRST_YEARS = 180;
-const MASTERS_CODE = /^6M/;
 const LONGER_THESIS = /\b45\b.*\bhp\b/;
 
 /** What each programme's own rules ask of the courses, for the ones that say it in numbers. */
@@ -48,7 +48,7 @@ export function readGoals({
         .sort(
           (a, b) => (b.minAdvancedCredits ?? 0) - (a.minAdvancedCredits ?? 0)
         );
-      const before = MASTERS_CODE.test(code) ? THESIS : THESIS + FIRST_YEARS;
+      const before = kindOf(code) === "master" ? THESIS : THESIS + FIRST_YEARS;
       return [
         code,
         {

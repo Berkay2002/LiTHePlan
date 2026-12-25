@@ -3,8 +3,15 @@ import data from "@/data/courses.json";
 import rules from "@/data/programme-rules.json";
 import type { ProgrammeRules } from "@/types/programme-rules";
 import { readGoals } from "./plan-goals";
+import { kindOf } from "./term-names";
 
 const goals = readGoals(rules as unknown as ProgrammeRules);
+it("tells the two kinds of programme apart by the code", () => {
+  for (const { code, kind } of data.programmes) {
+    expect(kindOf(code)).toBe(kind);
+  }
+});
+
 const codes = (kind: string) =>
   data.programmes
     .filter((programme) => programme.kind === kind)
