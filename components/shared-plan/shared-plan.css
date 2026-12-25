@@ -60,6 +60,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    align-self: start;
     margin-top: 0.5rem;
   }
 
@@ -393,6 +394,21 @@
   @media (max-width: 63.99rem) {
     .no-plan .reader-board:not(:first-child) {
       display: none;
+    }
+  }
+
+  /* High contrast takes the fills away: a thick edge is avancerad nivå, as on paper. */
+  @media (forced-colors: active) {
+    .reader-bar,
+    .level-key span::before {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+
+    [data-level="advanced"] > .reader-bar,
+    .level-key [data-level="advanced"]::before {
+      outline-width: 3px;
+      outline-offset: -3px;
     }
   }
 
