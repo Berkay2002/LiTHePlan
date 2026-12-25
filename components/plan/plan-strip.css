@@ -472,9 +472,9 @@
     }
 
     .strip .gap {
-      container-type: inline-size;
       flex-wrap: wrap;
       align-content: center;
+      container-type: inline-size;
     }
 
     .strip .gap[aria-pressed="true"] {
