@@ -764,7 +764,11 @@ function Beside({
     <details className="course-part course-fold beside-part">
       <summary>
         <h2>
-          What fits beside it <span>in term {term}</span>
+          What fits beside it{" "}
+          <span>
+            in term{"\u00a0"}
+            {term}
+          </span>
         </h2>
       </summary>
       <div className="beside">
