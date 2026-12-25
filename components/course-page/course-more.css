@@ -145,6 +145,12 @@
     content: "Hide" / "";
   }
 
+  .fold-note {
+    padding-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
   .course-fold > .course-text {
     padding-bottom: 1.25rem;
   }

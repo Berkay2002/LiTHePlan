@@ -6,7 +6,7 @@ import programmeRules from "@/data/programme-rules.json";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedById, listedCourses } from "@/lib/catalogue";
 import { compareHref, MOST_COMPARED } from "@/lib/compare";
-import { listLater } from "@/lib/course-after";
+import { idsAfter, listLater } from "@/lib/course-after";
 import { type CourseDetails, courseDetails } from "@/lib/course-details";
 import {
   cutSlabs,
@@ -88,7 +88,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         .map((one) => [one.code, sayName(one)])
     )
   );
-  const later = listLater(findListed(details.opens));
+  const later = listLater(findListed(idsAfter(course.id, details)));
   const known = (
     <Known
       course={course}
@@ -163,6 +163,9 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           course={listed}
           isMasterOnly={isMasterOnly}
           later={later}
+          source={
+            <AfterSource all={later.length} details={details} id={course.id} />
+          }
           terms={catalogue.terms}
         >
           {known}
@@ -171,7 +174,12 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
       <div className="course-pair">
         <div className="course-main">
           <Contents course={course} details={details}>
-            {later.length > 0 ? null : known}
+            {later.length > 0 ? null : (
+              <>
+                <section className="course-part">{known}</section>
+                <GoOn details={details} />
+              </>
+            )}
           </Contents>
           <Programmes courseId={course.id} rows={programmes} />
         </div>
@@ -204,6 +212,67 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
 
 const findListed = (ids: string[]) =>
   ids.flatMap((id) => listedById.get(id) ?? []);
+
+/** The page's own words about what to go on with, on one line however they are listed there. */
+function Continues({
+  details: { continues, swedish },
+}: {
+  details: CourseDetails;
+}) {
+  return (
+    <q lang={swedish?.includes("continues") ? "sv" : undefined}>
+      {readLines(continues.text).flat().join(", ")}
+    </q>
+  );
+}
+
+/** Who says that the courses build on this one: its own page, or theirs. */
+function AfterSource({
+  all,
+  details,
+  id,
+}: {
+  all: number;
+  details: CourseDetails;
+  id: string;
+}) {
+  const named = details.continues.ids.filter((one) => one !== id).length;
+  const others = all - named;
+  return (
+    <p className="after-source">
+      {named > 0 ? (
+        <>
+          {others > 0
+            ? `The course’s own page names ${named} of them to go on with: `
+            : "The course’s own page names what to go on with: "}
+          <Continues details={details} />.{" "}
+        </>
+      ) : null}
+      {others > 0
+        ? `${sayOthers(others, named)} ${id} as something to know before. `
+        : null}
+      That is advice from the university, not a requirement.
+    </p>
+  );
+}
+
+const sayOthers = (others: number, named: number) => {
+  if (others === 1) {
+    return named > 0 ? "The other one names" : "It names";
+  }
+  return named > 0 ? `The other ${others} name` : "They name";
+};
+
+/** Some pages name only older courses or subjects to go on with, and nothing in the catalogue. */
+const GoOn = ({ details }: { details: CourseDetails }) =>
+  details.continues.text ? (
+    <section className="course-part">
+      <h2>What to go on with</h2>
+      <p className="course-text">
+        <Continues details={details} />
+      </p>
+    </section>
+  ) : null;
 
 /** What the university wants a student to know before, with the courses it names there as links. */
 function Known({
@@ -359,7 +428,7 @@ function LongText({ lead, text }: { lead?: boolean; text: string }) {
 function Contents({
   children,
   course,
-  details: { literature, outcomes, teaching },
+  details: { literature, outcomes, swedish = [], teaching },
 }: {
   children: ReactNode;
   course: CatalogueCourse;
@@ -381,7 +450,7 @@ function Contents({
           <LongText lead text={content} />
         </section>
       ) : null}
-      {children ? <section className="course-part">{children}</section> : null}
+      {children}
       {texts.map(({ text, title }) => (
         <section className="course-part" key={title}>
           <h2>{title}</h2>
@@ -390,7 +459,10 @@ function Contents({
       ))}
       <div className="course-folds">
         {outcomes.points.length > 0 ? (
-          <Fold title="What you can do afterwards">
+          <Fold
+            isSwedish={swedish.includes("outcomes")}
+            title="What you can do afterwards"
+          >
             {outcomes.intro ? <p>{outcomes.intro}</p> : null}
             <ul>
               {outcomes.points.map((point) => (
@@ -400,12 +472,18 @@ function Contents({
           </Fold>
         ) : null}
         {teaching ? (
-          <Fold title="How it is taught">
+          <Fold
+            isSwedish={swedish.includes("teaching")}
+            title="How it is taught"
+          >
             <Lines text={teaching} />
           </Fold>
         ) : null}
         {literature.length > 0 ? (
-          <Fold title="What you read">
+          <Fold
+            isSwedish={swedish.includes("literature")}
+            title="What you read"
+          >
             <ul>
               {literature.map(({ author, note, title, year }) => (
                 <li key={`${author}${title}${year}`}>
@@ -423,12 +501,25 @@ function Contents({
   );
 }
 
-const Fold = ({ children, title }: { children: ReactNode; title: string }) => (
+const Fold = ({
+  children,
+  isSwedish,
+  title,
+}: {
+  children: ReactNode;
+  isSwedish: boolean;
+  title: string;
+}) => (
   <details className="course-fold">
     <summary>
       <h2>{title}</h2>
     </summary>
-    <div className="course-text">{children}</div>
+    {isSwedish ? (
+      <p className="fold-note">The university has this only in Swedish.</p>
+    ) : null}
+    <div className="course-text" lang={isSwedish ? "sv" : undefined}>
+      {children}
+    </div>
   </details>
 );
 

@@ -1,6 +1,7 @@
 import "server-only";
 
 import data from "@/data/programme-rules.json";
+import { withApostrophes } from "@/lib/apostrophes";
 import { catalogue, listedById } from "@/lib/catalogue";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { termNumber } from "@/lib/term-names";
@@ -10,7 +11,9 @@ import type {
   RuleKind,
 } from "@/types/programme-rules";
 
-const { common, programmes } = data as unknown as ProgrammeRules;
+const { common, programmes } = withApostrophes(
+  data
+) as unknown as ProgrammeRules;
 
 /** One rule, ready to be read: our translation beside the university's own words. */
 export interface RuleText {
@@ -28,6 +31,7 @@ export interface RuleGroup {
     | "choose"
     | "common"
     | "degree"
+    | "language"
     | "limits"
     | "other"
     | "profile"
@@ -65,7 +69,7 @@ const GROUP_OF: Record<RuleKind, RuleGroup["key"]> = {
   access: "start",
   advanced: "degree",
   compulsory: "degree",
-  language: "other",
+  language: "language",
   limit: "limits",
   "main-field": "degree",
   maths: "degree",
@@ -84,6 +88,7 @@ const GROUPS: RuleGroup["key"][] = [
   "choose",
   "limits",
   "start",
+  "language",
   "other",
 ];
 
@@ -107,6 +112,28 @@ const labelChoice = ({ choose, courses = [], minCredits }: ProgrammeRule) => {
     return `${choose} of ${courses.length} courses`;
   }
   return hp(minCredits, "from a list", null);
+};
+
+const EXCHANGE = /exchange/i;
+/** The course or specialisation that a rule begins with. */
+const ABOUT = /^(?:([A-Z]{3,4}\d{2,3}) |([^:.]{3,40}): )/;
+
+/** What a rule of no other kind is about. */
+const labelOther = ({ en }: ProgrammeRule) => {
+  const [, course, specialisation] = ABOUT.exec(en) ?? [];
+  if (course || specialisation) {
+    return course ?? specialisation;
+  }
+  if (EXCHANGE.test(en)) {
+    return "Exchange studies";
+  }
+  if (en.includes("bachelor’s project")) {
+    return "Bachelor’s project";
+  }
+  if (en.includes("bachelor’s degree")) {
+    return "Your bachelor’s degree";
+  }
+  return en.includes("as electives") ? "Electives" : "Few students";
 };
 
 /** The amount, or the subject where the rule has none. Taken from the numbers in the data, which its words are checked for. */
@@ -136,11 +163,13 @@ const labelRule = (rule: ProgrammeRule): string | null => {
     case "outside":
       return "Other courses";
     case "language":
-      return "Language";
+      return rule.en.includes("foreign language")
+        ? "A foreign language"
+        : "Language of the thesis";
     case "access":
       return hp(minCredits, "needed", null);
     default:
-      return null;
+      return labelOther(rule);
   }
 };
 
@@ -185,7 +214,11 @@ export function getProgrammeRules(code: string): RulesView | null {
         const text = toText(rule);
         // Its own name stands above it already.
         return text.en.startsWith(`${profile.name}: `)
-          ? { ...text, en: capitalise(text.en.slice(profile.name.length + 2)) }
+          ? {
+              ...text,
+              en: capitalise(text.en.slice(profile.name.length + 2)),
+              label: text.label === profile.name ? null : text.label,
+            }
           : text;
       }),
   }));

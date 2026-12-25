@@ -81,19 +81,62 @@ const NOT_IN: Record<string, string[]> = {
   TFYB14: ["TFYA90"],
 };
 
+type Means = (code: string, other: string, alone: boolean) => boolean;
+
+const inPrerequisites: Means = (code, other, alone) =>
+  ONLY_IN[other]?.includes(code) ?? (alone && !NOT_IN[other]?.includes(code));
+
+/** Under "Supplementary courses" these names mean something else. Read by hand in December 2026, every pair. */
+const NOT_NEXT: Record<string, string[]> = {
+  // Part of a longer name: "Project course in Solid Mechanics", "Artificial Intelligence for Interactive Media"
+  TDDD48: ["TDDE01"],
+  TDDE34: ["TDDC88"],
+  TMES41: ["TMES21"],
+  TMHL03: ["TMHL22"],
+  TMHL41: ["TMHL22"],
+  TMHP51: ["TMHP02"],
+  TMKM16: ["TMHL22"],
+  TMMS20: ["TMHL22"],
+  TMMS21: ["TMHP02"],
+  TMQU04: ["TMQU46"],
+  TNA010: ["TDDC17"],
+  TNM096: ["TDDC17"],
+  TNSM03: ["TFYB11"],
+  // A subject: "Courses in aircraft design and in mechatronics"
+  TDTS04: ["TSIT02"],
+  TETS36: ["NBIB55"],
+  TMHL63: ["TMHL22", "TMMV18"],
+  TMME50: ["TMMS21"],
+  TMMV11: ["TMMV18"],
+  TNSL15: ["TKMJ24"],
+  TSKS33: ["TATA64", "TDDE01"],
+  // "Industrial Ecology" is TKMJ35 as well, and the two languages name different courses in the last two
+  TKMJ15: ["TKMJ55"],
+  TKMJ24: ["TKMJ55"],
+  TKMJ31: ["TKMJ55"],
+  TNE041: ["TFYA39"],
+  TNM127: ["TDDC88"],
+};
+
+/** "Supplementary courses" is a list of courses, so there a name is the course, unless other courses have it too. */
+export const inSupplementary: Means = (code, other, alone) =>
+  alone && !NOT_NEXT[code]?.includes(other);
+
 const CODE = /^[A-ZÅÄÖ]{3,4}\d{2,3}$/;
 const literally = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * The courses a text under "Prerequisites" names, by code or exact name: whole words, the longest name first, so that
+ * The courses a text under "Prerequisites" or "Supplementary courses" names, by code or exact name: whole words, the longest name first, so that
  * "Introduction to Artificial Intelligence" is never "Artificial Intelligence". `known` holds the courses of years 1 to 3
- * too: they are recognised and left out, and a name they share with one of ours counts only where `ONLY_IN` says so.
+ * too: they are recognised and left out. `means` decides whether a name stands for the course; `alone` is false when
+ * other courses have the same name.
  */
 export function namedCourses(
   code: string,
   texts: string[],
   known: Named[],
-  inCatalogue: Set<string>
+  inCatalogue: Set<string>,
+  means: Means = inPrerequisites
 ): string[] {
   const owners = new Map<string, string[]>();
   for (const one of known) {
@@ -114,13 +157,7 @@ export function namedCourses(
           const byCode = CODE.test(name.toUpperCase());
           const ours = all.filter((other) => inCatalogue.has(other));
           for (const other of ours) {
-            const only = ONLY_IN[other];
-            if (
-              byCode ||
-              (only
-                ? only.includes(code)
-                : all.length === 1 && !NOT_IN[other]?.includes(code))
-            ) {
+            if (byCode || means(code, other, all.length === 1)) {
               found.push(other);
             }
           }

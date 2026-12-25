@@ -1,9 +1,10 @@
 import "server-only";
 
 import data from "@/data/courses.json";
+import { withApostrophes } from "@/lib/apostrophes";
 import type { Catalogue, CatalogueCourse, ListedCourse } from "@/types/course";
 
-const source = data as unknown as Catalogue;
+const source = withApostrophes(data) as unknown as Catalogue;
 
 /** Names the university has misspelt, which here would read as ours. See data/README.md. */
 const MISSPELT: Record<string, string> = {
@@ -34,6 +35,7 @@ const toListed = ({
   content: _content,
   modules: _modules,
   prerequisites: _prerequisites,
+  swedish: _swedish,
   ...listed
 }: CatalogueCourse): ListedCourse => listed;
 

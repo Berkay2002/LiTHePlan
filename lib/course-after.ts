@@ -30,6 +30,13 @@ export interface LaterCourse {
   starts: Moment[];
 }
 
+/** What to go on with: the courses this one's own page names first, then those that name it as something to know before. */
+export const idsAfter = (
+  id: string,
+  { continues, opens }: { continues: { ids: string[] }; opens: string[] }
+): string[] =>
+  [...new Set([...continues.ids, ...opens])].filter((other) => other !== id);
+
 /** The courses by the last time they are given, so that each has one place however the student chooses. */
 export const listLater = (
   courses: Pick<ListedCourse, "id" | "inProgrammes" | "name" | "offerings">[]

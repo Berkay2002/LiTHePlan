@@ -35,6 +35,7 @@ export function CourseAfter({
   course,
   isMasterOnly,
   later,
+  source,
   terms,
 }: {
   /** What to know before it, which stands first in time. */
@@ -42,6 +43,8 @@ export function CourseAfter({
   course: ListedCourse;
   isMasterOnly: boolean;
   later: LaterCourse[];
+  /** Where the university says that they build on it. */
+  source: ReactNode;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { programme, termNumber, termOf } = usePlan();
@@ -187,10 +190,7 @@ export function CourseAfter({
           );
         })}
       </ol>
-      <p className="after-source">
-        They name {course.id} as something to know before. That is advice from
-        the university, not a requirement.
-      </p>
+      {source}
     </section>
   );
 }

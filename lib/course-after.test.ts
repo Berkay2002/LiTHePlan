@@ -4,6 +4,7 @@ import type { Catalogue } from "@/types/course";
 import {
   countAfter,
   endOf,
+  idsAfter,
   listLater,
   sayAfter,
   sayGiven,
@@ -19,6 +20,13 @@ const get = (...ids: string[]) =>
     }
     return course;
   });
+
+describe("idsAfter", () => {
+  it("has each course once, those the page itself names first", () => {
+    const details = { continues: { ids: ["B", "A"] }, opens: ["A", "C", "X"] };
+    expect(idsAfter("X", details)).toEqual(["B", "A", "C"]);
+  });
+});
 
 describe("what comes after a course", () => {
   const [learning] = get("TDDE01");

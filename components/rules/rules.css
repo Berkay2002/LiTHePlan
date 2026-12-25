@@ -1,6 +1,5 @@
 @layer components {
   .rules {
-    --figure: 6.125rem;
     padding-block: 2rem 3rem;
   }
 
@@ -67,7 +66,7 @@
 
   .rules summary {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 1rem;
     align-items: center;
     min-height: 3.5rem;
@@ -85,6 +84,7 @@
     font-weight: 700;
     font-stretch: 112%;
     line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .rules summary span {
@@ -113,14 +113,13 @@
 
   .rule {
     display: grid;
-    grid-template-columns: min(var(--figure), 35%) minmax(0, 1fr);
-    gap: 0.25rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
     padding-block: 0.625rem;
   }
 
   .rule-label {
-    grid-row: 1 / span 2;
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
     font-weight: 400;
     font-stretch: 112%;
     line-height: 1.15;
@@ -128,21 +127,16 @@
   }
 
   .rule-label:not([data-amount]) {
-    grid-row: auto;
-    font-size: 1.0625rem;
     font-weight: 600;
   }
 
-  .rule > * {
-    grid-column: 1 / -1;
-  }
-
-  .rule .rule-label[data-amount] {
-    grid-column: 1;
+  .rule-label[data-amount] {
+    display: flex;
+    gap: 0.35rem;
+    align-items: baseline;
   }
 
   .rule-label b {
-    display: block;
     font-size: 1.375rem;
     font-weight: 700;
     line-height: 1.1;
@@ -150,10 +144,6 @@
 
   .rule p {
     max-width: 62ch;
-  }
-
-  .rule .rule-label[data-amount] ~ p {
-    grid-column: 2;
   }
 
   .rule-source {
@@ -276,26 +266,11 @@
       padding-block: 0.875rem;
     }
 
-    .rule .rule-label,
-    .rule .rule-label[data-amount] {
-      grid-row: auto;
-      grid-column: 1;
-      font-size: 1.0625rem;
-    }
-
-    .rule-label[data-amount] {
-      display: flex;
-      gap: 0.35rem;
-      align-items: baseline;
-    }
-
-    .rule p,
-    .rule .rule-label[data-amount] ~ p {
+    .rule p {
       grid-column: 2;
     }
 
-    .rule .rule-source,
-    .rule .rule-label[data-amount] ~ .rule-source {
+    .rule .rule-source {
       grid-column: 3;
     }
 

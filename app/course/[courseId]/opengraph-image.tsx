@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { capitalise, describeTime } from "@/components/plan/places";
 import { catalogue, getCourse } from "@/lib/catalogue";
+import { idsAfter } from "@/lib/course-after";
 import { courseDetails } from "@/lib/course-details";
 import {
   MASTER_PROGRAM_TERMS,
@@ -63,7 +64,7 @@ export default async function Image({
   const terms = MASTER_PROGRAM_TERMS.filter((term) =>
     offerings.some((offering) => offering.term === term)
   );
-  const later = courseDetails(course.id).opens.length;
+  const later = idsAfter(course.id, courseDetails(course.id)).length;
   const hasNoBlock = offerings.every(({ periods }) =>
     Object.values(periods).every((blocks) => blocks.length === 0)
   );
