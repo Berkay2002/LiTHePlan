@@ -3,6 +3,7 @@
 import "./plan.css";
 import { LinkSimpleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
+import { AccountState } from "@/components/account/account-state";
 import { CourseSheet } from "@/components/courses/course-sheet";
 import type { ProgrammeOption } from "@/components/courses/programme-choice";
 import { MyProgrammeRules } from "@/components/rules/my-programme-rules";
@@ -27,6 +28,7 @@ import { PlanQuestions } from "./plan-questions";
 import { hasReached, PlanSums } from "./plan-sums";
 import { PlanTerm } from "./plan-term";
 import { TermTabs } from "./term-tabs";
+import { useKeptFocus } from "./use-kept-focus";
 import { useHasBoard } from "./use-wide";
 
 const TERM_IN_ADDRESS = /^#term-([789])$/;
@@ -73,7 +75,7 @@ export function PlanPage({
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
   const board = useRef<HTMLDivElement>(null);
-  const hasPlan = useRef(false);
+  useKeptFocus(board, plan, openCourse !== null);
 
   useEffect(() => {
     const [, number] = TERM_IN_ADDRESS.exec(window.location.hash) ?? [];
@@ -85,11 +87,6 @@ export function PlanPage({
   useEffect(() => {
     if (plan && board.current) {
       land(board.current, (id) => termOf(id) !== null);
-      // The button that was pressed can have gone with its course: the keyboard goes on from the terms.
-      if (document.activeElement === document.body && hasPlan.current) {
-        board.current.focus({ preventScroll: true });
-      }
-      hasPlan.current = true;
     }
   }, [plan, termOf]);
 
@@ -112,24 +109,22 @@ export function PlanPage({
       <div className="wrap plan-head">
         <div className="plan-title">
           <h1>My plan</h1>
-          {plan && !isEmpty ? (
-            <Button
-              onClick={() => share(pathOf(plan, programme))}
-              quiet={!hasBoard}
-            >
-              <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
-              Share by link
-            </Button>
-          ) : null}
+          {/* It keeps its room while there is nothing to share, so that nothing moves when there is. */}
+          <Button
+            className={plan && !isEmpty ? undefined : "invisible"}
+            onClick={() => plan && share(pathOf(plan, programme))}
+            quiet={!hasBoard}
+          >
+            <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
+            Share by link
+          </Button>
+          <AccountState />
         </div>
-        {plan ? <PlanSums evaluation={evaluation} goals={goals} /> : null}
-        {isEmpty ? (
-          <p className="plan-lead">
-            {hasBoard
-              ? "Nothing here yet. Each number is how many courses fit in that place: press one to see them."
-              : "Nothing here yet. The numbers are the timetable blocks that are open: press one to see what fits there."}
-          </p>
-        ) : null}
+        <PlanSums
+          evaluation={evaluation}
+          goals={goals}
+          isWaiting={plan === null}
+        />
         {hasReached(evaluation, goals) ? (
           <p className="plan-lead">
             All three sums are reached. Your programme’s own rules still apply.

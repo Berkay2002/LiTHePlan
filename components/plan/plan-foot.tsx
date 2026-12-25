@@ -19,11 +19,14 @@ export function PlanFoot({
   const { clear, evaluation, programme } = usePlan();
   const isEmpty = evaluation.totalCourses === 0;
   const boardHint = `The number in an open place is how many ${programme ? "of your programme’s courses" : "courses"} fit there without a clash.`;
-  const listHint =
-    "An open number is a timetable block with no course. Press it to see what fits.";
+  const listHint = "An open number is a timetable block with no course.";
   return (
     <div className="wrap plan-foot">
       <div>
+        <p>
+          {isEmpty ? <b>Nothing in your plan yet. </b> : null}
+          {hasBoard ? boardHint : listHint} Press it to see what fits.
+        </p>
         <p className="plan-key">
           <span>
             <i data-kind="solid" /> avancerad nivå
@@ -32,7 +35,6 @@ export function PlanFoot({
             <i data-kind="open" /> grundnivå
           </span>
         </p>
-        {isEmpty ? null : <p>{hasBoard ? boardHint : listHint}</p>}
         <PlanCounting
           goals={goals}
           programme={programme}

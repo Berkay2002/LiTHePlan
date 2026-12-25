@@ -76,9 +76,12 @@ export const hasReached = (evaluation: ProfileEvaluation, goals: PlanGoals) =>
 export function PlanSums({
   evaluation,
   goals,
+  isWaiting,
 }: {
   evaluation: ProfileEvaluation;
   goals: PlanGoals;
+  /** The browser hasn't read the plan yet: only the room is kept. */
+  isWaiting: boolean;
 }) {
   const { advancedCredits, totalCredits } = evaluation;
   const area = findArea(evaluation, goals);
@@ -86,7 +89,7 @@ export function PlanSums({
     area?.area ??
     (goals.areas.length === 1 ? goals.areas[0] : "one huvudområde");
   return (
-    <div className="sums">
+    <div className={isWaiting ? "sums invisible" : "sums"}>
       <div className="sum-all">
         <Sum className="sum-total" value={totalCredits}>
           {totalCredits > goals.total
