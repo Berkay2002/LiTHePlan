@@ -5,11 +5,13 @@ import { LinkSimpleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { CourseSheet } from "@/components/courses/course-sheet";
 import type { ProgrammeOption } from "@/components/courses/programme-choice";
+import { MyProgrammeRules } from "@/components/rules/my-programme-rules";
+import { PlanPaper } from "@/components/shared-plan/plan-paper";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { showToast } from "@/components/ui/toast";
 import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
-import { encodePlan } from "@/lib/plan-link";
+import { codesOf, encodePlan } from "@/lib/plan-link";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -32,9 +34,11 @@ const TERM_IN_ADDRESS = /^#term-([789])$/;
 /** The term a phone showed last, so that a visit to the course list and back ends where it began. */
 let lastTerm: MasterProgramTerm = 7;
 
-async function share(plan: StudentProfile) {
-  const ids = (term: MasterProgramTerm) => plan.terms[term].map(({ id }) => id);
-  const url = `${window.location.origin}/profile/${encodePlan({ 7: ids(7), 8: ids(8), 9: ids(9) })}`;
+const pathOf = (plan: StudentProfile, programme: string | null) =>
+  `/profile/${encodePlan(codesOf(plan.terms), programme)}`;
+
+async function share(path: string) {
+  const url = `${window.location.origin}${path}`;
   try {
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
       await navigator.share({ title: "My plan", url });
@@ -53,11 +57,14 @@ async function share(plan: StudentProfile) {
 export function PlanPage({
   goals: allGoals,
   programmes,
+  readOn,
   removed,
   terms,
 }: {
   goals: Record<string, PlanGoals>;
   programmes: ProgrammeOption[];
+  /** The day the courses were read from the university. */
+  readOn: string;
   removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
@@ -106,7 +113,10 @@ export function PlanPage({
         <div className="plan-title">
           <h1>My plan</h1>
           {plan && !isEmpty ? (
-            <Button onClick={() => share(plan)} quiet={!hasBoard}>
+            <Button
+              onClick={() => share(pathOf(plan, programme))}
+              quiet={!hasBoard}
+            >
               <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
               Share by link
             </Button>
@@ -166,6 +176,10 @@ export function PlanPage({
         </PlanFoot>
       ) : null}
 
+      <div className="wrap">
+        <MyProgrammeRules />
+      </div>
+
       <CourseSheet
         course={openCourse}
         onClose={() => setOpenCourse(null)}
@@ -173,6 +187,14 @@ export function PlanPage({
         terms={terms}
       />
       <PlanQuestions terms={terms} />
+      {plan && !isEmpty ? (
+        <PlanPaper
+          address={`${window.location.host}${pathOf(plan, programme)}`}
+          programme={programmes.find(({ code }) => code === programme) ?? null}
+          readOn={readOn}
+          terms={plan.terms}
+        />
+      ) : null}
     </div>
   );
 }

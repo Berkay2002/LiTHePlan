@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { PrintButton } from "@/components/shared-plan/print-button";
 import type { PlanGoals } from "@/lib/plan-goals";
 import { PlanCounting } from "./plan-counting";
 import { usePlan } from "./plan-provider";
@@ -40,16 +41,19 @@ export function PlanFoot({
       </div>
       {children}
       {isEmpty ? null : (
-        <button
-          className="text-link"
-          onClick={() => {
-            clear();
-            window.scrollTo({ behavior: "instant", top: 0 });
-          }}
-          type="button"
-        >
-          Empty the plan
-        </button>
+        <div className="plan-actions">
+          <PrintButton />
+          <button
+            className="text-link"
+            onClick={() => {
+              clear();
+              window.scrollTo({ behavior: "instant", top: 0 });
+            }}
+            type="button"
+          >
+            Empty the plan
+          </button>
+        </div>
       )}
     </div>
   );

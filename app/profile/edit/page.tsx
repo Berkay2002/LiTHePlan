@@ -38,6 +38,7 @@ export default function EditPlan() {
       <PlanPage
         goals={goals}
         programmes={programmes}
+        readOn={catalogue.builtAt}
         removed={removed}
         terms={catalogue.terms}
       />

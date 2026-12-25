@@ -697,6 +697,12 @@
     max-width: 30rem;
   }
 
+  .plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
   .plan-foot p {
     max-width: 60ch;
   }
@@ -824,7 +830,8 @@
       gap: 0 var(--columns);
     }
 
-    .plan-foot > button {
+    .plan-actions {
+      justify-content: flex-end;
       justify-self: end;
     }
 
