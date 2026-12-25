@@ -39,6 +39,9 @@ const nameSize = (name: string, wide: boolean) => {
   if (name.length <= 24) {
     return wide ? 84 : 68;
   }
+  if (name.length > 70) {
+    return 42;
+  }
   return name.length <= 48 ? 58 : 48;
 };
 
