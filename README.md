@@ -22,10 +22,6 @@
 
 ## Overview
 
-<div align="center">
-  <img src="public/litheplan-screenshot.png" alt="LiTHePlan Application Screenshot" width="100%"/>
-</div>
-
 LiTHePlan is a modern web application that solves the course planning challenge for Linköping University (LiTH) civil engineering master's students. With the courses of terms 7 to 9 in the **15 civilingenjör programmes**, students can discover cross-disciplinary opportunities, build validated 90hp study plans, and share profiles with academic advisors.
 
 ### The Problem
