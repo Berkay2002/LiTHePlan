@@ -30,24 +30,47 @@ const ADDRESS_WAITS_MS = 300;
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
+/** All that the address says of the list. */
+const readAddress = () => {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    filters: readQuery(params),
+    fits: params.has("fits") ? ("latest" as const) : null,
+    maybe: params.has("maybe") ? ("latest" as const) : null,
+    sort: readSort(params.get("sort")),
+    wantsAll: params.has("all"),
+  };
+};
+
 /** What the student is looking for, what that finds, and the address that says it. */
 export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   const { courses, plan, programme: chosen, setProgramme } = useCourses();
   // An old link, or a programme that is no longer in the data.
   const isKnown = programmes.some(({ code }) => code === chosen);
   const programme = isKnown ? chosen : null;
-  const [filters, setFilters] = useState<CourseQuery>(EMPTY_QUERY);
+  /**
+   * Coming back from a course, the list has to be the same from its first moment, or the browser can't find the place in
+   * it. Only when the page itself is loaded does the address have to wait: the server's page knows nothing of it.
+   */
+  const [left] = useState(() =>
+    courses && window.location.pathname === "/courses" ? readAddress() : null
+  );
+  const [filters, setFilters] = useState<CourseQuery>(
+    left?.filters ?? EMPTY_QUERY
+  );
   /** The plan as it was when "fits my plan" was turned on, so that adding a course doesn't empty the list. */
   const [fitsWith, setFitsWith] = useState<StudentProfile | "latest" | null>(
-    null
+    left?.fits ?? null
   );
   /** The courses marked "Maybe" when they were asked for, so that taking a mark away doesn't move the rows. */
-  const [maybeWith, setMaybeWith] = useState<string[] | "latest" | null>(null);
+  const [maybeWith, setMaybeWith] = useState<string[] | "latest" | null>(
+    left?.maybe ?? null
+  );
   const { ids: marked, ready: isMaybeRead } = useMaybe();
   /** The student has said that they want to see everything, whatever programme. */
-  const [wantsAll, setWantsAll] = useState(false);
-  const [sort, setSort] = useState<CourseSort | null>(null);
-  const [isAddressRead, setIsAddressRead] = useState(false);
+  const [wantsAll, setWantsAll] = useState(left?.wantsAll ?? false);
+  const [sort, setSort] = useState<CourseSort | null>(left?.sort ?? null);
+  const [isAddressRead, setIsAddressRead] = useState(left !== null);
 
   const query = useMemo(
     () => ({ ...filters, programme }),
@@ -60,21 +83,23 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     fits || isMaybe || filters.text.trim() !== "" || countFilters(filters) > 0;
 
   useBrowserLayoutEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const wanted = readQuery(params);
+    const { filters: wanted, ...rest } = left ?? readAddress();
+    if (wanted.programme) {
+      setProgramme(wanted.programme);
+    }
+    if (left) {
+      return;
+    }
     // On a slow phone somebody can have typed before this script was here.
     const typed =
       document.querySelector<HTMLInputElement>("#search")?.value ?? "";
     setFilters({ ...wanted, text: wanted.text || typed });
-    setFitsWith(params.has("fits") ? "latest" : null);
-    setMaybeWith(params.has("maybe") ? "latest" : null);
-    setWantsAll(params.has("all"));
-    setSort(readSort(params.get("sort")));
-    if (wanted.programme) {
-      setProgramme(wanted.programme);
-    }
+    setFitsWith(rest.fits);
+    setMaybeWith(rest.maybe);
+    setWantsAll(rest.wantsAll);
+    setSort(rest.sort);
     setIsAddressRead(true);
-  }, [setProgramme]);
+  }, [left, setProgramme]);
 
   useEffect(() => {
     if (chosen && !isKnown) {

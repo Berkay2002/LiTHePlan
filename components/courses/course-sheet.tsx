@@ -111,7 +111,6 @@ function renderCourse(
       <TermOptions
         course={listed ?? course}
         inTerm={inTerm}
-        isFlying
         nameTerm={nameTerm}
         onChoose={(version, term) => {
           if (inTerm) {
