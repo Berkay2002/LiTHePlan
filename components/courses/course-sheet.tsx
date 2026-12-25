@@ -268,7 +268,7 @@ function Details({
         ) : null}
         {course.hours ? (
           <div>
-            <dt>Hours</dt>
+            <dt>Preliminary hours</dt>
             <dd>{describeHours(course.hours)}</dd>
           </div>
         ) : null}

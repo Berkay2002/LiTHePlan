@@ -1,4 +1,4 @@
-import { type ComponentProps, useMemo, useState } from "react";
+import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
 import type { Place } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
@@ -35,6 +35,7 @@ export function Results({
     setSort,
     sort,
   },
+  choice,
   counts,
   leftOut,
   list,
@@ -46,6 +47,11 @@ export function Results({
   waiting,
 }: {
   catalogue: ReturnType<typeof useCatalogue>;
+  /**
+   * What stands around the first courses until a programme is chosen. The rows between are the same ones before and
+   * after, so that a page that opens with "all courses" keeps those the server drew.
+   */
+  choice: { after: ReactNode; before: ReactNode } | null;
   counts: ReadonlyMap<string, number> | null;
   leftOut: LeftOutProgramme[];
   list: ListProps;
@@ -58,7 +64,7 @@ export function Results({
   waiting: ListedCourse[] | null;
 }) {
   const { coursesFailed } = usePlan();
-  const courses = found ?? waiting;
+  const courses = choice ? waiting : (found ?? waiting);
   const { programme } = list;
   const filters = listFilters(query, programme, nameTerm);
   const text = query.text.trim();
@@ -73,75 +79,98 @@ export function Results({
   };
 
   return (
-    <section aria-label="Courses">
-      <ListHead
-        compared={isMaybe && found ? found.map(({ id }) => id) : []}
-        count={found?.length ?? null}
-        counts={counts}
-        countWith={countWith}
-        fits={fits}
-        isMaybe={isMaybe}
-        maybeCount={maybeCount}
-        nameTerm={nameTerm}
-        onChange={change}
-        onChangeProgramme={onChangeProgramme}
-        onFits={setFits}
-        onMaybe={setMaybe}
-        onPlace={choosePlace}
-        onReset={reset}
-        onSort={setSort}
-        programme={programme}
-        query={query}
-        selected={selected}
-        sort={sort}
-      />
-      {named.length > 0 ? (
-        <p className="list-programmes">
-          {named.length === 1 ? "Programme: " : "Programmes: "}
-          {named.map(({ code, count, kind, name }) => (
-            <button
-              className="text-link"
-              key={code}
-              onClick={() => chooseNamed(code)}
-              type="button"
-            >
-              {shortenProgramme(name)}
-              {kind === "master" ? " (master’s)" : ""}, {count} courses
-            </button>
-          ))}
-        </p>
-      ) : null}
-      {missing.length > 0 ? (
-        <LeftOut
-          missing={missing}
-          onChoose={chooseNamed}
-          programmes={programmes}
-        />
-      ) : null}
-      {courses || coursesFailed ? null : <WaitingRows />}
+    <section
+      aria-label={choice ? undefined : "Courses"}
+      aria-labelledby={choice ? "which" : undefined}
+      className={choice ? "results undecided" : "results"}
+    >
+      {choice?.before ?? (
+        <>
+          <ListHead
+            compared={isMaybe && found ? found.map(({ id }) => id) : []}
+            count={found?.length ?? null}
+            counts={counts}
+            countWith={countWith}
+            fits={fits}
+            isMaybe={isMaybe}
+            maybeCount={maybeCount}
+            nameTerm={nameTerm}
+            onChange={change}
+            onChangeProgramme={onChangeProgramme}
+            onFits={setFits}
+            onMaybe={setMaybe}
+            onPlace={choosePlace}
+            onReset={reset}
+            onSort={setSort}
+            programme={programme}
+            query={query}
+            selected={selected}
+            sort={sort}
+          />
+          <Named onChoose={chooseNamed} programmes={named} />
+          {missing.length > 0 ? (
+            <LeftOut
+              missing={missing}
+              onChoose={chooseNamed}
+              programmes={programmes}
+            />
+          ) : null}
+          {courses || coursesFailed ? null : <WaitingRows />}
+        </>
+      )}
       {courses && courses.length > 0 ? (
         <CourseList {...list} courses={courses} />
       ) : null}
-      {found?.length === 0 && hits === 0 ? (
-        <NothingFound
-          countWith={countWith}
-          filters={filters}
-          fits={fits}
-          isMaybe={isMaybe}
-          // Its term, and its period with its block.
-          isPlace={selected !== null && !text && filters.length === 2}
-          onChange={change}
-          onFits={setFits}
-          onMaybe={setMaybe}
-          onReset={reset}
-          text={text}
-        />
-      ) : null}
-      {elsewhere.length > 0 ? (
-        <Elsewhere courses={elsewhere} key={text} list={list} />
-      ) : null}
+      {choice?.after ?? (
+        <>
+          {found?.length === 0 && hits === 0 ? (
+            <NothingFound
+              countWith={countWith}
+              filters={filters}
+              fits={fits}
+              isMaybe={isMaybe}
+              // Its term, and its period with its block.
+              isPlace={selected !== null && !text && filters.length === 2}
+              onChange={change}
+              onFits={setFits}
+              onMaybe={setMaybe}
+              onReset={reset}
+              text={text}
+            />
+          ) : null}
+          {elsewhere.length > 0 ? (
+            <Elsewhere courses={elsewhere} key={text} list={list} />
+          ) : null}
+        </>
+      )}
     </section>
   );
+}
+
+/** The programmes that the words name. */
+function Named({
+  onChoose,
+  programmes,
+}: {
+  onChoose: (code: string) => void;
+  programmes: ProgrammeOption[];
+}) {
+  return programmes.length > 0 ? (
+    <p className="list-programmes">
+      {programmes.length === 1 ? "Programme: " : "Programmes: "}
+      {programmes.map(({ code, count, kind, name }) => (
+        <button
+          className="text-link"
+          key={code}
+          onClick={() => onChoose(code)}
+          type="button"
+        >
+          {shortenProgramme(name)}
+          {kind === "master" ? " (master’s)" : ""}, {count} courses
+        </button>
+      ))}
+    </p>
+  ) : null;
 }
 
 const FIRST = 5;

@@ -146,7 +146,11 @@ export function ListHead({
           className={count === 0 ? "sr-only" : "list-count"}
         >
           {count === null ? (
-            !coursesFailed && <span>Loading the courses</span>
+            !coursesFailed && (
+              <span>
+                Loading<span className="sr-only"> the courses</span>
+              </span>
+            )
           ) : (
             <>
               <b>{count}</b> <span>{describeCount(count, fits, text)}</span>

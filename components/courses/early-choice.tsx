@@ -46,7 +46,7 @@ export function EarlyHead({ programmes }: { programmes: ProgrammeOption[] }) {
             Change
           </span>
         </div>
-        <p className="list-count">Loading the courses</p>
+        <p className="list-count">Loading</p>
       </div>
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: names from our own data, see above

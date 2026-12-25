@@ -114,6 +114,11 @@
     padding-block: 0.75rem 4rem;
   }
 
+  /* Its head comes later than its rows. Without a box of its own nothing counts as moved then. */
+  .results {
+    display: contents;
+  }
+
   /* What the list holds. */
   .list-title {
     display: flex;
@@ -623,14 +628,8 @@
     min-height: 2.75rem;
   }
 
-  [data-list="all"] .undecided > :not(.elsewhere),
-  [data-list="all"] .undecided > .elsewhere > :not(.rows) {
+  [data-list="all"] .undecided > :not(.rows) {
     display: none;
-  }
-
-  [data-list="all"] .undecided > .elsewhere {
-    padding: 0;
-    margin: 0;
   }
 
   @media (min-width: 64rem) {
