@@ -1,15 +1,33 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
+import { countsInDegree } from "@/lib/profile-evaluation";
 import type { Course } from "@/types/course";
-import { describeTime, layoutTerm, type Place, placeKey } from "./places";
+import {
+  describeCredits,
+  describeTime,
+  isHalfHere,
+  layoutTerm,
+  type Place,
+  placeKey,
+} from "./places";
 
-const levelOf = (course: Course) =>
+export const levelOf = (course: Course) =>
   course.level === "avancerad nivå" ? "solid" : "open";
 
-function PieceText({ course }: { course: Course }) {
+export function PieceText({
+  course,
+  isHalf = false,
+}: {
+  course: Course;
+  isHalf?: boolean;
+}) {
   return (
     <>
       <span className="piece-code">{course.id}</span>{" "}
+      <span className="piece-credits">
+        {describeCredits(course, isHalf)}
+        {countsInDegree(course) ? "" : ", doesn’t count"}
+      </span>{" "}
       <span className="piece-name">{course.name}</span>
     </>
   );
@@ -17,6 +35,8 @@ function PieceText({ course }: { course: Course }) {
 
 /** A term as eight places: solid courses, outlined courses, and gaps that say how many courses fit. */
 export function TermBoard({
+  children,
+  className = "",
   counts,
   courses,
   inert,
@@ -25,6 +45,9 @@ export function TermBoard({
   selected,
   term,
 }: {
+  /** The names of periods and blocks, on the grid's own lines (p1, p2, b1 to b4). */
+  children?: ReactNode;
+  className?: string;
   /** Null while the course list is on its way. */
   counts: ReadonlyMap<string, number> | null;
   courses: Course[];
@@ -35,23 +58,26 @@ export function TermBoard({
   term: MasterProgramTerm;
 }): ReactNode {
   const { clashes, gaps, pieces, steps } = layoutTerm(courses, term);
-  const stepping = new Set(steps.map(({ course }) => course.id));
   const selectedKey = selected && placeKey(selected);
 
-  return (
-    <div className="board" inert={inert}>
-      {gaps.map(({ block, period }) => {
-        const place = { block, period, term };
-        const key = placeKey(place);
-        const count = counts?.get(key) ?? 0;
-        return (
+  const places = [
+    ...gaps.map(({ block, period }) => {
+      const place = { block, period, term };
+      const key = placeKey(place);
+      const count = counts?.get(key) ?? 0;
+      return {
+        block,
+        node: (
           <button
-            aria-label={`${count} fit in term ${term}, period ${period}, block ${block}`}
-            aria-pressed={selectedKey === key}
+            aria-label={`${counts ? `${count} fit in` : "Open:"} term ${term}, period ${period}, block ${block}`}
+            aria-pressed={
+              selected === undefined ? undefined : selectedKey === key
+            }
             className="gap"
+            data-none={counts && count === 0 ? "" : undefined}
             key={key}
             onClick={() => onPlace(place)}
-            style={{ gridColumn: period, gridRow: block }}
+            style={{ gridColumn: `p${period}`, gridRow: `b${block}` }}
             type="button"
           >
             {counts ? (
@@ -61,53 +87,77 @@ export function TermBoard({
               </>
             ) : null}
           </button>
-        );
-      })}
-      {steps.map(({ course, from, to }) => (
-        <span
-          aria-hidden="true"
-          className={`step step-${levelOf(course)}`}
-          key={course.id}
-          style={{
-            gridRow: `${Math.min(from, to)} / ${Math.max(from, to) + 1}`,
-          }}
-        />
-      ))}
-      {pieces.map(({ block, course, span, startsIn }) => (
+        ),
+        period,
+      };
+    }),
+    ...pieces.map(({ block, course, span, startsIn }) => ({
+      block,
+      node: (
         <button
-          aria-label={`${course.id} ${course.name}, ${course.level}, ${describeTime(course, term)}`}
+          aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${course.level}, ${describeTime(course, term)}`}
           className={`piece piece-${levelOf(course)}`}
           data-piece={course.id}
-          data-step={stepping.has(course.id) ? startsIn : undefined}
           key={`${course.id}-${startsIn}-${block}`}
           onClick={() => onCourse(course)}
-          style={{ gridColumn: `${startsIn} / span ${span}`, gridRow: block }}
+          style={{
+            gridColumn: `p${startsIn} / span ${span}`,
+            gridRow: `b${block}`,
+          }}
           type="button"
         >
-          <PieceText course={course} />
+          <PieceText
+            course={course}
+            isHalf={span === 1 && isHalfHere(course, term)}
+          />
         </button>
-      ))}
-      {clashes.map(({ block, courses: rivals, period }) => (
+      ),
+      period: startsIn,
+    })),
+    ...clashes.map(({ block, courses: rivals, period, together }) => ({
+      block,
+      node: (
         <div
-          className="clash"
+          className={together ? "clash together" : "clash"}
           key={`${period}-${block}`}
-          style={{ gridColumn: period, gridRow: block }}
+          style={{ gridColumn: `p${period}`, gridRow: `b${block}` }}
         >
           {rivals.map((course) => (
             <button
-              aria-label={`${course.id} ${course.name}, clashes in period ${period}, block ${block}`}
+              aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${together ? "shares" : "clashes in"} period ${period}, block ${block}`}
               className={`piece piece-${levelOf(course)}`}
               data-piece={course.id}
               key={course.id}
               onClick={() => onCourse(course)}
               type="button"
             >
-              <PieceText course={course} />
+              <PieceText course={course} isHalf={isHalfHere(course, term)} />
             </button>
           ))}
-          <span className="clash-word">Clash</span>
         </div>
+      ),
+      period,
+    })),
+  ].sort((a, b) => a.period - b.period || a.block - b.block);
+
+  return (
+    <div className={`board ${className}`} inert={inert}>
+      {children}
+      {steps.map(({ course, from, to }, index) => (
+        <span
+          aria-hidden="true"
+          className={`step step-${levelOf(course)}`}
+          data-turn={from < to ? "down" : "up"}
+          key={course.id}
+          style={
+            {
+              "--lane": `${((index + 1) / (steps.length + 1)) * 100}%`,
+              gridRow: `b${Math.min(from, to)} / b${Math.max(from, to) + 1}`,
+            } as CSSProperties
+          }
+        />
       ))}
+      {places.map(({ node }) => node)}
     </div>
   );
 }

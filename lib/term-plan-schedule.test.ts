@@ -62,6 +62,11 @@ describe("term plan schedule facts", () => {
     expect(getCourseBlocksForPeriod(halfPace, 2)).toEqual([3]);
   });
 
+  it("gives a saved course without offerings no block in a period it isn't in", () => {
+    expect(getCourseBlocksForPeriod(createCourse({}), 1)).toEqual([1]);
+    expect(getCourseBlocksForPeriod(createCourse({}), 2)).toEqual([]);
+  });
+
   it("reports block occupancy and strict schedule conflicts for overlapping blocks", () => {
     const firstCourse = createCourse({
       block: ["2"],
