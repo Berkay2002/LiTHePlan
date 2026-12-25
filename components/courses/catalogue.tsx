@@ -149,9 +149,9 @@ export function Catalogue({
     <>
       <PlanStrip
         counts={counts}
-        kind={programme?.kind}
         onCourse={setOpenCourse}
         onPlace={choosePlace}
+        programme={programme}
         selected={selected}
         terms={terms}
       >
