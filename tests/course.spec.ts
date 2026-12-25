@@ -98,6 +98,22 @@ test.describe("a course page", () => {
 });
 
 test.describe("walking through the list", () => {
+  test("starts at a programme's term", async ({ page }) => {
+    await page.goto("/programme/6CDDD");
+    const [first, second] = await page
+      .locator("#term-7 li a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    await page.locator(`#term-7 a[href="${first}"]`).first().click();
+    await expect(page).toHaveURL(new RegExp(`${first}$`));
+    await page.locator('.walk-way[data-way="next"]').click();
+    await expect(page).toHaveURL(new RegExp(`${second}$`));
+    await page
+      .getByRole("link", { name: "Computer Science and Engineering, term 7" })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/programme\/6CDDD(#term-7)?$/);
+  });
+
   test("goes on with the arrow keys and back to the list", async ({ page }) => {
     await comeFromList(page);
     await page.goto("/course/TDDE01");

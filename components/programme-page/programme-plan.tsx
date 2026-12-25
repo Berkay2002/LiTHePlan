@@ -6,6 +6,7 @@ import { joinWords } from "@/components/plan/places";
 import { ButtonLink } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { type NamedSpecialisation, sayName } from "@/lib/course-page";
+import { saveWalk } from "@/lib/course-walk";
 import {
   countCourses,
   isFor,
@@ -32,6 +33,7 @@ export function ProgrammePlan({
   children,
   code,
   courses,
+  name,
   specialisations,
   terms,
 }: {
@@ -39,6 +41,7 @@ export function ProgrammePlan({
   children: ReactNode;
   code: string;
   courses: PlannedCourse[];
+  name: string;
   specialisations: NamedSpecialisation[];
   terms: Term[];
 }) {
@@ -159,6 +162,13 @@ export function ProgrammePlan({
           courses={shown.filter((course) => course.term === term.term)}
           isFirst={index === 0}
           key={term.term}
+          onOpen={(list) =>
+            saveWalk({
+              from: `/programme/${code}#${list.id}`,
+              ids: listIds(list),
+              label: `${name}, term ${term.number}`,
+            })
+          }
           specialisations={specialisations}
           term={term}
         />
@@ -166,6 +176,15 @@ export function ProgrammePlan({
     </>
   );
 }
+
+/** The courses of a term in the order they stand there, each once. */
+const listIds = (list: Element) => [
+  ...new Set(
+    [...list.querySelectorAll('a[href^="/course/"]')].map(
+      (link) => link.getAttribute("href")?.split("/").pop() ?? ""
+    )
+  ),
+];
 
 const groupSpecialisations = (specialisations: NamedSpecialisation[]) => {
   // The technical specialisation is chosen first
@@ -235,6 +254,7 @@ function TermNames({
   chosen,
   courses,
   isFirst,
+  onOpen,
   specialisations,
   term: { number, season },
 }: {
@@ -242,11 +262,13 @@ function TermNames({
   courses: PlannedCourse[];
   /** Its first block stands open on a phone too, so that a visitor meets names and not only folds. */
   isFirst: boolean;
+  /** Gets the term's section. */
+  onOpen: (list: Element) => void;
   specialisations: NamedSpecialisation[];
   term: Term;
 }) {
   const { loose, rows } = listTerm(courses);
-  const lists = { chosen, specialisations };
+  const lists = { chosen, onOpen, specialisations };
   return (
     <section className="names" id={`term-${number}`}>
       <h2>
@@ -281,6 +303,7 @@ const countInWords = ({ length }: unknown[]) =>
 
 interface Lists {
   chosen: string[];
+  onOpen: (list: Element) => void;
   specialisations: NamedSpecialisation[];
 }
 
@@ -319,6 +342,7 @@ function Names({
   block,
   chosen,
   courses,
+  onOpen,
   period,
   specialisations,
 }: Lists & {
@@ -343,6 +367,12 @@ function Names({
             <Link
               data-must={isMust(course, chosen) ? "" : undefined}
               href={`/course/${course.id}`}
+              onClick={({ currentTarget }) => {
+                const list = currentTarget.closest(".names");
+                if (list) {
+                  onOpen(list);
+                }
+              }}
               prefetch={false}
             >
               <b>{course.id}</b> <span>{course.name}</span>

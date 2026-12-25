@@ -36,11 +36,12 @@ interface Steps {
 /** Back to the list as it was left, at the same place in it, where the browser can tell which step that was. */
 function goBack(from: string): boolean {
   const { navigation } = window as Window & { navigation?: Steps };
-  const list = new URL(from, window.location.href).href;
+  // "#term-7" is for a page loaded anew: the step itself knows how far down it was
+  const [list] = new URL(from, window.location.href).href.split("#");
   const entry = navigation
     ?.entries()
     .slice(0, navigation.currentEntry?.index)
-    .findLast(({ url }) => url === list);
+    .findLast(({ url }) => url?.split("#")[0] === list);
   if (!(navigation && entry)) {
     return false;
   }

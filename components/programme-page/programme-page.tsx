@@ -21,6 +21,7 @@ export function ProgrammePage({ programme }: { programme: Programme }) {
       <ProgrammePlan
         code={code}
         courses={courses}
+        name={name}
         specialisations={nameSpecialisations(programme)}
         terms={terms.map((term) => ({
           number: termNumber(term, kind),
