@@ -20,6 +20,7 @@ import { CourseOverview } from "@/components/course/CourseOverview";
 import { ProgramsList } from "@/components/course/ProgramsList";
 import { TermSelectionModal } from "@/components/course/TermSelectionModal";
 import { PageLayout } from "@/components/layout/PageLayout";
+import { useProfile } from "@/components/profile/ProfileContext";
 import { CourseFAQSchema } from "@/components/seo/CourseFAQSchema";
 import CourseStructuredData from "@/components/seo/CourseStructuredData";
 import { Badge } from "@/components/ui/badge";
@@ -199,6 +200,7 @@ function CoursePageContent({
   const [relatedCourses, setRelatedCourses] = useState<Course[]>([]);
   const { actionState, conflictModal, requestAdd, termModal } =
     useProfilePlanningCommand(course);
+  const { profileLoading } = useProfile();
   const { conflicts, isPinned: isInProfile } = actionState;
 
   // Fetch related courses from API
@@ -282,7 +284,7 @@ function CoursePageContent({
           <CourseHero course={course}>
             <Button
               className="w-full sm:w-auto hidden sm:flex shadow-md hover:shadow-lg transition-shadow"
-              disabled={isInProfile}
+              disabled={isInProfile || profileLoading}
               onClick={requestAdd}
               size="lg"
             >
@@ -295,7 +297,7 @@ function CoursePageContent({
           <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-background/95 backdrop-blur border-t border-border sm:hidden shadow-lg">
             <Button
               className="w-full shadow-md"
-              disabled={isInProfile}
+              disabled={isInProfile || profileLoading}
               onClick={requestAdd}
               size="lg"
             >

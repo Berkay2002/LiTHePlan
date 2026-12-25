@@ -300,14 +300,10 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
   );
 
   const addCourse = async (course: ProfileCourse, term: MasterProgramTerm) => {
-    let updatedProfile: StudentProfile;
-
-    if (state.current_profile) {
-      updatedProfile = addCourseToProfile(state.current_profile, course, term);
-    } else {
-      const newProfile = createEmptyProfile();
-      updatedProfile = addCourseToProfile(newProfile, course, term);
-    }
+    // A quick tap can come before the saved plan is on screen: read it, or the course would replace the whole plan
+    const profile =
+      state.current_profile ?? (await loadProfile()) ?? createEmptyProfile();
+    const updatedProfile = addCourseToProfile(profile, course, term);
 
     await saveProfile(updatedProfile);
     dispatch({ type: "LOAD_PROFILE", profile: updatedProfile });
