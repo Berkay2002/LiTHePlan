@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import data from "@/data/programme-rules.json";
+import source from "@/data/programme-rules.json";
+import { withApostrophes } from "@/lib/apostrophes";
 import { catalogue } from "@/lib/catalogue";
 import { getProgrammeRules, getRulesNaming } from "@/lib/programme-rules";
 
 vi.mock("server-only", () => ({}));
+
+const data = withApostrophes(source);
 
 const shownIn = (code: string) => {
   const view = getProgrammeRules(code);
@@ -58,6 +61,26 @@ describe("what a programme asks for", () => {
       "Huvudområde",
       "30 hp thesis",
       "45 hp mathematics",
+    ]);
+  });
+
+  it("says what every rule is about, also those that fit nowhere else", () => {
+    const others = data.programmes.flatMap(({ code }) =>
+      (getProgrammeRules(code)?.groups ?? [])
+        .filter(({ key }) => key === "other" || key === "language")
+        .flatMap(({ rules }) => rules.map(({ label }) => label))
+    );
+    expect([...new Set(others)].sort()).toEqual([
+      "A foreign language",
+      "Bachelor’s project",
+      "Electives",
+      "Exchange studies",
+      "Language of the thesis",
+      "Manufacturing Engineering",
+      "TAMS11",
+      "TDEI74",
+      "TGTU98",
+      "Your bachelor’s degree",
     ]);
   });
 

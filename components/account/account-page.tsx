@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useFreshPlan, usePlan } from "@/components/plan/plan-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
+import { showToast } from "@/components/ui/toast";
 import { deleteAccount } from "@/lib/account-auth";
 import { readSessionUser } from "@/lib/account-session";
 import { getAccountSync, signOut, signOutIfGone } from "@/lib/browser-account";
-import { forgetMaybe } from "@/lib/maybe-list";
+import { forgetMaybe, useMaybe } from "@/lib/maybe-list";
 import { AccountState } from "./account-state";
 import { Fault } from "./form";
 import { PlanHere } from "./plan-here";
 import { PlansAside } from "./plans-aside";
 import { useAccount } from "./use-account";
+import { useFocusAfter } from "./use-focus-after";
 import "./account.css";
 
 function SignOut() {
@@ -30,6 +32,8 @@ function SignOut() {
     if (forget) {
       setProgramme(null);
       forgetMaybe();
+      // Also takes the place of a message with an Undo for something that is gone now
+      showToast("Signed out, and this browser is cleared");
     }
     router.push("/courses");
   };
@@ -147,13 +151,66 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
   );
 }
 
+/** After the account is gone. The plan here may be the last one there is, so it can be taken back. */
+function ClearBrowser() {
+  const { programme, setProgramme } = usePlan();
+  const maybe = useMaybe();
+
+  const clear = () => {
+    const putBackPlans = getAccountSync().forget();
+    setProgramme(null);
+    forgetMaybe();
+
+    const putBack = () => {
+      const result = putBackPlans();
+      if (result === "no room") {
+        showToast("This browser has no room for all of it any more.", {
+          action: { label: "Try again", onClick: putBack },
+        });
+        return;
+      }
+      setProgramme(programme);
+      for (const id of maybe.ids) {
+        maybe.toggle(id);
+      }
+      if (result === "aside") {
+        showToast(
+          "There is a newer plan here now. The old one is put aside: you find it where you sign in."
+        );
+      }
+    };
+    showToast("This browser is cleared", {
+      action: { label: "Undo", onClick: putBack },
+    });
+  };
+
+  return (
+    <Button onClick={clear} quiet>
+      Clear this browser too
+    </Button>
+  );
+}
+
 /** Who this is and what can be done to the left, the plan to the right. */
-function Top({ children, title }: { children?: ReactNode; title: string }) {
+function Top({
+  children,
+  done = false,
+  title,
+}: {
+  children?: ReactNode;
+  /** What the student has just done, when the button for it is gone. */
+  done?: string | false;
+  title: string;
+}) {
   const { isPublic, status } = useAccount();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useFocusAfter(heading, done);
   return (
     <div className="account-top">
       <header>
-        <h1 className="entrance-title">{title}</h1>
+        <h1 className="entrance-title" ref={heading} tabIndex={-1}>
+          {title}
+        </h1>
         {children}
       </header>
       <div>
@@ -173,7 +230,7 @@ function Top({ children, title }: { children?: ReactNode; title: string }) {
 
 /** Everything about the account in one place. */
 export function AccountPage() {
-  const { evaluation, plan, setProgramme } = useFreshPlan();
+  const { evaluation, plan } = useFreshPlan();
   const { user } = useAccount();
   const [isDeleted, setIsDeleted] = useState(false);
 
@@ -185,22 +242,17 @@ export function AccountPage() {
   }, []);
 
   if (isDeleted) {
+    const hasPlan = evaluation.totalCredits > 0;
     return (
       <div className="wrap account-page">
-        <Top title="Your account is deleted">
-          {evaluation.totalCredits > 0 ? (
+        <Top
+          done={hasPlan ? "deleted" : "cleared"}
+          title="Your account is deleted"
+        >
+          {hasPlan ? (
             <div className="account-actions">
               <ButtonLink href="/profile/edit">My plan</ButtonLink>
-              <Button
-                onClick={() => {
-                  getAccountSync().leave({ forget: true });
-                  setProgramme(null);
-                  forgetMaybe();
-                }}
-                quiet
-              >
-                Clear this browser too
-              </Button>
+              <ClearBrowser />
             </div>
           ) : (
             <div className="account-actions">

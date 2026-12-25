@@ -24,7 +24,8 @@ const SiteMenu = dynamic(
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme, systemTheme } = useTheme();
+  const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hasMenu, setHasMenu] = useState(false);
 
@@ -59,7 +60,10 @@ export function SiteHeader() {
         <button
           aria-label="Switch between light and dark"
           className="icon-button max-md:hidden"
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          // Back at what the device shows, the site follows the device again
+          onClick={() =>
+            setTheme(nextTheme === systemTheme ? "system" : nextTheme)
+          }
           type="button"
         >
           <SunIcon className="hidden dark:block" size={22} weight="bold" />

@@ -134,6 +134,7 @@ export function findDetailProblems(
       const others = [
         ...own.buildsOn,
         ...own.opens,
+        ...own.continues.ids,
         ...own.alike.map((one) => one.id),
       ];
       const rules: [boolean, string][] = [
@@ -154,6 +155,13 @@ export function findDetailProblems(
           own.buildsOn.every((other) => details[other]?.opens.includes(id)) &&
             own.opens.every((other) => details[other]?.buildsOn.includes(id)),
           "buildsOn and opens disagree",
+        ],
+        [
+          (own.continues.ids.length === 0 || Boolean(own.continues.text)) &&
+            !own.continues.ids.some(
+              (other) => excludes(id, other) || excludes(other, id)
+            ),
+          "continues: without words, or can't count together",
         ],
         [
           own.alike.length <= 6 &&

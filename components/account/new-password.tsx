@@ -19,6 +19,7 @@ import {
   EmailField,
   type Faults,
   GoogleButton,
+  Mailed,
   PasswordField,
 } from "./form";
 
@@ -26,13 +27,14 @@ import {
 export function ForgottenPassword() {
   const [faults, setFaults] = useState<Faults>({});
   const [isBusy, setIsBusy] = useState(false);
-  const [mailedTo, setMailedTo] = useState<string | null>(null);
+  const [address, setAddress] = useState("");
+  const [isMailed, setIsMailed] = useState(false);
 
   if (!mailEnabled) {
     return (
       <div className="account-form">
         <p>
-          The site can’t send e-mail yet, so it can’t send you a link. If your
+          The site can’t send email yet, so it can’t send you a link. If your
           address belongs to a Google account, continue with Google: it opens
           the same account and the same plan.
         </p>
@@ -40,15 +42,15 @@ export function ForgottenPassword() {
       </div>
     );
   }
-  if (mailedTo) {
+  if (isMailed) {
     return (
-      <div className="account-form" role="status">
+      <Mailed onAgain={() => setIsMailed(false)}>
         <p>
-          If <b>{mailedTo}</b> has an account, an e-mail is on its way. Open the
+          If <b>{address}</b> has an account, an email is on its way. Open the
           link in it to choose a new password.
         </p>
         <p>Nothing after a few minutes? Check your junk mail.</p>
-      </div>
+      </Mailed>
     );
   }
   return (
@@ -66,10 +68,11 @@ export function ForgottenPassword() {
         const fault = await mailNewPasswordLink(email);
         setIsBusy(false);
         setFaults({ form: fault ?? undefined });
-        setMailedTo(fault ? null : email);
+        setAddress(email);
+        setIsMailed(!fault);
       }}
     >
-      <EmailField error={faults.email} />
+      <EmailField defaultValue={address} error={faults.email} />
     </AccountForm>
   );
 }
@@ -144,6 +147,9 @@ export function NewPassword({ tokenHash }: { tokenHash?: string }) {
       }}
     >
       <PasswordField error={faults.password} isNew />
+      <p className="account-note">
+        When you save it, your other devices are signed out within an hour.
+      </p>
     </AccountForm>
   );
 }

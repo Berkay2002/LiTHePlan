@@ -36,7 +36,7 @@ export default function Page() {
       <LegalPart light="if you make one" title="In your account">
         <dl>
           <div>
-            <dt>Your e-mail address</dt>
+            <dt>Your email address</dt>
             <dd>To sign you in. It is never shown to others.</dd>
           </div>
           <div>
@@ -54,7 +54,7 @@ export default function Page() {
           <div>
             <dt>Your user name</dt>
             <dd>
-              From the old site, or made from your e-mail address. It isn’t used
+              From the old site, or made from your email address. It isn’t used
               any more.
             </dd>
           </div>
@@ -75,7 +75,7 @@ export default function Page() {
         </dl>
         <p>
           While you are signed in, your browser keeps a cookie that says so.
-          Signing in with Google, or asking for a link by e-mail, leaves one
+          Signing in with Google, or asking for a link by email, leaves one
           more, which recognises you when you come back. The site has no others.
         </p>
       </LegalPart>
