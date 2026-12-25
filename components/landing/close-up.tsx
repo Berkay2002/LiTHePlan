@@ -1,74 +1,43 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { joinWords } from "@/components/plan/places";
-import { groupExams } from "@/lib/compare";
+import { CourseAfter } from "@/components/course-page/course-after";
+import { CourseHours } from "@/components/course-page/course-hours";
+import { catalogue, getCourse, listedById } from "@/lib/catalogue";
+import { idsAfter, listLater } from "@/lib/course-after";
 import { courseDetails } from "@/lib/course-details";
+import { rankHours } from "@/lib/course-page";
 import { CLOSE, known } from "./example";
 
-const EXAM_WORDS: Record<string, string> = {
-  LAB: "labs",
-  MUN: "an oral exam",
-  PROJ: "a project",
-  SEM: "seminars",
-  TEN: "a written exam",
-  UPG: "assignments",
-};
-
-/** One course as the hours it takes, one line each: heavy in the timetable, thin on your own. */
+/** One course from its own page, live: what builds on it moves when the term does, and its hours one by one. */
 export function CloseUp() {
-  const course = known(CLOSE.id);
-  const scheduled = course.hours?.scheduled ?? 0;
-  const self = course.hours?.self ?? 0;
-  const { continues, opens } = courseDetails(CLOSE.id);
-  const later = [...new Set([...opens, ...continues.ids])].map(known);
+  const course = known(CLOSE);
+  const later = listLater(
+    idsAfter(CLOSE, courseDetails(CLOSE)).flatMap((id) => getCourse(id) ?? [])
+  );
   return (
-    <section className="close dark">
+    <section className="deep dark">
       <div className="wrap">
-        <h2>
-          {course.name} <span>is {scheduled + self} hours.</span>
-        </h2>
-        <div
-          className="close-hours"
-          style={{ "--hours": scheduled, "--self": self } as CSSProperties}
+        <p className="deep-course">
+          <b>{course.id}</b> {course.name}
+        </p>
+        <CourseAfter
+          course={listedById.get(CLOSE) ?? course}
+          isMasterOnly={false}
+          later={later}
+          source={
+            <Link className="text-link" href={`/course/${CLOSE}`}>
+              Everything about {CLOSE}
+            </Link>
+          }
+          terms={catalogue.terms}
         >
-          <p>
-            <b>{scheduled}</b> in the timetable
-          </p>
-          <p>
-            <b>{self}</b> on your own
-          </p>
-          <i aria-hidden="true" />
-          <i aria-hidden="true" />
-        </div>
-        <dl className="close-facts">
-          <div>
-            <dt>You show what you know in</dt>
-            <dd>
-              {joinWords(
-                groupExams(course.modules).map(
-                  ({ credits, kind }) => `${EXAM_WORDS[kind]}, ${credits} hp`
-                )
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>It helps to know</dt>
-            <dd>{course.prerequisites}</dd>
-          </div>
-          <div>
-            <dt>It leads on to</dt>
-            <dd>
-              {later.map(({ id, name }) => (
-                <Link href={`/course/${id}`} key={id} prefetch={false}>
-                  {name}
-                </Link>
-              ))}
-            </dd>
-          </div>
-        </dl>
-        <Link className="text-link" href={`/course/${course.id}`}>
-          Everything about {course.id}
-        </Link>
+          <h3>Know before</h3>
+          <p>{course.prerequisites}</p>
+        </CourseAfter>
+        <CourseHours
+          hours={course.hours}
+          isAdvanced
+          rank={rankHours(course, catalogue.courses)}
+        />
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { HoursRank } from "@/lib/course-page";
 import type { CatalogueCourse } from "@/types/course";
+import "./course-part.css";
 
 /** Hours in one row of lines. */
 const IN_ROW = 80;

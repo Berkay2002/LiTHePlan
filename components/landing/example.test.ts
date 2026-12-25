@@ -57,8 +57,8 @@ describe("the plan on the landing page", () => {
   it("has open places, and something fits in each", () => {
     const open = buildExample().flatMap((term) => term.open);
     expect(open.length).toBeGreaterThan(0);
-    for (const { count, names } of open) {
-      expect(count).toBeGreaterThan(0);
+    for (const { courses, names } of open) {
+      expect(courses.length).toBeGreaterThan(0);
       expect(names).not.toBe("");
     }
   });

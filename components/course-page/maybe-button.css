@@ -1,0 +1,26 @@
+@layer components {
+  .maybe {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    background: var(--sheet);
+    border-radius: var(--corner);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .maybe[data-decided] {
+    visibility: hidden;
+  }
+
+  .maybe:active {
+    transform: scale(0.97);
+  }
+
+  .maybe[aria-pressed="true"] {
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+}

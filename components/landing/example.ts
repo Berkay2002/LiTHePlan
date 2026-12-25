@@ -223,11 +223,14 @@ export function narrowDown() {
 /** Two courses that never clash, and still can't both count. */
 export const PAIR = ["TDDC17", "TNM096"] as const;
 
-/** One is in the plan, the other fits in it: a choice somebody could really stand before. */
-export const CHOICE = ["TDDE01", "TDDE16"] as const;
+/** Both fit in the plan: a choice somebody could really stand before. */
+export const CHOICE = ["TDDE16", "TEIM11"] as const;
 
-/** The course that is looked at closely, and one that comes after it in the plan. */
-export const CLOSE = { after: "TSBB22", id: "TSBK07" } as const;
+/** What a friend who opens the link has in their own plan too. */
+export const FRIENDS = ["TDDE01", "TDDD56", "TDDE07", "TDDE15"];
+
+/** The course that is looked at closely: taken in term 7 or 9, with others that build on it. */
+export const CLOSE = "TDDE01";
 
 export const known = (id: string) => {
   const course = getCourse(id);

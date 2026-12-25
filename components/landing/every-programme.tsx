@@ -8,40 +8,33 @@ const GROUPS = [
   { kind: "master", name: "Master’s programmes" },
 ] as const;
 
-/** Every programme with its courses as lines, one each, so that the eye can compare them. */
+/** Every programme, its name as large as its choice of courses. */
 export function EveryProgramme() {
   return (
     <section className="every wrap" id="programmes">
-      <h2>{programmes.length} programmes, one line for every course.</h2>
-      <div className="every-groups">
-        {GROUPS.map(({ kind, name }) => (
-          <div key={kind}>
-            <h3>{name}</h3>
-            <ul>
-              {programmes
-                .filter((programme) => programme.kind === kind)
-                .map((programme) => (
-                  <li key={programme.code}>
-                    <Link
-                      href={`/programme/${programme.code}`}
-                      prefetch={false}
-                    >
-                      <span>{shortenProgramme(programme.name)}</span>
-                      <i
-                        aria-hidden="true"
-                        style={{ "--count": programme.count } as CSSProperties}
-                      />
-                      <b>
-                        {programme.count}
-                        <span className="sr-only"> courses</span>
-                      </b>
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <h2>{programmes.length} programmes.</h2>
+      <p>The larger the name, the more courses to choose from.</p>
+      {GROUPS.map(({ kind, name }) => (
+        <div key={kind}>
+          <h3>{name}</h3>
+          <ul>
+            {programmes
+              .filter((programme) => programme.kind === kind)
+              .sort((a, b) => b.count - a.count)
+              .map(({ code, count, name: programme }) => (
+                <li key={code} style={{ "--count": count } as CSSProperties}>
+                  <Link href={`/programme/${code}`} prefetch={false}>
+                    <span>{shortenProgramme(programme)}</span>{" "}
+                    <b>
+                      {count}
+                      <span className="sr-only"> courses</span>
+                    </b>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

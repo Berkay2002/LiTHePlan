@@ -1,6 +1,6 @@
-import { BookmarkSimpleIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { MaybeButton } from "@/components/course-page/maybe-button";
 import { compareHref, groupExams } from "@/lib/compare";
 import { CHOICE, inTerms, known } from "./example";
 
@@ -41,18 +41,15 @@ export function Choice() {
               ))}
             </p>
             <p className="choice-term">Given in term {inTerms(course.id)}</p>
+            <MaybeButton id={course.id} />
           </div>
         ))}
       </div>
       <div className="choice-ways">
+        <p>Maybe keeps a course beside your plan, and out of the sum.</p>
         <Link className="button" href={compareHref([...CHOICE])}>
           Compare them
         </Link>
-        <p>
-          <BookmarkSimpleIcon aria-hidden="true" size={24} weight="fill" />
-          Can’t decide? Press Maybe. The course stays beside your plan, and
-          isn’t counted.
-        </p>
       </div>
     </section>
   );

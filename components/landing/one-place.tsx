@@ -9,7 +9,16 @@ const keyOf = (term: number, period: number, block: number) =>
   `${term}-${period}-${block}`;
 
 /** What stands beside the place in the plan: a course, or another open place to look into. */
-function Neighbour({ at, side }: { at: string; side: string }) {
+function Neighbour({
+  at,
+  side,
+  wide = false,
+}: {
+  at: string;
+  side: string;
+  /** A course through both periods is one piece. */
+  wide?: boolean;
+}) {
   const { courseIn, fitting, show } = useExample();
   const course = courseIn(at);
   if (course) {
@@ -18,6 +27,7 @@ function Neighbour({ at, side }: { at: string; side: string }) {
         className="one-near"
         data-basic={course.isBasic ? "" : undefined}
         data-side={side}
+        data-wide={wide ? "" : undefined}
       >
         <b>{course.id}</b> <span>{course.name}</span>
       </p>
@@ -48,6 +58,12 @@ export function OnePlace({ programme }: { programme: string }) {
   const courses = fitting(key);
   const beside = period === 1 ? 2 : 1;
   const next = block === 4 ? 3 : block + 1;
+
+  const below = keyOf(term, period, next);
+  const corner = keyOf(term, beside, next);
+  const isWide =
+    courseIn(below) !== undefined &&
+    courseIn(below)?.id === courseIn(corner)?.id;
 
   /** The button that was pressed is gone: the one that takes it back gets the focus. */
   const wasPressed = useRef<string | null>(null);
@@ -126,8 +142,8 @@ export function OnePlace({ programme }: { programme: string }) {
           ) : null}
         </div>
         <Neighbour at={keyOf(term, beside, block)} side="beside" />
-        <Neighbour at={keyOf(term, period, next)} side="next" />
-        <Neighbour at={keyOf(term, beside, next)} side="corner" />
+        <Neighbour at={below} side="next" wide={isWide} />
+        {isWide ? null : <Neighbour at={corner} side="corner" />}
       </div>
       <p className="wrap one-note">
         An example plan, in {programme}. Try what you like.

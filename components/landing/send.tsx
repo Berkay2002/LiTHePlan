@@ -5,7 +5,7 @@ import { encodePlan, type PlanCodes } from "@/lib/plan-link";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import { SITE_URL } from "@/lib/site";
-import { EXAMPLE, planOf } from "./example";
+import { EXAMPLE, FRIENDS, planOf } from "./example";
 
 const plan = planOf(EXAMPLE.plan);
 
@@ -20,17 +20,27 @@ export function Send() {
     <section className="send wrap">
       <h2>Your plan is a link.</h2>
       <Link className="send-link" href={path} prefetch={false}>
-        {parts.map((part, index) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: the address never changes on the page
-          <span data-code={/^T/.test(part) ? "" : undefined} key={index}>
-            {part}
-            <wbr />
-          </span>
-        ))}
+        {parts.map((part, index) => {
+          const [code] = part.split(/[-_]/);
+          return (
+            // biome-ignore lint/suspicious/noArrayIndexKey: the address never changes on the page
+            <span data-code={/^T/.test(part) ? "" : undefined} key={index}>
+              {FRIENDS.includes(code) ? (
+                <>
+                  <mark>{code}</mark>
+                  {part.slice(code.length)}
+                </>
+              ) : (
+                part
+              )}
+              <wbr />
+            </span>
+          );
+        })}
       </Link>
       <p className="send-friend">
-        A friend opens it and sees every course by name and time, and which ones
-        they have too. No account, for either of you.
+        A friend opens it and sees your plan, with <mark>yours too</mark> beside
+        what they have as well. No account, for either of you.
       </p>
       <div className="paper">
         <p className="paper-head">

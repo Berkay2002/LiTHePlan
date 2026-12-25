@@ -2,6 +2,7 @@
 
 import { usePlan } from "@/components/plan/plan-provider";
 import { useMaybe } from "@/lib/maybe-list";
+import "./maybe-button.css";
 
 /** For a course the student hasn't decided on. It never counts in the plan. */
 export function MaybeButton({ id }: { id: string }) {
