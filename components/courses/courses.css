@@ -129,8 +129,10 @@
   }
 
   .list-count {
+    min-width: 0;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .list-count b,
@@ -471,6 +473,7 @@
   }
 
   .nothing {
+    overflow-wrap: anywhere;
     padding-block: 1.5rem;
   }
 
@@ -542,7 +545,7 @@
     }
 
     .list-top > .list-count {
-      flex: none;
+      flex: 0 1 auto;
       margin-right: auto;
     }
 
