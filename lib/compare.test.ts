@@ -15,6 +15,7 @@ describe("the address of a comparison", () => {
   it("can be read back", () => {
     expect(readCompared("TDDE01-TBMI26")).toEqual({
       codes: ["TDDE01", "TBMI26"],
+      repeated: [],
       tooMany: [],
     });
   });
@@ -25,6 +26,10 @@ describe("the address of a comparison", () => {
       "TBMI26",
     ]);
     expect(readCompared("---").codes).toEqual([]);
+  });
+
+  it("says which ones stood twice", () => {
+    expect(readCompared("A1-B2-a1").repeated).toEqual(["A1"]);
   });
 
   it("says which ones there was no room for", () => {

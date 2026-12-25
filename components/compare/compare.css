@@ -1,0 +1,428 @@
+@layer components {
+  /* The page measures itself in its own letters: with larger text, a computer gets the phone's layout. */
+  .compare {
+    padding-block: 0.75rem 4rem;
+    container-type: inline-size;
+  }
+
+  .compare > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .compare-answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .compare-answer h1 {
+    /* The second only counts with large text on a phone: one long word has to fit */
+    font-size: min(2.75rem, 17cqi);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+
+  .compare-answer h1 .light {
+    margin-top: 0.5rem;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .compare :is(h2, p) {
+    overflow-wrap: break-word;
+  }
+
+  .compare-notes {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .compare-terms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .compare-terms h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .compare-terms section p {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- The courses, and choosing one ---------- */
+  .compare-courses li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .compare-courses li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .compare-courses h2 a {
+    display: inline-block;
+    padding-top: 0.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .compare-name,
+  .take-one p {
+    grid-column: 1;
+    line-height: 1.25;
+  }
+
+  .take-one {
+    display: contents;
+  }
+
+  .take-one .button {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    padding-inline: 0.875rem;
+  }
+
+  .take-one p {
+    font-weight: 600;
+  }
+
+  .compare-out {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    margin-right: -0.75rem;
+  }
+
+  /* A narrow phone, or large text: the name gets the whole width, and the button its own row */
+  @container (max-width: 20.5rem) {
+    .compare-courses li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .compare-name,
+    .take-one p,
+    .take-one .button {
+      grid-column: 1 / -1;
+    }
+
+    .take-one .button {
+      grid-row: auto;
+      justify-self: start;
+      margin-top: 0.5rem;
+    }
+
+    .compare-out {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .compare .length-words {
+      gap: 0 0.5rem;
+      max-width: none;
+    }
+  }
+
+  .compare-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 0.375rem;
+  }
+
+  @media (scripting: none) {
+    .compare .needs-script {
+      display: none;
+    }
+  }
+
+  /* ---------- Work, in lengths from the same edge ---------- */
+  .compare-work {
+    --each: var(--each-small);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .compare h2 span {
+    display: block;
+    font-weight: 300;
+  }
+
+  .lengths {
+    /* Whole pixels, or some lines come out thicker than others */
+    --pitch: calc(100cqi * var(--each) / var(--most));
+    --pitch: round(down, 100cqi * var(--each) / var(--most), 1px);
+    --hour: calc(var(--pitch) / var(--each));
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .lengths + p {
+    margin-top: 0.75rem;
+  }
+
+  .compare-work > section {
+    container-type: inline-size;
+  }
+
+  .length-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    max-width: calc(var(--most) * var(--hour));
+    margin-bottom: 0.25rem;
+  }
+
+  .length-words span + span {
+    margin-left: auto;
+  }
+
+  .length {
+    display: flex;
+    gap: 3px;
+    min-height: 3rem;
+  }
+
+  .length-hours {
+    gap: 0;
+  }
+
+  .length-hours i {
+    flex: none;
+    width: calc(var(--hours) * var(--hour));
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0 1px,
+      transparent 1px var(--pitch)
+    );
+  }
+
+  .length-hours i:first-child {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0 calc(var(--pitch) - 1px),
+      transparent calc(var(--pitch) - 1px) var(--pitch)
+    );
+  }
+
+  .length-unknown {
+    width: calc(var(--hours) * var(--hour));
+    border-radius: var(--corner);
+    box-shadow: inset 0 0 0 1px var(--taken);
+  }
+
+  .length-part span {
+    white-space: nowrap;
+  }
+
+  .length-part {
+    flex: none;
+    width: calc(var(--hours) * var(--hour) - 3px);
+    padding: 0.3125rem 0.5rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: var(--on-piece);
+    overflow-wrap: anywhere;
+    /* Seen only where the system sets the colours */
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    background: var(--piece);
+    border-radius: var(--corner);
+  }
+
+  .length[data-level="first"] .length-part {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .compare-code {
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  /* ---------- In words ---------- */
+  .compare-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .compare-facts dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .compare-facts dd {
+    overflow-wrap: anywhere;
+  }
+
+  .compare-facts dt {
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .compare-facts dd b {
+    font-stretch: 112%;
+  }
+
+  .compare-same {
+    max-width: 60ch;
+    color: var(--soft);
+  }
+
+  .compare-content .compare-shared {
+    margin-top: 0.25rem;
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.25;
+  }
+
+  .compare-shared li + li {
+    margin-top: 0.5rem;
+  }
+
+  .compare-shared b {
+    font-size: 1rem;
+    font-stretch: 112%;
+  }
+
+  .compare-programme .field {
+    max-width: 24rem;
+    margin-top: 0.75rem;
+  }
+
+  .compare-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: end;
+    max-width: 30rem;
+  }
+
+  .compare-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  /* Two stand beside each other on a phone too. Three and four are rows, with the code before the words. */
+  @container (min-width: 20rem) {
+    .compare-columns[data-pair] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .compare-columns:not([data-pair]) li {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+    }
+
+    .compare-columns:not([data-pair]) li > * {
+      grid-column: 2;
+    }
+
+    .compare-columns:not([data-pair]) .compare-code {
+      grid-row: 1;
+      grid-column: 1;
+    }
+  }
+
+  .compare-columns p {
+    max-width: 60ch;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .compare-columns summary::-webkit-details-marker,
+  .compare-columns details[open] summary {
+    display: none;
+  }
+
+  .compare-columns summary {
+    padding-block: 0.6875rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  @container (min-width: 64rem) {
+    .compare > .wrap {
+      gap: 3.5rem;
+    }
+
+    .compare-answer h1 {
+      font-size: clamp(4rem, 6vw, 5.5rem);
+    }
+
+    .compare-answer h1 .light {
+      font-size: 1.875rem;
+    }
+
+    .compare-terms {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .compare-work {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .compare-columns,
+    .compare-columns[data-pair] {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .compare-columns:not([data-pair]) li {
+      display: block;
+    }
+
+    .compare-terms[data-parts="3"] .compare-chosen {
+      grid-column: 1 / -1;
+    }
+
+    .compare-content .compare-shared {
+      max-width: 40ch;
+      font-size: 1.875rem;
+      line-height: 1.15;
+    }
+
+    /* Alone in its row it stands in columns. */
+    .compare-facts:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .compare-facts:nth-child(odd) dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+  }
+
+  /* Under three pixels a line, heavy and thin look the same: only a wide page has room for all the lines */
+  @container (min-width: 76rem) {
+    .compare-work {
+      --each: var(--each-large);
+    }
+  }
+}
