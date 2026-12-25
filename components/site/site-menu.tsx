@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
+import { AccountLink } from "@/components/account/account-link";
 import { Sheet } from "@/components/ui/sheet";
 import { LINKS } from "./site-links";
 
@@ -22,11 +23,10 @@ export function SiteMenu({
 }) {
   const pathname = usePathname();
   const { setTheme, theme } = useTheme();
-  const links = [...LINKS, { href: "/login", label: "Sign in" }];
   return (
     <Sheet onClose={onClose} open={open} title="Menu">
       <ul className="menu-links">
-        {links.map(({ href, label }) => (
+        {LINKS.map(({ href, label }) => (
           <li key={href}>
             <Link
               aria-current={pathname === href ? "page" : undefined}
@@ -37,6 +37,9 @@ export function SiteMenu({
             </Link>
           </li>
         ))}
+        <li>
+          <AccountLink onClick={onClose} />
+        </li>
       </ul>
       <fieldset className="field">
         <legend>Colours</legend>

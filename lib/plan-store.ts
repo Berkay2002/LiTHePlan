@@ -82,6 +82,17 @@ const countSaved = (text: string): number => {
 const countCourses = ({ terms }: StudentProfile): number =>
   MASTER_PROGRAM_TERMS.reduce((sum, term) => sum + terms[term].length, 0);
 
+const isEmpty = (plan: StudentProfile) => countCourses(plan) === 0;
+
+/** Both empty, or the same text. */
+const isSamePlan = (one: StudentProfile, other: StudentProfile): boolean =>
+  (isEmpty(one) && isEmpty(other)) ||
+  JSON.stringify(one) === JSON.stringify(other);
+
+/** False when some course in the saved text couldn't be read, so that the text holds more than the plan made from it. */
+export const readsWhole = (text: string): boolean =>
+  countCourses(parseSavedPlan(text)) === countSaved(text);
+
 export function createPlanStore(getStorage: () => PlanStorage) {
   let snapshot: PlanSnapshot | null = null;
   const listeners = new Set<() => void>();
@@ -128,12 +139,61 @@ export function createPlanStore(getStorage: () => PlanStorage) {
     return snapshot;
   };
 
+  const write = (plan: StudentProfile) => {
+    let saved = true;
+    try {
+      getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
+    } catch {
+      saved = false;
+    }
+    publish({ plan, saved });
+  };
+
+  const isStored = (plan: StudentProfile): boolean => {
+    try {
+      return getStorage().getItem(PLAN_STORAGE_KEY) === JSON.stringify(plan);
+    } catch {
+      return false;
+    }
+  };
+
   return {
     getSnapshot,
+
+    /** Takes the plan out of this browser. The next one is a new plan, with an id of its own. */
+    forget() {
+      try {
+        getStorage().removeItem(PLAN_STORAGE_KEY);
+        getStorage().removeItem(PLAN_BACKUP_KEY);
+      } catch {
+        // A browser that refuses to remove has refused to store as well.
+      }
+      publish({ plan: createEmptyProfile(), saved: true });
+    },
+
+    /** Takes over what another tab has saved since this one last looked. */
+    refresh() {
+      const { plan, saved } = getSnapshot();
+      if (!saved || isStored(plan)) {
+        return;
+      }
+      const newest = read();
+      // An empty plan is only stored once something has been put in it, and gets a new id each time it is read
+      if (newest.saved && !isSamePlan(newest.plan, plan)) {
+        publish(newest);
+      }
+    },
 
     /** Re-reads the storage; for when another tab has changed the plan. */
     reload() {
       publish(read());
+    },
+
+    /** Puts another plan, with its own id, in this one's place. */
+    replace(plan: StudentProfile) {
+      if (!isStored(plan)) {
+        write(plan);
+      }
     },
 
     subscribe(listener: () => void) {
@@ -143,18 +203,13 @@ export function createPlanStore(getStorage: () => PlanStorage) {
       };
     },
 
+    /** Changes the plan. It stays the same plan, with the same id, however much is changed. */
     update(change: (plan: StudentProfile) => StudentProfile) {
       // Another tab can have saved a newer plan than this one shows. A plan the browser refused to save lives only here.
       const shown = getSnapshot();
       const newest = shown.saved ? read() : shown;
-      const plan = change(newest.saved ? newest.plan : shown.plan);
-      let saved = true;
-      try {
-        getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
-      } catch {
-        saved = false;
-      }
-      publish({ plan, saved });
+      const before = newest.saved ? newest.plan : shown.plan;
+      write({ ...change(before), id: before.id });
     },
   };
 }

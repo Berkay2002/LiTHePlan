@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { AccountLink } from "@/components/account/account-link";
 import { Logo } from "@/components/ui/logo";
 import { LINKS } from "./site-links";
 
@@ -47,9 +48,7 @@ export function SiteHeader() {
             {label}
           </Link>
         ))}
-        <Link className="nav-link max-md:hidden" href="/login">
-          Sign in
-        </Link>
+        <AccountLink className="nav-link max-md:hidden" />
         <button
           aria-label="Switch between light and dark"
           className="icon-button max-md:hidden"

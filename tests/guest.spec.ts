@@ -1,0 +1,249 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { allCourses, coursesAt, programmeName } from "./helpers/courses";
+import { leavePlan, planOf, student } from "./helpers/student";
+
+const COMPUTER_SCIENCE = "6CDDD";
+
+test.beforeEach(({ page }) => {
+  // A page that throws has failed, even if the test would not have noticed.
+  page.on("pageerror", (error) => {
+    throw error;
+  });
+});
+
+test("finds a course by programme and place, and adds it", async ({ page }) => {
+  const me = student(page);
+  const place = { block: 4, period: 1, term: 8 } as const;
+  const expected = coursesAt(COMPUTER_SCIENCE, place);
+
+  await me.openCourses();
+  await me.chooseProgramme(programmeName(COMPUTER_SCIENCE));
+  await page.getByRole("button", { name: /^Filters/ }).click();
+  const filters = page.getByRole("dialog", { name: "Filters" });
+  await filters.getByRole("button", { name: "Term 8" }).click();
+  await filters.getByRole("button", { name: /^Period 1, block 4/ }).click();
+  await filters.getByRole("button", { name: /^Show \d+ course/ }).click();
+  await expect(filters).toBeHidden();
+
+  const codes = page.locator('main li a[href^="/course/"]');
+  await expect(codes).toHaveCount(expected.length);
+  expect(
+    await codes.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")?.split("/").pop()).sort()
+    )
+  ).toEqual([...expected].sort());
+
+  await me.add("TSBK07");
+  await me.expectPlan({ 7: [], 8: ["TSBK07"], 9: [] });
+});
+
+test("search finds a course by code, English and Swedish name", async ({
+  page,
+}) => {
+  const me = student(page);
+  const course = allCourses.find(({ id }) => id === "TSBK07");
+  await me.openCourses();
+  for (const text of ["tsbk07", "TSBK 07", course?.name, course?.nameSv]) {
+    await me.search(text ?? "");
+    await expect(me.row("TSBK07")).toBeVisible();
+  }
+  await me.search("zzzz");
+  await expect(page.locator('main li a[href^="/course/"]')).toHaveCount(0);
+});
+
+test("a course given in two terms asks which one", async ({ page }) => {
+  const me = student(page);
+  await me.openCourses();
+  await me.search("TDDE01");
+  await me.add("TDDE01");
+  const question = page.getByRole("dialog", { name: "Which term for TDDE01?" });
+  await question.getByRole("button", { name: "Term 9" }).click();
+  await me.expectPlan({ 7: [], 9: ["TDDE01"] });
+});
+
+test("two courses in the same block clash: said in the list and in the plan", async ({
+  page,
+}) => {
+  // Both are given in term 8 only, and both use period 1, block 4.
+  const me = student(page);
+  await me.openCourses();
+  await me.findAndAdd("TSBK07", 8);
+  await me.search("TSKS36");
+  await expect(me.row("TSKS36")).toContainText("Clashes with TSBK07");
+
+  await me.findAndAdd("TSKS36", 8);
+  await me.openPlan();
+  await expect(page.getByRole("main")).toContainText(
+    "TSBK07 and TSKS36 share term 8, period 1, block 4."
+  );
+});
+
+test("a link pressed right after typing", async ({ page }) => {
+  const me = student(page);
+  // The site writes the search into the address a moment later; that must not swallow the press. A slow answer
+  // makes sure that the moment comes while the browser is on its way.
+  await page.route(/\/profile\/edit\?_rsc/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue().catch(() => undefined);
+  });
+  for (const pause of [0, 100, 200]) {
+    await me.openCourses();
+    await me.search("TSBK07");
+    await page.waitForTimeout(pause);
+    await me.followToPlan();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "My plan" })
+    ).toBeVisible();
+  }
+});
+
+test("courses that exclude each other: keep the old one, or take the new one", async ({
+  page,
+}) => {
+  // Only TANA24's page names TANA21, so this also tries the way back.
+  const me = student(page);
+  await me.openCourses();
+  await me.findAndAdd("TANA24", 7);
+  await me.search("TANA21");
+  await me.add("TANA21");
+  const question = page.getByRole("dialog", {
+    name: "TANA21 or TANA24, not both",
+  });
+  await question.getByRole("button", { name: "Keep TANA24" }).click();
+  await expect(question).toBeHidden();
+  await me.expectPlan({ 7: ["TANA24"], 9: [] });
+
+  await me.add("TANA21");
+  await question.getByRole("button", { name: "Take TANA21 instead" }).click();
+  await page
+    .getByRole("dialog", { name: "Which term for TANA21?" })
+    .getByRole("button", { name: "Term 9" })
+    .click();
+  await me.expectPlan({ 7: [], 9: ["TANA21"] });
+
+  await me.undo();
+  await me.expectPlan({ 7: ["TANA24"], 9: [] });
+});
+
+test("moves, removes, undoes, and keeps it all after a reload", async ({
+  context,
+  page,
+}) => {
+  const me = student(page);
+  await leavePlan(
+    context,
+    planOf(allCourses, { 7: ["TDDE01", "TDDD04"], 8: ["TSBK07"] })
+  );
+  await me.openPlan();
+
+  const sheet = await me.openInPlan("TDDE01");
+  await sheet.getByRole("button", { name: /^Move to term 9/ }).click();
+  await me.expectPlan({ 7: ["TDDD04"], 9: ["TDDE01"] });
+
+  await (await me.openInPlan("TSBK07"))
+    .getByRole("button", { name: "Remove from the plan" })
+    .click();
+  await me.expectPlan({ 8: [] });
+  await me.undo();
+  await me.expectPlan({ 7: ["TDDD04"], 8: ["TSBK07"], 9: ["TDDE01"] });
+
+  await page.reload();
+  await me.expectShown(["TDDD04", "TSBK07", "TDDE01"]);
+  await me.expectPlan({ 7: ["TDDD04"], 8: ["TSBK07"], 9: ["TDDE01"] });
+});
+
+test("empties the plan, and gets it back", async ({ context, page }) => {
+  const me = student(page);
+  await leavePlan(context, planOf(allCourses, { 8: ["TSBK07", "TDDD20"] }));
+  await me.openPlan();
+  await page.getByRole("button", { name: "Empty the plan" }).click();
+  await me.expectPlan({ 7: [], 8: [], 9: [] });
+  await me.undo();
+  await me.expectPlan({ 8: ["TDDD20", "TSBK07"] });
+});
+
+test("a plan changed in one tab shows in the other", async ({
+  context,
+  page,
+}) => {
+  const me = student(page);
+  await me.openPlan();
+  const other = await context.newPage();
+  const alsoMe = student(other);
+  await alsoMe.openCourses();
+  await alsoMe.findAndAdd("TSBK07", 8);
+  await me.expectShown(["TSBK07"]);
+});
+
+test("works on when the browser refuses to save, and says so", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("full", "QuotaExceededError");
+    };
+  });
+  const me = student(page);
+  await me.openCourses();
+  await me.search("TSBK07");
+  await me.add("TSBK07");
+  await expect(
+    me.row("TSBK07").getByRole("button", { name: /^Remove TSBK07/ })
+  ).toBeVisible();
+  await me.followToPlan();
+  await expect(page.getByRole("main")).toContainText(
+    /doesn.t let the page save/
+  );
+});
+
+test("a plan that can't be read is kept aside, not overwritten", async ({
+  context,
+  page,
+}) => {
+  await leavePlan(context, "{broken");
+  const me = student(page);
+  await me.openCourses();
+  await me.findAndAdd("TSBK07", 8);
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem("student_profile_unreadable")
+    )
+  ).toBe("{broken");
+});
+
+test.describe("plans that earlier versions saved", () => {
+  const folder = "tests/fixtures/saved-plans";
+  for (const file of readdirSync(folder).sort()) {
+    test(file.replace(".json", ""), async ({ context, page }) => {
+      const text = readFileSync(`${folder}/${file}`, "utf8");
+      const terms: Record<string, { id: string }[]> = JSON.parse(text).terms;
+      const codes = Object.values(terms).flatMap((list) =>
+        list.map(({ id }) => id)
+      );
+      const me = student(page);
+      await leavePlan(context, text);
+      await me.openPlan();
+      await me.expectShown(codes);
+
+      // Then it is an ordinary plan: something can be added, and nothing old is lost.
+      await me.openCourses();
+      await me.findAndAdd("TDDD20", 8);
+      await me.openPlan();
+      await me.expectShown([...codes, "TDDD20"]);
+    });
+  }
+});
+
+test.describe("without scripts", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the first page still lists courses with working links", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.locator('main li a[href^="/course/"]').first()
+    ).toBeVisible();
+  });
+});
