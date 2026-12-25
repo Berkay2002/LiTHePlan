@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CoursePage } from "@/components/course-page/course-page";
 import { SitePage } from "@/components/site/site-page";
-import { ButtonLink } from "@/components/ui/button";
 import { catalogue, getCourse } from "@/lib/catalogue";
 
 interface Props {
@@ -21,29 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : {};
 }
 
-// shortcut: a plain page until page/course is merged
-export default async function CoursePage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const course = getCourse((await params).courseId.toUpperCase());
   if (!course) {
     notFound();
   }
   return (
     <SitePage>
-      <div className="wrap page-text">
-        <h1>
-          {course.id} <span className="light">{course.name}</span>
-        </h1>
-        <p>
-          {course.credits} hp, {course.level}, {course.campus}. Given in term{" "}
-          {course.term.join(" and ")}.
-        </p>
-        <p>
-          <a className="text-link" href={course.url}>
-            Syllabus on Studieinfo
-          </a>
-        </p>
-        <ButtonLink href={`/?q=${course.id}`}>Find it in the list</ButtonLink>
-      </div>
+      <CoursePage course={course} />
     </SitePage>
   );
 }

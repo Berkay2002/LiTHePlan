@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  cutSlabs,
   type ExcludedCourse,
   findExcluded,
   findNeighbours,
@@ -12,8 +13,14 @@ import {
   partInWords,
   splitText,
 } from "@/lib/course-page";
-import { catalogue, removedCourses, toListed } from "@/lib/catalogue";
-import type { CatalogueCourse, Offering } from "@/types/course";
+import removed from "@/data/removed-courses.json";
+import { catalogue, listedCourses } from "@/lib/catalogue";
+import type {
+  CatalogueCourse,
+  ListedCourse,
+  Offering,
+  RemovedCourse,
+} from "@/types/course";
 import { CourseWays } from "./course-ways";
 import "./course-page.css";
 
@@ -42,7 +49,7 @@ const placeInWords = (course: CatalogueCourse) => {
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
   const ways = listWays(course.offerings);
-  const excluded = findExcluded(course, catalogue.courses, removedCourses);
+  const excluded = findExcluded(course, catalogue.courses, removed as RemovedCourse[]);
   const programmes = groupProgrammes(course, catalogue.programmes);
   const isMasterOnly = programmes.every(({ isMaster }) => isMaster);
   const neighbours = findNeighbours(
@@ -75,7 +82,9 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           </p>
         </header>
         <CourseWays
-          course={toListed(course)}
+          course={
+            listedCourses.find(({ id }) => id === course.id) as ListedCourse
+          }
           isMasterOnly={isMasterOnly}
           terms={catalogue.terms}
           ways={ways}
@@ -130,11 +139,13 @@ function Either({
   );
 }
 
-function LongText({ text }: { text: string }) {
-  const [start, rest] = splitText(text);
+function LongText({ lead, text }: { lead?: boolean; text: string }) {
+  const [first, after] = lead ? splitText(text, 140) : ["", text];
+  const [start, rest] = splitText(after);
   return (
     <div className="course-text" lang={languageOf(text)}>
-      <p>{start}</p>
+      {first ? <p className="course-lead">{first}</p> : null}
+      {start ? <p>{start}</p> : null}
       {rest ? (
         <details>
           <summary lang="en">Read the rest</summary>
@@ -158,7 +169,7 @@ function Contents({ course }: { course: CatalogueCourse }) {
       {texts.map(({ text, title }) => (
         <section className="wrap course-part" key={title}>
           <h2>{title}</h2>
-          <LongText text={text} />
+          <LongText lead={text === course.content} text={text} />
         </section>
       ))}
     </>
@@ -265,6 +276,18 @@ function Beside({
         What fits beside it <span className="light">in {termName}</span>
       </h2>
       <ul className="beside">
+        {cutSlabs(offering.periods, course.credits).map((slab) => (
+          <li
+            className={`beside-own time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
+            key={`${slab.period}-${slab.from}`}
+            style={{
+              gridColumn: `${slab.period} / span ${slab.span}`,
+              gridRow: `${slab.from} / ${slab.to + 1}`,
+            }}
+          >
+            {course.id}
+          </li>
+        ))}
         {neighbours.map(({ block, id, name, period, span }) => (
           <li
             key={id}

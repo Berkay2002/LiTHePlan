@@ -1,0 +1,571 @@
+@layer components {
+  .course {
+    padding-bottom: 4rem;
+  }
+
+  /* ---------- What it is, and when ---------- */
+  .course-first {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 0.75rem 3rem;
+  }
+
+  .course-head h1 {
+    display: grid;
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  .course-code {
+    font-size: min(4.25rem, 19vw);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+
+  .course-name {
+    font-size: min(1.875rem, 9vw);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .course-sv {
+    margin-top: 0.375rem;
+    color: var(--soft);
+  }
+
+  .course-worth {
+    margin-top: 0.875rem;
+    font-size: 1.125rem;
+  }
+
+  .course-worth b {
+    margin-right: 0.375em;
+    font-stretch: 112%;
+  }
+
+  .course-taught {
+    color: var(--soft);
+  }
+
+  .ways {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .way {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .way-head {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .way-head span {
+    margin-left: 0.25em;
+    font-size: 1rem;
+    font-weight: 400;
+    font-stretch: 100%;
+  }
+
+  .way-text {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .way-standing {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .way-standing a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---------- A term with one course in it ---------- */
+  .time-board {
+    --place: 3.25rem;
+    --seam: 1.25rem;
+    --row-seam: 3px;
+    display: grid;
+    grid-template-rows: auto repeat(4, minmax(var(--place), auto));
+    grid-template-columns: 0.75rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--row-seam) var(--seam);
+    container-type: inline-size;
+  }
+
+  .time-period,
+  .time-block {
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--soft);
+  }
+
+  .time-period {
+    grid-row: 1;
+    padding-bottom: 0.25rem;
+  }
+
+  .time-block {
+    grid-column: 1;
+    padding-top: 0.375rem;
+  }
+
+  .time-block span {
+    display: none;
+  }
+
+  .time-gap {
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .time-slab {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 0.375rem 0.5rem;
+    margin: 0;
+    line-height: 1.1;
+    border-radius: var(--corner);
+    transition: margin 200ms var(--ease-out);
+  }
+
+  .time-slab-solid {
+    color: var(--on-piece);
+    background: var(--piece);
+  }
+
+  .time-slab-open {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .time-slab b {
+    font-size: min(1.5rem, 8.4cqi);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+  }
+
+  .time-slab span {
+    font-size: 0.875rem;
+  }
+
+  .time-loose {
+    grid-row: 6;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .time-rival {
+    padding: 0.375rem 0.5rem;
+    overflow: hidden;
+    font-size: min(1rem, 5cqi);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ground);
+    background: var(--taken);
+    border-radius: var(--corner);
+  }
+
+  /* Two in one place: they share its width, so that neither lies on the other. */
+  .time-slab[data-clash] {
+    margin-right: 45%;
+    color: var(--on-clash);
+    background: var(--clash);
+    box-shadow: none;
+  }
+
+  .time-rival[data-clash] {
+    margin-left: calc(55% + 3px);
+    color: var(--on-clash);
+    background: var(--clash);
+  }
+
+  /* The bracket between two pieces of one course: thin, with air on both sides. */
+  .time-step {
+    position: relative;
+    grid-row: 2 / span 4;
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: var(--seam);
+  }
+
+  .time-step i {
+    position: absolute;
+    top: calc((var(--start) + 0.5) * 25% - 1px);
+    left: 0;
+    width: 100%;
+    height: calc(var(--rows) * 25% + 2px);
+  }
+
+  .time-step i::before,
+  .time-step i::after {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    content: "";
+    border: 0 solid var(--ink);
+  }
+
+  .time-step i::before {
+    left: 0;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+
+  .time-step i::after {
+    right: 0;
+    border-top-width: 2px;
+  }
+
+  .time-step i[data-down]::before {
+    border-top-width: 2px;
+    border-bottom-width: 0;
+  }
+
+  .time-step i[data-down]::after {
+    border-top-width: 0;
+    border-bottom-width: 2px;
+  }
+
+  /* ---------- The parts below ---------- */
+  .course-part {
+    display: grid;
+    gap: 1rem;
+    padding-block: 2.25rem;
+  }
+
+  .course-part > h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .course-text {
+    max-width: 65ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .course-lead {
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .course-text p + p {
+    margin-top: 0.75rem;
+  }
+
+  .course-text summary {
+    width: fit-content;
+    padding-block: 0.625rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .course-text summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .course-text details[open] summary {
+    display: none;
+  }
+
+  /* Codes of which one can count, as large as the page's own */
+  .either {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+
+  .either li {
+    display: grid;
+    max-width: 18rem;
+  }
+
+  .either-code {
+    width: fit-content;
+    font-size: 2rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1.15;
+  }
+
+  b.either-code {
+    font-weight: 700;
+  }
+
+  a.either-code {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  /* The course cut into its exam parts: every part as tall as its credits. */
+  .parts {
+    display: grid;
+    gap: 3px;
+  }
+
+  .parts li {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 26%) minmax(0, 1fr);
+    gap: 1rem;
+    min-height: max(3.25rem, var(--credits) * 1.75rem);
+  }
+
+  .parts-slab {
+    display: block;
+    padding: 0.375rem 0.625rem;
+    font-size: 1.375rem;
+    font-stretch: 112%;
+    line-height: 1.2;
+    white-space: nowrap;
+    border-radius: 0;
+  }
+
+  .parts li:first-child .parts-slab {
+    border-radius: var(--corner) var(--corner) 0 0;
+  }
+
+  .parts li:last-child .parts-slab {
+    border-radius: 0 0 var(--corner) var(--corner);
+  }
+
+  .parts [data-empty] .parts-slab {
+    font-weight: 300;
+    color: var(--ink);
+    background: none;
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .parts-name {
+    padding-block: 0.375rem;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .parts-name small {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .parts-note {
+    margin-top: 0.75rem;
+  }
+
+  .programmes li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .programmes-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .programmes-term {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--soft);
+  }
+
+  .programmes-part {
+    grid-column: 1 / -1;
+    color: var(--soft);
+  }
+
+  .programmes-part > span {
+    display: block;
+  }
+
+  .programmes-part [data-ecv^="C"] {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* The same term again, with names standing in the gaps */
+  .beside {
+    display: grid;
+    grid-template-rows: repeat(4, minmax(5.25rem, auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+
+  .beside li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .beside a {
+    display: block;
+    height: 100%;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .beside b {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1.2;
+  }
+
+  .beside-own {
+    padding: 0.5rem 0.625rem;
+    margin-bottom: 3px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.2;
+    border-radius: var(--corner);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    color: var(--soft);
+  }
+
+  .course-source {
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ---------- Several ways, on a phone: the figure beside the words ---------- */
+  @media (max-width: 47.99rem) {
+    .ways:not([data-count="1"]) {
+      gap: 1.5rem;
+    }
+
+    .ways:not([data-count="1"]) .way {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0.5rem 1rem;
+    }
+
+    .ways:not([data-count="1"]) .way-head {
+      grid-column: 1 / -1;
+    }
+
+    .ways:not([data-count="1"]) .time-board {
+      --place: 1.75rem;
+      --seam: 0.625rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ways:not([data-count="1"]) .time-board > * {
+      translate: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .ways[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ways[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .course-code {
+      font-size: 6rem;
+    }
+
+    .course-name {
+      font-size: 2.75rem;
+    }
+
+    .course-sv {
+      font-size: 1.125rem;
+    }
+
+    .beside b {
+      font-size: 1.5rem;
+    }
+
+    .beside a {
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .course-first,
+    .course-part {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 1.5rem 2.5rem;
+    }
+
+    .course-first {
+      padding-block: 1.5rem 4rem;
+    }
+
+    .course-part {
+      padding-block: 3rem;
+    }
+
+    .course-part > h2 {
+      font-size: 1.75rem;
+    }
+
+    .course-code {
+      font-size: clamp(5rem, 7.6vw, 7.75rem);
+    }
+
+    .course-name {
+      font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+    }
+
+    .course-lead {
+      font-size: 1.875rem;
+      line-height: 1.25;
+    }
+
+    .time-board {
+      --place: 6rem;
+    }
+
+    .ways[data-count="1"] .time-slab b {
+      font-size: min(3.25rem, 7.4cqi);
+    }
+
+    .ways[data-count="1"] .time-slab {
+      padding: 0.625rem 0.75rem;
+    }
+
+    .ways[data-count="1"] .time-slab span {
+      font-size: 1.125rem;
+    }
+  }
+}
