@@ -172,9 +172,42 @@ test("planning goes on when the account doesn't answer, and is saved afterwards"
   // Beside "Account" in the header, or in the menu on a phone.
   await expect(page.getByText(", not saved").first()).toBeAttached();
 
+  // Tried again on its own, or when the page is opened anew.
   await page.goto("/account");
+  await expect.poll(() => inAccount(user.id)).toMatchObject({ 8: ["TSBK07"] });
   await expectSaved(page);
-  expect(await inAccount(user.id)).toMatchObject({ 8: ["TSBK07"] });
+});
+
+test("never says that the plan is in the account before it knows", async ({
+  page,
+}) => {
+  const user = await makeUser();
+  const me = student(page);
+  await signIn(page, user.email);
+  await expect(page).toHaveURL(/\/profile\/edit$/);
+  await tell("/__fault", { how: 500, kind: "write", who: user.email });
+  await me.openCourses();
+  await me.findAndAdd("TSBK07", 8);
+  // The account answers late: the page has to be honest in the meantime too.
+  await tell("/__fault", {
+    delayMs: 4000,
+    how: "slow",
+    kind: "read",
+    who: user.email,
+  });
+  await page.goto("/account");
+  const main = page.getByRole("main");
+  await expect(main).toContainText(user.email);
+  await expect(main).not.toContainText("and your account", { timeout: 1 });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Sign out" })
+  ).not.toContainText("Your plan stays in your account.", { timeout: 1 });
+  await page.keyboard.press("Escape");
+  await expect(main).toContainText("Not saved to your account.", {
+    timeout: 15_000,
+  });
+  await expect(main).not.toContainText("and your account");
 });
 
 test("a Supabase that never answers doesn't stop the page", async ({
