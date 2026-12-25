@@ -727,21 +727,6 @@
       grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
       gap: 1.25rem 2rem;
     }
-
-    .beside {
-      grid-template-rows: auto repeat(4, minmax(3.5rem, auto));
-    }
-
-    .beside a {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1rem;
-      align-items: baseline;
-    }
-
-    .beside a b {
-      flex: 0 0 5em;
-    }
   }
 
   /* Half a place holds a code of half the size. */
@@ -884,6 +869,21 @@
 
     [data-several] .time-board {
       --place: 4.5rem;
+    }
+
+    .beside {
+      grid-template-rows: auto repeat(4, minmax(3.5rem, auto));
+    }
+
+    .beside a {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-items: baseline;
+    }
+
+    .beside a b {
+      flex: 0 0 5em;
     }
 
     .beside-places .beside-own,
