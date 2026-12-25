@@ -69,9 +69,11 @@ export function Results({
   const { programme } = list;
   const filters = listFilters(query, programme, nameTerm);
   const text = query.text.trim();
-  const named = findProgrammes(programmes, text).filter(
-    ({ code }) => code !== query.programme
-  );
+  const startsSo = ({ name }: ProgrammeOption) =>
+    shortenProgramme(name).toLowerCase().startsWith(text.toLowerCase());
+  const named = findProgrammes(programmes, text)
+    .filter(({ code }) => code !== query.programme)
+    .sort((a, b) => Number(startsSo(b)) - Number(startsSo(a)));
   const missing = findProgrammes(leftOut, text);
   const hits = named.length + missing.length + elsewhere.length;
   const chooseNamed = (code: string) => {
@@ -109,14 +111,13 @@ export function Results({
             selected={selected}
             sort={sort}
           />
-          <Named onChoose={chooseNamed} programmes={named} />
-          {missing.length > 0 ? (
-            <LeftOut
-              missing={missing}
-              onChoose={chooseNamed}
-              programmes={programmes}
-            />
-          ) : null}
+          <Named
+            key={text}
+            missing={missing}
+            named={named}
+            onChoose={chooseNamed}
+            programmes={programmes}
+          />
           {courses || coursesFailed ? null : <WaitingRows />}
         </>
       )}
@@ -149,30 +150,64 @@ export function Results({
   );
 }
 
+/** Links before the first course: "engineering" is in the name of nearly every programme. */
+const MOST_NAMED = 3;
+
 /** The programmes that the words name. */
 function Named({
+  missing,
+  named,
   onChoose,
   programmes,
 }: {
+  missing: LeftOutProgramme[];
+  named: ProgrammeOption[];
   onChoose: (code: string) => void;
   programmes: ProgrammeOption[];
 }) {
-  return programmes.length > 0 ? (
-    <p className="list-programmes">
-      {programmes.length === 1 ? "Programme: " : "Programmes: "}
-      {programmes.map(({ code, count, kind, name }) => (
-        <button
-          className="text-link"
-          key={code}
-          onClick={() => onChoose(code)}
-          type="button"
-        >
-          {shortenProgramme(name)}
-          {kind === "master" ? " (master’s)" : ""}, {count} courses
-        </button>
-      ))}
-    </p>
-  ) : null;
+  const [showsAll, setShowsAll] = useState(false);
+  const count = named.length + missing.length;
+  const isLong = named.length > 0 && count > MOST_NAMED;
+  const shown = isLong && !showsAll ? named.slice(0, MOST_NAMED) : named;
+  return (
+    <>
+      {named.length > 0 ? (
+        <p className="list-programmes">
+          {count === 1 ? "Programme: " : "Programmes: "}
+          {shown.map(({ code, count: courses, kind, name }) => (
+            <button
+              className="text-link"
+              key={code}
+              onClick={() => onChoose(code)}
+              type="button"
+            >
+              {shortenProgramme(name)}
+              {kind === "master" ? " (master’s)" : ""}, {courses} courses
+            </button>
+          ))}
+          {isLong ? (
+            <button
+              aria-expanded={showsAll}
+              className="text-link"
+              onClick={() => setShowsAll(!showsAll)}
+              type="button"
+            >
+              {showsAll
+                ? "Show fewer programmes"
+                : `${count - shown.length} more programme${count - shown.length === 1 ? "" : "s"}`}
+            </button>
+          ) : null}
+        </p>
+      ) : null}
+      {missing.length > 0 && (showsAll || !isLong) ? (
+        <LeftOut
+          missing={missing}
+          onChoose={onChoose}
+          programmes={programmes}
+        />
+      ) : null}
+    </>
+  );
 }
 
 const FIRST = 5;

@@ -237,6 +237,10 @@
     align-items: baseline;
   }
 
+  .list-programmes button {
+    text-align: left;
+  }
+
   /* On a computer the filters stand open: the long lists beside the search field, the rest in two rows. */
   .filter-selects {
     display: none;
@@ -663,10 +667,15 @@
       display: none;
     }
 
+    /* A chosen name is read whole where the search can spare the room. */
+    .strip-row > .search-field {
+      min-width: 14.5rem;
+    }
+
     .strip-row > .filter-selects {
       display: grid;
-      flex: none;
-      grid-auto-columns: 10rem;
+      flex: 0 1 auto;
+      grid-auto-columns: minmax(10rem, auto);
       grid-auto-flow: column;
       gap: 0.5rem;
       min-width: 20.5rem;
@@ -765,7 +774,7 @@
 
   @media (min-width: 80rem) {
     .strip-row > .filter-selects {
-      grid-auto-columns: 12rem;
+      grid-auto-columns: minmax(12rem, auto);
       min-width: 24.5rem;
     }
 

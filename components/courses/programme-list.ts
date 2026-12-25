@@ -1,5 +1,6 @@
 import { inEnglish } from "@/components/about/admission";
 import { catalogue, listedCourses } from "@/lib/catalogue";
+import { nameSpecialisations } from "@/lib/course-page";
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 
 /** For `ProgrammeChoice`, drawn on the server: every programme by name, with how many courses it has. */
@@ -11,7 +12,7 @@ export const programmes = catalogue.programmes
     kind,
     name,
     nameSv,
-    specialisations,
+    specialisations: nameSpecialisations({ specialisations }),
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 

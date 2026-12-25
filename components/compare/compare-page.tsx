@@ -2,6 +2,7 @@ import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Lines } from "@/components/course-page/lines";
+import { OnlySwedish } from "@/components/course-page/only-swedish";
 import { LazyQuestions } from "@/components/plan/lazy-questions";
 import { joinWords } from "@/components/plan/places";
 import { catalogue, listedById } from "@/lib/catalogue";
@@ -188,6 +189,7 @@ function LongText({
   return (
     <div lang={languageOf(text)}>
       {children ? <p>{children}</p> : null}
+      <OnlySwedish text={text} />
       <Lines text={start} />
       {rest ? (
         <details>

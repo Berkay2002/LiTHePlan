@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { CourseQuery } from "@/lib/course-query";
-import { EXAMS } from "@/lib/course-words";
+import { EXAMS, KIND_NAMES } from "@/lib/course-words";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -189,17 +189,24 @@ export function Filters({
           label: campus === "Distans" ? "Distance or workplace" : campus,
         }))}
       />
-      <OptionList
-        countWith={countWith}
-        isLong
-        legend="Specialisation"
-        onChange={onChange}
-        options={(programme?.specialisations ?? []).map(({ code, name }) => ({
-          change: { specialisation: only(query.specialisation === code, code) },
-          isOn: query.specialisation === code,
-          label: name,
-        }))}
-      />
+      {[
+        ...Map.groupBy(programme?.specialisations ?? [], ({ kind }) => kind),
+      ].map(([kind, specialisations]) => (
+        <OptionList
+          countWith={countWith}
+          isLong
+          key={kind}
+          legend={kind ? KIND_NAMES[kind] : "Specialisation"}
+          onChange={onChange}
+          options={specialisations.map(({ code, name }) => ({
+            change: {
+              specialisation: only(query.specialisation === code, code),
+            },
+            isOn: query.specialisation === code,
+            label: name,
+          }))}
+        />
+      ))}
       <OptionList
         countWith={countWith}
         isLong

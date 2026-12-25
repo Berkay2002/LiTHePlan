@@ -119,7 +119,7 @@ export function CopyPlan({
         </>
       )}
       <Sheet
-        description={`You have ${countCourses(evaluation.totalCourses)}, ${evaluation.totalCredits} hp. This plan takes their place.`}
+        description={`Your plan has ${countCourses(evaluation.totalCourses)}, ${evaluation.totalCredits} hp. This one takes its place.`}
         footer={
           <>
             <Button onClick={() => put(terms)}>Replace my plan</Button>

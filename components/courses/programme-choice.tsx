@@ -2,6 +2,7 @@
 
 import { CheckIcon } from "@phosphor-icons/react";
 import { useId } from "react";
+import type { NamedSpecialisation } from "@/lib/course-page";
 import {
   type LeftOutProgramme,
   shortenProgramme,
@@ -9,12 +10,10 @@ import {
 import type { Programme } from "@/types/course";
 
 export interface ProgrammeOption
-  extends Pick<
-    Programme,
-    "code" | "kind" | "name" | "nameSv" | "specialisations"
-  > {
+  extends Pick<Programme, "code" | "kind" | "name" | "nameSv"> {
   /** How many courses its plan holds. */
   count: number;
+  specialisations: NamedSpecialisation[];
 }
 
 const GROUPS = [

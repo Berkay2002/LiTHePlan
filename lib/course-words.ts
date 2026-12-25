@@ -160,3 +160,9 @@ export function describeCampus(course: Course): string {
     })
     .join(" or ");
 }
+
+/** Two programmes have both kinds, and a student takes one of each. */
+export const KIND_NAMES = {
+  "master profile": "Master profiles",
+  "technical specialisation": "Technical specialisations",
+} as const;

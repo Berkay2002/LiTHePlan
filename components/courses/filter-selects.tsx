@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Select } from "@/components/ui/select";
 import type { CourseQuery, CourseSort } from "@/lib/course-query";
-import { EXAMS } from "@/lib/course-words";
+import { EXAMS, KIND_NAMES } from "@/lib/course-words";
 import type { FilterOptions } from "./filters";
 import type { ProgrammeOption } from "./programme-choice";
 
@@ -47,7 +47,8 @@ export function FilterSelects({
           className={query.specialisation ? "is-chosen" : ""}
           label="Specialisation"
           onChange={(specialisation) => onChange({ specialisation })}
-          options={specialisations.map(({ code, name }) => ({
+          options={specialisations.map(({ code, kind, name }) => ({
+            group: kind ? KIND_NAMES[kind] : undefined,
             label: name,
             value: code,
           }))}

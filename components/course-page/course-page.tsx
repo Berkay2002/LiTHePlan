@@ -61,6 +61,7 @@ import { CourseWays } from "./course-ways";
 import { FitNote } from "./fit-note";
 import { Lines } from "./lines";
 import { MaybeButton } from "./maybe-button";
+import { OnlySwedish } from "./only-swedish";
 import { OrderNote } from "./order-note";
 import { OwnFirst } from "./own-first";
 import { PlanWith } from "./plan-with";
@@ -293,6 +294,7 @@ function Known({
       <div className="course-text">
         {prerequisites ? (
           <div lang={languageOf(prerequisites)}>
+            <OnlySwedish text={prerequisites} />
             <Lines
               say={(line) => <Named named={named} text={line} />}
               text={prerequisites}
@@ -395,6 +397,7 @@ function LongText({ lead, text: typed }: { lead?: boolean; text: string }) {
   const [start, rest] = splitText(text.slice(first.length));
   return (
     <div className="course-text" lang={languageOf(text)}>
+      <OnlySwedish text={text} />
       {first ? <p className="course-lead">{first}</p> : null}
       {start ? <Lines text={start} /> : null}
       {rest ? (

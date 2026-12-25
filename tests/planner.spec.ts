@@ -345,3 +345,33 @@ test("a phone lying down has the phone's low row at the top", async ({
   }
   expect(isComputer(page)).toBe(false);
 });
+
+test("a word that most programmes have in their name still shows courses first", async ({
+  page,
+}) => {
+  await student(page).openCourses("?all=1");
+  await student(page).search("eng");
+  const named = page.locator(".list-programmes .text-link");
+  await expect(named).toHaveCount(4);
+  await expect(page.locator(".left-out-list")).toHaveCount(0);
+  await page.getByRole("button", { name: /^\d+ more programmes$/ }).click();
+  expect(await named.count()).toBeGreaterThan(10);
+  await page.getByRole("button", { name: "Show fewer programmes" }).click();
+  await expect(named).toHaveCount(4);
+});
+
+test("a chosen specialisation can be read whole on a computer", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 900, width: 1440 });
+  await student(page).openCourses("?programme=6CIII");
+  await page.getByRole("combobox", { name: "Specialisation" }).click();
+  await expect(page.getByText("Master profiles")).toBeVisible();
+  await page
+    .getByRole("option", { name: "Biological Resources and Sustainability" })
+    .click();
+  const isWhole = await page
+    .locator(".is-chosen .select-value")
+    .evaluate((name) => name.scrollWidth <= name.clientWidth);
+  expect(isWhole).toBe(true);
+});
