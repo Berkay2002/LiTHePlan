@@ -12,6 +12,38 @@ const HEIGHT = 8;
 const GAP = 2;
 const LINE = 1.5;
 
+const y = (block: number) => (block - 1) * (HEIGHT + GAP);
+
+/** The course's own piece in one place. */
+function Mine({
+  block,
+  isWide,
+  kind,
+  period,
+}: {
+  block: StudyBlock;
+  /** Across both periods. */
+  isWide: boolean;
+  kind: "clash" | "open" | "solid";
+  period: number;
+}) {
+  const width = isWide ? WIDTH * 2 + GAP : WIDTH;
+  // An outline is drawn half outside its shape, so the shape is that much smaller.
+  const line = kind === "solid" ? 0 : LINE;
+  return (
+    <rect
+      className={`figure-${kind}`}
+      data-mine=""
+      height={HEIGHT - line}
+      rx={1}
+      strokeWidth={line || 1}
+      width={width - line}
+      x={(period - 1) * (WIDTH + GAP) + line / 2}
+      y={y(block) + line / 2}
+    />
+  );
+}
+
 /**
  * One term, two periods wide and four blocks high, with the time a course takes drawn in it.
  * `taken` holds the places the plan already uses, as "period-block".
@@ -30,8 +62,7 @@ export function CourseFigure({
     1: getCourseBlocksForPeriod(course, 1, term),
     2: getCourseBlocksForPeriod(course, 2, term),
   };
-  const isOpen = course.level === "grundnivå";
-  const y = (block: number) => (block - 1) * (HEIGHT + GAP);
+  const plain = course.level === "grundnivå" ? "open" : "solid";
   /** One piece across both periods, unless the plan stands in the way in one of them. */
   const runsThrough = (block: StudyBlock) =>
     STUDY_PERIODS.every(
@@ -42,58 +73,56 @@ export function CourseFigure({
   const isStep =
     blocks[1].length === 1 && blocks[2].length === 1 && from !== to;
 
+  const places = STUDY_PERIODS.flatMap((period) =>
+    STUDY_BLOCKS.map((block) => ({
+      block,
+      isTaken: used.has(`${period}-${block}`),
+      key: `${period}-${block}`,
+      period,
+    }))
+  );
+
   return (
     <svg
       aria-hidden="true"
       className="figure"
       viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}
     >
-      {STUDY_PERIODS.map((period) =>
-        STUDY_BLOCKS.map((block) => {
-          const x = (period - 1) * (WIDTH + GAP);
-          const isMine = blocks[period].includes(block);
-          const isTaken = used.has(`${period}-${block}`);
-          if (!isMine) {
-            return (
-              <rect
-                className={isTaken ? "figure-taken" : "figure-gap"}
-                height={HEIGHT}
-                key={`${period}-${block}`}
-                rx={1}
-                width={WIDTH}
-                x={x}
-                y={y(block)}
-              />
-            );
-          }
-          if (runsThrough(block) && period === 2) {
-            return null;
-          }
-          const width = runsThrough(block) ? WIDTH * 2 + GAP : WIDTH;
-          const plain = isOpen ? "open" : "solid";
-          const kind = isTaken ? "clash" : plain;
-          return (
-            <rect
-              className={`figure-${kind}`}
-              data-mine=""
-              height={kind === "solid" ? HEIGHT : HEIGHT - LINE}
-              key={`${period}-${block}`}
-              rx={1}
-              strokeWidth={LINE}
-              width={kind === "solid" ? width : width - LINE}
-              x={kind === "solid" ? x : x + LINE / 2}
-              y={kind === "solid" ? y(block) : y(block) + LINE / 2}
-            />
-          );
-        })
-      )}
+      {places
+        .filter(({ block, period }) => !blocks[period].includes(block))
+        .map(({ block, isTaken, key, period }) => (
+          <rect
+            className={isTaken ? "figure-taken" : "figure-gap"}
+            height={HEIGHT}
+            key={key}
+            rx={1}
+            width={WIDTH}
+            x={(period - 1) * (WIDTH + GAP)}
+            y={y(block)}
+          />
+        ))}
+      {places
+        .filter(
+          ({ block, period }) =>
+            blocks[period].includes(block) &&
+            !(period === 2 && runsThrough(block))
+        )
+        .map(({ block, isTaken, key, period }) => (
+          <Mine
+            block={block}
+            isWide={runsThrough(block)}
+            key={key}
+            kind={isTaken ? "clash" : plain}
+            period={period}
+          />
+        ))}
       {isStep ? (
         <rect
           className="figure-solid"
           height={Math.abs(to - from) * (HEIGHT + GAP) + HEIGHT}
           width={GAP}
           x={WIDTH}
-          y={y(Math.min(from, to))}
+          y={y(Math.min(from, to) as StudyBlock)}
         />
       ) : null}
     </svg>

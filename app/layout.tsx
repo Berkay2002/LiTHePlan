@@ -5,6 +5,7 @@ import StructuredData from "@/components/site/structured-data";
 import { ThemeColour } from "@/components/site/theme-colour";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { OfflineNote } from "@/components/states/offline-note";
+import { Toaster } from "@/components/ui/toast";
 import { catalogue } from "@/lib/catalogue";
 import { GROUND, SITE_URL } from "@/lib/site";
 import { anek } from "./fonts";
@@ -60,6 +61,7 @@ export default function RootLayout({
             <OfflineNote />
             <PlanToasts />
           </PlanProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
