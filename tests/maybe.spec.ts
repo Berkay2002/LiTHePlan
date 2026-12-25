@@ -31,8 +31,14 @@ const openSheet = async (page: Page, code: string) => {
 };
 
 /** Every course in the list, in its order. */
-const shown = (page: Page) =>
-  page.locator(".rows .row-code").filter({ visible: true }).allTextContents();
+const shown = async (page: Page) => {
+  // The count comes with the list
+  await expect(page.locator(".list-count b")).toBeVisible();
+  return page
+    .locator(".rows .row-code")
+    .filter({ visible: true })
+    .allTextContents();
+};
 
 test("marks courses Maybe, shows only those, and leads on to compare them", async ({
   page,
@@ -163,7 +169,7 @@ test("walks through the list a course was opened from, and back to its place", a
 }) => {
   await student(page).openCourses(`${PROGRAMME}&term=8`);
   const ids = await shown(page);
-  const at = 14;
+  const at = 34;
   const row = student(page).row(ids[at]);
   await row.scrollIntoViewIfNeeded();
   const sheet = await openSheet(page, ids[at]);
