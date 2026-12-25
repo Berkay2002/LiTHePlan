@@ -303,7 +303,14 @@ export function PlanStrip({
                     of {MASTER_PROGRAM_TARGET_CREDITS}
                   </span>
                 )}
-                <span className={isMaster ? "" : "max-lg:sr-only"}> hp</span>
+                <span
+                  className={
+                    isMaster ? "" : "max-lg:sr-only @max-[44rem]/page:sr-only"
+                  }
+                >
+                  {" "}
+                  hp
+                </span>
                 <span className="sr-only">, open your plan</span>
               </span>
             </Link>
