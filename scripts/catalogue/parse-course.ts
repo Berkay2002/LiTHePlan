@@ -23,7 +23,7 @@ export interface CoursePage {
   content: string;
   credits: number;
   director: string;
-  /** "The course is disused…" with its replacement, when the page says so. */
+  /** "The course is disused…" with its replacement, or that every occasion is cancelled, when the page says so. */
   disused: string;
   /** Which edition of the syllabus the page shows, "HT 2027". */
   edition: string;
@@ -130,11 +130,14 @@ export function parseCourse(html: string): CoursePage {
       "Director of studies or equivalent",
       "Studierektor eller motsvarande"
     ),
-    disused: text(
-      overview.match(
-        /<div class="overview-disused-message">([\s\S]*?)<\/div>/
-      )?.[1] ?? ""
-    ),
+    // Up to three boxes: closed, closed with every occasion cancelled, and only cancelled
+    disused: [
+      ...overview.matchAll(
+        /<div class="overview-(?:disused|inactive)-message(?:-inactive)?">([\s\S]*?)<\/div>/g
+      ),
+    ]
+      .map((message) => text(message[1]))
+      .join(" "),
     edition: text(
       html.match(
         /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/

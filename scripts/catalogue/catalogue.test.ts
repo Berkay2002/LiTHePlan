@@ -255,6 +255,18 @@ describe("what the proof of December 2026 found missing", () => {
     expect(notesOf(["Given in Swedish."], [])).toEqual(["Given in Swedish."]);
   });
 
+  it("sees that a course is closed, in either kind of box", () => {
+    const html = page("TSBK38.sv.html");
+    const box = (kind: string) =>
+      html.replace(
+        /(id="overview"[^>]*>)/,
+        `$1<div class="overview-${kind}">Kursen är nedlagd.</div>`
+      );
+    for (const kind of ["disused-message", "disused-message-inactive"]) {
+      expect(parseCourse(box(kind)).disused).toBe("Kursen är nedlagd.");
+    }
+  });
+
   it("counts an oral exam", () => {
     const oral = { code: "MUN1", credits: 6, grading: "U, G", name: "Oral" };
     expect(toExamination([oral])).toEqual(["MUN"]);
