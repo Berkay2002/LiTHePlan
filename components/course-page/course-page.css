@@ -624,6 +624,29 @@
     color: var(--soft);
   }
 
+  /* A phone with large text: a code is never cut in two, and a name has the whole width. */
+  @media (max-width: 19rem) {
+    .beside .time-block span {
+      display: none;
+    }
+
+    .beside b {
+      font-size: min(1.25rem, 10cqi);
+      white-space: nowrap;
+    }
+
+    .beside-places .beside-own {
+      padding-inline: 0.5rem;
+      font-size: min(1.25rem, 7cqi);
+      white-space: nowrap;
+    }
+
+    .studieinfo-facts > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+
   .course-source {
     display: flex;
     flex-wrap: wrap;

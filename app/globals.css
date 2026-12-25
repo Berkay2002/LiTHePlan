@@ -104,6 +104,11 @@
     line-height: 1.4;
     color: var(--ink);
     background: var(--ground);
+
+    /* A phone with large text: a word that doesn't fit is divided as it should be. */
+    @media (max-width: 19rem) {
+      hyphens: auto;
+    }
   }
 
   :focus-visible {

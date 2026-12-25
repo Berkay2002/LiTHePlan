@@ -189,7 +189,8 @@ export function ProgrammeRules({
         </h2>
         <p>
           Our translation of the university’s own words, for students admitted
-          in {admission}. LiTHePlan doesn’t check these.
+          in {admission}. LiTHePlan counts avancerad nivå and huvudområde for
+          you, but doesn’t check the rest.
         </p>
         <a className="text-link" href={url}>
           The programme’s page on Studieinfo

@@ -798,7 +798,8 @@ function Beside({
             key={block}
             style={{ gridRow: block + 1 }}
           >
-            Block {block}
+            <span>Block </span>
+            {block}
           </span>
         ))}
         <ul className="beside-places">

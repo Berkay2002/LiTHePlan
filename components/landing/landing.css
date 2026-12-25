@@ -233,6 +233,11 @@
     hyphens: auto;
     hyphenate-limit-chars: 10 4 3;
     overflow-wrap: break-word;
+
+    /* So large that shorter words don't fit either */
+    @container (max-width: 15rem) {
+      hyphenate-limit-chars: auto;
+    }
   }
 
   /* Safari would split words that fit: there only where the text is so large that they don't. */
