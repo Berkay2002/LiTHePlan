@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
 import type { ListedCourse, Programme, StudyTerm } from "@/types/course";
 import { describePart, describePlaces, describeWhen } from "./course-words";
-import { findOccasions, keepOccasion, withOccasion } from "./occasions";
+import { findOccasions } from "./occasions";
 import { findProgrammes, shortenProgramme } from "./programme-search";
 
 const courses = data.courses as unknown as ListedCourse[];
@@ -52,17 +52,6 @@ describe("a course given twice in a term", () => {
     expect(findOccasions(get("TSBK38"), 8, "6CMEN")).toHaveLength(1);
     expect(describePlaces(get("TEAE01"), 7, "6CKEB")).toBe(
       "period 1, block 2, or period 2, block 2"
-    );
-  });
-
-  it("keeps the chosen occasion when the saved course is refreshed", () => {
-    const course = get("TEAE01");
-    for (const occasion of findOccasions(course, 7, null)) {
-      const saved = JSON.parse(JSON.stringify(withOccasion(course, occasion)));
-      expect(keepOccasion(course, saved).offerings[0]).toBe(occasion);
-    }
-    expect(keepOccasion(course, { ...course, offerings: undefined })).toBe(
-      course
     );
   });
 });

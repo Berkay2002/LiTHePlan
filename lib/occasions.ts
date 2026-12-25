@@ -31,24 +31,3 @@ export function findOccasions(
   );
   return own.length > 0 ? own : all;
 }
-
-const isSame = (one: Offering, other: Offering) =>
-  one.term === other.term &&
-  one.campus === other.campus &&
-  JSON.stringify(one.periods) === JSON.stringify(other.periods);
-
-/** Today's facts about a saved course, with the occasion the student once chose still first. */
-export function keepOccasion<Item extends Course>(
-  course: Item,
-  saved: Course
-): Item {
-  let kept = course;
-  for (const term of [9, 8, 7] as const) {
-    const chosen = saved.offerings?.find((offering) => offering.term === term);
-    const same = chosen && course.offerings?.find((o) => isSame(o, chosen));
-    if (same && findOccasions(kept, term, null)[0] !== same) {
-      kept = withOccasion(kept, same);
-    }
-  }
-  return kept;
-}

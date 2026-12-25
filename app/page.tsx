@@ -1,13 +1,13 @@
 import { Catalogue } from "@/components/courses/catalogue";
+import { EarlyChoice } from "@/components/courses/early-choice";
 import { SitePage } from "@/components/site/site-page";
 import { catalogue, listedCourses } from "@/lib/catalogue";
+import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 
-const FIRST_ROWS = 24;
+const FIRST_ROWS = 12;
 
 const unique = (values: string[]) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
-
-const byCode = [...listedCourses].sort((a, b) => a.id.localeCompare(b.id));
 
 const options = {
   areas: unique(listedCourses.flatMap((course) => course.huvudomraden)),
@@ -17,17 +17,32 @@ const options = {
     )
   ),
   exams: unique(listedCourses.flatMap((course) => course.examination)),
-  programmes: [...catalogue.programmes].sort((a, b) =>
-    a.name.localeCompare(b.name)
-  ),
 };
+
+const programmes = catalogue.programmes
+  .map(({ code, kind, name, nameSv, specialisations }) => ({
+    code,
+    count: findCourses(listedCourses, { ...EMPTY_QUERY, programme: code })
+      .length,
+    kind,
+    name,
+    nameSv,
+    specialisations,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 export default function Home() {
   return (
     <SitePage>
+      <EarlyChoice />
       <Catalogue
-        firstCourses={byCode.slice(0, FIRST_ROWS)}
+        firstCourses={findCourses(listedCourses, EMPTY_QUERY).slice(
+          0,
+          FIRST_ROWS
+        )}
+        leftOut={catalogue.leftOut ?? []}
         options={options}
+        programmes={programmes}
         terms={catalogue.terms}
         total={listedCourses.length}
       />

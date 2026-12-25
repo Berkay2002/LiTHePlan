@@ -109,7 +109,7 @@ export function PlanPage({
       }
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
-        showToast(url, { duration: 20_000 });
+        showToast(url);
       }
     }
   };

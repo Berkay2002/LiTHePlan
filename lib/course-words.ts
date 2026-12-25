@@ -20,7 +20,8 @@ const join = (items: (number | string)[], word: string) =>
 const describeBlocks = (blocks: number[]) =>
   blocks.length > 1 ? `blocks ${join(blocks, "and")}` : `block ${blocks[0]}`;
 
-const describeOffering = (course: Course, term: StudyTerm): string => {
+/** The first occasion of a term only; see `describePlaces` for all of them. */
+export const describeOccasion = (course: Course, term: StudyTerm): string => {
   const given = STUDY_PERIODS.filter((period) =>
     courseAppearsInPeriod(course, period, term)
   );
@@ -47,11 +48,11 @@ export function describePlaces(
   return occasions.length > 1
     ? occasions
         .map((occasion) =>
-          describeOffering(withOccasion(course, occasion), term)
+          describeOccasion(withOccasion(course, occasion), term)
         )
         .sort()
         .join(", or ")
-    : describeOffering(course, term);
+    : describeOccasion(course, term);
 }
 
 /**
@@ -137,3 +138,20 @@ export const LANGUAGES: Record<string, string> = {
   "Swedish/English":
     "Taught in Swedish, or in English when someone in the group doesn’t know Swedish",
 };
+
+/** The two internships are read at a workplace, though the source calls that distance teaching. */
+const AT_A_WORKPLACE = new Set(["NBID72", "NBID86"]);
+
+export function describeCampus(course: Course): string {
+  const campuses = new Set(
+    course.offerings?.map(({ campus }) => campus) ?? [course.campus]
+  );
+  return [...campuses]
+    .map((campus) => {
+      if (campus !== "Distans") {
+        return campus;
+      }
+      return AT_A_WORKPLACE.has(course.id) ? "At a workplace" : "Distance";
+    })
+    .join(" or ");
+}
