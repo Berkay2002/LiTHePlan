@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ import {
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
 import type { Course, ListedCourse } from "@/types/course";
+import { EarlyPress } from "./early-press";
 import { type Rival, TimeBoard } from "./time-board";
 
 // Only when there is something to ask: most visitors never open it
@@ -60,7 +61,24 @@ export function CourseWays({
   masterTerms: MasterProgramTerm[];
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { plan, programme, question } = usePlan();
+  const { plan, programme, question, termOf } = usePlan();
+  const buttons = useRef<HTMLDivElement>(null);
+  const isReady = plan !== null;
+  const isPlanned = termOf(course.id) !== null;
+  useEffect(() => {
+    if (!(isReady && buttons.current)) {
+      return;
+    }
+    // The buttons work from here on; see `EarlyPress`
+    buttons.current.onclick = null;
+    const early =
+      buttons.current.querySelector<HTMLButtonElement>("[aria-busy]");
+    early?.removeAttribute("aria-busy");
+    // It said "Add". With the course in the plan it now says "Move" or "Remove", which nobody has asked for
+    if (!isPlanned) {
+      early?.click();
+    }
+  }, [isReady, isPlanned]);
   const ways = listWays(course);
   const isEmpty =
     plan !== null &&
@@ -105,7 +123,7 @@ export function CourseWays({
   return (
     <>
       <p className="ways-yours">{yours}</p>
-      <div className="ways" data-count={Math.min(ways.length, 3)}>
+      <div className="ways" data-count={Math.min(ways.length, 3)} ref={buttons}>
         {ways.map((way) => (
           <WayToTake
             isMasterOnly={masterTerms.length === course.term.length}
@@ -119,6 +137,7 @@ export function CourseWays({
           />
         ))}
       </div>
+      <EarlyPress />
       {question && plan ? <PlanQuestions terms={terms} /> : null}
     </>
   );
@@ -198,6 +217,7 @@ function WayToTake({
               }
             }}
             quiet={!isSuited}
+            suppressHydrationWarning
           >
             {inTerm ? "Move" : "Add"} to term {number}
             {isTwice ? `, period ${offering.periods[1] ? 1 : 2}` : ""}

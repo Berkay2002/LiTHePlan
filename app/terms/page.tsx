@@ -4,8 +4,8 @@ import {
   LegalPage,
   LegalPart,
   PRIVATE_MESSAGE,
-  PROJECT,
 } from "@/components/legal/legal-page";
+import { REPOSITORY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
@@ -50,7 +50,7 @@ export default function Page() {
       <LegalPart light="tell us" title="Something wrong?">
         <p>
           Write on{" "}
-          <a className="underline" href={`${PROJECT}/issues`}>
+          <a className="underline" href={`${REPOSITORY_URL}/issues`}>
             GitHub
           </a>
           . What others shouldn’t read, send as{" "}

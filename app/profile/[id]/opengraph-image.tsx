@@ -1,9 +1,6 @@
 import { joinWords, layoutTerm } from "@/components/plan/places";
-import { asProfile } from "@/components/shared-plan/words";
-import {
-  MASTER_PROGRAM_TARGET_CREDITS,
-  MASTER_PROGRAM_TERMS,
-} from "@/lib/profile-constants";
+import { asProfile, unitOf } from "@/components/shared-plan/words";
+import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import {
   SHARE_COLOURS,
@@ -33,10 +30,6 @@ export default async function Image({
   const { totalCourses, totalCredits } = evaluateProfile(asProfile(terms));
   const isOpen = totalCourses > 0;
   const kind = found?.programme?.kind ?? "civilingenjör";
-  const unit =
-    totalCredits < MASTER_PROGRAM_TARGET_CREDITS
-      ? `of ${MASTER_PROGRAM_TARGET_CREDITS} hp`
-      : "hp";
   const unplaced = MASTER_PROGRAM_TERMS.flatMap((term) =>
     layoutTerm(terms[term], term).unplaced.map(({ id }) => id)
   );
@@ -56,7 +49,7 @@ export default async function Image({
             {isOpen ? totalCredits : "A shared plan"}
           </span>
           <span style={{ fontSize: 42, fontWeight: 300, marginLeft: 20 }}>
-            {isOpen ? unit : ""}
+            {isOpen ? unitOf(totalCredits) : ""}
           </span>
         </div>
         <ShareLogo />

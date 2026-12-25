@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { Course } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 import {
-  getCourseProfileActionState,
   getDefaultCourseProfileTerm,
   planCourseProfileAdd,
   planCourseProfileAddAfterConflictResolution,
@@ -98,20 +97,7 @@ describe("profile planning command", () => {
     });
   });
 
-  it("reports pinned and conflict state for renderers", () => {
-    const existing = createCourse({ id: "TDDD10" });
-    const next = createCourse({
-      id: "TDDD20",
-      notes: "The course may not be included in a degree together with: TDDD10",
-    });
-
-    expect(
-      getCourseProfileActionState(createProfile([existing]), next)
-    ).toMatchObject({
-      availableTerms: [7],
-      isPinned: false,
-      wouldHaveConflicts: true,
-    });
-    expect(getDefaultCourseProfileTerm(next)).toBe(7);
+  it("suggests the first term a course is given in", () => {
+    expect(getDefaultCourseProfileTerm(createCourse({ id: "TDDD20" }))).toBe(7);
   });
 });

@@ -17,10 +17,11 @@ import {
   asProfile,
   countCourses,
   describeIssue,
+  describeLevel,
   describeNotices,
-  describeSum,
   formatDate,
   type NameTerm,
+  unitOf,
 } from "./words";
 import "./shared-plan.css";
 
@@ -58,13 +59,13 @@ export function SharedPlanView({
     <>
       <div className="wrap shared-head">
         <div className="shared-title">
-          <h1>
+          <h1 data-long={(plan.name?.length ?? 0) > 30 ? "" : undefined}>
             {plan.name ?? (count > 0 ? countCourses(count) : "An old plan")}
-            <span className="light">
-              {count > 0
-                ? `${plan.name ? `${countCourses(count)}, ` : ""}${describeSum(evaluation.totalCredits, evaluation.advancedCredits)}`
-                : "None of its courses are in the list today"}
-            </span>
+            {count > 0 ? null : (
+              <span className="light">
+                None of its courses are in the list today
+              </span>
+            )}
           </h1>
           <p>
             Someone {plan.programme ? `in ${plan.programme.name} ` : ""}
@@ -74,6 +75,17 @@ export function SharedPlanView({
               : ""}
           </p>
         </div>
+        {count > 0 ? (
+          <p className="shared-sum">
+            <b>{evaluation.totalCredits}</b>{" "}
+            <span>
+              {unitOf(evaluation.totalCredits)}
+              {plan.name ? ` in ${countCourses(count)}` : ""}
+              <br />
+              {describeLevel(evaluation.advancedCredits)}
+            </span>
+          </p>
+        ) : null}
         {count > 0 ? (
           <CopyPlan
             programme={plan.programme?.code ?? null}

@@ -338,7 +338,12 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       undo:
         lastChange && lastChange.after === saved
           ? () => {
-              getBrowserStore().update(() => lastChange.before);
+              // A message can keep this button after another tab has changed the plan.
+              const store = getBrowserStore();
+              store.refresh();
+              if (store.getSnapshot().plan === lastChange.after) {
+                store.update(() => lastChange.before);
+              }
               setLastChange(null);
             }
           : null,

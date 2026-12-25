@@ -223,7 +223,6 @@
 
   .figure-solid {
     fill: var(--piece);
-    stroke: var(--piece-edge);
   }
 
   .figure-open {

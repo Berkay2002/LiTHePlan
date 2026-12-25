@@ -1,19 +1,17 @@
 "use client";
 
 import { usePlan } from "@/components/plan/plan-provider";
+import { PlanAmount } from "./plan-amount";
 import { useAccount } from "./use-account";
 
-/** The reason for an account, in the student's own number: a plan that is only in this browser is gone with it. */
+/** The reason for an account, in the student's own plan: what is only in this browser is gone with it. */
 export function HereOnly() {
-  const { evaluation, plan } = usePlan();
+  const { evaluation } = usePlan();
   const { user } = useAccount();
   return (
     <div className="entrance-plan">
-      {plan && !user && evaluation.totalCredits > 0 ? (
-        <p className="where">
-          <b>{evaluation.totalCredits} hp</b>
-          planned, in this browser only
-        </p>
+      {!user && evaluation.totalCredits > 0 ? (
+        <PlanAmount>planned, in this browser only</PlanAmount>
       ) : null}
     </div>
   );

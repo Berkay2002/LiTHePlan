@@ -20,6 +20,8 @@ export default defineConfig({
   reporter: isCI ? [["github"], ["list"]] : "list",
   retries: isCI ? 1 : 0,
   testDir: "./tests",
+  // Those need a site with accounts: playwright.accounts.config.ts
+  testIgnore: "**/accounts.spec.ts",
   testMatch: "**/*.spec.ts",
   use: {
     baseURL: `http://localhost:${PORT}`,

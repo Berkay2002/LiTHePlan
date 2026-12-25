@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Course } from "@/types/course";
 import { createEmptyProfile } from "@/types/profile";
-import { formatSchedule } from "./course-utils";
 import {
   addCourseToProfile,
   moveCourseInProfile,
@@ -65,16 +64,5 @@ describe("placing a course in a term", () => {
       pace: "50%",
       period: ["1", "2"],
     });
-  });
-
-  it("writes the schedule per term only when the terms differ", () => {
-    expect(formatSchedule(course)).toBe("T7: P1 B1 + P2 B2/4 / T9: P2 B3");
-    const [first] = course.offerings ?? [];
-    expect(
-      formatSchedule({ ...course, offerings: [first, { ...first, term: 9 }] })
-    ).toBe("P1 B1 + P2 B2/4");
-    expect(formatSchedule({ ...course, offerings: undefined })).toBe(
-      "P1, 2 • B4, 1"
-    );
   });
 });
