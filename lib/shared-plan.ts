@@ -73,7 +73,8 @@ export function planFromLink(segment: string): SharedPlan | null {
       if (course) {
         terms[term].push(
           withOccasion(
-            forProgramme(course, programme?.code ?? null),
+            // Without a programme in the link nobody knows which terms are the sender's own
+            programme ? forProgramme(course, programme.code) : course,
             term,
             startsIn
           )

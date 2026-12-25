@@ -16,7 +16,21 @@ describe("offeringsFor", () => {
   it("shows a term that only master's students have to them alone", () => {
     expect(terms("TDTS08", "6CDDD")).toEqual([7]);
     expect(terms("TDTS08", "6CMED")).toEqual([7]);
-    expect(terms("TDTS08", null)).toEqual([7, 9]);
+    expect(terms("TDTS08", "6MICS")).toContain(9);
+  });
+
+  it("takes a student without a programme for an engineer, except in a master's course", () => {
+    expect(terms("TDTS08", null)).toEqual([7]);
+    const only = (kind: string, { inProgrammes }: CatalogueCourse) =>
+      inProgrammes.every(
+        ({ code }) => code.startsWith("6M") === (kind === "M")
+      );
+    for (const course of courses) {
+      const all = [...new Set(course.offerings.map(({ term }) => term))];
+      if (only("M", course) || only("C", course)) {
+        expect(terms(course.id, null)).toEqual(all);
+      }
+    }
   });
 
   it("never leaves a course without a time, and never invents a term", () => {

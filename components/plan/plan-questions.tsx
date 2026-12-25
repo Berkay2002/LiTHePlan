@@ -72,10 +72,15 @@ function renderQuestion(
   }
 
   const old = question.excludedBy;
-  const names = joinWords(old.map(({ id }) => id));
+  const ids = old.map(({ id }) => id);
+  const isPair = ids.length === 1;
   return (
     <Sheet
-      description="The university doesn’t let both count in one degree."
+      description={
+        isPair
+          ? "The university doesn’t let both count in one degree."
+          : "That is the university’s rule for a degree."
+      }
       footer={
         <>
           <button className="button" onClick={answer.replace} type="button">
@@ -86,13 +91,17 @@ function renderQuestion(
             onClick={answer.cancel}
             type="button"
           >
-            Keep {names}
+            Keep {joinWords(ids)}
           </button>
         </>
       }
       onClose={answer.cancel}
       open
-      title={`${course.id} or ${names}, not both`}
+      title={
+        isPair
+          ? `${course.id} or ${ids[0]}, not both`
+          : `${course.id} can’t count together with ${joinWords(ids, "or")}`
+      }
     >
       <div className="rivals">
         <div>

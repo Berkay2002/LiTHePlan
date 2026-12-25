@@ -114,8 +114,13 @@ export function PlanPaper({
   terms: StudentProfileTerms;
 }) {
   const profile = asProfile(terms);
-  const { advancedCredits, termEvaluations, totalCourses, totalCredits } =
-    evaluateProfile(profile);
+  const {
+    advancedCredits,
+    leftOut,
+    termEvaluations,
+    totalCourses,
+    totalCredits,
+  } = evaluateProfile(profile);
   const name: NameTerm = (term) =>
     termNumber(term, programme?.kind ?? "civilingenjör");
   const inPlan = coursesIn(terms);
@@ -152,7 +157,7 @@ export function PlanPaper({
           {issues.map((issue) => (
             <li key={JSON.stringify(issue)}>
               {"term" in issue ? `Term ${name(issue.term)}: ` : null}
-              {describeIssue(issue, name, { inPlan, programme })}
+              {describeIssue(issue, name, { inPlan, leftOut, programme })}
             </li>
           ))}
         </ul>

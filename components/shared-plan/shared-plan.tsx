@@ -53,8 +53,7 @@ export function SharedPlanView({
     termNumber(term, plan.programme?.kind ?? "civilingenjör");
   const count = evaluation.totalCourses;
 
-  const notices =
-    count > 0 ? describeNotices(plan, issues, evaluation.uncountedCourses) : [];
+  const notices = count > 0 ? describeNotices(plan, issues, evaluation) : [];
 
   return (
     <>
@@ -124,7 +123,8 @@ export function SharedPlanView({
                   >
                     <div className="shared-term-head">
                       <h2 id={`shared-term-${term}`}>Term {name(term)}</h2>
-                      <span>{totalCredits} hp</span>
+                      <p>{catalogue.terms[term]}</p>
+                      <b>{totalCredits} hp</b>
                     </div>
                     <ReaderBoard
                       before={
@@ -141,6 +141,7 @@ export function SharedPlanView({
                           <li key={JSON.stringify(issue)}>
                             {describeIssue(issue, name, {
                               inPlan,
+                              leftOut: evaluation.leftOut,
                               programme: plan.programme,
                             })}
                           </li>

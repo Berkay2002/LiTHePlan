@@ -13,11 +13,14 @@ export function PlanHere() {
   const credits = evaluation.totalCredits;
   // Without room in the browser the plan is gone with the page
   const here = saved ? "in this browser" : "on this page";
-  const guest = credits > 0 ? `planned, ${here} only` : `planned ${here}`;
+  const guest = `planned, ${here} only`;
   const mine = status === "saved" ? `${here} and your account` : here;
   const where = user ? mine : guest;
+  if (plan && evaluation.totalCourses === 0) {
+    return <p className="where">Nothing planned {here} yet</p>;
+  }
   return (
-    <div className="where">
+    <div className="where" data-waiting={plan ? undefined : ""}>
       {/* The place is there from the start, the words when the browser has read the plan */}
       <p>
         <b>{plan ? `${credits} hp` : "\u00a0"}</b>

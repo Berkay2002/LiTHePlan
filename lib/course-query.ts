@@ -345,17 +345,17 @@ export function sortCourses(
   );
 }
 
-/** The course as this programme has it: its own terms, and its own time where a course is given twice in a term. */
+/**
+ * The course as this programme has it: its own terms, and its own time where a course is given twice in a term.
+ * Without a programme it has the terms an engineer has, see `offeringsFor`.
+ */
 export function forProgramme(
   course: ListedCourse,
   programme: string | null
 ): ListedCourse {
-  if (!programme) {
-    return course;
-  }
   const given = offeringsFor(course, programme);
   const isOwn = ({ programmes }: Offering) =>
-    programmes?.includes(programme) ?? false;
+    programmes?.includes(programme ?? "") ?? false;
   const offerings = given.filter(
     (offering) =>
       isOwn(offering) ||

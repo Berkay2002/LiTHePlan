@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
+import { forProgramme } from "@/lib/course-query";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { offeringsFor } from "@/lib/programme-offerings";
 import { STUDY_PERIODS } from "@/lib/term-plan-schedule";
@@ -18,7 +19,12 @@ describe("countPerPlace", () => {
     "6MTSL",
     null,
   ])("counts the offerings that %s’s students have", (programme) => {
-    const counts = countPerPlace(courses, programme, everyTerm, new Set());
+    const counts = countPerPlace(
+      courses.map((course) => forProgramme(course, programme)),
+      programme,
+      everyTerm,
+      new Set()
+    );
     const expected = new Map([...counts.keys()].map((key) => [key, 0]));
     for (const course of courses) {
       const isOwn = course.inProgrammes.some(({ code }) => code === programme);
