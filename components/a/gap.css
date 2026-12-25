@@ -668,7 +668,7 @@
       "figure name name add"
       "figure when when add";
     grid-template-columns: auto auto minmax(0, 1fr) auto;
-    gap: 0 0.875rem;
+    gap: 0 min(0.875rem, 4vw);
     align-items: center;
     min-height: 4.25rem;
     contain-intrinsic-size: auto 4.25rem;
@@ -711,7 +711,7 @@
 
   .row-code {
     grid-area: code;
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 7vw);
     font-weight: 700;
     line-height: 1.2;
   }
@@ -751,7 +751,7 @@
     grid-area: add;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
+    width: min(2.75rem, 15vw);
     height: 2.75rem;
     background: var(--sheet);
     border-radius: var(--corner);
