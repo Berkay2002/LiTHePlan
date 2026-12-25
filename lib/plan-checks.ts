@@ -126,27 +126,26 @@ export interface CourseFit {
   term: MasterProgramTerm;
 }
 
-/** Every time the course is given in a term, with what stands in the way in the plan. The time it already has comes along. */
-export const findOccasions = <C extends Course>(
+/** What stands in the way of this course in a term, at the time that is first in its `offerings`. */
+export const findClashesWith = (
   plan: StudentProfile,
-  course: C,
+  course: Course,
   term: MasterProgramTerm
-): { clashesWith: string[]; course: C }[] => {
-  const others = plan.terms[term].filter(({ id }) => id !== course.id);
-  return occasionsIn(course, term).map((occasion) => ({
-    clashesWith: others
-      .filter((other) => findClashes([occasion, other], term).length > 0)
-      .map(({ id }) => id),
-    course: occasion,
-  }));
-};
+): string[] =>
+  plan.terms[term]
+    .filter(
+      (other) =>
+        other.id !== course.id && findClashes([course, other], term).length > 0
+    )
+    .map(({ id }) => id);
 
+/** For each term the course is given in. Where it is given twice, the time with the fewest clashes counts. */
 export function findFits(plan: StudentProfile, course: Course): CourseFit[] {
   return termsOf(course).map((term) => {
-    const [best] = findOccasions(plan, course, term).sort(
-      (a, b) => a.clashesWith.length - b.clashesWith.length
-    );
-    return { clashesWith: best.clashesWith, term };
+    const [clashesWith] = occasionsIn(course, term)
+      .map((occasion) => findClashesWith(plan, occasion, term))
+      .sort((a, b) => a.length - b.length);
+    return { clashesWith, term };
   });
 }
 
@@ -157,18 +156,25 @@ export interface WayOut {
 }
 
 /** For each clashing course, the first other time it is given that is free in the plan. */
-export function findWaysOut(plan: StudentProfile, issue: ClashIssue): WayOut[] {
+export function findWaysOut(
+  plan: StudentProfile,
+  issue: ClashIssue,
+  /** As the student's programme has the courses; a saved course may hold terms that aren't its own. */
+  catalogue?: ReadonlyMap<string, Course> | null
+): WayOut[] {
   return issue.courseIds.flatMap((id) => {
-    const course = plan.terms[issue.term].find((one) => one.id === id);
+    const course =
+      catalogue?.get(id) ??
+      plan.terms[issue.term].find((one) => one.id === id);
     if (!course) {
       return [];
     }
     for (const term of termsOf(course)) {
-      const free = findOccasions(plan, course, term).find(
-        ({ clashesWith }) => clashesWith.length === 0
+      const free = occasionsIn(course, term).find(
+        (occasion) => findClashesWith(plan, occasion, term).length === 0
       );
       if (free) {
-        return [{ course: free.course, term }];
+        return [{ course: free, term }];
       }
     }
     return [];

@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
 import type { Course } from "@/types/course";
 import { createEmptyProfile, type StudentProfile } from "@/types/profile";
+import { occasionsIn } from "./course-occasions";
 import { DEMO_PLANS } from "./demo-plans";
 import {
   findFits,
-  findOccasions,
   findPlanIssues,
   findWaysOut,
   fitsPlan,
@@ -102,10 +102,10 @@ describe("clashes", () => {
   it("offers the other occasion in the same term", () => {
     // TEAE01 is given in block 2 of period 1 and again in period 2; TDDD04 stands in period 1.
     const plan = toPlan({ 7: ["TEAE01"], 8: [], 9: [] });
-    const [inTwo, inOne] = findOccasions(plan, plan.terms[7][0], 7);
-    expect(inTwo.course.offerings?.[0].periods).toEqual({ 2: [2] });
-    expect(inOne.course.offerings?.[0].periods).toEqual({ 1: [2] });
-    plan.terms[7] = [inOne.course, catalogue.get("TDDD04") as Course];
+    const [inTwo, inOne] = occasionsIn(plan.terms[7][0], 7);
+    expect(inTwo.offerings?.[0].periods).toEqual({ 2: [2] });
+    expect(inOne.offerings?.[0].periods).toEqual({ 1: [2] });
+    plan.terms[7] = [inOne, catalogue.get("TDDD04") as Course];
     const [clash] = findPlanIssues(plan, catalogue);
     const [way] = clash.type === "clash" ? findWaysOut(plan, clash) : [];
     expect([way.course.id, way.term]).toEqual(["TEAE01", 7]);
