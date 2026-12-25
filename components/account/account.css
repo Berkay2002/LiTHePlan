@@ -185,10 +185,6 @@
     color: var(--soft);
   }
 
-  .which-aside {
-    font-size: 0.9375rem;
-  }
-
   .which-answers {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
@@ -210,6 +206,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+    align-content: start;
+    /* The footer stays below while the browser finds out who this is */
+    min-height: 100svh;
     padding-block: 1.25rem 4rem;
   }
 
@@ -298,6 +297,7 @@
     }
 
     .which-answers {
+      grid-template-columns: 1fr 1fr;
       column-gap: 2rem;
     }
 
