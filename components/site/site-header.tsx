@@ -11,8 +11,10 @@ import { Logo } from "@/components/ui/logo";
 import { LINKS } from "./site-links";
 
 /** Only a phone has the menu, and it comes after the page: the sheet behind it is 40 kB of script. */
-const SiteMenu = dynamic(() =>
-  import("./site-menu").then((module) => module.SiteMenu)
+// Without `loading` the whole page stands still until the menu has arrived
+const SiteMenu = dynamic(
+  () => import("./site-menu").then((module) => module.SiteMenu),
+  { loading: () => null }
 );
 
 export function SiteHeader() {
