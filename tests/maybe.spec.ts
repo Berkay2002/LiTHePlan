@@ -279,8 +279,12 @@ test("the arrow keys go through the hits of the search sheet", async ({
   page,
 }) => {
   await page.goto("/about");
-  await page.keyboard.press("Control+k");
   const sheet = page.getByRole("dialog", { name: "Find a course" });
+  // The page can't hear the keys before its script has started
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(sheet).toBeVisible({ timeout: 1000 });
+  }).toPass();
   const field = sheet.getByRole("searchbox", { name: "Search courses" });
   await field.fill("machine");
   await expect(sheet.locator(".row-link").nth(1)).toBeVisible();
