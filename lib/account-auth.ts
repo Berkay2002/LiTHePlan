@@ -12,9 +12,9 @@ type Fault = string | null;
 type Client = Awaited<ReturnType<typeof getClient>>;
 
 const attempt = async (
-  work: (
-    auth: Client["auth"]
-  ) => Promise<{ error: { code?: string; status?: number } | null }>
+  work: (auth: Client["auth"]) => Promise<{
+    error: { code?: string; name?: string; status?: number } | null;
+  }>
 ): Promise<Fault> => {
   try {
     const { error } = await work((await getClient()).auth);

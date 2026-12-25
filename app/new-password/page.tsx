@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Entrance } from "@/components/account/entrance";
 import { NewPassword } from "@/components/account/new-password";
-import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
@@ -16,14 +15,10 @@ export default async function Page({
   const { token_hash: tokenHash } = await searchParams;
   return (
     <Entrance
-      intro="When you save it, your other devices are signed out."
+      intro="When you save it, your other devices are signed out within an hour."
       title="New password"
     >
-      {accountsEnabled ? (
-        <NewPassword tokenHash={tokenHash} />
-      ) : (
-        <p>{SIGN_IN_UNAVAILABLE}</p>
-      )}
+      <NewPassword tokenHash={tokenHash} />
     </Entrance>
   );
 }
