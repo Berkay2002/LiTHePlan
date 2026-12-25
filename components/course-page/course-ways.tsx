@@ -8,7 +8,13 @@ import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
-import { doubtAbout, listWays, partInWords, type Way } from "@/lib/course-page";
+import {
+  doubtAbout,
+  listWays,
+  PART_ORDER,
+  partInWords,
+  type Way,
+} from "@/lib/course-page";
 import { findClashesWith } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
@@ -59,19 +65,19 @@ export function CourseWays({
   const isEmpty =
     plan !== null &&
     MASTER_PROGRAM_TERMS.every((term) => plan.terms[term].length === 0);
-  const own = new Set(
-    course.inProgrammes
-      .filter(({ code }) => code === programme)
-      .map(({ ecv }) => partInWords(ecv))
-  );
+  const own = PART_ORDER.filter((ecv) =>
+    course.inProgrammes.some(
+      (place) => place.code === programme && place.ecv === ecv
+    )
+  ).map(partInWords);
   let yours =
     ways.length > 1 && isEmpty
       ? "Adding it to a term starts your plan, no account needed"
       : "";
   if (programme && plan) {
     yours =
-      own.size > 0
-        ? `${[...own].join(" or ")} in your programme`
+      own.length > 0
+        ? `${capitalise(own.join(" or ").toLowerCase())} in your programme`
         : "Not in your programme’s plan";
   }
   const ownTerms = new Set(
@@ -84,7 +90,8 @@ export function CourseWays({
       : terms[term];
   const isForYou = ({ offering, term }: Way) =>
     ownTerms.has(term) &&
-    (offering.programmes?.includes(programme ?? "") ?? true);
+    (!(programme && offering.programmes) ||
+      offering.programmes.includes(programme));
   const noteOn = (way: Way) => {
     const { term } = way;
     if (programme) {
@@ -178,7 +185,7 @@ function WayToTake({
         />
         {isHere ? (
           <Button onClick={() => remove(course.id)} quiet>
-            Take out of term {number}
+            Remove from term {number}
           </Button>
         ) : (
           <Button

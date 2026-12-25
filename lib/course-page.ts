@@ -158,7 +158,7 @@ const PARTS = {
   E: "Elective",
   V: "Voluntary, doesn’t count in the degree",
 } as const;
-const PART_ORDER = ["C", "C/E", "E", "V", ""];
+export const PART_ORDER = ["C", "C/E", "E", "V", ""];
 
 export const partInWords = (ecv: string) =>
   PARTS[ecv as keyof typeof PARTS] ?? "Compulsory or elective: not stated";
@@ -257,7 +257,7 @@ export function groupProgrammes(
   );
 }
 
-/** Programmes with nothing of their own to say, the same part and the same terms, as one row with all their names. */
+/** Programmes where the course is the same thing in the same terms, as one row with all their names. */
 export function joinAlike(
   rows: ProgrammeRow[]
 ): (Omit<ProgrammeRow, "name"> & { names: string[] })[] {
@@ -266,12 +266,7 @@ export function joinAlike(
     Omit<ProgrammeRow, "name"> & { names: string[] }
   >();
   for (const { name, ...row } of rows) {
-    const isPlain =
-      row.notes.length === 0 &&
-      row.parts.every(({ specialisations }) => specialisations.length === 0);
-    const key = isPlain
-      ? JSON.stringify([row.parts, row.terms, row.isMaster])
-      : row.code;
+    const key = JSON.stringify([row.parts, row.terms, row.notes, row.isMaster]);
     const same = joined.get(key);
     if (same) {
       same.names.push(name);

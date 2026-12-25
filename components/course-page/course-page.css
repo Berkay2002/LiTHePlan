@@ -442,40 +442,15 @@
     margin-top: 0.75rem;
   }
 
-  .programmes li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    padding-block: 0.75rem;
+  .programmes > li {
+    display: grid;
+    gap: 0.5rem 3.5rem;
+    padding-block: 0.875rem;
     border-top: 1px solid var(--rule);
   }
 
-  .programmes-name {
-    flex: 1 1 10rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .programmes-name > span {
-    display: block;
-  }
-
-  .programmes-name > span + span {
-    margin-top: 0.25rem;
-  }
-
-  .programmes-term {
-    color: var(--soft);
-  }
-
   .programmes-part {
-    flex-basis: 100%;
     color: var(--soft);
-  }
-
-  .programmes-part > span {
-    display: block;
   }
 
   .programmes-part [data-ecv^="C"] {
@@ -483,10 +458,25 @@
     color: var(--ink);
   }
 
-  .programmes .programmes-note {
-    max-width: 65ch;
+  .programmes-names {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .programmes-names li + li {
     margin-top: 0.25rem;
+  }
+
+  .programmes-note {
+    max-width: 65ch;
+    margin-top: 0.5rem;
     font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .parts-only {
+    margin-top: 0.25rem;
+    color: var(--soft);
   }
 
   /* The same term again, with names standing in the gaps */
@@ -720,19 +710,33 @@
       font-size: 1rem;
     }
 
-    .programmes li {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 7.5rem;
+    .programmes > li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }
 
-    .programmes-part {
-      grid-row: 1;
-      grid-column: 2;
+    .programmes-names:has(li:nth-child(4)) {
+      columns: 2;
+      column-gap: 2rem;
     }
 
-    .programmes-term {
-      grid-row: 1;
-      grid-column: 3;
+    .programmes-names li {
+      break-inside: avoid;
+    }
+
+    .either {
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .beside {
+      grid-template-rows: auto repeat(4, minmax(3.5rem, auto));
+    }
+
+    .beside a {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-items: baseline;
     }
   }
 
@@ -876,10 +880,6 @@
 
     [data-several] .time-board {
       --place: 4.5rem;
-    }
-
-    .beside {
-      grid-template-rows: auto repeat(4, minmax(6rem, auto));
     }
 
     .beside-places .beside-own,

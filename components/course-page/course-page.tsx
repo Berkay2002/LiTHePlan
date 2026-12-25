@@ -74,17 +74,15 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
       </div>
       <div className="course-pair">
         <Contents course={course} />
-        <Parts course={course} />
-      </div>
-      <div className="course-pair">
-        <Programmes rows={programmes} />
         <div className="course-side">
-          {excluded.length > 0 ? (
-            <Either course={course} excluded={excluded} />
-          ) : null}
+          <Parts course={course} />
           <Facts course={course} />
         </div>
       </div>
+      <Programmes rows={programmes} />
+      {excluded.length > 0 ? (
+        <Either course={course} excluded={excluded} />
+      ) : null}
       <Beside
         course={course}
         neighbours={findNeighbours(
@@ -169,11 +167,11 @@ function LongText({ lead, text }: { lead?: boolean; text: string }) {
 function Contents({ course }: { course: CatalogueCourse }) {
   const { content, entryRequirements, prerequisites } = course;
   const texts = [
-    { text: entryRequirements, title: "What you must have to take it" },
+    { text: entryRequirements, title: "Entry requirements" },
     { text: prerequisites, title: "What you should know before" },
     {
       text: noticeOf(course.specificInformation),
-      title: "The university adds",
+      title: "Note from the university",
     },
   ].filter((one): one is { text: string; title: string } => Boolean(one.text));
   return (
@@ -199,6 +197,22 @@ function Parts({ course }: { course: CatalogueCourse }) {
   const kind = course.level === "avancerad nivå" ? "solid" : "open";
   const sum = course.modules.reduce((total, one) => total + one.credits, 0);
   const parts = [...course.modules].sort((a, b) => b.credits - a.credits);
+  if (parts.length === 1) {
+    const [{ code, credits, grading, name }] = parts;
+    return (
+      <section className="course-part">
+        <h2>How it is examined</h2>
+        <div>
+          <p className="course-lead">
+            {name}, {credits} hp
+          </p>
+          <p className="parts-only">
+            {code}, {gradingInWords(grading).toLowerCase()}
+          </p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="course-part">
       <h2>How it is examined</h2>
@@ -252,7 +266,7 @@ const partText = (
 
 function Programmes({ rows }: { rows: ProgrammeRow[] }) {
   return (
-    <section className="course-part course-main">
+    <section className="course-part">
       <h2>
         {rows.length === 1
           ? "In one programme’s plan"
@@ -262,20 +276,9 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
         {joinAlike(rows).map(
           ({ code, isMaster, names, notes, parts, terms }) => (
             <li key={code}>
-              <span className="programmes-name">
-                {names.map((name) => (
-                  <span key={name}>{name}</span>
-                ))}
-              </span>
-              <span className="programmes-term">
-                {terms.length > 1 ? "Terms" : "Term"}{" "}
-                {joinWords(
-                  terms.map((term) => `${isMaster ? term - 6 : term}`)
-                )}
-              </span>
-              <span className="programmes-part">
+              <div className="programmes-part">
                 {parts.map((part, index) => (
-                  <span data-ecv={part.ecv} key={part.ecv}>
+                  <p data-ecv={part.ecv} key={part.ecv}>
                     {partText(
                       part,
                       parts
@@ -284,15 +287,26 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
                           ({ specialisations }) => specialisations.length > 0
                         )
                     )}
-                  </span>
+                  </p>
                 ))}
+                <p>
+                  {terms.length > 1 ? "Terms" : "Term"}{" "}
+                  {joinWords(terms.map((term) => (isMaster ? term - 6 : term)))}
+                </p>
+              </div>
+              <div>
+                <ul className="programmes-names">
+                  {names.map((name) => (
+                    <li key={name}>{name}</li>
+                  ))}
+                </ul>
                 {notes.map(({ text, where }) => (
-                  <span className="programmes-note" key={text}>
+                  <p className="programmes-note" key={text}>
                     <q lang={languageOf(text)}>{text}</q>
                     {where ? ` (${where})` : null}
-                  </span>
+                  </p>
                 ))}
-              </span>
+              </div>
             </li>
           )
         )}
