@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { joinWords } from "@/components/plan/places";
+import removed from "@/data/removed-courses.json";
+import { catalogue, listedCourses } from "@/lib/catalogue";
 import {
   cutSlabs,
   type ExcludedCourse,
@@ -6,6 +9,7 @@ import {
   findNeighbours,
   gradingInWords,
   groupProgrammes,
+  joinAlike,
   languageOf,
   listWays,
   type Neighbour,
@@ -16,21 +20,10 @@ import {
   splitText,
   teachingInWords,
 } from "@/lib/course-page";
-import removed from "@/data/removed-courses.json";
-import { catalogue, listedCourses } from "@/lib/catalogue";
-import { STUDY_PERIODS } from "@/lib/term-plan-schedule";
-import type {
-  CatalogueCourse,
-  Offering,
-  RemovedCourse,
-} from "@/types/course";
+import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import type { CatalogueCourse, Offering, RemovedCourse } from "@/types/course";
 import { CourseWays } from "./course-ways";
 import "./course-page.css";
-
-const list = (words: string[], last = "and") =>
-  words.length > 1
-    ? `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`
-    : words.join("");
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
   const excluded = findExcluded(
@@ -43,12 +36,16 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
   const masterTerms = course.offerings
     .map(({ term }) => term)
     .filter((term) => !forEngineers.some(({ terms }) => terms.includes(term)));
-  const [{ offering }] = listWays(course);
+  const ways = listWays(course);
+  const [{ offering }] = ways;
   const term = forEngineers.length > 0 ? offering.term : offering.term - 6;
 
   return (
     <article className="wrap course">
-      <div className="course-first">
+      <div
+        className="course-first"
+        data-several={ways.length > 1 ? "" : undefined}
+      >
         <header className="course-head">
           <h1>
             <span className="course-code">{course.id}</span>{" "}
@@ -59,10 +56,15 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
               {course.nameSv}
             </p>
           )}
-          <p className="course-worth">
-            <b>{course.credits} hp</b> <span lang="sv">{course.level}</span>
-          </p>
-          <p className="course-taught">{teachingInWords(course)}</p>
+          <div className="course-aside">
+            <p className="course-worth">
+              <b>{course.credits} hp</b> <span lang="sv">{course.level}</span>
+            </p>
+            <p className="course-taught">{teachingInWords(course)}</p>
+            <noscript>
+              <p>Adding it to a plan needs JavaScript</p>
+            </noscript>
+          </div>
         </header>
         <CourseWays
           course={listedCourses.find(({ id }) => id === course.id) ?? course}
@@ -135,17 +137,29 @@ function Either({
   );
 }
 
+/** The university's texts are lines, some of them points in a list. */
+const Lines = ({ text }: { text: string }) =>
+  text
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line) => (
+      <p data-point={line.startsWith("•") ? "" : undefined} key={line}>
+        {line}
+      </p>
+    ));
+
 function LongText({ lead, text }: { lead?: boolean; text: string }) {
-  const [first, after] = lead ? splitText(text, 140) : ["", text];
+  const [first, after] =
+    lead && !text.startsWith("•") ? splitText(text, 140) : ["", text];
   const [start, rest] = splitText(after);
   return (
     <div className="course-text" lang={languageOf(text)}>
       {first ? <p className="course-lead">{first}</p> : null}
-      {start ? <p>{start}</p> : null}
+      {start ? <Lines text={start} /> : null}
       {rest ? (
         <details>
           <summary lang="en">Read the rest</summary>
-          <p>{rest}</p>
+          <Lines text={rest} />
         </details>
       ) : null}
     </div>
@@ -224,9 +238,11 @@ const partText = (
   isAfterSpecial: boolean
 ) => {
   if (specialisations.length > 0) {
-    return `${partInWords(ecv)} in ${list(specialisations)}`;
+    return `${partInWords(ecv)} in ${joinWords(specialisations)}`;
   }
-  return isAfterSpecial && ecv === "E" ? "Otherwise elective" : partInWords(ecv);
+  return isAfterSpecial && ecv === "E"
+    ? "Otherwise elective"
+    : partInWords(ecv);
 };
 
 function Programmes({ rows }: { rows: ProgrammeRow[] }) {
@@ -238,32 +254,42 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
           : `In ${rows.length} programmes’ plans`}
       </h2>
       <ul className="programmes">
-        {rows.map(({ code, isMaster, name, notes, parts, terms }) => (
-          <li key={code}>
-            <span className="programmes-name">{name}</span>
-            <span className="programmes-term">
-              Term{" "}
-              {list(terms.map((term) => `${isMaster ? term - 6 : term}`))}
-            </span>
-            <span className="programmes-part">
-              {parts.map((part, index) => (
-                <span data-ecv={part.ecv} key={part.ecv}>
-                  {partText(
-                    part,
-                    parts
-                      .slice(0, index)
-                      .some(({ specialisations }) => specialisations.length > 0)
-                  )}
-                </span>
-              ))}
-              {notes.map((note) => (
-                <q key={note} lang={languageOf(note)}>
-                  {note}
-                </q>
-              ))}
-            </span>
-          </li>
-        ))}
+        {joinAlike(rows).map(
+          ({ code, isMaster, names, notes, parts, terms }) => (
+            <li key={code}>
+              <span className="programmes-name">
+                {names.map((name) => (
+                  <span key={name}>{name}</span>
+                ))}
+              </span>
+              <span className="programmes-term">
+                {terms.length > 1 ? "Terms" : "Term"}{" "}
+                {joinWords(
+                  terms.map((term) => `${isMaster ? term - 6 : term}`)
+                )}
+              </span>
+              <span className="programmes-part">
+                {parts.map((part, index) => (
+                  <span data-ecv={part.ecv} key={part.ecv}>
+                    {partText(
+                      part,
+                      parts
+                        .slice(0, index)
+                        .some(
+                          ({ specialisations }) => specialisations.length > 0
+                        )
+                    )}
+                  </span>
+                ))}
+                {notes.map((note) => (
+                  <q key={note} lang={languageOf(note)}>
+                    {note}
+                  </q>
+                ))}
+              </span>
+            </li>
+          )
+        )}
       </ul>
     </section>
   );
@@ -301,6 +327,16 @@ function Beside({
           </span>
         ))}
         <ul className="beside-places">
+          {STUDY_PERIODS.flatMap((period) =>
+            STUDY_BLOCKS.map((block) => (
+              <li
+                aria-hidden="true"
+                className="time-gap"
+                key={`${period}-${block}`}
+                style={{ gridColumn: period, gridRow: block }}
+              />
+            ))
+          )}
           {cutSlabs(offering.periods, course.credits).map((slab) => (
             <li
               className={`beside-own time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
@@ -339,7 +375,7 @@ function Facts({ course }: { course: CatalogueCourse }) {
     { name: "Level", value: `${course.level} (${course.levelCode})` },
     {
       name: "Huvudområde",
-      value: list(course.huvudomraden) || "Inget huvudområde",
+      value: joinWords(course.huvudomraden) || "Inget huvudområde",
     },
     { name: "Examiner", value: course.examinator },
   ].filter(({ value }) => value);

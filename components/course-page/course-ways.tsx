@@ -2,22 +2,19 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { capitalise, describeTime } from "@/components/plan/places";
+import { useState } from "react";
+import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
-import {
-  doubtAbout,
-  listWays,
-  partInWords,
-  type Way,
-} from "@/lib/course-page";
+import { doubtAbout, listWays, partInWords, type Way } from "@/lib/course-page";
 import { findOccasions } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import { offeringsFor } from "@/lib/programme-offerings";
 import {
   getCourseBlocksForPeriod,
   STUDY_PERIODS,
@@ -46,8 +43,6 @@ const rivalsIn = (
     )
   );
 
-const EMPTY = "Starts your plan, no account needed";
-
 /** Every term the course is given in, drawn as the time it takes there, with your own plan around it. */
 export function CourseWays({
   course,
@@ -61,57 +56,91 @@ export function CourseWays({
 }) {
   const { plan, programme, question } = usePlan();
   const ways = listWays(course);
-  const isEmpty = !MASTER_PROGRAM_TERMS.some(
-    (term) => plan && plan.terms[term].length > 0
-  );
+  const isEmpty =
+    plan !== null &&
+    MASTER_PROGRAM_TERMS.every((term) => plan.terms[term].length === 0);
   const own = new Set(
     course.inProgrammes
       .filter(({ code }) => code === programme)
       .map(({ ecv }) => partInWords(ecv))
   );
-  let yours = ways.length > 1 && isEmpty ? EMPTY : "";
+  let yours =
+    ways.length > 1 && isEmpty
+      ? "Adding it to a term starts your plan, no account needed"
+      : "";
   if (programme && plan) {
     yours =
       own.size > 0
         ? `${[...own].join(" or ")} in your programme`
         : "Not in your programme’s plan";
   }
+  const ownTerms = new Set(
+    offeringsFor(course, programme).map(({ term }) => term)
+  );
+  // The place only where it is what tells two times in a term apart
+  const whenAndWhere = ({ offering: { campus }, term }: Way) =>
+    course.offerings.some((one) => one.term === term && one.campus !== campus)
+      ? `${terms[term]}, ${campus}`
+      : terms[term];
+  const isForYou = ({ offering, term }: Way) =>
+    ownTerms.has(term) &&
+    (offering.programmes?.includes(programme ?? "") ?? true);
+  const noteOn = (way: Way) => {
+    const { term } = way;
+    if (programme) {
+      return isForYou(way) ? "" : "Not at this time for your programme";
+    }
+    return masterTerms.includes(term) && masterTerms.length < course.term.length
+      ? "Only in the plans of master’s programmes"
+      : "";
+  };
+  const suited = ways.filter(isForYou);
   return (
     <>
+      <p className="ways-yours">{yours}</p>
       <div className="ways" data-count={Math.min(ways.length, 3)}>
         {ways.map((way) => (
           <WayToTake
-            isForMasters={masterTerms.includes(way.term)}
             isMasterOnly={masterTerms.length === course.term.length}
             isOnly={ways.length === 1}
+            isSuited={suited.length === 1 && suited[0] === way}
+            isTwice={ways.filter(({ term }) => term === way.term).length > 1}
             key={`${way.term}-${JSON.stringify(way.offering)}`}
-            season={terms[way.term]}
+            note={noteOn(way)}
+            season={whenAndWhere(way)}
             way={way}
           />
         ))}
       </div>
-      <p className="ways-yours">{yours}</p>
       {question && plan ? <PlanQuestions terms={terms} /> : null}
     </>
   );
 }
 
 function WayToTake({
-  isForMasters,
   isMasterOnly,
   isOnly,
+  isSuited,
+  isTwice,
+  note,
   season,
   way: { course, offering, term },
 }: {
-  isForMasters: boolean;
   isMasterOnly: boolean;
   isOnly: boolean;
+  /** The only way for the visitor's programme, or the only way there is. */
+  isSuited: boolean;
+  /** Given at another time in the same term too. */
+  isTwice: boolean;
+  /** What is special about this term, if anything. */
+  note: string;
   season: string;
   way: Way<ListedCourse>;
 }) {
   const { add, move, plan, programme, remove, termNumber, termOf } = usePlan();
   const number = isMasterOnly && !programme ? term - 6 : termNumber(term);
   const inTerm = termOf(course.id);
+  const [isPressed, setIsPressed] = useState(false);
   const planned = plan?.terms[term].find(({ id }) => id === course.id);
   const isHere =
     planned !== undefined && timeKey(planned, term) === timeKey(course, term);
@@ -134,7 +163,7 @@ function WayToTake({
           code={course.id}
           credits={course.credits}
           isAdvanced={course.level === "avancerad nivå"}
-          isSeated={isHere}
+          isPressed={isHere && isPressed}
           offering={offering}
           rivals={rivalsIn(others, term, clashes)}
         />
@@ -144,9 +173,7 @@ function WayToTake({
           {capitalise(describeTime(course, term))}
         </p>
         {offering.continues ? <p>Goes on into the next term</p> : null}
-        {isForMasters && !isMasterOnly ? (
-          <p>Only in the plans of master’s programmes</p>
-        ) : null}
+        {note ? <p>{note}</p> : null}
         {doubt ? <p>{doubt}</p> : null}
         <Standing
           clashes={clashes}
@@ -160,14 +187,18 @@ function WayToTake({
           </Button>
         ) : (
           <Button
-            onClick={() =>
-              inTerm
-                ? move(course.id, term, course)
-                : add(course, term, true)
-            }
-            quiet={!isOnly}
+            onClick={() => {
+              setIsPressed(true);
+              if (inTerm) {
+                move(course.id, term, course);
+              } else {
+                add(course, term, true);
+              }
+            }}
+            quiet={!isSuited}
           >
             {inTerm ? "Move" : "Add"} to term {number}
+            {isTwice ? `, period ${offering.periods[1] ? 1 : 2}` : ""}
           </Button>
         )}
       </div>
@@ -196,14 +227,14 @@ function Standing({
   if (excluded.length > 0) {
     return (
       <p className="way-standing">
-        Not together with {excluded.map(({ id }) => id).join(" and ")}, which
-        you have
+        Not together with {joinWords(excluded.map(({ id }) => id))}, which you
+        have
       </p>
     );
   }
   if (clashes.length > 0) {
     return (
-      <p className="way-standing mark">Clashes with {clashes.join(" and ")}</p>
+      <p className="way-standing mark">Clashes with {joinWords(clashes)}</p>
     );
   }
   if (isHere) {
@@ -216,5 +247,9 @@ function Standing({
   if (planned.length > 0) {
     return <p className="way-standing">Fits your plan</p>;
   }
-  return <p className="way-standing">{isOnly ? EMPTY : ""}</p>;
+  return (
+    <p className="way-standing">
+      {isOnly && plan ? "Starts your plan, no account needed" : ""}
+    </p>
+  );
 }

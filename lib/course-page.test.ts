@@ -81,7 +81,10 @@ describe("noticeOf", () => {
     );
     for (const { excludes, id, specificInformation } of courses) {
       const words = noticeOf(specificInformation);
-      expect(excludes.filter((code) => words.includes(code)), id).toEqual([]);
+      expect(
+        excludes.filter((code) => words.includes(code)),
+        id
+      ).toEqual([]);
     }
   });
 });
@@ -90,7 +93,9 @@ describe("doubtAbout", () => {
   it("rests on notes that are still in the plans", () => {
     const words = (id: string) => JSON.stringify(get(id).planNotes);
     expect(words("TDEI74")).toContain("Från och med 2028 ges alltså inget VT");
-    expect(words("TMMS21")).toContain("HT24 och senare ligger kursen i termin 6");
+    expect(words("TMMS21")).toContain(
+      "HT24 och senare ligger kursen i termin 6"
+    );
     expect(doubtAbout("TDEI74", 8)).not.toBeNull();
     expect(doubtAbout("TDEI74", 7)).toBeNull();
   });

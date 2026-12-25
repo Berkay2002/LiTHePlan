@@ -23,6 +23,8 @@ const reach = (from: number, to: number) =>
     "--start": Math.min(from, to) - 1,
   }) as CSSProperties;
 
+const placeOf = ({ block, period }: Rival) => `${period}-${block}`;
+
 const middle = ({ from, to }: { from: number; to: number }) => (from + to) / 2;
 
 /** A term with one course in it, drawn as the time it takes. Decoration for a screen reader: the words stand beside it. */
@@ -30,15 +32,15 @@ export function TimeBoard({
   code,
   credits,
   isAdvanced,
-  isSeated,
+  isPressed,
   offering,
   rivals = [],
 }: {
   code: string;
   credits: number;
   isAdvanced: boolean;
-  /** In the plan, and so pressed all the way into its place. */
-  isSeated?: boolean;
+  /** Just put in the plan by a press: the piece goes down into its place. */
+  isPressed?: boolean;
   offering: Offering;
   rivals?: Rival[];
 }) {
@@ -57,7 +59,7 @@ export function TimeBoard({
     <div
       aria-hidden="true"
       className="time-board"
-      data-seated={isSeated ? "" : undefined}
+      data-pressed={isPressed ? "" : undefined}
     >
       {STUDY_PERIODS.map((period) => (
         <span
@@ -68,6 +70,7 @@ export function TimeBoard({
           Period {period}
         </span>
       ))}
+      <span className="time-block time-corner">Block</span>
       {STUDY_BLOCKS.map((block) => (
         <span className="time-block" key={block} style={{ gridRow: block + 1 }}>
           <span>Block </span>
@@ -83,17 +86,27 @@ export function TimeBoard({
           />
         ))
       )}
-      {rivals.map((rival) => (
-        <span
-          className="time-rival"
-          data-clash={rival.isClash && isTaken(rival) ? "" : undefined}
-          data-half={isTaken(rival) ? "" : undefined}
-          key={`${rival.code}-${rival.period}-${rival.block}`}
-          style={{ gridColumn: rival.period + 1, gridRow: rival.block + 1 }}
-        >
-          {rival.code}
-        </span>
-      ))}
+      {[...new Set(rivals.map(placeOf))].map((place) => {
+        const there = rivals.filter((rival) => placeOf(rival) === place);
+        const [first] = there;
+        return (
+          <span
+            className="time-rival"
+            data-clash={
+              isTaken(first) && there.some(({ isClash }) => isClash)
+                ? ""
+                : undefined
+            }
+            data-half={isTaken(first) ? "" : undefined}
+            key={place}
+            style={{ gridColumn: first.period + 1, gridRow: first.block + 1 }}
+          >
+            {there.map(({ code: other }) => (
+              <span key={other}>{other}</span>
+            ))}
+          </span>
+        );
+      })}
       {slabs.map((slab) => {
         const inThere = rivals.filter(
           (rival) =>

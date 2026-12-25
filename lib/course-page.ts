@@ -230,6 +230,31 @@ export function groupProgrammes(
   );
 }
 
+/** Programmes with nothing of their own to say, the same part and the same terms, as one row with all their names. */
+export function joinAlike(
+  rows: ProgrammeRow[]
+): (Omit<ProgrammeRow, "name"> & { names: string[] })[] {
+  const joined = new Map<
+    string,
+    Omit<ProgrammeRow, "name"> & { names: string[] }
+  >();
+  for (const { name, ...row } of rows) {
+    const isPlain =
+      row.notes.length === 0 &&
+      row.parts.every(({ specialisations }) => specialisations.length === 0);
+    const key = isPlain
+      ? JSON.stringify([row.parts, row.terms, row.isMaster])
+      : row.code;
+    const same = joined.get(key);
+    if (same) {
+      same.names.push(name);
+    } else {
+      joined.set(key, { ...row, names: [name] });
+    }
+  }
+  return [...joined.values()];
+}
+
 export interface ExcludedCourse {
   id: string;
   /** Null when the site knows nothing but the code. */
