@@ -331,8 +331,8 @@
   }
 
   .course-text [data-point] {
-    padding-left: 0.625em;
-    text-indent: -0.625em;
+    padding-left: 0.5em;
+    text-indent: -0.5em;
   }
 
   .course-text .course-lead + p {
@@ -724,7 +724,7 @@
     }
 
     .either {
-      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
       gap: 1.25rem 2rem;
     }
 
@@ -737,6 +737,10 @@
       flex-wrap: wrap;
       gap: 0 1rem;
       align-items: baseline;
+    }
+
+    .beside a b {
+      flex: 0 0 5em;
     }
   }
 

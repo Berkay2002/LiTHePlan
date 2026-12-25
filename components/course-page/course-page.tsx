@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { joinWords } from "@/components/plan/places";
+import { capitalise, joinWords } from "@/components/plan/places";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedCourses } from "@/lib/catalogue";
 import {
@@ -264,6 +264,11 @@ const partText = (
     : partInWords(ecv);
 };
 
+const termsInWords = (terms: number[], isMaster: boolean) =>
+  `${terms.length > 1 ? "terms" : "term"} ${joinWords(
+    terms.map((term) => (isMaster ? term - 6 : term))
+  )}`;
+
 function Programmes({ rows }: { rows: ProgrammeRow[] }) {
   return (
     <section className="course-part">
@@ -287,12 +292,14 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
                           ({ specialisations }) => specialisations.length > 0
                         )
                     )}
+                    {parts.length === 1
+                      ? `, ${termsInWords(terms, isMaster)}`
+                      : null}
                   </p>
                 ))}
-                <p>
-                  {terms.length > 1 ? "Terms" : "Term"}{" "}
-                  {joinWords(terms.map((term) => (isMaster ? term - 6 : term)))}
-                </p>
+                {parts.length > 1 ? (
+                  <p>{capitalise(termsInWords(terms, isMaster))}</p>
+                ) : null}
               </div>
               <div>
                 <ul className="programmes-names">
