@@ -6,6 +6,7 @@ import { joinWords } from "@/components/plan/places";
 import { catalogue, listedById } from "@/lib/catalogue";
 import {
   compareHref,
+  type ExamPart,
   groupExams,
   MOST_COMPARED,
   type Split,
@@ -339,13 +340,19 @@ function Differences({ courses }: { courses: CatalogueCourse[] }) {
     course,
     parts: groupExams(course.modules),
   }));
-  const most = Math.max(...courses.map(({ credits }) => credits));
+  const sumOf = (parts: ExamPart[]) =>
+    parts.reduce((sum, { credits }) => sum + credits, 0);
+  // The parts of some courses replace each other, and add up to more than the course gives
+  const doubled = exams.filter(
+    ({ course, parts }) => sumOf(parts) > course.credits
+  );
+  const most = Math.max(
+    ...exams.map(({ course, parts }) => Math.max(course.credits, sumOf(parts)))
+  );
   const hours = Math.max(
-    ...courses.map(({ credits, hours: stated }) =>
-      Math.max(
-        credits * HOURS_PER_HP,
-        (stated?.scheduled ?? 0) + (stated?.self ?? 0)
-      )
+    most * HOURS_PER_HP,
+    ...courses.map(
+      ({ hours: stated }) => (stated?.scheduled ?? 0) + (stated?.self ?? 0)
     )
   );
   return (
@@ -374,6 +381,12 @@ function Differences({ courses }: { courses: CatalogueCourse[] }) {
           <section>
             <Head>{headExams(courses)}</Head>
             <ExamLengths courses={exams} most={most} />
+            {doubled.map(({ course: { credits, id } }) => (
+              <p className="compare-same" key={id}>
+                Some parts of {id} replace each other: together they give{" "}
+                {credits} hp
+              </p>
+            ))}
           </section>
         )}
         <Facts courses={courses} />

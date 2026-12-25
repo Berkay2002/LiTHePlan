@@ -99,6 +99,21 @@ test("counts terms from 1 for master’s courses, in the drawing and the button"
   await expect(page.getByText("No hours scheduled yet")).toBeVisible();
 });
 
+test("draws parts that replace each other inside the page", async ({
+  page,
+}) => {
+  await page.goto("/compare/TATA74-TNE110");
+  await expect(
+    page.getByText("Some parts of TATA74 replace each other")
+  ).toBeVisible();
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
