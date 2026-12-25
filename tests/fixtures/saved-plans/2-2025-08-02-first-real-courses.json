@@ -1,0 +1,114 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "name": "My Master's Plan",
+  "created_at": "2026-12-25T13:58:57.276Z",
+  "updated_at": "2026-12-25T13:58:57.277Z",
+  "terms": {
+    "7": [
+      {
+        "id": "TNM091",
+        "name": "Media Production for Immersive Environments",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 7,
+        "period": ["1", "2"],
+        "block": ["2", "1"],
+        "pace": "50%",
+        "examination": ["PROJ", "LAB"],
+        "campus": "Norrköping",
+        "programs": ["Media Technology and Engineering"],
+        "notes": ""
+      },
+      {
+        "id": "TNGO22",
+        "name": "Modelling and Simulation",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 7,
+        "period": ["2"],
+        "block": ["2"],
+        "pace": "100%",
+        "examination": [],
+        "campus": "Norrköping",
+        "programs": ["Media Technology and Engineering"],
+        "notes": ""
+      },
+      {
+        "id": "TDDD23",
+        "name": "Design and Programming of Computer Games",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 7,
+        "period": ["1"],
+        "block": ["2"],
+        "pace": "100%",
+        "examination": ["PROJ"],
+        "campus": "Linköping",
+        "programs": [
+          "Information Technology",
+          "Computer Science and Engineering",
+          "Computer Science",
+          "Programming"
+        ],
+        "notes": ""
+      }
+    ],
+    "8": [
+      {
+        "id": "TNK093",
+        "name": "Mobile Communication",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 8,
+        "period": ["1", "2"],
+        "block": ["1", "4"],
+        "pace": "50%",
+        "examination": [],
+        "campus": "Norrköping",
+        "programs": [
+          "Electrical Engineering",
+          "Transportation Systems Engineering"
+        ],
+        "notes": "Kursen får ej ingå i examen tillsammans med: TNK110"
+      },
+      {
+        "id": "TNK110",
+        "name": "Mobile Communication and Networks",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 8,
+        "period": ["1", "2"],
+        "block": ["1", "4"],
+        "pace": "50%",
+        "examination": [],
+        "campus": "Norrköping",
+        "programs": [
+          "Electrical Engineering",
+          "Transportation Systems Engineering"
+        ],
+        "notes": ""
+      }
+    ],
+    "9": [
+      {
+        "id": "TBMI04",
+        "name": "E-health: Visions and Tools",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 9,
+        "period": ["2"],
+        "block": ["2+4"],
+        "pace": "100%",
+        "examination": ["SEM", "PROJ", "UPG"],
+        "campus": "Linköping, US",
+        "programs": ["Biomedical Engineering"],
+        "notes": ""
+      }
+    ]
+  },
+  "metadata": {
+    "total_credits": 36,
+    "advanced_credits": 18,
+    "is_valid": false
+  }
+}

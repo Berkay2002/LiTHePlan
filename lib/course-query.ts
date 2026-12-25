@@ -295,10 +295,7 @@ export function findCourses(
     .map(({ course }) => course);
 }
 
-/**
- * The course as a student of this programme meets it: only the terms their plan holds, and their own occasion first
- * where a course is given at different times for different programmes.
- */
+/** The course as this programme has it: its own terms, and its own time where a course is given twice in a term. */
 export function forProgramme(
   course: ListedCourse,
   programme: string | null
@@ -306,15 +303,19 @@ export function forProgramme(
   if (!programme) {
     return course;
   }
-  const isOwn = (offering: Offering) =>
-    offering.programmes?.includes(programme) ? 0 : 1;
-  const offerings = [...offeringsFor(course, programme)].sort(
-    (a, b) => isOwn(a) - isOwn(b)
+  const given = offeringsFor(course, programme);
+  const isOwn = ({ programmes }: Offering) =>
+    programmes?.includes(programme) ?? false;
+  const offerings = given.filter(
+    (offering) =>
+      isOwn(offering) ||
+      !given.some((other) => other.term === offering.term && isOwn(other))
   );
-  const terms = new Set(offerings.map(({ term }) => `${term}`));
-  return {
-    ...course,
-    offerings,
-    term: course.term.filter((term) => terms.has(term)),
-  };
+  return offerings.length === course.offerings.length
+    ? course
+    : {
+        ...course,
+        offerings,
+        term: [...new Set(offerings.map(({ term }) => `${term}`))].sort(),
+      };
 }

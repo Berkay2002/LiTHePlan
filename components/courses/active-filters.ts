@@ -15,7 +15,7 @@ export function listFilters(
   programme: ProgrammeOption | undefined,
   nameTerm: (term: MasterProgramTerm) => number
 ): ActiveFilter[] {
-  const filters: (ActiveFilter | false | null | "" | undefined)[] = [
+  const filters: (ActiveFilter | false | null | 0 | "" | undefined)[] = [
     query.term && {
       label: `Term ${nameTerm(query.term)}`,
       without: { term: null },

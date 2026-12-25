@@ -12,6 +12,8 @@ import {
 } from "react";
 import { forProgramme } from "@/lib/course-query";
 import { DEMO_PLANS } from "@/lib/demo-plans";
+import { occasionsIn, termsOf } from "@/lib/course-occasions";
+import { findPlanChanges, type PlanChange } from "@/lib/plan-changes";
 import { findPlanIssues, type PlanIssue } from "@/lib/plan-checks";
 import type { PlanCodes } from "@/lib/plan-link";
 import {
@@ -27,20 +29,18 @@ import {
 import {
   evaluateProfile,
   type ProfileEvaluation,
+  withEvaluatedProfileMetadata,
 } from "@/lib/profile-evaluation";
-import {
-  planCourseProfileAdd,
-  planCourseProfileAddAfterConflictResolution,
-} from "@/lib/profile-planning-command";
+import { planCourseProfileAdd } from "@/lib/profile-planning-command";
 import {
   addCourseToProfile,
   clearProfile,
   clearTermInProfile,
   getCourseTermInProfile,
   isCourseInProfile,
-  moveCourseInProfile,
   removeCourseFromProfile,
 } from "@/lib/profile-utils";
+import { kindOf, termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
@@ -56,39 +56,55 @@ export type PlanQuestion =
       course: Course;
       /** Excluded courses the student has already agreed to take out. */
       replacing: Course[];
+      /** Where it can stand. A course given twice in a term (`occasionsIn`) is asked about even when there is only one. */
       terms: MasterProgramTerm[];
       type: "choose-term";
     };
 
 export interface PlanContextValue {
-  /** Adds at once, or sets `question` when the student has to choose. Pass a term to skip that choice. */
-  add: (course: Course, term?: MasterProgramTerm) => void;
+  /** Writes today's credits, levels and times into the saved plan: the student has read `changes`. */
+  acceptChanges: () => void;
+  /**
+   * Adds at once, or sets `question` when the student has to choose. Pass a term to skip that choice,
+   * and `isChosen` when `course` comes from `occasionsIn`, so that its time isn't asked for either.
+   */
+  add: (course: Course, term?: MasterProgramTerm, isChosen?: boolean) => void;
   answer: {
     cancel: () => void;
-    chooseTerm: (term: MasterProgramTerm) => void;
+    /** Pass the course from `occasionsIn` when it is given twice in that term. */
+    chooseTerm: (term: MasterProgramTerm, occasion?: Course) => void;
     /** Takes out the excluded courses and adds the new one, as one change. */
     replace: () => void;
   };
+  /** What the university has changed since the student saved these courses. The plan already counts with today's facts. */
+  changes: PlanChange[];
   clear: (term?: MasterProgramTerm) => void;
   /** Every course by code, or null until the list has arrived. */
   courses: ReadonlyMap<string, ListedCourse> | null;
   coursesFailed: boolean;
   evaluation: ProfileEvaluation;
   issues: PlanIssue[];
-  move: (courseId: string, to: MasterProgramTerm) => void;
+  /** `occasion`, from `occasionsIn`, moves it to that time; it may be in the same term. */
+  move: (courseId: string, to: MasterProgramTerm, occasion?: Course) => void;
   /** Null until the browser has read what is saved. */
   plan: StudentProfile | null;
   /** The student's programme code, remembered in this browser. */
   programme: string | null;
   question: PlanQuestion | null;
   remove: (courseId: string) => void;
+  /** Puts a whole plan in place of the student's own, as one change that `undo` takes back. */
+  replaceAll: (terms: StudentProfile["terms"]) => void;
   retryCourses: () => void;
   /** False when the browser refused to save. */
   saved: boolean;
   setProgramme: (code: string | null) => void;
+  /** The student's own number for a term: 1, 2, 3 in a master's programme. */
+  termNumber: (term: MasterProgramTerm) => number;
   termOf: (courseId: string) => MasterProgramTerm | null;
   /** Takes back the latest change, if there is one. */
   undo: (() => void) | null;
+  /** Something saved here couldn't be read; the browser keeps it as it was, beside the plan. */
+  unreadable: boolean;
 }
 
 const PlanContext = createContext<PlanContextValue | null>(null);
@@ -148,6 +164,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
         allCourses.map((course) => [course.id, forProgramme(course, programme)])
       ),
     [allCourses, programme]
+  );
+  // A saved course can stand in a term, or at a time, that isn't the programme's own: it keeps that, so it needs them all.
+  const everyCourse = useMemo(
+    () => allCourses && new Map(allCourses.map((course) => [course.id, course])),
+    [allCourses]
   );
   const [coursesFailed, setCoursesFailed] = useState(false);
   const [question, setQuestion] = useState<PlanQuestion | null>(null);
@@ -221,7 +242,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo((): PlanContextValue => {
     const saved = snapshot?.plan ?? null;
-    const plan = saved && courses ? refreshPlan(saved, courses) : saved;
+    const plan = saved && everyCourse ? refreshPlan(saved, everyCourse) : saved;
     const current = plan ?? EMPTY_PLAN;
 
     const put = (
@@ -230,11 +251,10 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       without: Course[]
     ) => {
       change((before) => {
-        const cleared = without.reduce(
-          (result, { id }) => removeCourseFromProfile(result, id),
-          before
-        );
-        return addCourseToProfile(cleared, course, term);
+        const cleared = without.reduce(takeOut, before);
+        return isCourseInProfile(cleared, course.id)
+          ? cleared
+          : addCourseToProfile(cleared, course, term);
       });
       setQuestion(null);
     };
@@ -242,25 +262,30 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     const addWithout = (
       course: Course,
       without: Course[],
-      wanted?: MasterProgramTerm
+      wanted?: MasterProgramTerm,
+      isChosen?: boolean
     ) => {
-      const decision = planCourseProfileAddAfterConflictResolution(course);
-      if (wanted && course.term.includes(`${wanted}`)) {
-        put(course, wanted, without);
-      } else if (decision.type === "ready-to-add") {
-        put(course, decision.term, without);
-      } else if (decision.type === "term-selection-required") {
-        setQuestion({
-          course,
-          replacing: without,
-          terms: decision.availableTerms,
-          type: "choose-term",
-        });
+      const given = termsOf(course);
+      const terms = wanted && given.includes(wanted) ? [wanted] : given;
+      const [first] = terms;
+      if (
+        first &&
+        terms.length === 1 &&
+        (isChosen || occasionsIn(course, first).length === 1)
+      ) {
+        put(course, first, without);
+      } else if (first) {
+        setQuestion({ course, replacing: without, terms, type: "choose-term" });
       }
     };
 
     return {
-      add(course, term) {
+      acceptChanges() {
+        if (everyCourse) {
+          change((before) => refreshPlan(before, everyCourse));
+        }
+      },
+      add(course, term, isChosen) {
         if (!plan || isCourseInProfile(plan, course.id)) {
           return;
         }
@@ -276,13 +301,13 @@ export function PlanProvider({ children }: { children: ReactNode }) {
           });
           return;
         }
-        addWithout(course, [], term);
+        addWithout(course, [], term, isChosen);
       },
       answer: {
         cancel: () => setQuestion(null),
-        chooseTerm(term) {
+        chooseTerm(term, occasion) {
           if (question?.type === "choose-term") {
-            put(question.course, term, question.replacing);
+            put(occasion ?? question.course, term, question.replacing);
           }
         },
         replace() {
@@ -295,6 +320,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
           }
         },
       },
+      changes: saved && everyCourse ? findPlanChanges(saved, everyCourse) : [],
       clear: (term) =>
         change((before) =>
           term ? clearTermInProfile(before, term) : clearProfile(before)
@@ -302,25 +328,33 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       courses,
       coursesFailed,
       evaluation: evaluateProfile(current),
-      issues: plan && courses ? findPlanIssues(plan, courses) : [],
-      move(courseId, to) {
+      issues: plan ? findPlanIssues(plan, courses) : [],
+      move(courseId, to, occasion) {
         const from = getCourseTermInProfile(current, courseId);
-        if (from && from !== to) {
-          change((before) => moveCourseInProfile(before, courseId, from, to));
+        const course =
+          occasion ??
+          courses?.get(courseId) ??
+          (from && current.terms[from].find(({ id }) => id === courseId));
+        if (
+          course &&
+          termsOf(course).includes(to) &&
+          (occasion || from !== to)
+        ) {
+          change((before) =>
+            addCourseToProfile(takeOut(before, course), course, to)
+          );
         }
       },
       plan,
       programme,
       question,
-      remove: (courseId) =>
-        change((before) =>
-          isCourseInProfile(before, courseId)
-            ? removeCourseFromProfile(before, courseId)
-            : before
-        ),
+      remove: (id) => change((before) => takeOut(before, { id })),
+      replaceAll: (terms) =>
+        change((before) => withEvaluatedProfileMetadata({ ...before, terms })),
       retryCourses: loadCourses,
       saved: snapshot?.saved ?? true,
       setProgramme,
+      termNumber: (term) => termNumber(term, kindOf(programme)),
       termOf: (courseId) => getCourseTermInProfile(current, courseId),
       undo: previous
         ? () => {
@@ -328,10 +362,12 @@ export function PlanProvider({ children }: { children: ReactNode }) {
             setPrevious(null);
           }
         : null,
+      unreadable: snapshot?.unreadable ?? false,
     };
   }, [
     snapshot,
     courses,
+    everyCourse,
     coursesFailed,
     question,
     previous,
@@ -343,6 +379,9 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 
   return <PlanContext.Provider value={value}>{children}</PlanContext.Provider>;
 }
+
+const takeOut = (plan: StudentProfile, { id }: Pick<Course, "id">) =>
+  isCourseInProfile(plan, id) ? removeCourseFromProfile(plan, id) : plan;
 
 const codesToTerms = (
   codes: PlanCodes,

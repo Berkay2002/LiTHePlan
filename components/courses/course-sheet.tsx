@@ -95,12 +95,11 @@ function renderCourse(
           if (inTerm) {
             move(course.id, term, version);
           } else {
-            add(version, term);
+            add(version, term, true);
           }
           onClose();
         }}
         plan={plan}
-        programme={programme}
         terms={terms}
       />
       {listed ? (

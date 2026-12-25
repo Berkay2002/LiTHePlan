@@ -1,0 +1,44 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "name": "My Master's Plan",
+  "created_at": "2026-12-25T13:58:57.090Z",
+  "updated_at": "2026-12-25T13:58:57.091Z",
+  "terms": {
+    "7": [
+      {
+        "id": "TQXX33",
+        "name": "Advanced Software Engineering",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 7,
+        "period": 1,
+        "block": 1,
+        "pace": "100%",
+        "examination": ["TEN", "LAB"],
+        "campus": "Linköping",
+        "programs": ["Datateknik", "Elektroteknik", "Industriell Ekonomi"]
+      }
+    ],
+    "8": [
+      {
+        "id": "TQXX41",
+        "name": "Cybersecurity",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 8,
+        "period": 2,
+        "block": [1, 4],
+        "pace": "50%",
+        "examination": ["TEN", "LAB"],
+        "campus": "Distans",
+        "programs": ["Datateknik", "Elektroteknik", "Industriell Ekonomi"]
+      }
+    ],
+    "9": []
+  },
+  "metadata": {
+    "total_credits": 12,
+    "advanced_credits": 12,
+    "is_valid": true
+  }
+}

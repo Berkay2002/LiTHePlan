@@ -1,0 +1,170 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "name": "My Master's Plan",
+  "created_at": "2026-12-25T13:58:57.632Z",
+  "updated_at": "2026-12-25T13:58:57.633Z",
+  "terms": {
+    "7": [
+      {
+        "id": "TAMS43",
+        "name": "Probability Theory and Bayesian Networks",
+        "programs": [
+          "Civilingenjör i datateknik",
+          "Civilingenjör i informationsteknologi",
+          "Civilingenjör i mjukvaruteknik",
+          "Civilingenjör i teknisk fysik och elektroteknik",
+          "Civilingenjör i teknisk fysik och elektroteknik - internationell",
+          "Civilingenjör i teknisk matematik",
+          "Computer Science, masterprogram",
+          "Matematik, masterprogram"
+        ],
+        "huvudomrade": "Matematik, Tillämpad matematik",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 7,
+        "period": ["1", "2"],
+        "block": ["4", "4"],
+        "pace": 0.5,
+        "examination": ["UPG", "TEN"],
+        "campus": "Linköping",
+        "notes": null,
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      },
+      {
+        "id": "TANA09",
+        "name": "Computational Engineering Mathematics",
+        "programs": [
+          "Civilingenjör i datateknik",
+          "Civilingenjör i informationsteknologi",
+          "Civilingenjör i mjukvaruteknik"
+        ],
+        "huvudomrade": "Matematik, Tillämpad matematik",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 4,
+        "level": "grundnivå",
+        "term": 7,
+        "period": ["2"],
+        "block": ["1"],
+        "pace": 1,
+        "examination": ["LAB", "SEM", "TEN"],
+        "campus": "Linköping",
+        "notes": "The course may not be included in a degree together with: TANA21",
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      }
+    ],
+    "8": [
+      {
+        "id": "TATA54",
+        "name": "Number Theory",
+        "programs": [
+          "Civilingenjör i datateknik",
+          "Civilingenjör i informationsteknologi",
+          "Civilingenjör i mjukvaruteknik",
+          "Civilingenjör i teknisk fysik och elektroteknik",
+          "Civilingenjör i teknisk fysik och elektroteknik - internationell",
+          "Civilingenjör i teknisk matematik",
+          "Computer Science, masterprogram"
+        ],
+        "huvudomrade": "Matematik, Tillämpad matematik",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 8,
+        "period": ["1", "2"],
+        "block": ["3", "1"],
+        "pace": 0.5,
+        "examination": ["TEN"],
+        "campus": "Linköping",
+        "notes": null,
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      },
+      {
+        "id": "NKED20",
+        "name": "Drug Discovery and Pharmaceutical Development",
+        "programs": [
+          "Civilingenjör i kemisk biologi - med valbar utgång till naturvetenskaplig kandidat",
+          "Civilingenjör i teknisk biologi"
+        ],
+        "huvudomrade": "Teknisk biologi, Kemisk biologi",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "term": 8,
+        "period": ["2"],
+        "block": ["2"],
+        "pace": 1,
+        "examination": [],
+        "campus": "Linköping",
+        "notes": null,
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      }
+    ],
+    "9": [
+      {
+        "id": "TBMI04",
+        "name": "E-health: Visions and Tools",
+        "programs": [
+          "Civilingenjör i datateknik",
+          "Civilingenjör i design och produktutveckling",
+          "Civilingenjör i informationsteknologi",
+          "Civilingenjör i kemisk biologi - med valbar utgång till naturvetenskaplig kandidat",
+          "Civilingenjör i mjukvaruteknik",
+          "Civilingenjör i teknisk biologi"
+        ],
+        "huvudomrade": "Medicinsk teknik",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 9,
+        "period": ["2"],
+        "block": ["2+4"],
+        "pace": 1,
+        "examination": ["SEM", "PROJ", "UPG"],
+        "campus": "Linköping, US",
+        "notes": null,
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      },
+      {
+        "id": "NBIC60",
+        "name": "Molecular Environmental Toxicology",
+        "programs": ["Protein Science, masterprogram"],
+        "huvudomrade": "Biologi, Kemisk biologi",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "credits": 6,
+        "level": "grundnivå",
+        "term": 9,
+        "period": ["2"],
+        "block": ["2"],
+        "pace": 1,
+        "examination": [],
+        "campus": "Linköping",
+        "notes": null,
+        "created_at": "2025-09-27T23:45:53.83534+00:00",
+        "updated_at": "2025-09-27T23:45:53.83534+00:00",
+        "orientations": []
+      }
+    ]
+  },
+  "metadata": {
+    "total_credits": 34,
+    "advanced_credits": 12,
+    "is_valid": false
+  }
+}

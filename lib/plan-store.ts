@@ -1,4 +1,4 @@
-import { keepOccasion } from "@/lib/occasions";
+import { todaysCourse } from "@/lib/course-occasions";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -20,6 +20,8 @@ export interface PlanSnapshot {
   plan: StudentProfile;
   /** False when the browser refused to save, so the page can say so. */
   saved: boolean;
+  /** Something saved here couldn't be read. All of it is kept under PLAN_BACKUP_KEY. */
+  unreadable?: boolean;
 }
 
 type PlanStorage = Pick<Storage, "getItem" | "removeItem" | "setItem">;
@@ -32,6 +34,12 @@ const isSavedCourse = (value: unknown): value is Course =>
   typeof value.id === "string" &&
   typeof value.credits === "number";
 
+/** Plans saved in autumn 2025 (28 September to 1 November) hold the database's 0.5 and 1 instead of "50%" and "100%". */
+const withPaceAsText = (course: Course): Course =>
+  typeof course.pace === "number"
+    ? { ...course, pace: course.pace === 1 ? "100%" : "50%" }
+    : course;
+
 /** Reads what any earlier version of the site has saved. Throws when it isn't a plan at all. */
 export function parseSavedPlan(text: string): StudentProfile {
   const saved: unknown = JSON.parse(text);
@@ -43,7 +51,9 @@ export function parseSavedPlan(text: string): StudentProfile {
   const terms = createEmptyTerms();
   for (const term of MASTER_PROGRAM_TERMS) {
     const courses = saved.terms[term];
-    terms[term] = Array.isArray(courses) ? courses.filter(isSavedCourse) : [];
+    terms[term] = Array.isArray(courses)
+      ? courses.filter(isSavedCourse).map(withPaceAsText)
+      : [];
   }
 
   const readDate = (value: unknown, otherwise: Date) => {
@@ -61,6 +71,17 @@ export function parseSavedPlan(text: string): StudentProfile {
   });
 }
 
+const countSaved = (text: string): number => {
+  const { terms } = JSON.parse(text) as { terms: Record<string, unknown> };
+  return MASTER_PROGRAM_TERMS.reduce((sum, term) => {
+    const courses = terms[term];
+    return sum + (Array.isArray(courses) ? courses.length : 0);
+  }, 0);
+};
+
+const countCourses = ({ terms }: StudentProfile): number =>
+  MASTER_PROGRAM_TERMS.reduce((sum, term) => sum + terms[term].length, 0);
+
 export function createPlanStore(getStorage: () => PlanStorage) {
   let snapshot: PlanSnapshot | null = null;
   const listeners = new Set<() => void>();
@@ -72,23 +93,33 @@ export function createPlanStore(getStorage: () => PlanStorage) {
     }
   };
 
+  const keepBackup = (text: string) => {
+    try {
+      getStorage().setItem(PLAN_BACKUP_KEY, text);
+    } catch {
+      // Nothing more can be done: the browser refuses to store anything.
+    }
+  };
+
   const read = (): PlanSnapshot => {
     let text: string | null = null;
     try {
       text = getStorage().getItem(PLAN_STORAGE_KEY);
-      return {
-        plan: text ? parseSavedPlan(text) : createEmptyProfile(),
-        saved: true,
-      };
-    } catch {
-      if (text) {
-        try {
-          getStorage().setItem(PLAN_BACKUP_KEY, text);
-        } catch {
-          // Nothing more can be done: the browser refuses to store anything.
-        }
+      if (!text) {
+        return { plan: createEmptyProfile(), saved: true };
       }
-      return { plan: createEmptyProfile(), saved: text !== null };
+      const plan = parseSavedPlan(text);
+      if (countCourses(plan) < countSaved(text)) {
+        keepBackup(text);
+        return { plan, saved: true, unreadable: true };
+      }
+      return { plan, saved: true };
+    } catch {
+      if (!text) {
+        return { plan: createEmptyProfile(), saved: false };
+      }
+      keepBackup(text);
+      return { plan: createEmptyProfile(), saved: true, unreadable: true };
     }
   };
 
@@ -113,7 +144,10 @@ export function createPlanStore(getStorage: () => PlanStorage) {
     },
 
     update(change: (plan: StudentProfile) => StudentProfile) {
-      const plan = change(getSnapshot().plan);
+      // Another tab can have saved a newer plan than this one shows. A plan the browser refused to save lives only here.
+      const shown = getSnapshot();
+      const newest = shown.saved ? read() : shown;
+      const plan = change(newest.saved ? newest.plan : shown.plan);
       let saved = true;
       try {
         getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
@@ -134,10 +168,9 @@ export function refreshPlan(
 ): StudentProfile {
   const terms = createEmptyTerms();
   for (const term of MASTER_PROGRAM_TERMS as readonly MasterProgramTerm[]) {
-    terms[term] = plan.terms[term].map((course) => {
-      const fresh = catalogue.get(course.id);
-      return fresh ? keepOccasion(fresh, course) : course;
-    });
+    terms[term] = plan.terms[term].map(
+      (course) => todaysCourse(course, term, catalogue) ?? course
+    );
   }
   return withEvaluatedProfileMetadata({ ...plan, terms });
 }

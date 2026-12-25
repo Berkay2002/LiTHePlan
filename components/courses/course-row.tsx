@@ -71,7 +71,9 @@ export const CourseRow = memo(function Row({
         </span>
         {part ? <span className="row-part">{part}</span> : null}
         {inTerm ? (
-          <span className="row-part">In your plan, term {nameTerm(inTerm)}</span>
+          <span className="row-planned">
+            In your plan, term {nameTerm(inTerm)}
+          </span>
         ) : null}
         {clashesWith ? (
           <span className="row-clash">Clashes with {clashesWith}</span>

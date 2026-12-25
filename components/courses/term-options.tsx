@@ -1,8 +1,8 @@
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { CourseFigure } from "@/components/ui/figure";
+import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { describeOccasion } from "@/lib/course-words";
-import { findOccasions, withOccasion } from "@/lib/occasions";
-import { findFits } from "@/lib/plan-checks";
+import { findClashesWith } from "@/lib/plan-checks";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
@@ -23,7 +23,6 @@ export function TermOptions({
   nameTerm,
   onChoose,
   plan,
-  programme,
   terms,
 }: {
   course: Course;
@@ -33,26 +32,19 @@ export function TermOptions({
   /** Gets the course with the chosen occasion first. */
   onChoose: (course: Course, term: MasterProgramTerm) => void;
   plan: StudentProfile;
-  programme: string | null;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const planned = inTerm
     ? plan.terms[inTerm].find(({ id }) => id === course.id)
     : undefined;
-  const given = findFits(plan, course).map(({ term }) => term);
+  const given = termsOf(course);
   // A course can stand in a term it isn't listed for; that term is still the one to show.
   const shown = inTerm && !given.includes(inTerm) ? [inTerm, ...given] : given;
 
   const options = shown.flatMap((term) => {
-    const occasions = findOccasions(course, term, programme);
-    const versions =
-      occasions.length > 1
-        ? occasions.map((occasion) => withOccasion(course, occasion))
-        : [course];
+    const versions = occasionsIn(course, term);
     return versions.map((version) => ({
-      clashesWith:
-        findFits(plan, version).find((fit) => fit.term === term)?.clashesWith ??
-        [],
+      clashesWith: findClashesWith(plan, version, term),
       isHere:
         term === inTerm &&
         (versions.length === 1 ||

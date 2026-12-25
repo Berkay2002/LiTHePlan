@@ -60,6 +60,7 @@ export function ProgrammeChoice({
           </label>
         ))}
       </div>
+      <div className="programme-columns">
       {GROUPS.map(({ kind, name, terms }) => {
         const inGroup = programmes.filter(
           (programme) => (programme.kind ?? "civilingenjör") === kind
@@ -127,6 +128,7 @@ export function ProgrammeChoice({
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
