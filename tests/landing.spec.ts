@@ -167,6 +167,26 @@ test("an open place never names a course that no longer fits", async ({
   await expect(other).not.toContainText("Abstract Algebra");
 });
 
+test("all courses are all of them, also with a programme of one's own", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() =>
+    localStorage.setItem("litheplan-programme", "6CMJU")
+  );
+  const link = page.getByRole("link", { name: /^All \d+ courses$/ });
+  const count = ((await link.textContent()) ?? "").match(/\d+/)?.[0];
+  await link.click();
+  await expect(page.getByText(new RegExp(`^${count} courses`))).toBeVisible();
+  await expect(page).toHaveURL(/\/courses\?all=1$/);
+  await page.reload();
+  await expect(page.getByText(new RegExp(`^${count} courses`))).toBeVisible();
+  // It stays their programme
+  expect(
+    await page.evaluate(() => localStorage.getItem("litheplan-programme"))
+  ).toBe("6CMJU");
+});
+
 test("the search on the start page leads to the list", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Or search" }).fill("grafik");

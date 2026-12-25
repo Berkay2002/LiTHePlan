@@ -79,8 +79,9 @@ export function useCatalogue(
   const [isAddressRead, setIsAddressRead] = useState(left !== null);
 
   const query = useMemo(
-    () => ({ ...filters, programme }),
-    [filters, programme]
+    // A link to all courses shows them all, and the programme stays the student’s own
+    () => ({ ...filters, programme: wantsAll ? null : programme }),
+    [filters, programme, wantsAll]
   );
   const asked = useDeferredValue(query);
   const corrected = useMemo(
@@ -116,7 +117,7 @@ export function useCatalogue(
     setFilters({ ...wanted, text: wanted.text || typed });
     setFitsWith(rest.fits);
     setMaybeWith(rest.maybe);
-    setWantsAll(rest.wantsAll);
+    setWantsAll(rest.wantsAll && !wanted.programme);
     setSort(rest.sort);
     setIsAddressRead(true);
   }, [left, setProgramme]);

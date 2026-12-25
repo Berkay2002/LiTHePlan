@@ -123,9 +123,10 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    padding-inline: 0.625rem;
-    font-size: 1.375rem;
+    padding-inline: min(0.625rem, 3vw);
+    font-size: min(1.375rem, 6.5vw);
     font-stretch: 112%;
+    white-space: nowrap;
     border-radius: var(--corner);
   }
 
