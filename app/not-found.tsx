@@ -1,36 +1,66 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SitePage } from "@/components/site/site-page";
-import { ButtonLink } from "@/components/ui/button";
-import "./not-found.css";
+import { LostCourses } from "@/components/states/lost-courses";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { TextField } from "@/components/ui/field";
+import { catalogue, listedCourses } from "@/lib/catalogue";
+import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
+import "@/components/states/states.css";
 
-export const metadata: Metadata = { title: "Nothing here" };
+export const metadata: Metadata = { title: "Page not found" };
+
+const terms = MASTER_PROGRAM_TERMS.map((term) => ({
+  count: findCourses(listedCourses, { ...EMPTY_QUERY, term }).length,
+  season: catalogue.terms[term].toLowerCase(),
+  term,
+}));
 
 export default function NotFound() {
   return (
     <SitePage>
-      <div className="wrap lost">
-        <div aria-hidden="true" className="lost-board">
-          <span />
-          <span />
-          <span />
-          <span className="lost-place">404</span>
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <div>
-          <h1>There is nothing in this place</h1>
-          <p>
-            The address may be mistyped, or the course may no longer be given.
-          </p>
-          <div className="lost-actions">
-            <ButtonLink href="/">All courses</ButtonLink>
+      <div className="wrap state">
+        <div className="state-words">
+          <h1>This page doesn’t exist</h1>
+          <p>The address may be mistyped, or the page has been removed.</p>
+          {/* A plain form, so that it works without JavaScript too. */}
+          <form action="/" className="state-search">
+            <TextField
+              label="Find a course"
+              name="q"
+              placeholder="Code, name or subject"
+              required
+              type="search"
+            />
+            <Button type="submit">Search</Button>
+          </form>
+          <div className="state-actions">
+            <ButtonLink href="/" quiet>
+              All courses
+            </ButtonLink>
             <ButtonLink href="/profile/edit" quiet>
               My plan
             </ButtonLink>
           </div>
         </div>
+        <LostCourses>
+          <section className="state-list">
+            <h2>Courses by term</h2>
+            <ul>
+              {terms.map(({ count, season, term }) => (
+                <li key={term}>
+                  <Link className="state-row" href={`/?term=${term}`}>
+                    <span className="state-open">{count}</span>
+                    <span>
+                      courses in term {term}, {season}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </LostCourses>
       </div>
     </SitePage>
   );
