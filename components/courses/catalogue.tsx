@@ -11,12 +11,11 @@ import { PlanStrip, showList } from "@/components/plan/plan-strip";
 import { usePlaceCounts } from "@/components/plan/use-plan-places";
 import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
-import { occasionsIn, termsOf } from "@/lib/course-occasions";
-import { countFilters } from "@/lib/course-query";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { LeftOutProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
+import { listFilters } from "./active-filters";
 import { CourseList, WaitingRows } from "./course-list";
 import { CourseSheet } from "./course-sheet";
 import { type FilterOptions, Filters } from "./filters";
@@ -65,7 +64,8 @@ export function Catalogue({
   const programme = programmes.find(({ code }) => code === query.programme);
   const nameTerm = (term: MasterProgramTerm) =>
     termNumber(term, programme?.kind);
-  const filterCount = countFilters(query) + (fits ? 1 : 0);
+  const filterCount =
+    listFilters(query, programme, nameTerm).length + (fits ? 1 : 0);
   const hasPlan =
     plan !== null && Object.values(plan.terms).some((term) => term.length > 0);
 
@@ -86,12 +86,6 @@ export function Catalogue({
       if (termOf(course.id)) {
         keepQuiet();
         remove(course.id);
-        return;
-      }
-      const inTerms = wanted ? [wanted] : termsOf(course);
-      if (inTerms.some((one) => occasionsIn(course, one).length > 1)) {
-        // Given twice in a term: the sheet shows both times.
-        setOpenCourse(course);
         return;
       }
       keepQuiet();
