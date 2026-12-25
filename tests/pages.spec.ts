@@ -8,6 +8,8 @@ const PAGES = [
   "/courses?programme=6CDDD",
   "/courses/all",
   "/course/TSBK07",
+  "/compare",
+  "/compare/TDDE01-TBMI26",
   "/programme/6CDDD",
   "/profile/edit",
   "/profile/6CDDD_7-TDDE01_8-TSBK07",

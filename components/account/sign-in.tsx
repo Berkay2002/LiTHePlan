@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { ButtonLink } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import { signIn } from "@/lib/account-auth";
 import {
   AccountForm,
@@ -16,20 +15,11 @@ import {
 } from "./form";
 import { useAccount } from "./use-account";
 
-/** In place of a form, for somebody who is signed in already. */
+/** In place of a form, for somebody who has signed in from another tab: the server sends the others on. */
 export function SignedIn() {
-  const { user } = useAccount();
-  return (
-    <div className="account-form">
-      <p>
-        You are signed in as <b>{user?.email}</b>.
-      </p>
-      <ButtonLink href="/profile/edit">My plan</ButtonLink>
-      <ButtonLink href="/account" quiet>
-        Account
-      </ButtonLink>
-    </div>
-  );
+  const router = useRouter();
+  useEffect(() => router.replace("/account"), [router]);
+  return <p role="status">Opening your account</p>;
 }
 
 export function SignIn({ problem }: { problem?: string }) {
