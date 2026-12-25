@@ -206,11 +206,19 @@ export function getProgrammeRules(code: string): RulesView | null {
       },
     ],
     name: listed.name,
-    notGiven: (programme.notGiven ?? []).map(({ code: id, name, term }) => ({
-      code: id,
-      name,
-      term: termNumber(term as MasterProgramTerm, kind),
-    })),
+    // Two profiles can have the same course struck through in the same term.
+    notGiven: (programme.notGiven ?? [])
+      .filter(
+        (one, index, all) =>
+          all.findIndex(
+            ({ code: id, term }) => id === one.code && term === one.term
+          ) === index
+      )
+      .map(({ code: id, name, term }) => ({
+        code: id,
+        name,
+        term: termNumber(term as MasterProgramTerm, kind),
+      })),
     profiles,
     silent: (Object.keys(SILENT) as RuleKind[]).flatMap((one) =>
       programme.rules.some((rule) => rule.kind === one)

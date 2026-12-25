@@ -201,7 +201,7 @@ export function ProgrammeRules({
       ))}
       <div className="rules-foot">
         {notGiven.map((course) => (
-          <p key={course.code}>
+          <p key={`${course.code}-${course.term}`}>
             {course.code} {course.name} is compulsory, or one to choose from, in
             term {course.term}, but the plan strikes it through: it isn’t given
             then.

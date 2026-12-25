@@ -138,5 +138,7 @@ test("without accounts nobody is asked to sign in, and an old saved link says wh
   await expect(
     page.getByRole("heading", { level: 1, name: /Saved plans can’t be opened/ })
   ).toBeVisible();
-  await expect(page.getByRole("main")).toContainText("The plan isn’t lost.");
+  await expect(page.getByRole("main")).toContainText(
+    "we can’t tell whether this one is still there"
+  );
 });

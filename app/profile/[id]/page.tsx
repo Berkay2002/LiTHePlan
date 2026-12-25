@@ -7,6 +7,7 @@ import {
   asProfile,
   countCourses,
   describeSum,
+  nameInText,
 } from "@/components/shared-plan/words";
 import { SitePage } from "@/components/site/site-page";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
@@ -19,6 +20,7 @@ import { openPlan, readAddress } from "./open-plan";
 
 interface Props {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ whole?: string }>;
 }
 
 const addressOf = (id: string) => `${new URL(SITE_URL).host}/profile/${id}`;
@@ -39,7 +41,7 @@ const describePlan = (
     description: `${describeSum(totalCredits, advancedCredits)}. ${names.join(" ")}`,
     title:
       plan.name ??
-      `${countCourses(totalCourses)}${plan.programme ? ` in ${plan.programme.name}` : ""}`,
+      `${countCourses(totalCourses)}${plan.programme ? ` in ${nameInText(plan.programme)}` : ""}`,
   };
 };
 
@@ -91,7 +93,8 @@ async function SavedPlan({ id }: { id: string }) {
         }
       >
         <p>
-          The plan isn’t lost. {/* A full reload, also without JavaScript. */}
+          So we can’t tell whether this one is still there.{" "}
+          {/* A full reload, also without JavaScript. */}
           <a href={`/profile/${id}`}>Try again</a>, or plan your own meanwhile.
         </p>
         <Ways />
@@ -101,19 +104,23 @@ async function SavedPlan({ id }: { id: string }) {
   return <SharedPlanView address={addressOf(id)} plan={plan} />;
 }
 
-export default async function SharedPlanPage({ params }: Props) {
+export default async function SharedPlanPage({ params, searchParams }: Props) {
   const id = readAddress((await params).id);
+  if (isSavedPlanId(id) && "whole" in (await searchParams)) {
+    return (
+      <SitePage>
+        <SavedPlan id={id} />
+      </SitePage>
+    );
+  }
   if (isSavedPlanId(id)) {
     return (
       <SitePage>
-        {/* Without JavaScript the browser never moves the plan into its place. The layer comes before Tailwind's base,
-            whose own rule for [hidden] is important too. The plan comes after the footer in the document. */}
+        {/* Without JavaScript the browser never puts late parts in their place: that reader waits for the whole page. */}
         <noscript>
-          <style>{`#opening{display:none}@layer theme{[hidden][id^="S:"]{display:block!important}}[id^="S:"]{--columns:2.5rem}body{display:flex;flex-direction:column}.site-footer{order:1}`}</style>
+          <meta content="0; url=?whole" httpEquiv="refresh" />
         </noscript>
-        <Suspense
-          fallback={<NoPlan id="opening" title="Opening the saved plan" />}
-        >
+        <Suspense fallback={<NoPlan title="Opening the saved plan" />}>
           <SavedPlan id={id} />
         </Suspense>
       </SitePage>

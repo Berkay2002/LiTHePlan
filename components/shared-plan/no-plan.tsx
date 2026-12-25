@@ -19,15 +19,13 @@ export function Ways() {
 /** The same page with nothing to put in it: three terms with every place open. */
 export function NoPlan({
   children,
-  id,
   title,
 }: {
   children?: ReactNode;
-  id?: string;
   title: ReactNode;
 }) {
   return (
-    <div className="no-plan" id={id}>
+    <div className="no-plan">
       <div className="wrap shared-head">
         <div className="shared-title">
           <h1>{title}</h1>
