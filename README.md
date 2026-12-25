@@ -33,6 +33,7 @@ It runs without any settings: then there are no accounts, and everything else wo
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Your own Supabase project |
 | `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, used on the server only |
+| `NEXT_PUBLIC_ACCOUNT_MAIL=true` | Your project can send mail to anybody (it has its own SMTP server). Without it, new accounts are made with Google |
 | `NEXT_PUBLIC_ACCOUNTS_ENABLED=false` | Turns accounts off without removing the rest |
 | `NEXT_PUBLIC_BASE_URL` | The site's own address, for links and the sitemap |
 
@@ -42,7 +43,7 @@ It runs without any settings: then there are no accounts, and everything else wo
 bun run check      # lint and formatting (bun run fix repairs what it can)
 bun run typecheck
 bun run test       # logic and course data
-bun run test:e2e   # what students do, in Chromium and in Safari's engine
+bun run test:e2e   # what students do, in Chromium and in Safari's engine, with a stand-in for Supabase
 ```
 
 The browser tests need their browsers once: `bunx playwright install chromium webkit`.

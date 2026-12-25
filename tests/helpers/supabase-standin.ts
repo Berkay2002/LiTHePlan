@@ -2,6 +2,7 @@
 // access as the real database. No real data, no real service. Start it with `node tests/helpers/supabase-standin.ts 3175`.
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
+import { SERVICE_KEY } from "./standin-address.ts";
 
 interface User {
   confirmed: boolean;
@@ -39,7 +40,6 @@ interface State {
   users: User[];
 }
 
-export const SERVICE_KEY = "standin-secret-key";
 const ANYBODY = "anybody";
 
 let state: State;
@@ -228,7 +228,7 @@ const visible = (
 const matches = (plan: SavedPlan, url: URL) =>
   [...url.searchParams].every(
     ([column, wanted]) =>
-      !wanted.startsWith("eq.") ||
+      !/^(eq|is)\./.test(wanted) ||
       String(plan[column as keyof SavedPlan]) === wanted.slice(3)
   );
 

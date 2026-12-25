@@ -7,9 +7,7 @@ import type { StudentProfile } from "@/types/profile";
 /**
  * Extracts course IDs that cannot be combined with a given course from its notes
  */
-export function extractConflictingCourses(
-  notes: string | null | undefined
-): string[] {
+function extractConflictingCourses(notes: string | null | undefined): string[] {
   if (!notes) {
     return [];
   }
@@ -99,29 +97,4 @@ export function doCoursesConflict(courseA: Course, courseB: Course): boolean {
     courseAConflicts.includes(courseB.id) ||
     courseBConflicts.includes(courseA.id)
   );
-}
-
-/**
- * Gets all courses that a given course conflicts with (from all available courses)
- */
-export function getAllConflictingCourses(
-  targetCourse: Course,
-  allCourses: Course[]
-): Course[] {
-  const targetConflicts = getExcludedCourses(targetCourse);
-
-  return allCourses.filter((course) => {
-    if (course.id === targetCourse.id) {
-      return false;
-    }
-
-    // Check if target course conflicts with this course
-    if (targetConflicts.includes(course.id)) {
-      return true;
-    }
-
-    // Check if this course conflicts with target course
-    const courseConflicts = getExcludedCourses(course);
-    return courseConflicts.includes(targetCourse.id);
-  });
 }

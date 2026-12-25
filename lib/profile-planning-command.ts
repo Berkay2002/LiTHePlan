@@ -28,13 +28,6 @@ export type CourseProfilePlanningDecision =
   | { course: Course; term: MasterProgramTerm; type: "ready-to-add" }
   | { course: Course; type: "invalid-term" };
 
-export interface CourseProfileActionState {
-  availableTerms: MasterProgramTerm[];
-  conflicts: CourseProfileConflict[];
-  isPinned: boolean;
-  wouldHaveConflicts: boolean;
-}
-
 const getPrimaryCourseTerm = (course: Course): string | undefined =>
   course.term.at(0);
 
@@ -59,20 +52,6 @@ export function getDefaultCourseProfileTerm(
   }
 
   return parsedTerm as MasterProgramTerm;
-}
-
-export function getCourseProfileActionState(
-  profile: StudentProfile | null,
-  course: Course
-): CourseProfileActionState {
-  const conflicts = profile ? findCourseConflicts(course, profile) : [];
-
-  return {
-    availableTerms: getAvailableTerms(course),
-    conflicts,
-    isPinned: profile ? isCourseInProfile(profile, course.id) : false,
-    wouldHaveConflicts: conflicts.length > 0,
-  };
 }
 
 export function planCourseProfileAdd(
