@@ -77,6 +77,8 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     [filters, programme]
   );
   const sought = useDeferredValue(query);
+  // Together with `sought`: before it there would be a glimpse of all courses.
+  const isAsked = useDeferredValue(isAddressRead);
   const fits = fitsWith !== null;
   const isMaybe = maybeWith !== null;
   const isNarrowed =
@@ -171,7 +173,7 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
 
   /** Every search on the page goes through here, so that the numbers and the list always agree. */
   const search = useMemo(() => {
-    if (!courses) {
+    if (!(courses && isAsked)) {
       return null;
     }
     const all =
@@ -200,7 +202,7 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
           (wanted.term ? freeIn?.includes(wanted.term) : freeIn?.length)
         );
       });
-  }, [courses, fitsWith, maybeWith]);
+  }, [courses, fitsWith, isAsked, maybeWith]);
 
   const found = useMemo(
     () => search && sortCourses(search(sought), sort, sought.term),
