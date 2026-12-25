@@ -46,13 +46,21 @@
     margin-top: 0.875rem;
   }
 
-  .course-worth {
+  .course-aside {
+    display: grid;
+    gap: 0.125rem;
+    justify-items: start;
     font-size: 1.125rem;
   }
 
-  .course-worth b {
-    margin-right: 0.375em;
+  .course-aside b {
     font-stretch: 112%;
+  }
+
+  .course-aside a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .course-taught {

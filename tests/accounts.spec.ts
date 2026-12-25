@@ -245,6 +245,9 @@ test("signing out on a shared computer leaves nothing behind", async ({
   await savePlan(user.id, planOf(allCourses, { 7: ["TDDE01"] }));
   await signIn(page, user.email);
   await student(page).expectPlan({ 7: ["TDDE01"] });
+  await page.evaluate(() =>
+    localStorage.setItem("maybe_courses", '["TBMI26"]')
+  );
   await page.goto("/account");
   await expectSaved(page);
   await page.getByRole("button", { name: "Sign out" }).click();
@@ -254,6 +257,7 @@ test("signing out on a shared computer leaves nothing behind", async ({
   await expect(page).toHaveURL(/\/courses$/);
   const left = await page.evaluate(() => JSON.stringify({ ...localStorage }));
   expect(left).not.toContain("TDDE01");
+  expect(left).not.toContain("TBMI26");
   expect(await page.context().cookies()).toEqual([]);
   expect(await inAccount(user.id)).toMatchObject({ 7: ["TDDE01"] });
 });
