@@ -34,11 +34,17 @@
     height: 0;
   }
 
-  .strip-end {
+  .strip-end,
+  .strip-late {
     position: absolute;
     top: var(--travel);
     width: 1px;
     height: 1px;
+  }
+
+  /* From here on there is no height for two codes above each other. */
+  .strip-late {
+    top: calc(var(--travel) * 0.7);
   }
 
   .strip {
@@ -318,6 +324,7 @@
       padding-top: var(--pad);
     }
 
+    .strip-facts,
     .strip-boards {
       transform: translateY(
         calc(var(--p) * (var(--pad-shut) - var(--pad) - var(--facts)))
@@ -331,11 +338,11 @@
       gap: 0 var(--columns);
     }
 
-    /* The sums fade before they get small: the row takes over the one that matters. */
+    /* The sums go up with the plan and fade: the row takes over the one that matters. */
     .strip-facts {
       height: var(--facts);
       overflow: hidden;
-      font-size: 1.125rem;
+      font-size: min(1.125rem, 1.6vw);
       opacity: calc(1 - var(--p) * 2);
     }
 
@@ -448,11 +455,13 @@
       column-gap: 1rem;
       place-content: flex-start;
       padding: calc(0.375rem * (1 - var(--p))) 0.625rem 0;
+      container-type: inline-size;
     }
 
     .strip .piece-code {
       width: 100%;
-      font-size: calc(1.375rem - var(--p) * 0.5625rem);
+      /* Six wide letters are a bit over four times as wide as they are high: the code is never cut. */
+      font-size: min(1.375rem - var(--p) * 0.5625rem, 23cqi);
       line-height: calc(1.5rem - var(--p) * 0.625rem);
     }
 
@@ -465,6 +474,7 @@
     .strip .gap {
       flex-wrap: wrap;
       align-content: center;
+      container-type: inline-size;
     }
 
     .strip .gap[aria-pressed="true"] {
@@ -473,7 +483,7 @@
 
     /* Shut, an open place is only its line: a number there would be too small to press. */
     .strip .gap-count {
-      font-size: calc(2.5rem - var(--p) * 1.625rem);
+      font-size: min(2.5rem - var(--p) * 1.625rem, 35cqi);
       font-weight: 300;
       line-height: 1;
       opacity: calc(1 - var(--p) * 2);
@@ -492,11 +502,9 @@
       padding-block: 0;
     }
 
-    /* Between open and shut there is no height for both codes. */
     .strip .clash .piece-code {
-      font-size: 1.0625rem;
+      font-size: min(1.0625rem, (var(--place) - 4px) / 2, 23cqi);
       line-height: 1;
-      opacity: calc(1 - var(--p) * 3);
     }
 
     .strip .clash .piece-name,
@@ -505,30 +513,35 @@
     }
 
     /* Shut, two that clash stand side by side, so that both codes can be read, and still pushed apart. */
-    .strip[data-shut] .clash {
+    .strip[data-tight] .clash {
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
       gap: 3px;
       overflow: visible;
     }
 
-    .strip[data-shut] .clash .piece {
+    .strip[data-tight] .clash .piece {
       padding-inline: 0.375rem;
       margin-inline: 0;
       border-radius: 2px;
       translate: 0 -1.5px;
     }
 
-    .strip[data-shut] .clash .piece:nth-child(even) {
+    .strip[data-tight] .clash .piece:nth-child(even) {
       translate: 0 1.5px;
     }
 
-    .strip[data-shut] .clash .piece-code {
-      font-size: 0.8125rem;
-      opacity: 1;
+    .strip[data-tight] .clash .piece-code {
+      font-size: min(0.8125rem, 24cqi);
     }
 
-    .strip[data-shut] .piece-open {
+    @media (max-width: 80rem) {
+      .strip[data-tight] .clash .piece {
+        padding-inline: 1px;
+      }
+    }
+
+    .strip[data-tight] .piece-open {
       box-shadow: inset 0 0 0 1px var(--ink);
     }
 
