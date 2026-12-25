@@ -56,7 +56,7 @@
   }
 
   .strip[data-shut] .strip-panel {
-    box-shadow: 0 1px 0 var(--rule);
+    box-shadow: inset 0 -1px var(--rule);
   }
 
   /* On a phone the plan is one picture and one number; a press opens it. */
@@ -176,6 +176,17 @@
     }
   }
 
+  /* A phone with its text at 200 %: the number alone, so that the field keeps its room. */
+  @media (max-width: 15rem) {
+    .strip[data-shut] .strip-chip {
+      width: 2rem;
+    }
+
+    .strip-chip .plan-figure {
+      display: none;
+    }
+  }
+
   @media (min-width: 48rem) {
     .strip-head {
       padding-block: 1.25rem 0.5rem;
@@ -211,6 +222,17 @@
       --place-open: clamp(3.75rem, 8vh, 5.5rem);
       --place-shut: 0.875rem;
       --row-shut: 3.375rem;
+      --shrink: calc(
+        2 *
+        (var(--pad) - var(--pad-shut)) +
+        var(--facts) +
+        var(--label) -
+        var(--label-shut) +
+        4 *
+        (var(--place-open) - var(--place-shut)) +
+        var(--row) -
+        var(--row-shut)
+      );
       --plan-height: calc(
         var(--pad) *
         2 +
@@ -241,13 +263,43 @@
       font-size: min(2.7vw, 2.5rem);
     }
 
+    /*
+     * What moves up moves with transforms: the browser counts them as no layout shift, and draws them faster. The
+     * ground slides up with it. Nothing is cut off, since a course that is added flies in from the list.
+     */
+    .strip-panel {
+      position: relative;
+      height: calc(var(--plan-height) + var(--row));
+      pointer-events: none;
+      background: none;
+      isolation: isolate;
+    }
+
+    .strip-panel::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: var(--ground);
+      transform: translateY(calc(var(--p) * var(--shrink) * -1));
+    }
+
+    .strip-boards,
+    .strip-reopen,
+    .strip-row {
+      pointer-events: auto;
+    }
+
     .strip-plan {
       position: relative;
       display: block;
-      padding-block: calc(
-        var(--pad) -
-        var(--p) *
-        (var(--pad) - var(--pad-shut))
+      height: var(--plan-height);
+      padding-top: var(--pad);
+    }
+
+    .strip-boards {
+      transform: translateY(
+        calc(var(--p) * (var(--pad-shut) - var(--pad) - var(--facts)))
       );
     }
 
@@ -260,7 +312,7 @@
 
     /* The sums fade before they get small: the row takes over the one that matters. */
     .strip-facts {
-      height: calc(var(--facts) * (1 - var(--p)));
+      height: var(--facts);
       overflow: hidden;
       font-size: 1.125rem;
       opacity: calc(1 - var(--p) * 2);
@@ -308,6 +360,11 @@
 
     .strip-label b {
       font-weight: 600;
+    }
+
+    .strip-label > span:not(.strip-credits) {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .strip-credits {
@@ -402,16 +459,32 @@
       box-shadow: inset 0 0 0 1px var(--ink);
     }
 
+    .strip[data-shut] .strip-panel {
+      box-shadow: none;
+    }
+
+    .strip[data-shut] .strip-panel::before {
+      box-shadow: inset 0 -1px var(--rule);
+    }
+
     .strip-reopen:not([hidden]) {
       position: absolute;
-      inset: 0;
+      inset: 0 0 auto;
       display: block;
       width: 100%;
+      height: calc(
+        var(--plan-height) +
+        var(--row) -
+        var(--shrink) -
+        var(--row-shut)
+      );
     }
 
     .strip-row {
       align-items: flex-start;
-      height: calc(var(--row) - var(--p) * (var(--row) - var(--row-shut)));
+      transform: translateY(
+        calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
+      );
     }
 
     .strip-chip .plan-figure {
@@ -429,17 +502,7 @@
     .strip-head,
     .strip,
     .strip-track {
-      --travel: calc(
-        2 *
-        (var(--pad) - var(--pad-shut)) +
-        var(--facts) +
-        var(--label) -
-        var(--label-shut) +
-        4 *
-        (var(--place-open) - var(--place-shut)) +
-        var(--row) -
-        var(--row-shut)
-      );
+      --travel: var(--shrink);
     }
 
     .strip-track::before {
