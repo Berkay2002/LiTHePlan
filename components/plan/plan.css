@@ -252,6 +252,10 @@
     font-weight: 700;
   }
 
+  .sum-total {
+    flex-wrap: wrap;
+  }
+
   .sum-total b {
     font-size: 3.5rem;
     line-height: 0.85;
@@ -636,7 +640,7 @@
 
   .large-label {
     padding-bottom: 0.25rem;
-    font-size: min(0.875rem, 2.4vw);
+    font-size: min(0.875rem, 2vw);
     color: var(--soft);
   }
 
@@ -671,17 +675,17 @@
 
   .large .piece-credits {
     display: inline;
-    font-size: min(0.875rem, 15cqi);
+    font-size: min(0.875rem, 22cqi);
   }
 
   .large .piece-note {
-    font-size: min(0.875rem, 15cqi);
+    font-size: min(0.875rem, 22cqi);
   }
 
   .large .piece-name {
     flex-basis: 100%;
     min-width: 0;
-    font-size: min(1rem, 17cqi);
+    font-size: min(1rem, 18.5cqi);
     line-height: 1.2;
     overflow-wrap: break-word;
   }
@@ -743,7 +747,7 @@
   }
 
   .large .clash .piece-name {
-    font-size: min(0.9375rem, 17cqi);
+    font-size: min(0.9375rem, 18.5cqi);
   }
 
   .large-unplaced {
@@ -804,6 +808,12 @@
 
   .plan-key i[data-kind="open"] {
     background: var(--sheet);
+  }
+
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .large .piece {
+      padding-inline: 0.5rem;
+    }
   }
 
   /* ---------- Computer ---------- */
