@@ -339,6 +339,13 @@
 
   /* While somebody searches on a phone the hits come first: one line says how many. */
   @media (max-width: 47.99rem) {
+    /* The line for "Fits my plan" and "Maybe". */
+    .early-head:not([data-text])::after {
+      flex: 1 0 100%;
+      height: 2.75rem;
+      content: "";
+    }
+
     .list-head[data-text] h2 {
       position: absolute;
       width: 1px;

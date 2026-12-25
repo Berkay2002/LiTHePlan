@@ -45,8 +45,6 @@ test("marks courses Maybe, shows only those, and leads on to compare them", asyn
 }) => {
   const me = student(page);
   await me.openCourses(PROGRAMME);
-  await expect(page.getByRole("checkbox", { name: /^Maybe/ })).toHaveCount(0);
-
   if (isPhone(page)) {
     const sheet = await openSheet(page, "TDDD89");
     await sheet.getByRole("button", { name: "Maybe" }).click();
@@ -195,6 +193,47 @@ test("walks through the list a course was opened from, and back to its place", a
   expect(
     Math.abs((await page.evaluate(() => window.scrollY)) - place)
   ).toBeLessThan(8);
+});
+
+test("quick presses are all answered: on next, and on the plus of an empty plan", async ({
+  page,
+}) => {
+  await student(page).openCourses(`${PROGRAMME}&term=8`);
+  const [, , second] = await shown(page);
+  const plus = await student(page)
+    .row(second)
+    .locator(".row-add")
+    .boundingBox();
+  const press = async (box: typeof plus, count: number) => {
+    const [x, y] = [(box?.x ?? 0) + 22, (box?.y ?? 0) + 22];
+    for (let nth = 1; nth <= count; nth++) {
+      if (isPhone(page)) {
+        await page.touchscreen.tap(x, y);
+      } else {
+        await page.mouse.move(x, y);
+        await page.mouse.down({ clickCount: nth });
+        await page.mouse.up({ clickCount: nth });
+      }
+      await page.waitForTimeout(250);
+    }
+  };
+  await press(plus, 1);
+  await expect
+    .poll(async () => (await student(page).savedPlan())[8])
+    .toEqual([second]);
+  await press(plus, 1);
+  await expect
+    .poll(async () => (await student(page).savedPlan())[8])
+    .toEqual([]);
+
+  const sheet = await openSheet(page, second);
+  await sheet.getByRole("link", { name: "More about it" }).click();
+  const bar = page.getByRole("navigation", {
+    name: "In the list you came from",
+  });
+  await expect(bar).toContainText(/3 of \d+/);
+  await press(await bar.locator('[data-way="next"]').boundingBox(), 3);
+  await expect(bar).toContainText(/6 of \d+/);
 });
 
 test("walks through a programme's courses, and through the plan", async ({

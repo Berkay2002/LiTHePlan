@@ -277,7 +277,10 @@ function ListTitle({
   );
 }
 
-/** The two questions about the student's own courses. Each is there when it has an answer. */
+/**
+ * The two questions about the student's own courses. The second is always there: a line that came with the first course
+ * would move the list under the finger.
+ */
 function Narrow({
   fits,
   hasPlan,
@@ -300,11 +303,9 @@ function Narrow({
           Fits my plan
         </Checkbox>
       ) : null}
-      {maybeCount > 0 || isMaybe ? (
-        <Checkbox checked={isMaybe} onChange={onMaybe}>
-          Maybe{maybeCount > 0 ? ` ${maybeCount}` : ""}
-        </Checkbox>
-      ) : null}
+      <Checkbox checked={isMaybe} onChange={onMaybe}>
+        Maybe{maybeCount > 0 ? ` ${maybeCount}` : ""}
+      </Checkbox>
     </>
   );
 }
