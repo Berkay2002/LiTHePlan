@@ -1,16 +1,14 @@
-import { PlanPage } from "@/components/a/plan-page";
-import { SiteFooter } from "@/components/a/site-footer";
-import { SiteHeader } from "@/components/a/site-header";
+import type { Metadata } from "next";
+import { PlanPage } from "@/components/plan/plan-page";
+import { SitePage } from "@/components/site/site-page";
 import { catalogue } from "@/lib/catalogue";
+
+export const metadata: Metadata = { title: "My plan" };
 
 export default function EditPlan() {
   return (
-    <>
-      <SiteHeader />
-      <main id="content">
-        <PlanPage terms={catalogue.terms} />
-      </main>
-      <SiteFooter />
-    </>
+    <SitePage>
+      <PlanPage terms={catalogue.terms} />
+    </SitePage>
   );
 }

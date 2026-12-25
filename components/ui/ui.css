@@ -1,0 +1,431 @@
+@layer components {
+  .logo,
+  .code-title,
+  .sheet-title {
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .logo {
+    display: inline-block;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    border-bottom: 0.1em solid;
+  }
+
+  .logo b {
+    font-weight: 750;
+  }
+
+  .logo-e {
+    font-weight: 750;
+    color: var(--logo-e);
+  }
+
+  .icon-button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--corner);
+  }
+
+  .button {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    color: var(--on-ink);
+    background: var(--ink);
+    border-radius: var(--corner);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .button:active,
+  .choice:active {
+    transform: scale(0.97);
+  }
+
+  .button small {
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .button-quiet {
+    color: var(--ink);
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .text-link {
+    display: inline-block;
+    padding-block: 0.625rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .mark {
+    font-weight: 600;
+    color: var(--clash);
+  }
+
+  .field {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field legend,
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+  }
+
+  .field-input {
+    width: 100%;
+    height: 3rem;
+    padding-inline: 0.875rem;
+    font-size: 1.0625rem;
+    background: var(--sheet);
+    border-radius: var(--corner);
+  }
+
+  .field-input[aria-invalid] {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .field-error {
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  .field-help {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .select {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 3rem;
+    padding-inline: 0.875rem;
+    font-size: 1.0625rem;
+    text-align: start;
+    background: var(--sheet);
+    border-radius: var(--corner);
+  }
+
+  .select svg {
+    flex: none;
+    transition: rotate 160ms var(--ease-out);
+  }
+
+  .select[data-popup-open] svg {
+    rotate: 180deg;
+  }
+
+  .select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Above the sheets, since Filters has lists of its own. */
+  .select-positioner {
+    z-index: 45;
+    outline: none;
+  }
+
+  .select-popup {
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    color: var(--ink);
+    outline: 2px solid var(--ink);
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: opacity 120ms var(--ease-out);
+  }
+
+  .select-popup[data-starting-style],
+  .select-popup[data-ending-style] {
+    opacity: 0;
+  }
+
+  .select-list {
+    max-height: min(var(--available-height), 17.875rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scrollbar-color: var(--taken) transparent;
+    scrollbar-width: thin;
+  }
+
+  .select-group {
+    padding: 0.875rem 0.875rem 0.25rem;
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .select-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    cursor: default;
+    outline: none;
+  }
+
+  .select-item[data-selected] {
+    font-weight: 700;
+  }
+
+  .select-item[data-highlighted] {
+    background: var(--hover);
+  }
+
+  .figure {
+    grid-area: figure;
+    width: auto;
+    height: min(2.375rem, 11vw);
+  }
+
+  .figure-gap {
+    fill: var(--gap);
+  }
+
+  .figure-taken {
+    fill: var(--taken);
+  }
+
+  .figure-solid {
+    fill: var(--piece);
+    stroke: var(--piece-edge);
+  }
+
+  .figure-open {
+    fill: var(--sheet);
+    stroke: var(--ink);
+  }
+
+  .figure-clash {
+    fill: var(--clash);
+    stroke: var(--clash);
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .choice {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .choice[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--on-ink);
+    background: var(--ink);
+  }
+
+  .switch {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .switch input {
+    display: grid;
+    flex: none;
+    place-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    appearance: none;
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+    border-radius: var(--corner);
+  }
+
+  .switch input:checked {
+    background: var(--ink);
+  }
+
+  .switch input:checked::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    content: "";
+    background: var(--on-ink);
+    clip-path: polygon(14% 47%, 5% 58%, 40% 90%, 97% 20%, 86% 10%, 39% 68%);
+  }
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--backdrop);
+    opacity: 1;
+    transition: opacity 300ms var(--ease-drawer);
+  }
+
+  .sheet-backdrop[data-starting-style],
+  .sheet-backdrop[data-ending-style] {
+    opacity: 0;
+  }
+
+  .sheet-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+    outline: none;
+    background: var(--ground);
+    border-radius: 0.75rem 0.75rem 0 0;
+    transform: translateY(var(--drawer-swipe-movement-y, 0));
+    transition: transform 320ms var(--ease-drawer);
+  }
+
+  .sheet[data-swiping] {
+    transition: none;
+  }
+
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    transform: translateY(100%);
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.25rem 0.5rem 0.75rem 1rem;
+  }
+
+  .sheet-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .code-title {
+    font-size: 2.25rem;
+  }
+
+  .sheet-description {
+    margin-top: 0.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .sheet-head .icon-button {
+    margin-top: -0.5rem;
+  }
+
+  .sheet-body {
+    display: grid;
+    gap: 1rem;
+    padding: 0.25rem 1rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet-foot {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+  }
+  .toast {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    font-family: var(--font-anek), sans-serif;
+    color: var(--on-ink);
+    background: var(--ink);
+    border-radius: var(--corner);
+  }
+
+  .toast-content {
+    overflow-wrap: anywhere;
+  }
+
+  .toast-action {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 48rem) {
+    .sheet-viewport {
+      align-items: center;
+    }
+
+    .sheet {
+      max-width: 30rem;
+      max-height: calc(100dvh - 4rem);
+      border-radius: 0.5rem;
+      transition:
+        transform 220ms var(--ease-out),
+        opacity 220ms var(--ease-out);
+    }
+
+    .sheet[data-starting-style],
+    .sheet[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    .sheet-head {
+      padding: 1.5rem 1rem 0.75rem 1.5rem;
+    }
+
+    .sheet-body {
+      padding-inline: 1.5rem;
+    }
+
+    .sheet-foot {
+      padding: 1rem 1.5rem;
+    }
+  }
+}
