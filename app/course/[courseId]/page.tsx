@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seasons = [...new Set(course.offerings.map(({ term }) => term))].map(
     (term) => catalogue.terms[term].toLowerCase()
   );
-  const description = `${course.name} (${course.id}) at Linköping University: ${course.credits} hp, ${course.level}, given in ${joinWords(seasons)}. Its timetable blocks, examination, programmes and the courses that fit beside it.`;
+  const description = `Unofficial course page: ${course.name} (${course.id}) at Linköping University, ${course.credits} hp, ${course.level}, given in ${joinWords(seasons)}. Its timetable blocks, examination, programmes and the courses that fit beside it.`;
   return {
     alternates: { canonical: `/course/${course.id}` },
     description,

@@ -89,6 +89,9 @@ export function CourseWays({
       (place) => place.code === programme && place.ecv === ecv
     )
   ).map(partInWords);
+  const isUnstated = course.inProgrammes.some(
+    ({ code, ecv }) => code === programme && !ecv
+  );
   let yours =
     ways.length > 1 && isEmpty
       ? "Adding it to a term starts your plan, no account needed"
@@ -98,13 +101,17 @@ export function CourseWays({
       own.length > 0
         ? `${capitalise(own.join(" or ").toLowerCase())} in your programme`
         : "Not in your programme’s plan";
+    if (isUnstated) {
+      yours =
+        "In your programme’s plan, which doesn’t say whether it is compulsory";
+    }
   }
   const ownTerms = new Set(
     offeringsFor(course, programme).map(({ term }) => term)
   );
-  // The place only where it is what tells two times in a term apart
+  // The place only where the course isn't always given in the same one
   const whenAndWhere = ({ offering: { campus }, term }: Way) =>
-    course.offerings.some((one) => one.term === term && one.campus !== campus)
+    course.offerings.some((one) => one.campus !== campus)
       ? `${terms[term]}, ${campus}`
       : terms[term];
   const isForYou = ({ offering, term }: Way) =>

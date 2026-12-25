@@ -103,7 +103,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
   );
 }
 
-/** Courses of which one can count, their codes as large as the choice is. */
+/** The university says this of one course and another, never of the others among themselves: only this one is named above. */
 function Either({
   course,
   excluded,
@@ -113,12 +113,8 @@ function Either({
 }) {
   return (
     <section className="course-part">
-      <h2>Only one of these counts in a degree</h2>
+      <h2>Can’t count in the same degree as {course.id}</h2>
       <ul className="either">
-        <li>
-          <b className="either-code">{course.id}</b>
-          <span>This course</span>
-        </li>
         {excluded.map(({ id, name, onSite }) => (
           <li key={id}>
             {onSite ? (

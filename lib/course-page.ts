@@ -128,7 +128,7 @@ const DOUBTS: Record<string, { term: StudyTerm; text: string }> = {
   },
   TMMS21: {
     term: 8,
-    text: "A note in the plan says students admitted in autumn 2024 or later have it in term 6. Ask before you count on it.",
+    text: "A note in the plan for Industrial Engineering and Management says students admitted in autumn 2024 or later have it in term 6. Ask before you count on it.",
   },
 };
 

@@ -70,8 +70,10 @@
     text-wrap: balance;
   }
 
-  .course-first:not([data-several]) {
-    padding-bottom: 0;
+  @media (max-width: 63.99rem) {
+    .course-first:not([data-several]) {
+      padding-bottom: 0;
+    }
   }
 
   .course-first:not([data-several]) .ways-yours {
@@ -411,7 +413,7 @@
     display: none;
   }
 
-  /* Codes of which one can count, as large as the page's own */
+  /* Codes that can't count together with the page's own */
   .either {
     display: grid;
     gap: 0.75rem;
@@ -429,10 +431,6 @@
     font-weight: 300;
     font-stretch: 112%;
     line-height: 1.375;
-  }
-
-  b.either-code {
-    font-weight: 700;
   }
 
   a.either-code {

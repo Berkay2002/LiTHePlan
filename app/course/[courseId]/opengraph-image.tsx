@@ -110,6 +110,9 @@ export default async function Image({
         >
           {`${course.credits} hp, ${course.level}`}
         </div>
+        <div style={{ color: SHARE_COLOURS.soft, fontSize: 28, marginTop: 8 }}>
+          Unofficial, not from the university
+        </div>
       </div>
       <div
         style={{
