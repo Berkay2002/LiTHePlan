@@ -13,6 +13,7 @@ import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import { isSavedPlanId } from "@/lib/saved-plan";
 import { planFromLink, type SharedPlan } from "@/lib/shared-plan";
+import { SITE_URL } from "@/lib/site";
 import { termNumber } from "@/lib/term-names";
 import { openPlan, readAddress } from "./open-plan";
 
@@ -20,8 +21,7 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-const addressOf = (id: string) =>
-  `${new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app").host}/profile/${id}`;
+const addressOf = (id: string) => `${new URL(SITE_URL).host}/profile/${id}`;
 
 const describePlan = (
   plan: SharedPlan

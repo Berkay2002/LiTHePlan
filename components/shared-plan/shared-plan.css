@@ -18,6 +18,22 @@
     overflow-wrap: anywhere;
   }
 
+  .shared-sum {
+    display: flex;
+    gap: 0.625rem;
+    align-items: end;
+    line-height: 1.25;
+  }
+
+  .shared-sum b {
+    font-size: 2.75rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+  }
+
   .shared-notices,
   .shared-notes {
     display: grid;
@@ -130,10 +146,6 @@
     margin-bottom: 0.25rem;
   }
 
-  .shared-term-head h2 {
-    font-size: 1.625rem;
-  }
-
   .shared-term-head span {
     font-weight: 600;
   }
@@ -194,7 +206,7 @@
   }
 
   .reader-name {
-    --size: 1.3125rem;
+    --size: 1.25rem;
     display: block;
     align-self: end;
     padding-block: 0.625rem 0.3125rem;
@@ -381,7 +393,7 @@
 
   @media (min-width: 48rem) {
     .reader-name {
-      --size: 1.5rem;
+      --size: 1.375rem;
     }
   }
 
@@ -392,12 +404,17 @@
       padding-block: 1.25rem 2.5rem;
     }
 
-    .shared-title {
+    .no-plan .shared-title {
       grid-column: 1 / 3;
     }
 
-    .copy-plan {
-      align-self: end;
+    .shared-sum {
+      align-self: start;
+      font-size: 1.125rem;
+    }
+
+    .shared-sum b {
+      font-size: clamp(4rem, 6vw, 5.5rem);
     }
 
     .shared-notices {
@@ -410,7 +427,7 @@
     }
 
     .reader-name {
-      --size: clamp(1.5rem, 1.8vw, 2rem);
+      --size: clamp(1.375rem, 1.65vw, 1.625rem);
       line-height: 1;
     }
 
