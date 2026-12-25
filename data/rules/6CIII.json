@@ -2,7 +2,14 @@
   "programme": "6CIII",
   "admission": "HT 2024",
   "url": "https://studieinfo.liu.se/program/6CIII/5749",
-  "mainFields": ["Industriell ekonomi", "Datateknik", "Elektroteknik", "Energi- och miljöteknik", "Maskinteknik", "Tillämpad matematik"],
+  "mainFields": [
+    "Industriell ekonomi",
+    "Datateknik",
+    "Elektroteknik",
+    "Energi- och miljöteknik",
+    "Maskinteknik",
+    "Tillämpad matematik"
+  ],
   "rules": [
     {
       "kind": "total",
@@ -62,12 +69,28 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen från programmet Industriell ekonomi är industriell ekonomi, datateknik, elektroteknik, energi- och miljöteknik, maskinteknik samt tillämpad matematik.",
       "en": "The master's degree can be taken in one of these huvudområden: Industriell ekonomi, Datateknik, Elektroteknik, Energi- och miljöteknik, Maskinteknik or Tillämpad matematik.",
-      "mainFields": ["Industriell ekonomi", "Datateknik", "Elektroteknik", "Energi- och miljöteknik", "Maskinteknik", "Tillämpad matematik"]
+      "mainFields": [
+        "Industriell ekonomi",
+        "Datateknik",
+        "Elektroteknik",
+        "Energi- och miljöteknik",
+        "Maskinteknik",
+        "Tillämpad matematik"
+      ]
     },
     {
       "kind": "main-field",
       "heading": "Profiler",
-      "specialisations": ["IMDB", "IMFI", "IMIM", "IMKV", "IMLS", "IMPL", "IMPI", "IMSS"],
+      "specialisations": [
+        "IMDB",
+        "IMFI",
+        "IMIM",
+        "IMKV",
+        "IMLS",
+        "IMPL",
+        "IMPI",
+        "IMSS"
+      ],
       "sv": "Inom utbildningen erbjuds följande masterprofiler med huvudområde industriell ekonomi: … Digital affärsutveckling … Finans … Industriell marknadsföring … Kvalitets- och verksamhetsutveckling … Logistik och supply chain management … Produktionsledning … Projekt, innovation och entreprenörskap … Strategi och styrning … Examenskravet om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi uppfylls av obligatoriska och valbara kurser inom profilen.",
       "en": "This profile has the huvudområde Industriell ekonomi. Its compulsory and elective courses cover the 30 hp at avancerad nivå that the degree needs in that huvudområde.",
       "minAdvancedCredits": 30,
@@ -152,7 +175,15 @@
       "heading": "Examenskrav",
       "sv": "Valbara kurser från programplanen så att kravet på minst 300 hp uppnås varav högst 12 hp språk/kultur. … TINT01 … THEN18 … TEIM13 … TINT02 … TEIE88 … TGTU91 … TGTU94 … Kursen ingår i summan om max 12 hp språk/kultur/breddning.",
       "en": "At most 12 hp of the elective courses can be language, culture or broadening courses. The plan has this note on TINT01, THEN18, TEIM13, TINT02, TEIE88, TGTU91 and TGTU94; those taken in years 1 to 3 count towards the 12 too.",
-      "courses": ["TINT01", "THEN18", "TEIM13", "TINT02", "TEIE88", "TGTU91", "TGTU94"],
+      "courses": [
+        "TINT01",
+        "THEN18",
+        "TEIM13",
+        "TINT02",
+        "TEIE88",
+        "TGTU91",
+        "TGTU94"
+      ],
       "maxCredits": 12
     },
     {
@@ -199,7 +230,7 @@
       "kind": "access",
       "heading": "Tillträdeskrav till högre termin eller kurser",
       "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
       "minCredits": 150
     },
     {

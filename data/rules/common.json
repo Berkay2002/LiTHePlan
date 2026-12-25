@@ -24,10 +24,49 @@
       "minCredits": 150
     },
     {
+      "kind": "access",
+      "heading": "Anvisningar för studieplanering",
+      "sv": "Studieplanering sker regelmässigt när den studerande: inte uppfyller krav för uppflyttning till högre terminer. För att den studerande i de fallen ska kunna delta i kurser från högre årskurser krävs dessutom beslut om dispens",
+      "en": "If you don't meet the requirements for moving up to higher terms, you make a study plan with the study counsellor, and to take courses from later years you also need a decision that exempts you."
+    },
+    {
+      "kind": "outside",
+      "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+      "sv": "Tillträde gäller i den mån resurserna så tillåter och plats finns tillgänglig. Vid val av kurs på annat program eller forskarutbildningskurser gäller att de i kursplanen för kursen angivna förkunskaperna bör vara inhämtade.",
+      "en": "You get into another programme's course or a PhD course only as far as resources allow and there is room, and you should already have the prior knowledge that its syllabus names."
+    },
+    {
+      "kind": "outside",
+      "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+      "sv": "För att läsa forskarutbildningskurser krävs att den studerande är på masternivå, dvs motsvarande åk 4-5, eller följer ett masterprogram.",
+      "en": "To take PhD courses you must be at master's level, that is in years 4 to 5, or follow a master's programme."
+    },
+    {
       "kind": "outside",
       "heading": "Tillgodoräknande av kurser utanför programplanen",
       "sv": "För att tillgodoräkna kurser utanför programplanen (t.ex. fristående kurser eller kurser på annat program) i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
-      "en": "To count a course from outside your programme plan (for example a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+      "en": "To count a course from outside your programme plan (for example a freestanding course or a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+      "kind": "outside",
+      "heading": "Del av utbildningen utomlands",
+      "sv": "Vid utbyte av studier (kurser) vid tekniska fakulteten vid LiU mot studier utomlands godkänner utbildningsledaren en preliminär studieplan. Efter utbytet ansöker studenten om tillgodoräknande av avslutade kurser. Riktlinjen för tillgodoräknande vid ett utbyte är att kurserna ska vara i linje med programmets inriktning.",
+      "en": "If you study a term abroad, the faculty programme director approves a preliminary study plan. After the exchange you apply to have the courses you finished counted. The guideline is that they must be in line with the programme's direction."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX33",
+      "sv": "För tillträde till examensarbetet krävs minst 240 högskolepoäng inom programmet. Dessutom krävs att samtliga obligatoriska kurser från termin 1 till och med 6 är avslutade samt att studenten har 30 hp på avancerad nivå inom huvudområdet för examensarbetet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you need at least 240 hp within the programme, all compulsory courses from terms 1 to 6 passed, and 30 hp at avancerad nivå in the main field of the thesis. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 240,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "language",
+      "heading": "Redovisning",
+      "sv": "Examensarbetet ska redovisas muntligt och skriftligt, på svenska eller engelska. … Programnämnden kan medge att redovisningen gör även på andra språk.",
+      "en": "The thesis must be presented orally and in writing, in Swedish or English. The programme board can allow other languages."
     },
     {
       "kind": "access",

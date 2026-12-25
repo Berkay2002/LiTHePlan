@@ -2,7 +2,13 @@
   "programme": "6CMMM",
   "admission": "HT 2024",
   "url": "https://studieinfo.liu.se/program/6CMMM/5740",
-  "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"],
+  "mainFields": [
+    "Elektroteknik",
+    "Energi- och miljöteknik",
+    "Flygteknik",
+    "Industriell ekonomi",
+    "Maskinteknik"
+  ],
   "rules": [
     {
       "kind": "total",
@@ -32,7 +38,13 @@
       "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen",
       "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde of the master's degree. The thesis comes on top of these.",
       "minAdvancedCredits": 30,
-      "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"]
+      "mainFields": [
+        "Elektroteknik",
+        "Energi- och miljöteknik",
+        "Flygteknik",
+        "Industriell ekonomi",
+        "Maskinteknik"
+      ]
     },
     {
       "kind": "main-field",
@@ -47,7 +59,13 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "Tillåtna huvudområden för masterexamen som krävs för civilingenjörsexamen inom civilingenjörsprogrammet för maskinteknik är: … elektroteknik … energi- och miljöteknik … flygteknik … industriell ekonomi … maskinteknik",
       "en": "The master's degree that is part of the engineering degree can be taken in one of these huvudområden: Elektroteknik, Energi- och miljöteknik, Flygteknik, Industriell ekonomi or Maskinteknik.",
-      "mainFields": ["Elektroteknik", "Energi- och miljöteknik", "Flygteknik", "Industriell ekonomi", "Maskinteknik"]
+      "mainFields": [
+        "Elektroteknik",
+        "Energi- och miljöteknik",
+        "Flygteknik",
+        "Industriell ekonomi",
+        "Maskinteknik"
+      ]
     },
     {
       "kind": "profile",
@@ -122,7 +140,7 @@
       "kind": "access",
       "heading": "Tillträdeskrav till högre termin eller kurser",
       "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
       "minCredits": 150
     },
     {

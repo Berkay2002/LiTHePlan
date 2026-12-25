@@ -2,9 +2,7 @@
   "programme": "6MESD",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MESD/6617",
-  "mainFields": [
-    "Biologi"
-  ],
+  "mainFields": ["Biologi"],
   "remarks": [
     "The plan has no elective courses (V) at all. Its compulsory courses add up to 60 hp, which with the 60 hp thesis makes 120. With the 45 or 30 hp thesis, 15 or 30 hp are missing, and must then come from courses outside the plan, after a decision by the programme board.",
     "In this plan only the three thesis courses are marked O/V.",
@@ -48,9 +46,7 @@
       "heading": "Examenskrav",
       "sv": "minst 90 hp kurser på avancerad nivå, varav … minst 30 hp kurser inom huvudområdet biologi",
       "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Biologi (Biology). The thesis comes on top of them.",
-      "mainFields": [
-        "Biologi"
-      ],
+      "mainFields": ["Biologi"],
       "minAdvancedCredits": 30
     },
     {
@@ -58,9 +54,7 @@
       "heading": "Examenskrav",
       "sv": "minst 30 hp examensarbete inom huvudområdet biologi. … examensarbete omfattande minst 30 hp på avancerad nivå eller motsvarande examinerat vid tekniska fakulteten vid Linköpings universitet.",
       "en": "The degree needs a thesis of at least 30 hp at avancerad nivå, or the equivalent, in the huvudområde Biologi (Biology), examined at the Faculty of Science and Engineering at Linköping University.",
-      "mainFields": [
-        "Biologi"
-      ],
+      "mainFields": ["Biologi"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -69,20 +63,14 @@
       "heading": "Undervisnings- och arbetsformer",
       "sv": "Examensarbetet som huvudsakligen utförs under andra läsåret kan vara på 30, 45 eller 60 högskolepoäng.",
       "en": "The thesis, done mainly in the second year, can be 30, 45 or 60 hp.",
-      "courses": [
-        "TQXX30",
-        "TQXX40",
-        "TQXX60"
-      ]
+      "courses": ["TQXX30", "TQXX40", "TQXX60"]
     },
     {
       "kind": "access",
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 60 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 30 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start the 60 hp thesis you must be admitted to the programme and have completed at least 30 hp of courses in it, of which 24 hp at avancerad nivå in the huvudområde Biologi (Biology).",
-      "mainFields": [
-        "Biologi"
-      ],
+      "mainFields": ["Biologi"],
       "minCredits": 30,
       "minAdvancedCredits": 24
     },
@@ -91,9 +79,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 45 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 35 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start the 45 hp thesis you must be admitted to the programme and have completed at least 35 hp of courses in it, of which 24 hp at avancerad nivå in the huvudområde Biologi (Biology).",
-      "mainFields": [
-        "Biologi"
-      ],
+      "mainFields": ["Biologi"],
       "minCredits": 35,
       "minAdvancedCredits": 24
     },
@@ -102,9 +88,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 30 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 60 hp från kurser inom programmet, varav 30 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start the 30 hp thesis you must be admitted to the programme and have completed at least 60 hp of courses in it, of which 30 hp at avancerad nivå in the huvudområde Biologi (Biology).",
-      "mainFields": [
-        "Biologi"
-      ],
+      "mainFields": ["Biologi"],
       "minCredits": 60,
       "minAdvancedCredits": 30
     },

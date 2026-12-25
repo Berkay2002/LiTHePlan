@@ -9,7 +9,8 @@
       "heading": "Examenskrav",
       "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser kompletterat med valbara kurser ur programplanen (inklusive kandidatprojekt och examensarbete) så att 300 hp uppnås.",
       "en": "For the degree you must pass all compulsory courses and elective courses from the programme plan, bachelor project and thesis included, so that 300 hp is reached.",
-      "minCredits": 300
+      "minCredits": 300,
+      "includesThesis": true
     },
     {
       "kind": "compulsory",
@@ -121,6 +122,14 @@
       "courses": ["TBMI04", "TBMI32", "TBMI28"]
     },
     {
+      "kind": "other",
+      "heading": "Termin 7 HT 2027",
+      "specialisations": ["TBBI"],
+      "sv": "Termin 7 HT 2027 … Kursen TBMI04 är dock allmänt valbar även för dem som inte läser hela strimman med eHälsa.",
+      "en": "TBMI04 eHealth: Aims and Applications is an ordinary elective for those who don't take the whole eHealth package.",
+      "courses": ["TBMI04"]
+    },
+    {
       "kind": "one-of",
       "heading": "Termin 8 VT 2028",
       "specialisations": ["TBBI"],
@@ -129,7 +138,7 @@
       "courses": ["TBMI28", "TFTB56"]
     },
     {
-      "kind": "compulsory",
+      "kind": "other",
       "heading": "Termin 8 VT 2028",
       "specialisations": ["TBBI"],
       "sv": "Termin 8 VT 2028 … För de som läser strimman om e-Hälsa är kursen TBMI32 obligatorisk.",
@@ -194,8 +203,8 @@
     {
       "kind": "access",
       "heading": "Tillträdeskrav till högre termin eller kurser",
-      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
       "minCredits": 150
     },
     {
@@ -216,6 +225,7 @@
     "The eHealth courses have O/V in the TBBI table, but form a package (all three) by the syllabus, not a choice of one.",
     "TBBI in term 9: the notes on the mathematics courses say \"Ingår i alternativobligatorium i profilen\", like the business courses. The syllabus makes clear that they belong to the mathematics list.",
     "Individual profile: TFTB52 isn't in the plan. The profiles' project courses there are TFTB56 or TBMI28 (TBBI) and TFTB60 (TBIB).",
-    "The syllabus has no language requirement and no limit of 18 hp outside the plan."
+    "The syllabus has no language requirement and no limit of 18 hp outside the plan.",
+    "The rule that TBMI32 is compulsory has kind \"other\", not \"compulsory\": it holds only for those who take the eHealth package."
   ]
 }

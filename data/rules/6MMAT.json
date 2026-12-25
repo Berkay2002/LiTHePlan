@@ -2,9 +2,7 @@
   "programme": "6MMAT",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MMAT/6588",
-  "mainFields": [
-    "Matematik"
-  ],
+  "mainFields": ["Matematik"],
   "remarks": [
     "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
     "The English page has no syllabus text for this programme (only the names of the degree), so nothing could be compared.",
@@ -34,13 +32,11 @@
       "en": "All compulsory courses must be passed."
     },
     {
-      "kind": "compulsory",
+      "kind": "other",
       "heading": "Termin 2 VT 2028",
       "sv": "Ej obligatorisk för studenter som läst TGTU98 eller TGTU95 på kandidatprogrammet i matematik.",
       "en": "TGTU98 Mathematics, Science and Society is not compulsory for students who took TGTU98 or TGTU95 in the bachelor's programme in mathematics.",
-      "courses": [
-        "TGTU98"
-      ]
+      "courses": ["TGTU98"]
     },
     {
       "kind": "profile",
@@ -61,9 +57,7 @@
       "heading": "Examenskrav",
       "sv": "90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav minst 60 hp (kurser + examensarbete) inom huvudområdet",
       "en": "Of the 90 hp at avancerad nivå, at least 60 hp (courses and thesis together) must be in the huvudområde Matematik (Mathematics).",
-      "mainFields": [
-        "Matematik"
-      ],
+      "mainFields": ["Matematik"],
       "minAdvancedCredits": 60,
       "includesThesis": true
     },
@@ -87,6 +81,15 @@
       "heading": "Examenskrav",
       "sv": "En kurs som innehållsmässigt överlappar en annan kurs kan inte räknas med i examen.",
       "en": "A course whose content overlaps with another course can't count towards the degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }
