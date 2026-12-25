@@ -46,7 +46,7 @@ export function ProgrammePlan({
     () => courses.filter((course) => isFor(course, chosen)),
     [chosen, courses]
   );
-  const planner = `/?programme=${code}${chosen ? `&spec=${chosen}` : ""}`;
+  const planner = `/courses?programme=${code}${chosen ? `&spec=${chosen}` : ""}`;
   const musts = shown.filter((course) => isMust(course, chosen));
   const [first, last] = [terms[0].number, terms.at(-1)?.number];
 

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { lastModified: builtAt, path: "" },
     { lastModified: builtAt, path: "/courses" },
+    { lastModified: builtAt, path: "/courses/all" },
     { path: "/about" },
     { path: "/privacy" },
     { path: "/terms" },

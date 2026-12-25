@@ -1,64 +1,28 @@
-import { inEnglish } from "@/components/about/admission";
-import { Catalogue } from "@/components/courses/catalogue";
-import { EarlyChoice } from "@/components/courses/early-choice";
+import Link from "next/link";
+import { leftOut, programmes } from "@/components/courses/programme-list";
+import { ContinuePlan, StartChoice } from "@/components/courses/start-choice";
 import { SitePage } from "@/components/site/site-page";
-import { catalogue, listedCourses } from "@/lib/catalogue";
-import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+import { listedCourses } from "@/lib/catalogue";
+import "@/components/courses/courses.css";
 
-const FIRST_ROWS = 12;
-
-const WITHOUT_SCRIPTS =
-  ".strip,.strip-track,.undecided>.list-title .text-link,.left-out-list .text-link,.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
-
-const unique = (values: string[]) =>
-  [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
-
-const options = {
-  areas: unique(listedCourses.flatMap((course) => course.huvudomraden)),
-  campuses: unique(
-    listedCourses.flatMap((course) =>
-      course.offerings.map(({ campus }) => campus)
-    )
-  ),
-  exams: unique(listedCourses.flatMap((course) => course.examination)),
-};
-
-const programmes = catalogue.programmes
-  .map(({ code, kind, name, nameSv, specialisations }) => ({
-    code,
-    count: findCourses(listedCourses, { ...EMPTY_QUERY, programme: code })
-      .length,
-    kind,
-    name,
-    nameSv,
-    specialisations,
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name));
-
-const leftOut = (catalogue.leftOut ?? []).map((programme) => ({
-  ...programme,
-  reason: inEnglish(programme.reason),
-}));
-
+/** shortcut: a plain page until Berkay has chosen a landing page, which takes this file over. */
 export default function Home() {
   return (
     <SitePage>
-      <EarlyChoice />
       <noscript>
-        {/* What only works with scripts isn't shown without them. */}
-        <style>{WITHOUT_SCRIPTS}</style>
+        <style>{".left-out-list .text-link{display:none}"}</style>
       </noscript>
-      <Catalogue
-        firstCourses={findCourses(listedCourses, EMPTY_QUERY).slice(
-          0,
-          FIRST_ROWS
-        )}
-        leftOut={leftOut}
-        options={options}
-        programmes={programmes}
-        terms={catalogue.terms}
-        total={listedCourses.length}
-      />
+      <div className="wrap pt-6 pb-16 md:pt-10">
+        <h1>Fit your last three terms.</h1>
+        <p className="mt-2 mb-8 flex flex-wrap gap-x-6">
+          <Link className="text-link" href="/courses?all=1">
+            All {listedCourses.length} courses
+          </Link>
+          <ContinuePlan />
+        </p>
+        <h2>Which programme are you in?</h2>
+        <StartChoice leftOut={leftOut} programmes={programmes} />
+      </div>
     </SitePage>
   );
 }

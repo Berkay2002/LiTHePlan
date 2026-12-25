@@ -10,6 +10,7 @@ import {
   sortCourses,
   writeQuery,
 } from "./course-query";
+import { PLANNER_PARAMS } from "./planner-address";
 
 const courses = data.courses as unknown as ListedCourse[];
 const find = (query: Partial<typeof EMPTY_QUERY>) =>
@@ -135,6 +136,10 @@ describe("the query in the address", () => {
     };
 
     expect(readQuery(writeQuery(query))).toEqual(query);
+    // An old address with any of them has to lead to where the planner is now
+    expect(PLANNER_PARAMS).toEqual(
+      expect.arrayContaining([...writeQuery(query).keys()])
+    );
     expect(readQuery(new URLSearchParams("term=12&block=x&level=q"))).toEqual(
       EMPTY_QUERY
     );

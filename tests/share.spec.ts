@@ -126,7 +126,7 @@ test("a shared plan can be read without scripts", async ({ browser }) => {
 test("without accounts nobody is asked to sign in, and an old saved link says why", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/courses");
   await expect(page.getByRole("link", { name: /sign in/i })).toHaveCount(0);
 
   await page.goto("/login");

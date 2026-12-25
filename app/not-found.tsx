@@ -26,7 +26,7 @@ export default function NotFound({ words }: { words?: ReactNode }) {
         <div className="state-words">
           {words ?? <LostWords />}
           {/* A plain form, so that it works without JavaScript too. */}
-          <form action="/" className="state-search">
+          <form action="/courses" className="state-search">
             <TextField
               label="Find a course"
               name="q"
@@ -37,7 +37,7 @@ export default function NotFound({ words }: { words?: ReactNode }) {
             <Button type="submit">Search</Button>
           </form>
           <div className="state-actions">
-            <ButtonLink href="/" quiet>
+            <ButtonLink href="/courses" quiet>
               All courses
             </ButtonLink>
             <ButtonLink href="/profile/edit" quiet>
@@ -51,7 +51,7 @@ export default function NotFound({ words }: { words?: ReactNode }) {
             <ul>
               {terms.map(({ count, season, term }) => (
                 <li key={term}>
-                  <Link className="state-row" href={`/?term=${term}`}>
+                  <Link className="state-row" href={`/courses?term=${term}`}>
                     <span className="state-large state-count">{count}</span>
                     <span className="state-link">
                       courses in term {term}, {season}

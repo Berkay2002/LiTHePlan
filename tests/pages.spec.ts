@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { allCourses } from "./helpers/courses";
+import { leavePlan, planOf, student } from "./helpers/student";
 
 const PAGES = [
   "/",
-  "/?programme=6CDDD",
+  "/courses",
+  "/courses?programme=6CDDD",
+  "/courses/all",
   "/course/TSBK07",
   "/programme/6CDDD",
   "/profile/edit",
@@ -50,9 +54,13 @@ for (const path of PAGES) {
 
 test("addresses of the old site lead on", async ({ page }) => {
   for (const [from, to] of [
-    ["/course", /3\d{3}\/$/],
+    ["/course", /\/courses$/],
     ["/profile", /\/profile\/edit$/],
-    ["/?search=grafik", /[?&]q=grafik/],
+    ["/?search=grafik", /\/courses\?.*q=grafik/],
+    ["/?huvudomraden=Datateknik", /\/courses\?.*area=Datateknik/],
+    ["/?programme=6CDDD&term=8", /\/courses\?programme=6CDDD&term=8$/],
+    ["/?all=1", /\/courses\?all=1$/],
+    ["/?q=C%2B%2B", /\/courses\?q=C%2B%2B$/],
   ] as const) {
     await page.goto(from);
     await expect(page).toHaveURL(to);
@@ -63,4 +71,41 @@ test("light or dark as chosen on the old site", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("theme", "dark"));
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("the course list is only fetched where it is needed, and once", async ({
+  browser,
+  page,
+}) => {
+  const count = async (one: typeof page, path: string) => {
+    let requests = 0;
+    const hear = (request: { url: () => string }) => {
+      requests += request.url().endsWith("/courses.json") ? 1 : 0;
+    };
+    one.on("request", hear);
+    await one.goto(path);
+    await one.waitForLoadState("networkidle");
+    one.off("request", hear);
+    return requests;
+  };
+  for (const path of ["/", "/about", "/course/TSBK07", "/programme/6CDDD"]) {
+    expect(await count(page, path), path).toBe(0);
+  }
+  for (const path of ["/courses", "/profile/edit"]) {
+    expect(await count(page, path), path).toBe(1);
+  }
+
+  // With courses in the plan its facts have to be today's, wherever it is counted
+  const withPlan = await browser.newContext();
+  await leavePlan(withPlan, planOf(allCourses, { 7: ["TDDE01"] }));
+  const other = await withPlan.newPage();
+  expect(await count(other, "/")).toBe(0);
+  expect(await count(other, "/course/TSBK07")).toBe(1);
+  await withPlan.close();
+});
+
+test("the start page opens the planner with a programme", async ({ page }) => {
+  await page.goto("/");
+  await student(page).chooseProgramme("Computer Science and Engineering");
+  await expect(page).toHaveURL(/\/courses\?programme=6CDDD$/);
 });

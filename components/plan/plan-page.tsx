@@ -24,7 +24,7 @@ import { land } from "./flight";
 import { PlanFoot } from "./plan-foot";
 import { PlanNotes, type RemovedCourses } from "./plan-notes";
 import { PlanNotices } from "./plan-notices";
-import { usePlan } from "./plan-provider";
+import { useCourses } from "./plan-provider";
 import { PlanQuestions } from "./plan-questions";
 import { hasReached, PlanSums } from "./plan-sums";
 import { PlanTerm } from "./plan-term";
@@ -82,7 +82,7 @@ export function PlanPage({
     setProgramme,
     termOf,
     undo,
-  } = usePlan();
+  } = useCourses();
   const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);

@@ -38,7 +38,7 @@ export function ProgrammeData({ programme }: { programme: Programme }) {
           itemListElement: [
             {
               "@type": "ListItem",
-              item: SITE_URL,
+              item: `${SITE_URL}/courses`,
               name: "Courses",
               position: 1,
             },

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan } from "@/components/plan/plan-provider";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { PlanFigure } from "./plan-figure";
 import { useAccount } from "./use-account";
@@ -8,7 +8,7 @@ import "./account.css";
 
 /** What an account is about: how much the student has planned, what it looks like, and where it is kept today. */
 export function PlanHere() {
-  const { evaluation, plan, saved } = usePlan();
+  const { evaluation, plan, saved } = useFreshPlan();
   const { status, user } = useAccount();
   const credits = evaluation.totalCredits;
   // Without room in the browser the plan is gone with the page

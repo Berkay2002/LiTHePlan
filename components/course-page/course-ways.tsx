@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { capitalise, describeTime, joinWords } from "@/components/plan/places";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan, usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { keepQuiet, showToast } from "@/components/ui/toast";
 import {
@@ -117,7 +117,7 @@ export function CourseWays({
   specialisations: Record<string, string>;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { plan, programme, question, termOf } = usePlan();
+  const { plan, programme, question, termOf } = useFreshPlan();
   const buttons = useRef<HTMLDivElement>(null);
   const isReady = plan !== null;
   const isPlanned = termOf(course.id) !== null;
