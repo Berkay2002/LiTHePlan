@@ -1,3 +1,4 @@
+import { keepOccasion } from "@/lib/occasions";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -133,9 +134,10 @@ export function refreshPlan(
 ): StudentProfile {
   const terms = createEmptyTerms();
   for (const term of MASTER_PROGRAM_TERMS as readonly MasterProgramTerm[]) {
-    terms[term] = plan.terms[term].map(
-      (course) => catalogue.get(course.id) ?? course
-    );
+    terms[term] = plan.terms[term].map((course) => {
+      const fresh = catalogue.get(course.id);
+      return fresh ? keepOccasion(fresh, course) : course;
+    });
   }
   return withEvaluatedProfileMetadata({ ...plan, terms });
 }
