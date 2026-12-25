@@ -3,6 +3,7 @@ import { PlanProvider } from "@/components/plan/plan-provider";
 import { PlanToasts } from "@/components/plan/plan-toasts";
 import StructuredData from "@/components/site/structured-data";
 import { ThemeProvider } from "@/components/site/theme-provider";
+import { Toaster } from "@/components/ui/toast";
 import { catalogue } from "@/lib/catalogue";
 import { anek } from "./fonts";
 import "./globals.css";
@@ -97,6 +98,7 @@ export default function RootLayout({
             {children}
             <PlanToasts />
           </PlanProvider>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
