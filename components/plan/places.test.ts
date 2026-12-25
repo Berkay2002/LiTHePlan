@@ -88,7 +88,7 @@ describe("listPeriod", () => {
 
 it("shows both halves of a course that goes on into the next term", () => {
   const [course] = pick(["NBID72"]);
-  expect(describeCredits(course, isHalfHere(course, 8))).toBe("7.5 of 15 hp");
+  expect(describeCredits(course, isHalfHere(course, 8))).toBe("15 hp in all");
   expect(findContinuing([course], 9)).toEqual([{ course, periods: [1] }]);
   expect(findContinuing([course], 8)).toEqual([]);
 });
@@ -125,6 +125,17 @@ describe("countPerPlace", () => {
     // Taken, but TEAE01 is given in this place or in period 2, where it fits.
     expect(counts.get("7-1-2")).toBe(1);
   });
+});
+
+it("draws a course with a block in one of its two periods in both", () => {
+  const { pieces, unplaced } = layoutTerm(pick(["TSIU51", "TINT02"]), 8);
+  expect(pieces.map(({ course, startsIn }) => [course.id, startsIn])).toEqual([
+    ["TSIU51", 1],
+  ]);
+  expect(unplaced.map(({ course, periods }) => [course.id, periods])).toEqual([
+    ["TSIU51", [2]],
+    ["TINT02", [1, 2]],
+  ]);
 });
 
 it("describes a time in words", () => {

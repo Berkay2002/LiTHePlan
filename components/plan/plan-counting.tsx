@@ -48,8 +48,8 @@ export function PlanCounting({
           : " The plan shows the one where you have most."}
       </p>
       <p>
-        A course that runs through both periods has half of its credits in each:
-        “3 of 6 hp”.
+        A course drawn as two pieces, one in each period, is counted once: “6 hp
+        in all”.
       </p>
       {voluntary.length > 0 ? (
         <p>

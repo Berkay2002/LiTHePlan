@@ -21,7 +21,7 @@ type Periods = Offering["periods"];
 
 /** One solid piece of a course: the blocks it takes on end, in one period or straight through both. */
 export interface Slab {
-  /** What it gives of the course's credits. Only on the first slab of a period. */
+  /** The whole course's credits. Only on the first slab of a period. */
   credits: number | null;
   from: StudyBlock;
   period: StudyPeriod;
@@ -50,7 +50,6 @@ export function cutSlabs(periods: Periods, credits: number): Slab[] {
   const first = blocksIn(periods, 1);
   const second = blocksIn(periods, 2);
   const runsThrough = first.length > 0 && first.join() === second.join();
-  const inBoth = periods[1] !== undefined && periods[2] !== undefined;
   if (runsThrough) {
     return runsOf(first).map((run, index) => ({
       ...run,
@@ -62,7 +61,7 @@ export function cutSlabs(periods: Periods, credits: number): Slab[] {
   return STUDY_PERIODS.flatMap((period) =>
     runsOf(period === 1 ? first : second).map((run, index) => ({
       ...run,
-      credits: index === 0 ? credits / (inBoth ? 2 : 1) : null,
+      credits: index === 0 ? credits : null,
       period,
       span: 1 as const,
     }))

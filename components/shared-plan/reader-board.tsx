@@ -10,7 +10,6 @@ import {
 } from "@/components/plan/places";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import {
-  courseAppearsInPeriod,
   STUDY_BLOCKS,
   STUDY_PERIODS,
   type StudyBlock,
@@ -225,27 +224,24 @@ export function ReaderBoard({
             />
           </li>
         ))}
-        {unplaced.map((course) => {
-          const periods = STUDY_PERIODS.filter((period) =>
-            courseAppearsInPeriod(course, period, term)
-          );
-          return (
-            <li
-              className="reader-unplaced"
-              key={course.id}
-              style={{
-                gridColumn: `${(periods[0] ?? 1) + 1} / span ${periods.length || 2}`,
-              }}
-            >
-              <PieceLink
-                course={course}
-                isMarked={isMarked}
-                note={noteFor(course, term)}
-                term={term}
-              />
-            </li>
-          );
-        })}
+        {unplaced.map(({ course, periods }) => (
+          <li
+            className="reader-unplaced"
+            key={course.id}
+            style={{
+              gridColumn: `${periods[0] + 1} / span ${periods.length}`,
+            }}
+          >
+            <PieceLink
+              again={isAgain(course.id)}
+              course={course}
+              isHalf={periods.length === 1 && isHalfHere(course, term)}
+              isMarked={isMarked}
+              note={noteFor(course, term)}
+              term={term}
+            />
+          </li>
+        ))}
       </ul>
     </div>
   );

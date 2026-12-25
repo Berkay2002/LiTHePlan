@@ -1,6 +1,5 @@
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import {
-  courseAppearsInPeriod,
   STUDY_BLOCKS,
   STUDY_PERIODS,
   type StudyPeriod,
@@ -74,22 +73,18 @@ export function LargeBoard({
       ))}
       {unplaced.length + continuing.length > 0 ? (
         <div className="large-unplaced">
-          {unplaced.map((course) => (
+          {unplaced.map(({ course, periods }) => (
             <button
               className={`piece piece-${levelOf(course)}`}
               data-piece={course.id}
               key={course.id}
               onClick={() => onCourse(course)}
-              style={columns(
-                STUDY_PERIODS.filter((period) =>
-                  courseAppearsInPeriod(course, period, term)
-                )
-              )}
+              style={columns(periods)}
               type="button"
             >
               <PieceText
                 course={course}
-                isHalf={isHalfHere(course, term)}
+                isHalf={periods.length === 1 && isHalfHere(course, term)}
                 spoken={`${course.level}, ${describeTime(course, term)}`}
               />
               <span className="piece-note">No set block</span>

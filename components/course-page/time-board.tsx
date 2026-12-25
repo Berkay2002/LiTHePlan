@@ -51,6 +51,9 @@ export function TimeBoard({
   const { periods } = offering;
   const slabs = cutSlabs(periods, credits);
   const inBoth = periods[1] !== undefined && periods[2] !== undefined;
+  const loose = STUDY_PERIODS.filter((period) => periods[period]?.length === 0);
+  // The university states credits for the whole course only, never for one of its periods
+  const inAll = `${credits} hp${inBoth && !(slabs[0]?.span === 2 || loose.length === 2) ? " in all" : ""}`;
   const ends = STUDY_PERIODS.map((period) =>
     slabs.filter((slab) => slab.period === period && slab.span === 1)
   );
@@ -142,14 +145,7 @@ export function TimeBoard({
             }}
           >
             <b>{code}</b>
-            {slab.credits ? (
-              <span>
-                {slab.credits < credits
-                  ? `${slab.credits} of ${credits}`
-                  : credits}{" "}
-                hp
-              </span>
-            ) : null}
+            {slab.credits ? <span>{inAll}</span> : null}
           </span>
         );
         return isFlying && index === 0 ? (
@@ -169,15 +165,15 @@ export function TimeBoard({
           ))}
         </span>
       ) : null}
-      {slabs.length === 0 ? (
+      {loose.length > 0 ? (
         <span
           className={`time-slab time-slab-${kind} time-loose`}
           style={{
-            gridColumn: inBoth ? "2 / span 2" : `${periods[1] ? 2 : 3}`,
+            gridColumn: `${loose[0] + 1} / span ${loose.length}`,
           }}
         >
           <b>{code}</b>
-          <span>{credits} hp, no set block</span>
+          <span>{inAll}, no set block</span>
         </span>
       ) : null}
     </div>

@@ -289,6 +289,31 @@ test("signing out on a shared computer leaves nothing behind", async ({
   expect(await inAccount(user.id)).toMatchObject({ 7: ["TDDE01"] });
 });
 
+test("signing out asks about a plan put aside, also when the plan is empty", async ({
+  context,
+  page,
+}) => {
+  const user = await makeUser();
+  await savePlan(user.id, planOf(allCourses, {}));
+  await leavePlan(context, planOf(allCourses, { 7: ["TDDE01"] }));
+  await signIn(page, user.email);
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Start with an empty plan" })
+    .click();
+  await page.goto("/account");
+  await expect(
+    page.getByRole("heading", { name: "Plans put aside" })
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await page
+    .getByRole("button", { name: "Sign out and clear this browser" })
+    .click();
+  await expect(page).toHaveURL(/\/courses$/);
+  const left = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  expect(left).not.toContain("TDDE01");
+});
+
 test("deleting the account removes its plan and keeps the one in the browser", async ({
   page,
 }) => {

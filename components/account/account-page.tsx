@@ -9,6 +9,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { showToast } from "@/components/ui/toast";
 import { deleteAccount } from "@/lib/account-auth";
 import { readSessionUser } from "@/lib/account-session";
+import { readPlansAside } from "@/lib/account-sync";
 import { getAccountSync, signOut, signOutIfGone } from "@/lib/browser-account";
 import { forgetMaybe, useMaybe } from "@/lib/maybe-list";
 import { AccountState } from "./account-state";
@@ -19,10 +20,24 @@ import { useAccount } from "./use-account";
 import { useFocusAfter } from "./use-focus-after";
 import "./account.css";
 
+const hasPlansAside = () => {
+  try {
+    return readPlansAside(window.localStorage).length > 0;
+  } catch {
+    // A browser that stores nothing has put nothing aside
+    return false;
+  }
+};
+
 function SignOut() {
   const router = useRouter();
   const { evaluation, saved, setProgramme } = usePlan();
   const { unsaved } = useAccount();
+  const maybe = useMaybe();
+  const hasPlan = evaluation.totalCredits > 0;
+  const staying = hasPlan
+    ? "Your plan stays in your account."
+    : "Your account stays as it is.";
   const [isAsking, setIsAsking] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
 
@@ -43,7 +58,7 @@ function SignOut() {
       <Button
         aria-busy={isBusy}
         onClick={() => {
-          if (evaluation.totalCredits > 0) {
+          if (hasPlan || maybe.ids.length > 0 || hasPlansAside()) {
             setIsAsking(true);
           } else if (!isBusy) {
             leave(false);
@@ -57,7 +72,7 @@ function SignOut() {
         description={
           unsaved
             ? `Your latest changes haven’t reached your account. They are only ${saved ? "in this browser" : "on this page"}.`
-            : "Your plan stays in your account."
+            : staying
         }
         footer={
           <>
@@ -65,7 +80,7 @@ function SignOut() {
               aria-busy={isBusy}
               onClick={isBusy ? undefined : () => leave(false)}
             >
-              Sign out and leave the plan here
+              Sign out and leave everything here
             </Button>
             <Button
               aria-busy={isBusy}
@@ -84,8 +99,8 @@ function SignOut() {
       >
         <p>
           Does anyone else use this device? Then clear the browser, so that the
-          next person doesn’t find your plan in it. Plans you have put aside go
-          with it.
+          next person doesn’t find your plan, the plans you have put aside or
+          the courses you marked Maybe.
         </p>
       </Sheet>
     </>

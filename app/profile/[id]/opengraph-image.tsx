@@ -31,7 +31,9 @@ export default async function Image({
   const isOpen = totalCourses > 0;
   const kind = found?.programme?.kind ?? "civilingenjör";
   const unplaced = MASTER_PROGRAM_TERMS.flatMap((term) =>
-    layoutTerm(terms[term], term).unplaced.map(({ id }) => id)
+    layoutTerm(terms[term], term).unplaced.map(({ course: { id }, periods }) =>
+      periods.length === 1 ? `${id} in period ${periods[0]}` : id
+    )
   );
 
   return sharePicture(

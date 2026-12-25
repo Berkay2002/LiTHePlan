@@ -64,8 +64,8 @@ export interface TermLayout {
   pieces: Piece[];
   /** Courses that change block between the periods. */
   steps: { course: Course; from: StudyBlock; to: StudyBlock }[];
-  /** Given in this term, but without a timetable block. */
-  unplaced: Course[];
+  /** Without a timetable block in these periods. A course can have one in the other period, and is then drawn there too. */
+  unplaced: { course: Course; periods: StudyPeriod[] }[];
 }
 
 export function layoutTerm(
@@ -94,7 +94,17 @@ export function layoutTerm(
     ...layout.pieces.map(({ course }) => course),
     ...layout.clashes.flatMap(({ courses: inClash }) => inClash),
   ]);
-  layout.unplaced = courses.filter((course) => !drawn.has(course));
+  layout.unplaced = courses.flatMap((course) => {
+    const periods = STUDY_PERIODS.filter(
+      (period) =>
+        courseAppearsInPeriod(course, period, term) &&
+        getCourseBlocksForPeriod(course, period, term).length === 0
+    );
+    if (periods.length === 0 && !drawn.has(course)) {
+      return [{ course, periods: [...STUDY_PERIODS] }];
+    }
+    return periods.length > 0 ? [{ course, periods }] : [];
+  });
   layout.steps = courses.flatMap((course) => findStep(course, term));
 
   return layout;
@@ -144,7 +154,7 @@ function findStep(course: Course, term: MasterProgramTerm) {
 export interface PeriodPiece {
   blocks: StudyBlock[];
   course: Course;
-  /** It runs through both periods, or on into the next term: half of its credits are here. */
+  /** It runs through both periods, or on into the next term: not all of it is here. */
   isHalf: boolean;
 }
 
@@ -215,11 +225,12 @@ export const findContinuing = (
       : [];
   });
 
-/** "6 hp", or "3 of 6 hp" where only half of the course is. */
+/**
+ * "6 hp", or "6 hp in all" where only a part of the course is. The university states credits for the whole course only,
+ * never for one of its periods.
+ */
 export const describeCredits = (course: Course, isHalf: boolean): string =>
-  isHalf
-    ? `${course.credits / 2} of ${course.credits} hp`
-    : `${course.credits} hp`;
+  `${course.credits} hp${isHalf ? " in all" : ""}`;
 
 /** For every course: the terms it can be read in without a clash or an exclusion. */
 export function findFreeTerms(

@@ -44,10 +44,10 @@ describe("sayName", () => {
 });
 
 describe("cutSlabs", () => {
-  it("halves the credits of a course that changes block", () => {
+  it("says the whole credits on both pieces of a course that changes block", () => {
     expect(cutSlabs({ 1: [4], 2: [1] }, 6)).toEqual([
-      { credits: 3, from: 4, period: 1, span: 1, to: 4 },
-      { credits: 3, from: 1, period: 2, span: 1, to: 1 },
+      { credits: 6, from: 4, period: 1, span: 1, to: 4 },
+      { credits: 6, from: 1, period: 2, span: 1, to: 1 },
     ]);
   });
 
@@ -71,14 +71,11 @@ describe("cutSlabs", () => {
     expect(cutSlabs({ 1: [], 2: [] }, 6)).toEqual([]);
   });
 
-  it("gives every course of the catalogue its credits once per occasion", () => {
+  it("never makes up credits for a part of a course", () => {
     for (const { credits, id, offerings } of courses) {
-      for (const { continues, periods } of offerings) {
-        const slabs = cutSlabs(periods, credits);
-        const hasAllBlocks = Object.values(periods).every((b) => b.length > 0);
-        if (hasAllBlocks && !continues) {
-          const sum = slabs.reduce((s, slab) => s + (slab.credits ?? 0), 0);
-          expect(sum, id).toBe(credits);
+      for (const { periods } of offerings) {
+        for (const slab of cutSlabs(periods, credits)) {
+          expect([credits, null], id).toContain(slab.credits);
         }
       }
     }
