@@ -730,7 +730,15 @@
     border-radius: var(--corner);
   }
 
+  .gone-next[data-basic] {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
   .gone-next b {
+    display: block;
+    margin-bottom: 0.5rem;
     font-size: min(3.25rem, 14vw);
     font-weight: 700;
     font-stretch: 112%;

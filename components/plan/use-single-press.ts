@@ -3,6 +3,8 @@ import { useEffect } from "react";
 /** For a finger. A mouse says itself what is a double click, by the student's own settings. */
 const SAME_PRESS_MS = 500;
 const SAME_PLACE_PX = 24;
+/** Two presses on one button: it has changed what it does after the first, as from "Add" to "Remove". */
+const SAME_BUTTON_MS = 350;
 
 const findPressed = (target: EventTarget | null) =>
   target instanceof Element
@@ -12,17 +14,28 @@ const findPressed = (target: EventTarget | null) =>
       target)
     : null;
 
-/** The next page has its own "next" and "previous": who presses them quickly means to walk on. */
-const isSame = (before: Element | null | undefined, now: Element | null) =>
-  before === now ||
-  (before instanceof HTMLElement &&
-    now instanceof HTMLElement &&
-    now.dataset.way !== undefined &&
-    now.dataset.way === before.dataset.way);
+/** Whether a press so soon after the last one is meant: a second one, and not the other half of a double press. */
+const isMeant = (
+  before: Element | null | undefined,
+  now: Element | null,
+  after: number
+) => {
+  // The next page has its own "next" and "previous": who presses them quickly means to walk on.
+  const way = now instanceof HTMLElement && now.dataset.way;
+  if (way && before instanceof HTMLElement && before.dataset.way === way) {
+    return true;
+  }
+  return (
+    before === now &&
+    // Two presses on text choose a word.
+    (after >= SAME_BUTTON_MS ||
+      !now?.matches("a, button, summary, [type=checkbox], [type=radio]"))
+  );
+};
 
 /**
  * A press can take away what was pressed, or lay a sheet over it. The second half of a double click then lands on
- * something the student never chose, so it only counts on what the first one hit.
+ * something the student never chose, or takes back what the first half did, so it doesn't count.
  */
 export function useSinglePress() {
   useEffect(() => {
@@ -40,7 +53,11 @@ export function useSinglePress() {
       isSecond =
         event.pointerType !== "mouse" &&
         last !== null &&
-        !isSame(last.on, findPressed(event.target)) &&
+        !isMeant(
+          last.on,
+          findPressed(event.target),
+          event.timeStamp - last.at
+        ) &&
         event.timeStamp - last.at < SAME_PRESS_MS &&
         Math.hypot(event.clientX - last.x, event.clientY - last.y) <
           SAME_PLACE_PX;
@@ -48,7 +65,12 @@ export function useSinglePress() {
     };
     const onMouseDown = (event: MouseEvent) => {
       isSecond ||=
-        event.detail > 1 && !isSame(last?.on, findPressed(event.target));
+        event.detail > 1 &&
+        !isMeant(
+          last?.on,
+          findPressed(event.target),
+          event.timeStamp - (last?.at ?? 0)
+        );
       stop(event);
     };
     const onClick = (event: MouseEvent) => {

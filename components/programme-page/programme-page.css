@@ -466,9 +466,10 @@
 
       .names-row li a {
         grid-template-columns: 5.25rem minmax(0, 1fr);
+        align-content: start;
         align-items: baseline;
         min-height: 2rem;
-        padding-block: 0.25rem;
+        padding-block: 0.375rem 0.25rem;
       }
 
       .names-row li small {

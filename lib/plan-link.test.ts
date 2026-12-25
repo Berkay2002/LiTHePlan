@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import catalogue from "@/data/courses.json";
+import removed from "@/data/removed-courses.json";
 import type { Course, Offering } from "@/types/course";
 import {
   codesOf,
@@ -17,6 +19,15 @@ const course = (id: string, offerings?: Offering[]) =>
   ({ id, offerings }) as Course;
 
 describe("plan links", () => {
+  it("knows the form of every course code there is", () => {
+    const codes = [...catalogue.courses, ...removed].map((one) =>
+      "id" in one ? one.id : one.code
+    );
+    for (const code of codes) {
+      expect(readPlanLink(`7-${code}`)?.terms[7]).toEqual([{ id: code }]);
+    }
+  });
+
   it("round-trips a plan with its programme and skips empty terms", () => {
     const segment = encodePlan(
       { ...emptyPlanCodes(), 7: ["TDDE01", "TSBK07"], 9: ["TNM067"] },
@@ -78,6 +89,7 @@ describe("plan links", () => {
 
   it.each([
     "7-TDDE01-TS",
+    "7-TDDE01_8-TSBK0",
     "7-TDDE01_6-TSBK07",
     "7-TDDE01_8-TDDE01",
     "7-TDDE01-<SCRIPT>ALERT(1)</SCRIPT>",
@@ -96,6 +108,8 @@ describe("plan links", () => {
     "6-TDDE01",
     "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
     "7-<script>",
+    "7-TDDE0",
+    "7-XXXX_8-foo",
   ])("finds no plan in %j", (segment) => {
     expect(readPlanLink(segment)).toBeNull();
   });

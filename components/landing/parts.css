@@ -1083,7 +1083,9 @@
     }
 
     /* Under the last 6, not under the sign before it */
+    /* As far down as the two codes beside it */
     .pair-sum > div:last-child p:last-child {
+      padding-block: 0.25rem;
       text-align: end;
     }
 

@@ -22,7 +22,8 @@ export interface LinkedPlan {
   terms: Record<MasterProgramTerm, LinkedCourse[]>;
 }
 
-const COURSE = /^([A-Z0-9]{4,8})(?:\.([12]))?$/;
+/** All codes of LiU have six characters. A shorter one has lost its end, and is no course that has closed. */
+const COURSE = /^([A-Z]{3}[A-Z0-9]{2}[0-9])(?:\.([12]))?$/;
 const PROGRAMME = /^6[A-Z]{4}$/;
 /** What a chat program can leave at the end of an address. */
 const TRAILING = /[^A-Z0-9]+$/;

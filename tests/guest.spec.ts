@@ -98,33 +98,62 @@ test("what the student aims at stays where it is after a solved clash", async ({
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
+/** A double click, or two quick taps, where the target stands before the first one. */
+const pressTwice = async (target: Locator) => {
+  const page = target.page();
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) {
+    throw new Error("Nothing to press");
+  }
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  if (isComputer(page)) {
+    await page.mouse.dblclick(x, y, { delay: 30 });
+  } else {
+    await page.touchscreen.tap(x, y);
+    await page.touchscreen.tap(x, y);
+  }
+};
+
+test("a double press on Add or Maybe doesn't take it back", async ({
+  page,
+}) => {
+  const me = student(page);
+  // Given in one term only, so it goes in without a question
+  await me.openCourses("?q=TSBK07");
+  await pressTwice(me.row("TSBK07").locator(".row-add"));
+  await page.waitForTimeout(600);
+  await me.expectPlan({ 7: [], 8: ["TSBK07"], 9: [] });
+
+  await page.goto("/course/TBMI26");
+  const visible = { visible: true };
+  await pressTwice(
+    page.getByRole("button", { name: /^Add/ }).filter(visible).first()
+  );
+  await page.waitForTimeout(600);
+  await me.expectPlan({ 7: [], 8: ["TSBK07", "TBMI26"], 9: [] });
+
+  await page.goto("/course/TDDE01");
+  const maybe = page.getByRole("button", { name: /Maybe/ }).filter(visible);
+  await pressTwice(maybe.first());
+  await page.waitForTimeout(600);
+  await expect(maybe.first()).toHaveAttribute("aria-pressed", "true");
+});
+
 test("the second half of a double click presses nothing else", async ({
   page,
 }) => {
-  const press = async (target: Locator) => {
-    const box = await target.boundingBox();
-    if (!box) {
-      throw new Error("Nothing to press");
-    }
-    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-    if (isComputer(page)) {
-      await page.mouse.dblclick(x, y, { delay: 30 });
-    } else {
-      await page.touchscreen.tap(x, y);
-      await page.touchscreen.tap(x, y);
-    }
-  };
   const visible = { visible: true };
   await page.goto("/profile/edit?demo=half");
   const way = page.getByRole("button", { name: "Move TDDD04 to term 9" });
   await expect(way.filter(visible).first()).toBeVisible();
-  await press(way.filter(visible).first());
+  await pressTwice(way.filter(visible).first());
   await expect(page.getByText("TDDD04 moved to term 9")).toBeVisible();
   await expect(page).toHaveURL(/\/profile\/edit/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   // The sheet comes up under the finger, with "Move to term 9" in it.
-  await press(page.locator("[data-piece=TDDE01]").filter(visible).first());
+  await pressTwice(page.locator("[data-piece=TDDE01]").filter(visible).first());
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.waitForTimeout(400);
   await expect(page.getByRole("dialog")).toBeVisible();

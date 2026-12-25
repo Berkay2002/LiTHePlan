@@ -51,6 +51,7 @@ export function TakeOne({
   };
 
   const standing = describe();
+  const clashes = standing.startsWith("Clashes");
   const terms = termsOf(course);
   return (
     <div className="take-one needs-script">
@@ -80,7 +81,7 @@ export function TakeOne({
             : "Add to my plan"}
         </Button>
       )}
-      {standing ? <p>{standing}</p> : null}
+      {standing ? <p data-clash={clashes || undefined}>{standing}</p> : null}
     </div>
   );
 }
