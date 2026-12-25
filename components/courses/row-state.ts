@@ -12,6 +12,8 @@ import type { StudentProfile } from "@/types/profile";
 export interface RowState {
   /** Codes in the plan that use one of its blocks, as words. */
   clashesWith: string;
+  /** The course at the time the plan has it, when it is planned: a few are given twice in a term. */
+  drawn: Course;
   /** Codes in the plan that can't be in the same degree. */
   excludedBy: string;
   inTerm: MasterProgramTerm | null;
@@ -42,6 +44,7 @@ export function findRowState(
   if (!plan) {
     return {
       clashesWith: "",
+      drawn: course,
       excludedBy: "",
       inTerm: null,
       term: wantedTerm ?? first,
@@ -58,6 +61,8 @@ export function findRowState(
     MASTER_PROGRAM_TERMS.find((term) =>
       plan.terms[term].some(({ id }) => id === course.id)
     ) ?? null;
+  const drawn =
+    (inTerm && plan.terms[inTerm].find(({ id }) => id === course.id)) || course;
 
   if (inTerm) {
     const rivals = issues.flatMap((issue) =>
@@ -65,7 +70,13 @@ export function findRowState(
         ? issue.courseIds.filter((id) => id !== course.id)
         : []
     );
-    return { clashesWith: codes(rivals), excludedBy, inTerm, term: inTerm };
+    return {
+      clashesWith: codes(rivals),
+      drawn,
+      excludedBy,
+      inTerm,
+      term: inTerm,
+    };
   }
   const fits = findFits(plan, course);
   const fit =
@@ -74,6 +85,7 @@ export function findRowState(
     fits[0];
   return {
     clashesWith: codes(fit?.clashesWith ?? []),
+    drawn,
     excludedBy,
     inTerm,
     term: fit?.term ?? first,

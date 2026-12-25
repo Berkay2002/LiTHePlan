@@ -203,10 +203,9 @@ test("quick presses are all answered: on next, and on the plus of an empty plan"
   // Given once, so it goes in without a question
   const second = "TDDE34";
   expect((await shown(page))[1]).toBe(second);
-  const plus = await student(page)
-    .row(second)
-    .locator(".row-add")
-    .boundingBox();
+  const add = student(page).row(second).locator(".row-add");
+  await add.scrollIntoViewIfNeeded();
+  const plus = await add.boundingBox();
   const press = async (box: typeof plus, count: number) => {
     const [x, y] = [(box?.x ?? 0) + 22, (box?.y ?? 0) + 22];
     for (let nth = 1; nth <= count; nth++) {

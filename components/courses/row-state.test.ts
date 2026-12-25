@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
+import { occasionsIn } from "@/lib/course-occasions";
 import { EMPTY_QUERY } from "@/lib/course-query";
 import { findPlanIssues } from "@/lib/plan-checks";
 import type { ListedCourse } from "@/types/course";
@@ -57,6 +58,16 @@ describe("a row and the plan", () => {
       inTerm: 7,
       term: 7,
     });
+  });
+
+  it("draws a course that is given twice in the term at the time the plan has it", () => {
+    const twice = occasionsIn(course("TSBK38"), 8);
+    expect(twice.length).toBe(2);
+    for (const occasion of twice) {
+      const plan = planWith(8);
+      plan.terms[8] = [occasion];
+      expect(stateOf("TSBK38", plan).drawn).toBe(occasion);
+    }
   });
 
   it("names a course that can't be in the same degree, whichever of the two says it", () => {

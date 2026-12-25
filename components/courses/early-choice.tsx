@@ -40,13 +40,15 @@ export function EarlyHead({ programmes }: { programmes: ProgrammeOption[] }) {
   return (
     <div className="list-head early-head" suppressHydrationWarning>
       <div className="list-top">
-        <div className="list-title">
-          <h2 suppressHydrationWarning>All programmes</h2>
-          <span aria-hidden="true" className="text-link">
-            Change
-          </span>
+        <div className="list-what">
+          <div className="list-title">
+            <h2 suppressHydrationWarning>All programmes</h2>
+            <span aria-hidden="true" className="text-link">
+              Change
+            </span>
+          </div>
+          <p className="list-count">Loading</p>
         </div>
-        <p className="list-count">Loading</p>
       </div>
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: names from our own data, see above

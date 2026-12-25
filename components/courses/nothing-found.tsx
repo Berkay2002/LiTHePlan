@@ -4,7 +4,7 @@ import { useIsWide } from "@/components/plan/use-wide";
 import type { CourseQuery } from "@/lib/course-query";
 import type { ActiveFilter } from "./active-filters";
 
-/** The open number, at zero, and the ways on from there with what each of them gives. */
+/** Under a head that says 0: why, and the ways on from there with what each of them gives. */
 export function NothingFound({
   countWith,
   filters,
@@ -61,9 +61,6 @@ export function NothingFound({
   }
   return (
     <div className="nothing">
-      <p className="nothing-count">
-        <b>0</b> {fits ? "fit" : "courses"}
-      </p>
       <div className="nothing-ways">
         <p>
           {isPlace

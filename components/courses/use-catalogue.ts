@@ -29,6 +29,8 @@ import type { ListedCourse, Programme } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
 const ADDRESS_WAITS_MS = 300;
+/** Three results, or why there are none and the ways on. */
+const ANSWER_PX = 200;
 
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -265,13 +267,23 @@ export function useCatalogue(
     }
   }, [isAddressRead, isDecided]);
 
-  // A new search starts from its first hit, also when it is made far down in the list.
+  // A new search starts from its first hit, also when it is made far down in the list. In a low window that is below
+  // the edge: then the plan draws together, once, as when a place in it is pressed.
   const lastText = useRef(filters.text);
   useEffect(() => {
     if (lastText.current !== filters.text) {
       lastText.current = filters.text;
+      const bottom =
+        document.querySelector(".list-head")?.getBoundingClientRect().bottom ??
+        0;
       if (document.querySelector(".strip[data-shut]")) {
         showList(true);
+      } else if (
+        filters.text.trim() &&
+        document.activeElement?.id === "search" &&
+        bottom + ANSWER_PX > window.innerHeight
+      ) {
+        showList();
       }
     }
   }, [filters.text]);
