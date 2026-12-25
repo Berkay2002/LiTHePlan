@@ -11,6 +11,7 @@ import {
 import type { ListedCourse, RemovedCourse } from "@/types/course";
 import { describeTime, joinWords } from "./places";
 import { usePlan } from "./plan-provider";
+import { useIsWide } from "./use-wide";
 
 /** Why a course that was on the site is gone, by code. */
 export type RemovedCourses = Record<
@@ -25,6 +26,7 @@ interface Note {
 }
 
 const SHOWN = 2;
+const SHOWN_WIDE = 3;
 /** The plans still list these in a term their own notes say they aren't given in. Read by hand; the note is shown as it stands. */
 const NOTE_SAYS_NOT_GIVEN: Record<string, MasterProgramTerm> = {
   TDEI74: 8,
@@ -60,6 +62,7 @@ function describeChange({ credits, level, term, time }: PlanChange): string {
 /** What the student has to know about the plan as a whole. Clashes are told where they are, in their own term. */
 export function PlanNotes({ removed }: { removed: RemovedCourses }) {
   const planning = usePlan();
+  const isWide = useIsWide();
   const { acceptChanges, changes, plan } = planning;
   if (!plan) {
     return null;
@@ -68,7 +71,8 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
     ...planning.issues.flatMap((issue) => noteFor(issue, planning, removed)),
     ...findCourseNotes(planning),
   ];
-  const [first, rest] = [notes.slice(0, SHOWN), notes.slice(SHOWN)];
+  const shown = isWide ? SHOWN_WIDE : SHOWN;
+  const [first, rest] = [notes.slice(0, shown), notes.slice(shown)];
   return (
     <>
       {notes.length > 0 ? (
@@ -174,8 +178,8 @@ function noteFor(
               {courseId} {saved?.name}
             </b>{" "}
             isn’t in the course list any more. {gone ? `${gone.reason} ` : ""}
-            It stays in your plan and still counts with the {saved?.credits} hp
-            you saved.
+            {courseId} stays in your plan and still counts with the{" "}
+            {saved?.credits} hp you saved.
           </>
         ),
       },

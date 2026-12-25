@@ -75,6 +75,11 @@
     white-space: nowrap;
   }
 
+  .piece-new {
+    color: var(--ink);
+    border: 2px dashed var(--ink);
+  }
+
   .piece-credits {
     display: none;
   }
@@ -175,9 +180,20 @@
     gap: 3px;
   }
 
+  .rivals > div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
   .rivals .piece {
     min-height: 7.5rem;
     padding: 0.75rem;
+  }
+
+  .rivals .piece-name {
+    padding-bottom: 0.75rem;
+    overflow-wrap: break-word;
   }
 
   .piece-note {
@@ -220,6 +236,7 @@
   }
 
   .sum b {
+    flex: none;
     font-weight: 700;
   }
 
@@ -253,11 +270,34 @@
     margin-top: 0.5rem;
   }
 
-  .plan-notes summary {
-    display: list-item;
-    min-height: 2.75rem;
+  .plan summary {
+    display: block;
+    width: fit-content;
     padding-block: 0.625rem;
     cursor: pointer;
+    list-style: none;
+  }
+
+  .plan summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A cross that loses its upright when the text is open. */
+  .plan summary::after {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.5rem;
+    content: "";
+    background:
+      linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+  }
+
+  .plan [open] > summary::after {
+    background-size:
+      100% 2px,
+      0 0;
   }
 
   .note-actions {
@@ -284,7 +324,7 @@
   /* ---------- One term at a time on a phone ---------- */
   .term-tabs-track {
     position: sticky;
-    top: 0;
+    top: var(--message, 0px);
     z-index: 20;
     background: var(--ground);
     border-bottom: 1px solid var(--rule);
@@ -333,6 +373,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding-top: 1.25rem;
+    scroll-margin-top: 3.5rem;
   }
 
   .plan-term-head {
@@ -351,7 +392,23 @@
     font-weight: 700;
   }
 
+  @media (min-width: 44rem) {
+    .term-tabs-track {
+      display: none;
+    }
+  }
+
   @media (max-width: 43.99rem) {
+    .plan-term-head h2 {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    /* The term's own tab has said it. */
+    .plan-term-head:not([data-clash]) .plan-term-credits {
+      display: none;
+    }
+
     @media screen {
       .plan-term:not([data-shown]) {
         display: none;
@@ -608,21 +665,36 @@
     grid-template-columns: [p1] minmax(0, 1fr) [p2] minmax(0, 1fr) [end];
     grid-row: b5;
     grid-column: p1 / end;
+    grid-auto-flow: dense;
     gap: 3px var(--seam);
+    align-content: start;
     padding-top: 0.5rem;
   }
 
   .plan-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-    align-items: baseline;
-    justify-content: space-between;
-    padding-block: 1.5rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-items: start;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .plan-foot > .field {
+    width: 100%;
+    max-width: 30rem;
   }
 
   .plan-foot p {
     max-width: 60ch;
+  }
+
+  .plan-key span {
+    margin-right: 1rem;
+    white-space: nowrap;
+  }
+
+  .plan-counting p + p {
+    margin-top: 0.75rem;
   }
 
   .plan-key i {
@@ -639,16 +711,7 @@
   }
 
   .plan-key i[data-kind="open"] {
-    margin-left: 0.75rem;
     background: var(--sheet);
-  }
-
-  .plan-programme {
-    padding-block: 1rem 4rem;
-  }
-
-  .plan-programme > .field {
-    max-width: 30rem;
   }
 
   /* ---------- Computer ---------- */
@@ -723,6 +786,31 @@
     .sum-pieces [data-kind="gap"] {
       border-radius: 0;
       box-shadow: inset 0 -1px 0 var(--rule);
+    }
+
+    /* Under the same three columns as the terms. */
+    .plan-notes {
+      max-width: none;
+    }
+
+    .plan-notes ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem var(--columns);
+    }
+
+    .plan-notes li + li {
+      margin-top: 0;
+    }
+
+    .plan-foot {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 var(--columns);
+    }
+
+    .plan-foot > button {
+      justify-self: end;
     }
 
     /* Three terms on the same lines, so that a place that grows in one grows in all. */

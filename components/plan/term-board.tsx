@@ -6,6 +6,7 @@ import {
   describeCredits,
   describeTime,
   isHalfHere,
+  joinRows,
   layoutTerm,
   type Place,
   placeKey,
@@ -91,7 +92,7 @@ export function TermBoard({
         period,
       };
     }),
-    ...pieces.map(({ block, course, span, startsIn }) => ({
+    ...joinRows(pieces).map(({ block, course, rows, span, startsIn }) => ({
       block,
       node: (
         <button
@@ -102,7 +103,7 @@ export function TermBoard({
           onClick={() => onCourse(course)}
           style={{
             gridColumn: `p${startsIn} / span ${span}`,
-            gridRow: `b${block}`,
+            gridRow: `b${block} / span ${rows}`,
           }}
           type="button"
         >
