@@ -10,9 +10,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
 
   try {
-    // Use public anon key for reading public course data
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const supabaseAnonKey =
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
     if (!(supabaseUrl && supabaseAnonKey)) {
       console.warn(
@@ -22,17 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-    // Fetch public profiles updated in the last 30 days
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-    const { data: profiles } = await supabase
-      .from("academic_profiles")
-      .select("id, updated_at")
-      .eq("is_public", true)
-      .gte("updated_at", thirtyDaysAgo.toISOString())
-      .order("updated_at", { ascending: false });
 
     // Fetch all courses for course detail pages
     const { data: courses } = await supabase
@@ -54,16 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       })) || [];
 
-    // Public profile pages (last 30 days only)
-    const profilePages: MetadataRoute.Sitemap =
-      profiles?.map((profile) => ({
-        url: `${baseUrl}/profile/${profile.id}`,
-        lastModified: new Date(profile.updated_at),
-        changeFrequency: "weekly",
-        priority: 0.6,
-      })) || [];
-
-    return [...staticPages, ...coursePages, ...profilePages];
+    // Saved plans are left out: nobody who saved one asked for it to be found by search engines
+    return [...staticPages, ...coursePages];
   } catch (error) {
     console.error("Error generating sitemap:", error);
 
