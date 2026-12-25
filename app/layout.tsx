@@ -12,7 +12,8 @@ import { ThemeProvider } from "@/components/site/theme-provider";
 import { OfflineNote } from "@/components/states/offline-note";
 import { Toaster } from "@/components/ui/toast";
 import { catalogue } from "@/lib/catalogue";
-import { GROUND, SITE_URL } from "@/lib/site";
+import { COLOURS } from "@/lib/colours";
+import { SITE_URL } from "@/lib/site";
 import { anek } from "./fonts";
 
 const MASTER_CODES = catalogue.programmes
@@ -24,8 +25,8 @@ const DESCRIPTION = `Choose your courses for terms 7, 8 and 9 at Linköping Univ
 
 export const viewport: Viewport = {
   themeColor: [
-    { color: GROUND.light, media: "(prefers-color-scheme: light)" },
-    { color: GROUND.dark, media: "(prefers-color-scheme: dark)" },
+    { color: COLOURS.light.ground, media: "(prefers-color-scheme: light)" },
+    { color: COLOURS.dark.ground, media: "(prefers-color-scheme: dark)" },
   ],
   viewportFit: "cover",
 };

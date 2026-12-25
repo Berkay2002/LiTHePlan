@@ -68,7 +68,7 @@
     height: var(--plan-height);
   }
 
-  .strip-small .plan-figure {
+  .strip-small .plan-mini {
     flex: 0 1 auto;
     min-width: 0;
     height: 3rem;
@@ -116,7 +116,7 @@
       opacity 200ms var(--ease-out);
   }
 
-  .strip-chip .plan-figure {
+  .strip-chip .plan-mini {
     flex: none;
     height: 1.25rem;
   }
@@ -140,7 +140,18 @@
 
   /* While you type on a phone the field has the whole row. */
   @media (max-width: 47.99rem) {
-    .strip-row:has(#search:focus) .strip-chip {
+    /* With words in the field, only the number is left beside it. */
+    .strip[data-shut] .strip-row:has(#search:not(:placeholder-shown))
+      .strip-chip {
+      width: auto;
+    }
+
+    .strip-row:has(#search:not(:placeholder-shown))
+      :is(.strip-goal, .strip-chip .plan-mini) {
+      display: none;
+    }
+
+    .strip[data-shut] .strip-row:has(#search:focus) .strip-chip {
       width: 0;
       margin-right: -0.5rem;
       opacity: 0;
@@ -166,13 +177,12 @@
       width: 6.75rem;
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       height: 0.9375rem;
     }
 
-    .strip-chip > span {
-      width: 1.75rem;
-      overflow: hidden;
+    .strip-goal {
+      display: none;
     }
   }
 
@@ -182,7 +192,7 @@
       width: 2rem;
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       display: none;
     }
   }
@@ -199,7 +209,7 @@
       --row: 4rem;
     }
 
-    .strip-small .plan-figure {
+    .strip-small .plan-mini {
       height: 4rem;
     }
 
@@ -487,7 +497,7 @@
       );
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       display: none;
     }
 

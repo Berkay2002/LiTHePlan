@@ -25,7 +25,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 ## Where things are
 
 - `app/`: the addresses. `app/globals.css`: the design tokens and the base, nothing else.
-- `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`.
+- `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`. It stays loaded when the visitor goes on to another page, so two folders must never style the same class name.
 - `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. `lib/plan-store.ts` reads and saves it.
 - `lib/`: logic without React, with its test beside it.
 - `data/`: the courses. `scripts/catalogue/` builds them.
@@ -51,11 +51,11 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 
 **The one idea: a course is drawn as the exact time it takes, and the plan is the gaps those pieces fill.** Time is always the same figure: 2 periods side by side, 4 blocks down. Heavy is taken, thin is open, in type as well as in shape.
 
-Berkay's own words outrank everything here: practical first, but not plain. No sidebar on the start page. A calm phone. Nothing on top of anything else. A dark theme with a colour of its own, not nearly black. No yellow and no marker-pen patches. No browser-default controls.
+Berkay's own words outrank everything here: practical first, but not plain. No sidebar on the start page. A calm phone. Nothing on top of anything else. Neutral greys without a tint, courses in black (white in the dark theme), and orange-red only for a clash: he turned down wine red, graphite, petrol, blue, aubergine and brown. No yellow and no marker-pen patches. No browser-default controls.
 
 ### What may be used, and for what
 
-Use the roles in `app/globals.css`, never a raw colour. Tailwind's own colours are switched off.
+Use the roles in `app/globals.css`, never a raw colour. Tailwind's own colours are switched off. What can't read CSS (share pictures, the manifest) takes the same values through `lib/colours.ts`.
 
 | Role | Only for |
 |---|---|

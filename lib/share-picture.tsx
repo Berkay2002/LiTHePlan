@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 import { layoutTerm } from "@/components/plan/places";
+import { COLOURS } from "@/lib/colours";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
@@ -12,17 +13,7 @@ import type { Course } from "@/types/course";
 /** The pictures that chats show for a shared link: always the light theme, no text under 26 px. */
 export const SHARE_SIZE = { height: 630, width: 1200 };
 
-/** The light theme of app/globals.css. `next/og` can't read CSS variables. */
-export const SHARE_COLOURS = {
-  clash: "#b8143f",
-  gap: "#cac7c6",
-  ground: "#e0dedc",
-  ink: "#3e0a1c",
-  onClash: "#ffffff",
-  onInk: "#f8f5f3",
-  sheet: "#f8f7f6",
-  soft: "#69434f",
-};
+export const SHARE_COLOURS = COLOURS.light;
 
 const MARGIN = 52;
 

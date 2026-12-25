@@ -1,3 +1,5 @@
+/* The order holds wherever a component's own stylesheet comes in first. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
 @import "../components/ui/ui.css";
 @import "../components/site/site.css";
@@ -13,29 +15,29 @@
  *   gap        an open place in a small figure   hover            under the pointer, and the row in an open list
  *   taken      a place the plan already uses,    chosen, focus    an outline, never a patch
  *              seen from another course
- *   piece      a course on avancerad nivå, with --on-piece on it and --piece-edge round it where it has no text
+ *   piece      a course on avancerad nivå, with --on-piece on it
  *   clash      two courses at the same time: the pieces themselves, and the words that say so. Nothing else.
  *   logo-e     the e in the logo
  */
 :root {
-  --ground: #e0dedc;
-  --sheet: #f8f7f6;
-  --gap: #cac7c6;
-  --hover: #d3d0ce;
-  --taken: #a3999b;
-  --ink: #3e0a1c;
-  --on-ink: #f8f5f3;
-  --soft: #69434f;
-  --rule: #b5aeae;
-  --piece: #3e0a1c;
-  --on-piece: #f8f5f3;
-  --piece-edge: transparent;
-  --clash: #b8143f;
+  --ground: #e4e4e2;
+  --sheet: #fafaf9;
+  --gap: #cfcfcc;
+  --hover: #d8d8d5;
+  --taken: #9b9b98;
+  --ink: #1e1e1e;
+  --on-ink: #fafaf9;
+  --soft: #545452;
+  --rule: #b4b4b1;
+  --piece: #1e1e1e;
+  --on-piece: #fafaf9;
+  /* A shade darker than the dark theme's, so that the words reach 4.5:1 on the ground. */
+  --clash: #bf2f18;
   --on-clash: #fff;
-  --logo-e: #b8143f;
+  --logo-e: #bf2f18;
   --chosen: var(--ink);
   --focus: var(--ink);
-  --backdrop: rgb(28 7 14 / 0.55);
+  --backdrop: rgb(20 20 20 / 0.55);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -44,22 +46,21 @@
 }
 
 .dark {
-  --ground: #2b2a2f;
-  --sheet: #38363d;
-  --gap: #38363d;
-  --hover: #45424b;
-  --taken: #8b8791;
-  --ink: #f3f0f2;
-  --on-ink: #2b2a2f;
-  --soft: #c3bec6;
-  --rule: #57535d;
-  --piece: #96254e;
-  --on-piece: #fff;
-  --piece-edge: #c65c84;
-  --clash: #ff8f6b;
-  --on-clash: #2b1410;
-  --logo-e: #ff8f6b;
-  --backdrop: rgb(10 9 12 / 0.6);
+  --ground: #1e1e1e;
+  --sheet: #2c2c2c;
+  --gap: #2c2c2c;
+  --hover: #393939;
+  --taken: #8a8a8a;
+  --ink: #f4f4f3;
+  --on-ink: #1b1b1b;
+  --soft: #bdbdbd;
+  --rule: #4c4c4c;
+  --piece: #f4f4f3;
+  --on-piece: #1b1b1b;
+  --clash: #ff5a36;
+  --on-clash: #1b1b1b;
+  --logo-e: #ff5a36;
+  --backdrop: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
