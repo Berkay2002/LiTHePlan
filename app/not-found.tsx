@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { SitePage } from "@/components/site/site-page";
 import { LostCourses } from "@/components/states/lost-courses";
+import { LostWords } from "@/components/states/lost-words";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { catalogue, listedCourses } from "@/lib/catalogue";
@@ -17,13 +19,12 @@ const terms = MASTER_PROGRAM_TERMS.map((term) => ({
   term,
 }));
 
-export default function NotFound() {
+export default function NotFound({ words }: { words?: ReactNode }) {
   return (
     <SitePage>
       <div className="wrap state">
         <div className="state-words">
-          <h1>This page doesn’t exist</h1>
-          <p>The address may be mistyped, or the page has been removed.</p>
+          {words ?? <LostWords />}
           {/* A plain form, so that it works without JavaScript too. */}
           <form action="/" className="state-search">
             <TextField
@@ -52,7 +53,7 @@ export default function NotFound() {
                 <li key={term}>
                   <Link className="state-row" href={`/?term=${term}`}>
                     <span className="state-large state-count">{count}</span>
-                    <span>
+                    <span className="state-link">
                       courses in term {term}, {season}
                     </span>
                   </Link>

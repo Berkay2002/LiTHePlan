@@ -20,6 +20,10 @@ describe("nearestCourses", () => {
     expect(codes("/course/TSBK0")).toContain("TSBK07");
   });
 
+  it("doesn't suggest a code that only looks a little like it", () => {
+    expect(codes("/course/NOPE99")).toEqual([]);
+  });
+
   it("finds a course by its name", () => {
     expect(codes("/computer-graphics")).toContain("TSBK07");
   });

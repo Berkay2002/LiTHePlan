@@ -21,7 +21,7 @@
 :root {
   --ground: #e4e4e2;
   --sheet: #fafaf9;
-  --gap: #cfcfcc;
+  --gap: #c8c8c5;
   --hover: #d8d8d5;
   --taken: #9b9b98;
   --ink: #1e1e1e;
@@ -46,7 +46,7 @@
 .dark {
   --ground: #1e1e1e;
   --sheet: #2c2c2c;
-  --gap: #2c2c2c;
+  --gap: #4a4a4a;
   --hover: #393939;
   --taken: #8a8a8a;
   --ink: #f4f4f3;

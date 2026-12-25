@@ -9,8 +9,10 @@ import {
   findNeighbours,
   groupProgrammes,
   joinAlike,
+  leadOf,
   listWays,
   noticeOf,
+  readLines,
   splitText,
 } from "./course-page";
 
@@ -109,6 +111,34 @@ describe("splitText", () => {
       const squeeze = (text: string) => text.replace(/\s/g, "");
       expect(squeeze(start + rest)).toBe(squeeze(content));
     }
+  });
+});
+
+describe("leadOf", () => {
+  it("never stops in the middle of a sentence, and never shows a list's mark", () => {
+    for (const { content = "", id } of courses) {
+      const lead = leadOf(content);
+      expect(content.startsWith(lead), id).toBe(true);
+      expect(lead, id).not.toMatch(/[\n•]/);
+      if (lead && lead !== content) {
+        expect(lead, id).toMatch(/[.!?]$/);
+      }
+    }
+  });
+
+  it("has nothing to say for a first line that isn't a sentence", () => {
+    expect(leadOf(get("TDDD41").content ?? "")).toBe("");
+    expect(leadOf(get("TNM067").content ?? "")).toBe("");
+  });
+});
+
+describe("readLines", () => {
+  it("puts the points of a list together, without their marks", () => {
+    expect(readLines("Topics:\n• one\n- two\nAnd more.")).toEqual([
+      "Topics:",
+      ["one", "two"],
+      "And more.",
+    ]);
   });
 });
 
