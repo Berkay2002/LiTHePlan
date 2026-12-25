@@ -25569,7 +25569,7 @@
    "examination": [
     "PROJ",
     "SEM",
-    "UPG"
+    "TEN"
    ],
    "modules": [
     {
@@ -25927,7 +25927,7 @@
    "studierektor": "Daniel Ellström",
    "language": "Swedish",
    "examination": [
-    "UPG"
+    "TEN"
    ],
    "modules": [
     {
@@ -27021,7 +27021,7 @@
    "examination": [
     "PROJ",
     "SEM",
-    "UPG"
+    "TEN"
    ],
    "modules": [
     {
@@ -31649,7 +31649,7 @@
    "language": "English",
    "examination": [
     "LAB",
-    "UPG"
+    "TEN"
    ],
    "modules": [
     {

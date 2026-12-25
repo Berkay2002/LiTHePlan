@@ -50,9 +50,10 @@ export function HourLengths({ courses }: { courses: CatalogueCourse[] }) {
                 aria-hidden="true"
                 className="length length-hours"
                 data-level={levelOf(course)}
+                style={long(scheduled + self)}
               >
                 <i style={long(scheduled)} />
-                <i style={long(self)} />
+                <i />
               </span>
             ) : (
               <span
