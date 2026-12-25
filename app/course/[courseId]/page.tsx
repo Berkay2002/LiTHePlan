@@ -6,6 +6,7 @@ import { joinWords } from "@/components/plan/places";
 import { SitePage } from "@/components/site/site-page";
 import removed from "@/data/removed-courses.json";
 import { catalogue, getCourse } from "@/lib/catalogue";
+import { describeCourse, titleCourse } from "@/lib/search-words";
 
 interface Props {
   params: Promise<{ courseId: string }>;
@@ -21,15 +22,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const gone = removed.find((one) => one.code === code);
     return { title: gone ? `${code} ${gone.name}` : "Course not found" };
   }
-  const title = `${course.id} ${course.name}`;
   const seasons = [...new Set(course.offerings.map(({ term }) => term))].map(
     (term) => catalogue.terms[term].toLowerCase()
   );
-  const description = `Unofficial course page: ${course.name} (${course.id}) at Linköping University, ${course.credits} hp, ${course.level}, given in ${joinWords(seasons)}. Its timetable blocks, examination, programmes and the courses that fit beside it.`;
   return {
     alternates: { canonical: `/course/${course.id}` },
-    description,
-    title,
+    description: describeCourse(course, joinWords(seasons)),
+    title: { absolute: titleCourse(course) },
   };
 }
 

@@ -46,7 +46,7 @@ function Rules({
   rules: RuleText[];
 }) {
   return rules.map(({ en, label, sv, url }, index) => (
-    <div className="rule" key={sv}>
+    <div className="rule" key={`${en}${sv}`}>
       {label && label !== rules[index - 1]?.label ? (
         <RuleLabel label={label} />
       ) : null}

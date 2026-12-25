@@ -31,8 +31,10 @@ import { EarlyPress } from "./early-press";
 import { type Rival, TimeBoard } from "./time-board";
 
 // Only when there is something to ask: most visitors never open it
-const PlanQuestions = dynamic(() =>
-  import("@/components/plan/plan-questions").then((m) => m.PlanQuestions)
+// `loading` gives it its own boundary: without one, nothing on the page can change while it is on its way.
+const PlanQuestions = dynamic(
+  () => import("@/components/plan/plan-questions").then((m) => m.PlanQuestions),
+  { loading: () => null }
 );
 
 const rivalsIn = (

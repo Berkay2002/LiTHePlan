@@ -1,0 +1,310 @@
+"use client";
+
+import Link from "next/link";
+import { type ReactNode, useMemo, useState } from "react";
+import { joinWords } from "@/components/plan/places";
+import { ButtonLink } from "@/components/ui/button";
+import {
+  countCourses,
+  isFor,
+  isMust,
+  layTerm,
+  listTerm,
+  type PlannedCourse,
+  restOfTime,
+  type ScheduleRow,
+  specialPart,
+} from "@/lib/programme-page";
+import type { Programme, StudyTerm } from "@/types/course";
+
+interface Term {
+  /** The student's own number: 1 to 3 in a master's programme. */
+  number: number;
+  /** "autumn 2027" */
+  season: string;
+  term: StudyTerm;
+}
+
+/** Every course of a programme at its time: first as a drawing, then by name. One specialisation can be picked out. */
+export function ProgrammePlan({
+  children,
+  code,
+  courses,
+  specialisations,
+  terms,
+}: {
+  /** The page's heading, which stands beside the button that this part keeps up to date. */
+  children: ReactNode;
+  code: string;
+  courses: PlannedCourse[];
+  specialisations: Programme["specialisations"];
+  terms: Term[];
+}) {
+  const [chosen, setChosen] = useState("");
+  const chosenName = specialisations.find((one) => one.code === chosen)?.name;
+  const shown = useMemo(
+    () => courses.filter((course) => isFor(course, chosen)),
+    [chosen, courses]
+  );
+  const planner = `/?programme=${code}${chosen ? `&spec=${chosen}` : ""}`;
+  const musts = shown.filter((course) => isMust(course, chosen));
+  const [first, last] = [terms[0].number, terms.at(-1)?.number];
+
+  return (
+    <>
+      <header className="degree-head">
+        {children}
+        <div className="degree-aside">
+          <p>
+            <b>{countCourses(shown)} courses</b>{" "}
+            {chosenName
+              ? `for ${chosenName}`
+              : `in its plan for terms\u00a0${first}\u00a0${terms.length > 2 ? "to" : "and"}\u00a0${last}`}
+          </p>
+          <ButtonLink href={planner} prefetch={false}>
+            Plan with these courses
+          </ButtonLink>
+        </div>
+      </header>
+
+      <div
+        className="degree-drawing"
+        data-choice={specialisations.length > 0 ? "" : undefined}
+      >
+        {specialisations.length > 0 ? (
+          <fieldset className="degree-choice">
+            <legend>
+              {specialisations.length === 1
+                ? "One specialisation"
+                : `${specialisations.length} specialisations`}
+            </legend>
+            {[{ code: "", name: "All courses" }, ...specialisations].map(
+              (one) => (
+                <label key={one.code}>
+                  <input
+                    checked={one.code === chosen}
+                    className="sr-only"
+                    name="specialisation"
+                    onChange={() => setChosen(one.code)}
+                    type="radio"
+                  />
+                  {one.name}
+                </label>
+              )
+            )}
+          </fieldset>
+        ) : null}
+        <div
+          className="degree-terms"
+          style={{ "--terms": terms.length } as React.CSSProperties}
+        >
+          {terms.map(({ number, term }) => (
+            <TermDrawing
+              chosen={chosen}
+              courses={courses.filter((course) => course.term === term)}
+              key={term}
+              number={number}
+            />
+          ))}
+        </div>
+        <p className="degree-key">
+          Every line is a course at the time it takes: blocks 1 to 4 downwards,
+          the two periods side by side. Outlined ones are on grundnivå. Thick
+          ones are compulsory
+          {chosenName ? ` for ${chosenName}` : " for everybody"}.
+        </p>
+        <p aria-live="polite" className="sr-only">
+          {chosenName
+            ? `${chosenName}: ${countCourses(shown)} courses, ${
+                musts.length > 0
+                  ? `compulsory ${joinWords(musts.map(({ id }) => id))}`
+                  : "none compulsory"
+              }`
+            : ""}
+        </p>
+      </div>
+
+      {terms.map((term, index) => (
+        <TermNames
+          chosen={chosen}
+          courses={shown.filter((course) => course.term === term.term)}
+          isFirst={index === 0}
+          key={term.term}
+          specialisations={specialisations}
+          term={term}
+        />
+      ))}
+    </>
+  );
+}
+
+const PLACES = [
+  { key: "both", name: "Both periods", period: 1 },
+  { key: "first", name: "Period 1", period: 1 },
+  { key: "second", name: "Period 2", period: 2 },
+] as const;
+
+function TermDrawing({
+  chosen,
+  courses,
+  number,
+}: {
+  chosen: string;
+  courses: PlannedCourse[];
+  number: number;
+}) {
+  const count = countCourses(courses.filter((one) => isFor(one, chosen)));
+  return (
+    <a className="degree-term" href={`#term-${number}`}>
+      <span className="degree-term-name">
+        <b>Term {number}</b>{" "}
+        <span>
+          {count} {count === 1 ? "course" : "courses"}
+        </span>
+      </span>
+      {layTerm(courses).map((row) => (
+        <span aria-hidden="true" className="degree-row" key={row.block}>
+          <span className="degree-block">{row.block}</span>
+          {PLACES.map(({ key }) => (
+            <span className="degree-lines" data-place={key} key={key}>
+              {row[key].map((course) => (
+                <i
+                  data-kind={course.isAdvanced ? "solid" : "open"}
+                  data-must={isMust(course, chosen) ? "" : undefined}
+                  data-out={isFor(course, chosen) ? undefined : ""}
+                  key={`${course.id}-${Object.keys(course.periods)}`}
+                >
+                  {isMust(course, chosen) ? course.id : null}
+                </i>
+              ))}
+            </span>
+          ))}
+        </span>
+      ))}
+    </a>
+  );
+}
+
+function TermNames({
+  chosen,
+  courses,
+  isFirst,
+  specialisations,
+  term: { number, season },
+}: {
+  chosen: string;
+  courses: PlannedCourse[];
+  /** Its first block stands open on a phone too, so that a visitor meets names and not only folds. */
+  isFirst: boolean;
+  specialisations: Programme["specialisations"];
+  term: Term;
+}) {
+  const { loose, rows } = listTerm(courses);
+  const lists = { chosen, specialisations };
+  return (
+    <section className="names" id={`term-${number}`}>
+      <h2>
+        Term {number} <span>{season}</span>
+      </h2>
+      {courses.length === 0 ? (
+        <p>None of its courses are in this term.</p>
+      ) : null}
+      {rows.map((row, index) => (
+        <NamesRow
+          isOpen={isFirst && index === 0}
+          key={row.block}
+          row={row}
+          {...lists}
+        />
+      ))}
+      {loose.length > 0 ? (
+        <details className="names-row">
+          <summary>
+            <b>No set block</b> <span>{countInWords(loose)}</span>
+          </summary>
+          <h3>No set block</h3>
+          <Names block={null} courses={loose} period={1} {...lists} />
+        </details>
+      ) : null}
+    </section>
+  );
+}
+
+const countInWords = ({ length }: unknown[]) =>
+  `${length} ${length === 1 ? "course" : "courses"}`;
+
+interface Lists {
+  chosen: string;
+  specialisations: Programme["specialisations"];
+}
+
+/** One block of a term. On a phone it is folded, and says how much there is in it. */
+function NamesRow({
+  isOpen,
+  row,
+  ...lists
+}: Lists & { isOpen: boolean; row: ScheduleRow }) {
+  const title = row.block ? `Block ${row.block}` : "Whole days";
+  return (
+    <details className="names-row" open={isOpen}>
+      <summary>
+        <b>{title}</b>{" "}
+        <span>{countInWords([...row.both, ...row.first, ...row.second])}</span>
+      </summary>
+      <h3>{title}</h3>
+      {PLACES.map(({ key, name, period }) =>
+        row[key].length > 0 ? (
+          <div className="names-place" data-place={key} key={key}>
+            <h4>{name}</h4>
+            <Names
+              block={row.block}
+              courses={row[key]}
+              period={period}
+              {...lists}
+            />
+          </div>
+        ) : null
+      )}
+    </details>
+  );
+}
+
+function Names({
+  block,
+  chosen,
+  courses,
+  period,
+  specialisations,
+}: Lists & {
+  block: number | null;
+  courses: PlannedCourse[];
+  period: 1 | 2;
+}) {
+  return (
+    <ul>
+      {courses.map((course) => {
+        const notes = [
+          specialPart(
+            course,
+            chosen
+              ? specialisations.filter(({ code }) => code === chosen)
+              : specialisations
+          ),
+          restOfTime(course, period, block),
+        ].filter(Boolean);
+        return (
+          <li key={`${course.id}-${Object.keys(course.periods)}`}>
+            <Link
+              data-must={isMust(course, chosen) ? "" : undefined}
+              href={`/course/${course.id}`}
+              prefetch={false}
+            >
+              <b>{course.id}</b> <span>{course.name}</span>
+            </Link>
+            {notes.length > 0 ? <small>{notes.join("; ")}</small> : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

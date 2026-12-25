@@ -1,56 +1,55 @@
-import { SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/site/json-ld";
+import { getProgramme } from "@/lib/catalogue";
+import { LIU, SITE_URL } from "@/lib/site";
 import type { CatalogueCourse } from "@/types/course";
 
 /** The course for search engines: only what the university's page says. */
 export function CourseData({ course }: { course: CatalogueCourse }) {
   const url = `${SITE_URL}/course/${course.id}`;
-  const data = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@id": `${url}#course`,
-        "@type": "Course",
-        alternateName:
-          course.nameSv === course.name ? undefined : course.nameSv,
-        courseCode: course.id,
-        coursePrerequisites: course.prerequisites || undefined,
-        description: course.content || undefined,
-        educationalLevel: `${course.level} (${course.levelCode})`,
-        name: course.name,
-        numberOfCredits: {
-          "@type": "StructuredValue",
-          unitText: "högskolepoäng",
-          value: course.credits,
-        },
-        provider: {
-          "@type": "CollegeOrUniversity",
-          name: "Linköping University",
-          url: "https://liu.se/en",
-        },
-        sameAs: course.url,
-        url,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", item: SITE_URL, name: "Courses", position: 1 },
-          {
-            "@type": "ListItem",
-            item: url,
-            name: `${course.id} ${course.name}`,
-            position: 2,
-          },
-        ],
-      },
-    ],
-  };
+  const programmes = [...new Set(course.inProgrammes.map(({ code }) => code))];
+  // Most courses belong to many programmes, and none of those is the way to it.
+  const only = programmes.length === 1 && getProgramme(programmes[0]);
+  const trail = [
+    { item: SITE_URL, name: "Courses" },
+    ...(only
+      ? [{ item: `${SITE_URL}/programme/${only.code}`, name: only.name }]
+      : []),
+    { item: url, name: `${course.id} ${course.name}` },
+  ];
   return (
-    <script
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD has to be raw text, and a "<" in the university's texts is escaped
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replaceAll("<", "\\u003c"),
-      }}
-      type="application/ld+json"
+    <JsonLd
+      graph={[
+        {
+          "@id": `${url}#course`,
+          "@type": "Course",
+          alternateName:
+            course.nameSv === course.name ? undefined : course.nameSv,
+          courseCode: course.id,
+          coursePrerequisites: course.prerequisites || undefined,
+          // Google asks for one, and one course has no text of its own
+          description:
+            course.content ||
+            `${course.name}, ${course.credits} hp, ${course.level}`,
+          educationalLevel: `${course.level} (${course.levelCode})`,
+          name: course.name,
+          numberOfCredits: {
+            "@type": "StructuredValue",
+            unitText: "högskolepoäng",
+            value: course.credits,
+          },
+          provider: LIU,
+          sameAs: course.url,
+          url,
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: trail.map((place, index) => ({
+            "@type": "ListItem",
+            ...place,
+            position: index + 1,
+          })),
+        },
+      ]}
     />
   );
 }

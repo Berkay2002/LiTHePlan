@@ -165,7 +165,9 @@ describe("groupProgrammes", () => {
 describe("joinAlike", () => {
   it("joins programmes where the course is the same thing, and loses none", () => {
     const joined = joinAlike(groupProgrammes(get("TSBK07"), programmes));
-    expect(joined.map(({ names }) => names)).toContainEqual([
+    expect(
+      joined.map(({ programmes: same }) => same.map(({ name }) => name))
+    ).toContainEqual([
       "Computer Science and Engineering",
       "Computer Science and Software Engineering",
       "Information Technology",
@@ -174,7 +176,7 @@ describe("joinAlike", () => {
       const rows = groupProgrammes(course, programmes);
       expect(
         joinAlike(rows)
-          .flatMap(({ names }) => names)
+          .flatMap(({ programmes: same }) => same.map(({ name }) => name))
           .sort(),
         course.id
       ).toEqual(rows.map(({ name }) => name).sort());

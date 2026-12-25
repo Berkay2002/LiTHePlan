@@ -281,8 +281,8 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
       </h2>
       <ul className="course-programmes">
         {joinAlike(rows).map(
-          ({ code, isMaster, names, notes, parts, terms }) => (
-            <li key={code}>
+          ({ isMaster, notes, parts, programmes, terms }) => (
+            <li key={programmes[0].code}>
               <div className="course-programmes-part">
                 {parts.map((part, index) => (
                   <p data-ecv={part.ecv} key={part.ecv}>
@@ -305,8 +305,12 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
               </div>
               <div>
                 <ul className="course-programmes-names">
-                  {names.map((name) => (
-                    <li key={name}>{name}</li>
+                  {programmes.map(({ code, name }) => (
+                    <li key={code}>
+                      <Link href={`/programme/${code}`} prefetch={false}>
+                        {name}
+                      </Link>
+                    </li>
                   ))}
                 </ul>
                 {notes.map(({ text, where }) => (

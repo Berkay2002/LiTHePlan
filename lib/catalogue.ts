@@ -11,6 +11,9 @@ const byId = new Map(catalogue.courses.map((course) => [course.id, course]));
 export const getCourse = (id: string): CatalogueCourse | undefined =>
   byId.get(id);
 
+export const getProgramme = (code: string) =>
+  catalogue.programmes.find((programme) => programme.code === code);
+
 const toListed = ({
   content: _content,
   modules: _modules,

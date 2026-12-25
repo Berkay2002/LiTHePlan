@@ -4,6 +4,7 @@ const PAGES = [
   "/",
   "/?programme=6CDDD",
   "/course/TSBK07",
+  "/programme/6CDDD",
   "/profile/edit",
   "/profile/6CDDD_7-TDDE01_8-TSBK07",
   "/about",
@@ -29,7 +30,7 @@ for (const path of PAGES) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
 
-    await expect(page).toHaveTitle(/LiTHePlan/);
+    await expect(page).toHaveTitle(/LiTHePlan|LiU/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     const { margin, overflow } = await page.evaluate(() => ({
       // Zero when a component's own CSS is loaded before globals.css: then Tailwind's reset wins over everything.

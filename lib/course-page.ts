@@ -223,7 +223,7 @@ export interface ProgrammeRow {
 }
 
 /** The words two programmes put before every one of their specialisations. */
-const shorten = (specialisation: string) =>
+export const shorten = (specialisation: string) =>
   specialisation.replace(/^(Specialization|Master Profile( in)?) /, "");
 
 /** "Bioengineering, term 9", or nothing for a note that stands wherever the course does. */
@@ -300,21 +300,20 @@ export function groupProgrammes(
   );
 }
 
+type JoinedRow = Omit<ProgrammeRow, "code" | "name"> & {
+  programmes: { code: string; name: string }[];
+};
+
 /** Programmes where the course is the same thing in the same terms, as one row with all their names. */
-export function joinAlike(
-  rows: ProgrammeRow[]
-): (Omit<ProgrammeRow, "name"> & { names: string[] })[] {
-  const joined = new Map<
-    string,
-    Omit<ProgrammeRow, "name"> & { names: string[] }
-  >();
-  for (const { name, ...row } of rows) {
+export function joinAlike(rows: ProgrammeRow[]): JoinedRow[] {
+  const joined = new Map<string, JoinedRow>();
+  for (const { code, name, ...row } of rows) {
     const key = JSON.stringify([row.parts, row.terms, row.notes, row.isMaster]);
     const same = joined.get(key);
     if (same) {
-      same.names.push(name);
+      same.programmes.push({ code, name });
     } else {
-      joined.set(key, { ...row, names: [name] });
+      joined.set(key, { ...row, programmes: [{ code, name }] });
     }
   }
   return [...joined.values()];
