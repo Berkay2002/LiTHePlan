@@ -164,8 +164,7 @@ export function findWaysOut(
 ): WayOut[] {
   return issue.courseIds.flatMap((id) => {
     const course =
-      catalogue?.get(id) ??
-      plan.terms[issue.term].find((one) => one.id === id);
+      catalogue?.get(id) ?? plan.terms[issue.term].find((one) => one.id === id);
     if (!course) {
       return [];
     }

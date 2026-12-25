@@ -243,8 +243,8 @@
     min-width: 0;
     height: var(--bar);
     padding-inline: 0.5rem;
-    overflow: hidden;
     container-type: inline-size;
+    overflow: hidden;
     font-size: 0.875rem;
     line-height: var(--bar);
     color: var(--on-piece);

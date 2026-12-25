@@ -4,12 +4,7 @@ import type { Course } from "@/types/course";
 import { createEmptyProfile, type StudentProfile } from "@/types/profile";
 import { occasionsIn } from "./course-occasions";
 import { DEMO_PLANS } from "./demo-plans";
-import {
-  findFits,
-  findPlanIssues,
-  findWaysOut,
-  fitsPlan,
-} from "./plan-checks";
+import { findFits, findPlanIssues, findWaysOut, fitsPlan } from "./plan-checks";
 import type { PlanCodes } from "./plan-link";
 import { evaluateProfile } from "./profile-evaluation";
 
