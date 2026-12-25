@@ -64,9 +64,8 @@ function PieceLink({
             {describeCredits(course, isHalf)}
           </span>
         )}
-        <span className="sr-only">
-          , {course.level}, {describeTime(course, term)}
-        </span>
+        <span className="sr-only">, {course.level}, </span>
+        <span className="reader-time">{describeTime(course, term)}</span>
       </span>
       {note ? <span className="reader-note">{note}</span> : null}
     </Link>

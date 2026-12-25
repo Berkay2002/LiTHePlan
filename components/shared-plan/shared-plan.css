@@ -1,4 +1,10 @@
 @layer components {
+  /* The page measures itself in its own letters: with larger text, a computer gets the phone's layout. */
+  .shared-view,
+  .no-plan {
+    container-type: inline-size;
+  }
+
   .shared-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -346,7 +352,7 @@
     max-width: 60ch;
   }
 
-  @media (max-width: 63.99rem) {
+  @container (max-width: 63.99rem) {
     .no-plan .reader-board:not(:first-child) {
       display: none;
     }
@@ -373,7 +379,47 @@
     }
   }
 
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
+  /* The board shows the time, so the words are for screen readers. */
+  @container (min-width: 17.01rem) {
+    .reader-time {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* Two columns no longer hold a word, which takes very large text: one course after the other, with its time in words. */
+  @container (max-width: 17rem) {
+    .shared-view .reader-board {
+      display: block;
+    }
+
+    .shared-view .reader-board > span,
+    .shared-view .reader-piece[aria-hidden="true"] {
+      display: none;
+    }
+
+    .reader-board li {
+      margin-bottom: 3px;
+    }
+
+    [data-clash] .reader-piece {
+      margin-inline: 0 !important;
+    }
+
+    .reader-time {
+      width: 100%;
+      white-space: normal;
+    }
+
+    .reader-time::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  @container (min-width: 48rem) and (max-width: 63.99rem) {
     .shared-head {
       grid-template-rows: auto 1fr;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -391,7 +437,7 @@
     }
   }
 
-  @media (min-width: 48rem) {
+  @container (min-width: 48rem) {
     .shared-title h1[data-long] {
       font-size: 1.875rem;
     }
@@ -406,7 +452,7 @@
     }
   }
 
-  @media (min-width: 64rem) {
+  @container (min-width: 64rem) {
     .shared-head {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem var(--columns);
@@ -448,7 +494,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  @media (min-width: 80rem) {
+  @container (min-width: 80rem) {
     .reader-piece {
       padding: 0.625rem 0.75rem;
     }
