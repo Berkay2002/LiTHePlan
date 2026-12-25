@@ -67,7 +67,7 @@ export function SharedPlanView({
               </span>
             )}
           </h1>
-          <p>
+          <p className="shared-from">
             Someone {plan.programme ? `in ${plan.programme.name} ` : ""}
             shared this plan with you.
             {plan.savedOn
