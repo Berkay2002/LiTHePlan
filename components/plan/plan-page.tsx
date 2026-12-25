@@ -102,16 +102,16 @@ export function PlanPage({
   };
 
   const goals = (programme && allGoals[programme]) || COMMON_GOALS;
-  const isEmpty = plan !== null && evaluation.totalCourses === 0;
+  const isEmpty = evaluation.totalCourses === 0;
 
   return (
-    <div className="plan">
+    <div className="plan" data-waiting={plan ? undefined : ""}>
       <div className="wrap plan-head">
         <div className="plan-title">
           <h1>My plan</h1>
           {/* It keeps its room while there is nothing to share, so that nothing moves when there is. */}
           <Button
-            className={plan && !isEmpty ? undefined : "invisible"}
+            className={isEmpty ? "invisible" : undefined}
             onClick={() => plan && share(pathOf(plan, programme))}
             quiet={!hasBoard}
           >
@@ -120,11 +120,7 @@ export function PlanPage({
           </Button>
           <AccountState />
         </div>
-        <PlanSums
-          evaluation={evaluation}
-          goals={goals}
-          isWaiting={plan === null}
-        />
+        <PlanSums evaluation={evaluation} goals={goals} />
         {hasReached(evaluation, goals) ? (
           <p className="plan-lead">
             All three sums are reached. Your programme’s own rules still apply.
@@ -155,21 +151,19 @@ export function PlanPage({
         ))}
       </div>
 
-      {plan ? (
-        <PlanFoot goals={goals} hasBoard={hasBoard}>
-          <Select
-            any="No programme chosen"
-            label="Your programme"
-            onChange={setProgramme}
-            options={programmes.map(({ code, kind, name }) => ({
-              group: kind === "master" ? "Master’s" : "Civilingenjör",
-              label: name,
-              value: code,
-            }))}
-            value={programme}
-          />
-        </PlanFoot>
-      ) : null}
+      <PlanFoot goals={goals} hasBoard={hasBoard}>
+        <Select
+          any="No programme chosen"
+          label="Your programme"
+          onChange={setProgramme}
+          options={programmes.map(({ code, kind, name }) => ({
+            group: kind === "master" ? "Master’s" : "Civilingenjör",
+            label: name,
+            value: code,
+          }))}
+          value={programme}
+        />
+      </PlanFoot>
 
       <div className="wrap">
         <MyProgrammeRules />

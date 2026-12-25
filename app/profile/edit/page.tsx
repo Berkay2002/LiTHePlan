@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EarlyPlan } from "@/components/plan/early-plan";
 import { PlanPage } from "@/components/plan/plan-page";
 import { SitePage } from "@/components/site/site-page";
 import rules from "@/data/programme-rules.json";
@@ -35,6 +36,7 @@ const removed = Object.fromEntries(
 export default function EditPlan() {
   return (
     <SitePage>
+      <EarlyPlan />
       <PlanPage
         goals={goals}
         programmes={programmes}

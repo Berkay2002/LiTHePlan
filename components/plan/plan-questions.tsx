@@ -58,7 +58,7 @@ function renderQuestion(
         description={course.name}
         onClose={answer.cancel}
         open
-        title={`When will you take ${course.id}?`}
+        title={`Which ${question.terms.length > 1 ? "term" : "time"} for ${course.id}?`}
       >
         <TermOptions
           course={course}

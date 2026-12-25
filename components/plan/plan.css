@@ -264,11 +264,24 @@
     display: block;
   }
 
+  /* The page comes as an empty plan. With a saved one (EarlyPlan), or a board to draw, it waits. */
+  [data-plan="saved"] .plan[data-waiting] > :not(.plan-head),
+  [data-plan="saved"] .plan[data-waiting] .sums {
+    visibility: hidden;
+  }
+
+  @media (min-width: 44rem) {
+    .plan[data-waiting] > :is(.plan-terms, .plan-foot) {
+      visibility: hidden;
+    }
+  }
+
   /* Nobody has read the plan, so there is nothing to draw. */
   @media (scripting: none) {
     .plan .sums,
     .plan .term-tabs-track,
-    .plan .plan-terms {
+    .plan .plan-terms,
+    .plan .plan-foot {
       display: none;
     }
   }
@@ -444,6 +457,9 @@
   @media (max-width: 43.99rem) {
     .plan-term-head h2 {
       position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
       clip-path: inset(50%);
     }
 
@@ -487,6 +503,7 @@
 
   .period-open {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     color: var(--soft);
   }

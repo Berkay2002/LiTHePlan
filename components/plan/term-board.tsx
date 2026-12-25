@@ -18,9 +18,12 @@ export const levelOf = (course: Course) =>
 export function PieceText({
   course,
   isHalf = false,
+  spoken,
 }: {
   course: Course;
   isHalf?: boolean;
+  /** What the eye sees from the piece's place and filling. */
+  spoken: string;
 }) {
   return (
     <>
@@ -30,6 +33,7 @@ export function PieceText({
         {countsInDegree(course) ? "" : ", doesn’t count"}
       </span>{" "}
       <span className="piece-name">{course.name}</span>
+      <span className="sr-only">, {spoken}</span>
     </>
   );
 }
@@ -96,7 +100,6 @@ export function TermBoard({
       block,
       node: (
         <button
-          aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${course.level}, ${describeTime(course, term)}`}
           className={`piece piece-${levelOf(course)}`}
           data-piece={course.id}
           key={`${course.id}-${startsIn}-${block}`}
@@ -110,6 +113,7 @@ export function TermBoard({
           <PieceText
             course={course}
             isHalf={span === 1 && isHalfHere(course, term)}
+            spoken={`${course.level}, ${describeTime(course, term)}`}
           />
         </button>
       ),
@@ -125,14 +129,17 @@ export function TermBoard({
         >
           {rivals.map((course) => (
             <button
-              aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${together ? "shares" : "clashes in"} period ${period}, block ${block}`}
               className={`piece piece-${levelOf(course)}`}
               data-piece={course.id}
               key={course.id}
               onClick={() => onCourse(course)}
               type="button"
             >
-              <PieceText course={course} isHalf={isHalfHere(course, term)} />
+              <PieceText
+                course={course}
+                isHalf={isHalfHere(course, term)}
+                spoken={`${together ? "shares" : "clashes in"} period ${period}, block ${block}`}
+              />
             </button>
           ))}
         </div>

@@ -35,9 +35,7 @@ export function TermTabs({
               ) ? (
                 <span className="mark">Clash</span>
               ) : (
-                <span className={plan ? undefined : "invisible"}>
-                  {creditsIn(evaluation, term)} hp
-                </span>
+                <span>{creditsIn(evaluation, term)} hp</span>
               )}
             </span>
           </button>
