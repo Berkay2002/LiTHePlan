@@ -7,8 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  accountsEnabled,
+  describeAuthError,
+  SIGN_IN_UNAVAILABLE,
+} from "@/lib/accounts";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/utils/supabase/client";
+import { fetchWithTimeout } from "@/utils/supabase/config";
 
 interface LoginFormProps extends React.ComponentProps<"div"> {
   mode?: "login" | "signup";
@@ -27,7 +33,9 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    accountsEnabled ? null : SIGN_IN_UNAVAILABLE
+  );
   const router = useRouter();
 
   const isSignup = mode === "signup";
@@ -84,7 +92,7 @@ export function LoginForm({
         });
 
         if (result.error) {
-          setError(result.error.message);
+          setError(describeAuthError(result.error));
           return;
         }
 
@@ -106,8 +114,8 @@ export function LoginForm({
       const payload = (await response.json()) as { error?: string };
 
       if (response.ok) {
-        router.push("/");
-        router.refresh();
+        // A full load: the session was made on the server, and the open page doesn't know of it
+        window.location.assign("/");
       } else {
         setError(payload.error ?? INVALID_LOGIN_MESSAGE);
       }
@@ -129,6 +137,11 @@ export function LoginForm({
     }
 
     try {
+      // Google sends the visitor to Supabase; ask first that it answers, so nobody ends up on a browser error page
+      await fetchWithTimeout(process.env.NEXT_PUBLIC_SUPABASE_URL as string, {
+        mode: "no-cors",
+      });
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
@@ -141,7 +154,7 @@ export function LoginForm({
         setLoading(false);
       }
     } catch {
-      setError("Failed to sign in with Google");
+      setError(SIGN_IN_UNAVAILABLE);
       setLoading(false);
     }
   };
@@ -180,7 +193,7 @@ export function LoginForm({
                       </Label>
                       <Input
                         className="bg-background border-border focus:ring-ring placeholder:text-popover-foreground/60"
-                        disabled={loading}
+                        disabled={loading || !accountsEnabled}
                         id="username"
                         onChange={(e) => setUsername(e.target.value)}
                         placeholder="John Doe"
@@ -199,7 +212,7 @@ export function LoginForm({
                     </Label>
                     <Input
                       className="bg-background border-border focus:ring-ring placeholder:text-popover-foreground/60"
-                      disabled={loading}
+                      disabled={loading || !accountsEnabled}
                       id="emailOrUsername"
                       onChange={(e) => setEmailOrUsername(e.target.value)}
                       placeholder={
@@ -231,7 +244,7 @@ export function LoginForm({
                     </div>
                     <Input
                       className="bg-background border-border focus:ring-ring placeholder:text-popover-foreground/60"
-                      disabled={loading}
+                      disabled={loading || !accountsEnabled}
                       id="password"
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={
@@ -248,7 +261,7 @@ export function LoginForm({
 
                 <Button
                   className="w-full bg-primary/10 text-popover-foreground border border-primary/20 hover:bg-primary/15 hover:border-primary/30 shadow-md hover:shadow-lg transition-all duration-200"
-                  disabled={loading}
+                  disabled={loading || !accountsEnabled}
                   type="submit"
                 >
                   {loading
@@ -264,7 +277,7 @@ export function LoginForm({
                 </div>
                 <Button
                   className="w-full bg-primary/10 text-popover-foreground hover:text-popover-foreground border border-primary/20 hover:bg-primary/15 hover:border-primary/30 shadow-md hover:shadow-lg transition-all duration-200"
-                  disabled={loading}
+                  disabled={loading || !accountsEnabled}
                   onClick={handleGoogleLogin}
                   type="button"
                   variant="outline"

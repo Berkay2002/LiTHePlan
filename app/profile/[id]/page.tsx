@@ -23,11 +23,15 @@ export async function generateMetadata({
     const supabase = await createClient();
 
     // Fetch profile to generate dynamic metadata
-    const { data: profileData } = await supabase
+    const { data: profileData, error } = await supabase
       .from("academic_profiles")
       .select("name, profile_data, is_public")
       .eq("id", profileId)
       .single();
+
+    if (error && error.code !== "PGRST116") {
+      throw error;
+    }
 
     // If profile not found or not public, return generic metadata with noindex
     if (!profileData?.is_public) {

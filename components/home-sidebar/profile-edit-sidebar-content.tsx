@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { accountsEnabled } from "@/lib/accounts";
 import { cn } from "@/lib/utils";
 import type { StudentProfile } from "@/types/profile";
 import { createClient } from "@/utils/supabase/client";
@@ -203,18 +204,20 @@ export function ProfileEditSidebarContent({
               )}
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              className={cn("cursor-pointer", collapsedMenuButtonClassName)}
-              onClick={handleShare}
-              size="lg"
-              tooltip={shareLabel}
-              type="button"
-            >
-              <Share2 />
-              {isCollapsed ? null : <span>{shareLabel}</span>}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {accountsEnabled ? (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                className={cn("cursor-pointer", collapsedMenuButtonClassName)}
+                onClick={handleShare}
+                size="lg"
+                tooltip={shareLabel}
+                type="button"
+              >
+                <Share2 />
+                {isCollapsed ? null : <span>{shareLabel}</span>}
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ) : null}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

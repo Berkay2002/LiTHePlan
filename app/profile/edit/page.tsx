@@ -6,6 +6,7 @@ import { DragDropContext, type DropResult } from "@hello-pangea/dnd";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { DraggableTermCard } from "@/components/DraggableTermCard";
 import { EditableTermCard } from "@/components/EditableTermCard";
 import { ProfileEditSidebarContent } from "@/components/home-sidebar/profile-edit-sidebar-content";
@@ -36,8 +37,27 @@ const MIN_LOADING_TIME_MS = 400; // Minimum time to show skeleton for UX
 const TERM_DROPPABLE_ID_PATTERN = /term-(\d+)(?:-period-\d+)?$/;
 
 function ProfileEditPageContent() {
-  const { state, profileLoading, removeCourse, moveCourse, clearTerm } =
-    useProfile();
+  const {
+    state,
+    profileLoading,
+    removeCourse,
+    moveCourse: moveCourseInPlan,
+    clearTerm,
+  } = useProfile();
+
+  const moveCourse: typeof moveCourseInPlan = async (
+    courseId,
+    fromTerm,
+    toTerm
+  ) => {
+    try {
+      await moveCourseInPlan(courseId, fromTerm, toTerm);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : `Could not move ${courseId}.`
+      );
+    }
+  };
   const [isMobile, setIsMobile] = useState(false);
   const [showBlockTimeline, setShowBlockTimeline] = useState(true);
   const { isOpen: sidebarOpen, setIsOpen: setSidebarOpen } =
@@ -132,12 +152,7 @@ function ProfileEditPageContent() {
 
     // Only allow moving between different terms
     if (sourceTerm !== destTerm) {
-      try {
-        await moveCourse(courseId, sourceTerm, destTerm);
-      } catch (error) {
-        console.error("Failed to move course:", error);
-        // You could show a toast notification here
-      }
+      await moveCourse(courseId, sourceTerm, destTerm);
     }
   };
 

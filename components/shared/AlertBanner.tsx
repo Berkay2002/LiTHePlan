@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { accountsEnabled } from "@/lib/accounts";
 
 interface AlertBannerProps {
   className?: string;
@@ -95,7 +96,11 @@ export function GuestModeBanner({
   return (
     <div className={`relative ${className || ""}`}>
       <AlertBanner
-        description="Sign up only if you want to save profiles permanently and share them across devices."
+        description={
+          accountsEnabled
+            ? "Sign up only if you want to save profiles permanently and share them across devices."
+            : "Your profile is saved in this browser."
+        }
         icon={<Info className="h-5 w-5 text-accent" />}
         title="💡 No account needed! You can build and save your course profile locally without signing up."
         variant="accent"

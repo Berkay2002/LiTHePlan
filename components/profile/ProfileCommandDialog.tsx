@@ -14,6 +14,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
+import { accountsEnabled } from "@/lib/accounts";
 import { createClient } from "@/utils/supabase/client";
 
 interface ProfileCommandDialogProps {
@@ -122,7 +123,7 @@ export function ProfileCommandDialog({
             <span>Go to Home</span>
             <CommandShortcut>⌘H</CommandShortcut>
           </CommandItem>
-          {!user && (
+          {accountsEnabled && !user && (
             <CommandItem onSelect={handleNavigateLogin}>
               <LogIn />
               <span>Sign In</span>
