@@ -23,7 +23,7 @@ export default function Page() {
       <LegalPart light="for everyone" title="In your browser">
         <p>
           Your plan, your programme, and whether you chose the light or the dark
-          look. Clear the site’s data in your browser and they are gone.
+          theme. Clear the site’s data in your browser and they are gone.
         </p>
         <p>
           A link that you share has the plan’s course codes in it, and nothing
