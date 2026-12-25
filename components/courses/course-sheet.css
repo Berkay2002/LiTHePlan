@@ -89,7 +89,8 @@
 
   @media (hover: hover) and (pointer: fine) {
     button.term-option:hover {
-      background: var(--hover);
+      /* Not --hover: the clash words need the contrast. */
+      background: var(--sheet);
     }
   }
 }

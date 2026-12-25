@@ -237,7 +237,7 @@ test("signing out on a shared computer leaves nothing behind", async ({
   await page
     .getByRole("button", { name: "Sign out and clear this browser" })
     .click();
-  await expect(page).toHaveURL(/3174\/$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   const left = await page.evaluate(() => JSON.stringify({ ...localStorage }));
   expect(left).not.toContain("TDDE01");
   expect(await page.context().cookies()).toEqual([]);
@@ -285,7 +285,7 @@ test("an old shared link opens for anybody, a private plan for nobody else", asy
 
 test("the way back from Google never leads off the site", async ({ page }) => {
   await page.goto("/api/auth/callback?code=x&next=https://example.com");
-  await expect(page).toHaveURL(/3174\/login\?problem=/);
+  await expect(page).toHaveURL(/:\d+\/login\?problem=/);
   await expect(page.getByRole("alert").filter({ hasText: /./ })).toContainText(
     "You weren’t signed in"
   );
