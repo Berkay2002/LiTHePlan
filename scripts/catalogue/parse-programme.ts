@@ -82,7 +82,11 @@ function parseRow(
     code: required(/^[A-ZÅÄÖ0-9]{6}$/, code, where)[0],
     credits: Number(amount[1].replace(",", ".")),
     ecv: swedish ? (ECV[ecv] ?? ecv) : ecv,
-    level: required(/^(G1N|G1F|G1E|G2F|G2E|G1X|G2X|GXX|A1N|A1F|A1E|A2E|AXX|A1X|A2X)$/, level, where)[0],
+    level: required(
+      /^(G1N|G1F|G1E|G2F|G2E|G1X|G2X|GXX|A1N|A1F|A1E|A2E|AXX|A1X|A2X)$/,
+      level,
+      where
+    )[0],
     link: row.match(/href="([^"]+)"/)?.[1] ?? null,
     name,
     notes: notes.filter((note) => !SPLIT_NOTE.test(note)),
@@ -92,7 +96,20 @@ function parseRow(
 
 /** Everything a programme page says about its terms, rows in page order. */
 export function parseProgramme(html: string): ProgrammePlan {
-  required(/<h1>[\s\S]*?,\s*300\s*(?:credits|hp)/, html, "300 credits");
+  const code = required(
+    /<p class="subtitle">(6[CM][A-Z]{3})<\/p>/,
+    html,
+    "code"
+  )[1];
+  // A two-year master's programme's terms 1, 2, 3 are the same autumn, spring, autumn as terms 7, 8, 9.
+  const master = code[1] === "M";
+  const title = required(
+    master
+      ? /<h1>([\s\S]*?),\s*120\s*(?:credits|hp)/
+      : /<h1>([\s\S]*?),\s*300\s*(?:credits|hp)/,
+    html,
+    `${code}: name and length`
+  )[1];
   const selected = required(
     /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/,
     html,
@@ -105,23 +122,23 @@ export function parseProgramme(html: string): ProgrammePlan {
   const terms: Record<number, string> = {};
   const rows: PlanRow[] = [];
 
-  const sections = html
-    .split(/<h3>(?=(?:Semester|Termin) \d+ )/)
-    .slice(1);
+  const sections = html.split(/<h3>(?=(?:Semester|Termin) \d+ )/).slice(1);
   for (const section of sections) {
     const [, number, label] = required(
       /^(?:Semester|Termin) (\d+) ([^<]+)<\/h3>/,
       section,
       "semester heading"
     );
-    const term = Number(number);
+    const term = Number(number) + (master ? 6 : 0);
     terms[term] = label.trim();
 
     for (const table of section
       .split(/<div class="specialization" data-specialization="/)
       .slice(1)) {
       const code = table.slice(0, table.indexOf('"')) || null;
-      const caption = text(table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1] ?? "");
+      const caption = text(
+        table.match(/<caption>([\s\S]*?)<\/caption>/)?.[1] ?? ""
+      );
       if (code) {
         const name = required(
           /^(?:Specialisation|Inriktning): (.+?)(?: — .*)?$/,
@@ -131,7 +148,9 @@ export function parseProgramme(html: string): ProgrammePlan {
         specialisations.set(code, name);
       }
       for (const body of table.split(/<tbody class="period">/).slice(1)) {
-        const period = Number(required(/Period (\d)<\/th>/, body, code ?? "")[1]);
+        const period = Number(
+          required(/Period (\d)<\/th>/, body, code ?? "")[1]
+        );
         const parts = [
           ...body.matchAll(
             /(<tr class="main-row[\s\S]*?<\/tr>)\s*(<tr class="details-row[\s\S]*?<\/tr>)/g
@@ -141,7 +160,14 @@ export function parseProgramme(html: string): ProgrammePlan {
           throw new Error(`Rows lost in term ${term}, ${code}`);
         }
         for (const [, row, details] of parts) {
-          rows.push(parseRow(row, details, { period, specialisation: code, term }, swedish));
+          rows.push(
+            parseRow(
+              row,
+              details,
+              { period, specialisation: code, term },
+              swedish
+            )
+          );
         }
       }
     }
@@ -152,10 +178,16 @@ export function parseProgramme(html: string): ProgrammePlan {
   return {
     admission,
     campus,
-    code: required(/<p class="subtitle">(6C[A-Z]{3})<\/p>/, html, "code")[1],
-    name: label.join(", ").replace(/, Master of Science in Engineering$/, ""),
+    code,
+    // "Master's Programme in Mechanical Engineering": without the prefix it would have the five-year programme's name.
+    name: master
+      ? text(title)
+      : label.join(", ").replace(/, Master of Science in Engineering$/, ""),
     rows,
-    specialisations: [...specialisations].map(([code, name]) => ({ code, name })),
+    specialisations: [...specialisations].map(([code, name]) => ({
+      code,
+      name,
+    })),
     terms,
   };
 }

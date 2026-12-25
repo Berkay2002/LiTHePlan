@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
+import { fetchWithTimeout } from "./config";
 
 function requireServerEnv(value: string | undefined, name: string): string {
   if (!value) {
@@ -22,6 +23,7 @@ export function createAdminClient() {
   );
 
   return createClient<Database>(url, serviceRoleKey, {
+    global: { fetch: fetchWithTimeout },
     auth: {
       autoRefreshToken: false,
       persistSession: false,

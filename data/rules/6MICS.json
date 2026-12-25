@@ -1,0 +1,181 @@
+{
+  "programme": "6MICS",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MICS/6581",
+  "mainFields": [
+    "Datavetenskap"
+  ],
+  "remarks": [
+    "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
+    "C++ courses: the Swedish syllabus lets one of the three count when it is part of an earlier bachelor's degree from LiU. The English syllabus says only that one of them must be completed. The notes on the TDDD38 and TDDE18 rows also accept an earlier bachelor's degree (without saying \"from LiU\"); the Swedish note on TDDE79 doesn't mention it. The Swedish syllabus was followed.",
+    "The syllabus calls TDDD38 \"Avancerad C++\", the plan \"Avancerad programmering i C++\".",
+    "TDDD38 is marked O/V in term 1 and V in terms 2 and 3. Its row note says it can be taken in term 1, 2 or 3.",
+    "TNM107 for Visualisering och datorgrafik: the row note says \"Välj TNM107\" (choose TNM107). The syllabus itself accepts either course for everybody. `choose` is left out.",
+    "TAMS11 is compulsory and stands in the plan in both term 1 and term 2: it is one course, taken once.",
+    "TDDC34 has a note under Programmering och mjukvarumetoder (term 1) that it can be taken in term 3 when other compulsory courses are in the same timetable module. Permission, not a requirement, so not a rule. The same kind of note on TDDE01 is a rule, because TDDE01 is compulsory in its specialisation.",
+    "Which bachelor courses count as \"motsvarande\" (corresponding to) TAMS11 is not on the page.",
+    "The English syllabus says that the thesis should be written and presented in English (\"should be\"); the Swedish one doesn't say it. Not made a rule.",
+    "Left out: PhD courses can be taken after a decision by the programme board in each case (no number in the text). The thesis \"uppmuntras\" (is encouraged) to be within a specialisation: advice.",
+    "The English row note on TDDD20 says that the course is given in Swedish. The Swedish page doesn't say it."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "Fullföljda kurser och examensarbete omfattande totalt 120 hp från programplanen eller kurser efter särskilt beslut av programnämnden.",
+      "en": "The degree is 120 hp of completed courses and thesis.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "Fullföljda kurser och examensarbete omfattande totalt 120 hp från programplanen eller kurser efter särskilt beslut av programnämnden.",
+      "en": "The 120 hp come from the programme plan, or from other courses after a special decision by the programme board."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "Samtliga obligatoriska kurser fullföljda.",
+      "en": "All compulsory courses must be completed."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "En specialiseringen ska uppfyllas och den anges i examensbeviset. … För att kunna uppnå specialiseringskravet måste 36 hp av kurserna i examen vara inom specialiseringen. … Krav för en specialisering uppfyllda.",
+      "en": "You must fulfil one specialisation: 36 hp of the courses in your degree must be within it. It is named in the degree certificate.",
+      "minCredits": 36
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "Fullföljda kurser på avancerad nivå omfattande 90 hp inkluderande: Minst 30 hp kurser inom huvudområdet datavetenskap. Examensarbete omfattande 30 hp inom huvudområdet datavetenskap",
+      "en": "90 hp must be at avancerad nivå. They must include at least 30 hp of courses in the huvudområde Datavetenskap (Computer Science) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Fullföljda kurser på avancerad nivå omfattande 90 hp inkluderande: Minst 30 hp kurser inom huvudområdet datavetenskap.",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Datavetenskap (Computer Science). The thesis comes on top of them.",
+      "mainFields": [
+        "Datavetenskap"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "Examensarbete omfattande 30 hp inom huvudområdet datavetenskap Examensarbete presenterat och godkänt i enlighet med Tekniska fakultetens allmänna bestämmelser.",
+      "en": "The degree needs a 30 hp thesis in the huvudområde Datavetenskap (Computer Science), presented and passed according to the general rules of the Faculty of Science and Engineering.",
+      "mainFields": [
+        "Datavetenskap"
+      ],
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Detta arbete ska handledas av en lärare i datavetenskap vid fakulteten.",
+      "en": "The thesis must be supervised by a teacher in computer science at the faculty."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Examenskrav",
+      "sv": "Minst en av följande kurser ska vara slutförd, godkänd och ingå i tidigare kandidatexamen från LiU eller i examen från programmet TDDE79 Imperativ programmering i C++ TDDE18 Programmera C++ TDDD38 Avancerad C++",
+      "en": "At least one of these courses must be passed, and be part of an earlier bachelor's degree from LiU or of this degree: TDDE79 Imperative programming in C++, TDDE18 Programming C++, TDDD38 Advanced Programming in C++.",
+      "courses": [
+        "TDDE79",
+        "TDDE18",
+        "TDDD38"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Examenskrav",
+      "sv": "En av följande kurser ska vara slutförd, godkänd och ingå i examen TDDD89 Vetenskaplig metod TNM107 Vetenskaplig metod",
+      "en": "One of TDDD89 Scientific Method and TNM107 Scientific Method must be passed and be part of the degree.",
+      "courses": [
+        "TDDD89",
+        "TNM107"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 3 HT 2028",
+      "specialisations": [
+        "CVIS"
+      ],
+      "sv": "Välj TNM107 för specialiseringen “Visualisering och datorgrafik”.",
+      "en": "Visualization and Computer Graphics: of the two courses called Scientific Method, choose TNM107 for this specialisation.",
+      "courses": [
+        "TNM107"
+      ]
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 3 HT 2028",
+      "sv": "För Masterprogrammet Computer Science gäller att antingen TDDD89 eller TNM107 ska ingå i examen. … Kursen ersätts av valbar kurs för studerande med TDIU14 eller TDP026 i kandidatexamen.",
+      "en": "If you have TDIU14 or TDP026 in your bachelor's degree, an elective course replaces TDDD89 or TNM107.",
+      "courses": [
+        "TDDD89",
+        "TNM107"
+      ]
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 1 HT 2027",
+      "sv": "Kursen kan även läsas i termin 2. 6MICS-studenter med kurs/er motsvarande “TAMS11 Sannolikhetslära och statistik” i kandidatexamen kan ansöka om att kursen ev kan utgå från masterexamen. Kontakta studievägledare.",
+      "en": "TAMS11 Probability and Statistics, First Course can be taken in term 1 or term 2. If your bachelor's degree has a corresponding course, you can apply to have the requirement removed; contact the study counsellor.",
+      "courses": [
+        "TAMS11"
+      ]
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 1 HT 2027",
+      "specialisations": [
+        "CAIM"
+      ],
+      "sv": "TDDE01 Maskininlärning … För studenter som måste läsa andra obligatoriska kurser i schemablocket läses denna kurs istället i termin 3.",
+      "en": "AI and Machine Learning: students who must take other compulsory courses in the same timetable module take TDDE01 Machine Learning in term 3 instead of term 1.",
+      "courses": [
+        "TDDE01"
+      ]
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 1 HT 2027",
+      "specialisations": [
+        "CCND"
+      ],
+      "sv": "TDTS06 Datornät … Studenter med TDTS04 eller TDTS11 i kandidatexamen väljer annan kurs ur specialiseringen för att nå kraven.",
+      "en": "Computer Networks, Distributed Systems and Security: students with TDTS04 or TDTS11 in their bachelor's degree choose another course from the specialisation instead of TDTS06 Computer Networks to meet the requirements.",
+      "courses": [
+        "TDTS06"
+      ]
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt är inte tillåtna att ha med i examen.",
+      "en": "Courses whose content overlaps are not allowed in the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kurser från kandidatexamen får aldrig medräknas i examen från programmet men kan, efter godkänd ansökan till programnämnden, ersätta krav på kurs i programmet.",
+      "en": "Courses from your bachelor's degree can never count towards this degree. After an approved application to the programme board they can replace the requirement to take a course in the programme."
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "Studenter som har studerat avancerade kurser inom datavetenskap före antagningen till programmet kan få dessa kurser tillgodoräknande inom programmet och/eller få obligatorisk kurser inom programmet utbytta med andra kurser. Tillgodoräknande är endast tillämpbart på kurser som inte redan ingår i annan programexamen.",
+      "en": "If you took advanced courses in computer science before you were admitted, they may be credited in the programme, or compulsory courses may be exchanged for other courses. Only courses that aren't already part of another degree can be credited."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "programme": "6CDDD",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CDDD/5723",
+  "mainFields": [],
+  "rules": [
+    {
+      "kind": "outside",
+      "heading": "Kurser inom utbildningsprogram",
+      "sv": "De kurser som anges som frivilliga (f) i programplanen får inte räknas in i examen.",
+      "en": "Courses marked voluntary (F) in the programme plan can't count towards the degree."
+    },
+    {
+      "kind": "outside",
+      "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+      "sv": "Civilingenjörsstudenter kan läsa kurser som förekommer i programplanerna termin 7 och högre på samtliga civilingenjörsprogram.",
+      "en": "Students of a five-year engineering programme can take courses from term 7 and up in the plans of all the five-year engineering programmes."
+    },
+    {
+      "kind": "access",
+      "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+      "sv": "För tillträde till kurs på termin 7 och högre krävs att man uppnått 150 hp inom det program som man är antagen till.",
+      "en": "To take courses in term 7 and up you need 150 hp in the programme you were admitted to.",
+      "minCredits": 150
+    },
+    {
+      "kind": "outside",
+      "heading": "Tillgodoräknande av kurser utanför programplanen",
+      "sv": "För att tillgodoräkna kurser utanför programplanen (t.ex. fristående kurser eller kurser på annat program) i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
+      "en": "To count a course from outside your programme plan (for example a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+      "kind": "access",
+      "heading": "Anmälan till programkurser",
+      "sv": "Anmälan till kurser som ges inom program görs under anvisad tid, preliminärt 1-10 april inför höstterminen, och 1-10 oktober inför vårterminen.",
+      "en": "You apply for programme courses at set times, preliminarily 1-10 April for the autumn term and 1-10 October for the spring term."
+    },
+    {
+      "kind": "other",
+      "heading": "Inställd kurs eller avvikelse från kursplanen",
+      "sv": "Kurser med få deltagare (< 10) kan ställas in eller organiseras på annat sätt än vad som är angivet i kursplanen.",
+      "en": "Courses with few participants (fewer than 10) can be cancelled or organised in another way than the syllabus says."
+    }
+  ]
+}

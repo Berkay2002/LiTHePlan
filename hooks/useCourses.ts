@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Course } from "@/types/course";
+import type { CatalogueAbout, Course } from "@/types/course";
 
 export interface UseCoursesResult {
+  about: CatalogueAbout | null;
   courses: Course[];
   error: string | null;
   loading: boolean;
@@ -16,6 +17,7 @@ export interface UseCoursesResult {
 }
 
 interface CoursesResponse {
+  about: CatalogueAbout;
   courses: Course[];
   pagination: {
     page: number;
@@ -30,6 +32,7 @@ interface CoursesResponse {
 const coursesCache = new Map<
   string,
   {
+    about: CatalogueAbout;
     data: Course[];
     timestamp: number;
     pagination: UseCoursesResult["pagination"];
@@ -52,6 +55,7 @@ export function useCourses(
   const { loadAll = true, page = 1, limit = 50, enableCache = true } = options;
 
   const [courses, setCourses] = useState<Course[]>([]);
+  const [about, setAbout] = useState<CatalogueAbout | null>(null);
   const [pagination, setPagination] =
     useState<UseCoursesResult["pagination"]>(null);
   const [loading, setLoading] = useState(true);
@@ -72,6 +76,7 @@ export function useCourses(
       if (Date.now() - cached.timestamp < CACHE_DURATION_MS) {
         console.log("📦 Using cached courses data");
         setCourses(cached.data);
+        setAbout(cached.about);
         setPagination(cached.pagination);
         setLoading(false);
         return;
@@ -104,11 +109,13 @@ export function useCourses(
       const data: CoursesResponse = json.data || json;
 
       setCourses(data.courses);
+      setAbout(data.about);
       setPagination(data.pagination);
 
       // Cache the result
       if (enableCache && data.courses) {
         coursesCache.set(cacheKey, {
+          about: data.about,
           data: data.courses,
           pagination: data.pagination,
           timestamp: Date.now(),
@@ -130,6 +137,7 @@ export function useCourses(
   }, [fetchCourses]);
 
   return {
+    about,
     courses,
     loading,
     error,

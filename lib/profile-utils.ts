@@ -40,6 +40,38 @@ export function getCourseTermInProfile(
 }
 
 /**
+ * The course as it is given in that term, with that term's own period, modules and campus. Plans saved before courses
+ * carried `offerings` keep the values they have.
+ *
+ * shortcut: a course given twice in one term (TEAE01, TSBK38) gets the occasion most programmes use, let the student
+ * choose when the plan can show both
+ */
+export function placeInTerm(
+  course: ProfileCourse,
+  term: MasterProgramTerm
+): ProfileCourse {
+  const inTerm = { ...course, term } as unknown as ProfileCourse;
+  const offering = course.offerings?.find((one) => one.term === term);
+  if (!offering) {
+    return inTerm;
+  }
+
+  const { 1: first, 2: second } = offering.periods;
+  const runsThroughBoth = first !== undefined && second !== undefined;
+
+  return {
+    ...inTerm,
+    // Through both periods, `block` holds one value per period: "2", "2/4" or "-"
+    block: runsThroughBoth
+      ? [first, second].map((blocks) => blocks.join("/") || "-")
+      : (first ?? second ?? []).map(String),
+    campus: offering.campus as ProfileCourse["campus"],
+    pace: runsThroughBoth ? "50%" : "100%",
+    period: Object.keys(offering.periods),
+  };
+}
+
+/**
  * Add a course to a specific term in the profile
  */
 export function addCourseToProfile(
@@ -66,11 +98,7 @@ export function addCourseToProfile(
     );
   }
 
-  // Create a copy of the course with the selected term
-  const courseForProfile = {
-    ...course,
-    term, // Set the specific term this course is being added to
-  };
+  const courseForProfile = placeInTerm(course, term);
 
   const updatedProfile: StudentProfile = {
     ...profile,
@@ -132,8 +160,14 @@ export function moveCourseInProfile(
     );
   }
 
-  // Create updated course with new term
-  const updatedCourse = { ...course, term: toTerm };
+  if (
+    course.offerings &&
+    !course.offerings.some((offering) => offering.term === toTerm)
+  ) {
+    throw new Error(`${courseId} is not given in term ${toTerm}`);
+  }
+
+  const updatedCourse = placeInTerm(course, toTerm);
 
   const updatedProfile: StudentProfile = {
     ...profile,

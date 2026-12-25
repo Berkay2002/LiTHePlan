@@ -1,0 +1,32 @@
+{
+  "programme": "6MICS",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MICS/6581",
+  "mainFields": [],
+  "rules": [
+    {
+      "kind": "outside",
+      "heading": "Kurser inom utbildningsprogram",
+      "sv": "De kurser som anges som frivilliga (f) i programplanen får inte räknas in i examen.",
+      "en": "Courses marked voluntary (F) in the programme plan can't count towards the degree."
+    },
+    {
+      "kind": "outside",
+      "heading": "Tillgodoräknande av kurser utanför programplanen",
+      "sv": "För att tillgodoräkna kurser utanför programplanen i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
+      "en": "To count a course from outside your programme plan you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+      "kind": "access",
+      "heading": "Anmälan till programkurser",
+      "sv": "Anmälan till kurser som ges inom program görs under anvisad tid, preliminärt 1-10 april inför höstterminen, och 1-10 oktober inför vårterminen.",
+      "en": "You apply for programme courses at set times, preliminarily 1-10 April for the autumn term and 1-10 October for the spring term."
+    },
+    {
+      "kind": "other",
+      "heading": "Inställd kurs eller avvikelse från kursplanen",
+      "sv": "Kurser med få anmälda deltagare (< 10) kan ställas in eller organiseras på annat sätt än vad som är angivet i kursplanen.",
+      "en": "Courses with few applicants (fewer than 10) can be cancelled or organised in another way than the syllabus says."
+    }
+  ]
+}

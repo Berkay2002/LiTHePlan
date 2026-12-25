@@ -1,0 +1,230 @@
+{
+  "programme": "6CIII",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CIII/5749",
+  "mainFields": ["Industriell ekonomi", "Datateknik", "Elektroteknik", "Energi- och miljöteknik", "Maskinteknik", "Tillämpad matematik"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i industriell ekonomi, 300 hp, ska studenten, med godkänt resultat, ha fullgjort: … Valbara kurser från programplanen så att kravet på minst 300 hp uppnås",
+      "en": "The degree needs at least 300 hp of passed courses. Elective courses from the programme plan fill what is left after the other requirements.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "ska studenten, med godkänt resultat, ha fullgjort: … Samtliga obligatoriska kurser från programplanen.",
+      "en": "All compulsory courses in the programme plan must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp på A-nivå. Däri ska ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi … kurser om minst 30 hp på avancerad nivå inom vald masterprofil … examensarbete på 30 hp på avancerad nivå inom vald masterprofil",
+      "en": "At least 90 hp must be at avancerad nivå. The 30 hp thesis counts towards the 90.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp på A-nivå. Däri ska ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde Industriell ekonomi (Industrial Engineering and Management). The thesis is listed separately.",
+      "minAdvancedCredits": 30,
+      "mainFields": ["Industriell ekonomi"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp på A-nivå. Däri ska ingå: … kurser om minst 30 hp på avancerad nivå inom vald masterprofil",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the master profile you choose. The thesis is listed separately.",
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Inför den sjunde terminen på programmet väljer studenten masterprofil. … Den totala omfattningen på masterprofilen är minst 60 hp på avancerad nivå inklusive examensarbete.",
+      "en": "You choose a master profile before term 7. The profile is at least 60 hp at avancerad nivå in total, the thesis included.",
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "examensarbete på 30 hp på avancerad nivå inom vald masterprofil … Examensarbete omfattande 30 hp på A-nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet.",
+      "en": "A 30 hp thesis at avancerad nivå (or equivalent) within the master profile you choose, examined at the Institute of Technology at Linköping University (LiTH).",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen från programmet Industriell ekonomi är industriell ekonomi, datateknik, elektroteknik, energi- och miljöteknik, maskinteknik samt tillämpad matematik.",
+      "en": "The master's degree can be taken in one of these huvudområden: Industriell ekonomi, Datateknik, Elektroteknik, Energi- och miljöteknik, Maskinteknik or Tillämpad matematik.",
+      "mainFields": ["Industriell ekonomi", "Datateknik", "Elektroteknik", "Energi- och miljöteknik", "Maskinteknik", "Tillämpad matematik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["IMDB", "IMFI", "IMIM", "IMKV", "IMLS", "IMPL", "IMPI", "IMSS"],
+      "sv": "Inom utbildningen erbjuds följande masterprofiler med huvudområde industriell ekonomi: … Digital affärsutveckling … Finans … Industriell marknadsföring … Kvalitets- och verksamhetsutveckling … Logistik och supply chain management … Produktionsledning … Projekt, innovation och entreprenörskap … Strategi och styrning … Examenskravet om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi uppfylls av obligatoriska och valbara kurser inom profilen.",
+      "en": "This profile has the huvudområde Industriell ekonomi. Its compulsory and elective courses cover the 30 hp at avancerad nivå that the degree needs in that huvudområde.",
+      "minAdvancedCredits": 30,
+      "mainFields": ["Industriell ekonomi"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["IMIM"],
+      "sv": "Industriell marknadsföring … Två av kurserna som markeras med o/v i programplanen för Industriell marknadsföring ska ingå i examen.",
+      "en": "Industrial Marketing: two of the courses marked O/V (compulsory/elective) in the programme plan for the profile must be in the degree."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["IMKV"],
+      "sv": "Kvalitets- och verksamhetsutveckling … En av kurserna som markeras med o/v i programplanen för Kvalitets- och verksamhetsutveckling ska ingå i examen.",
+      "en": "Quality Technology and Management: one of the courses marked O/V (compulsory/elective) in the programme plan for the profile must be in the degree.",
+      "courses": ["TMQU04", "TMQU13"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": ["IMLS"],
+      "sv": "Logistik och supply chain management … Två av kurserna som markeras med o/v i programplanen för Logistik och supply chain management ska ingå i examen.",
+      "en": "Logistics and Supply Chain Management: two of the courses marked O/V (compulsory/elective) in the programme plan for the profile must be in the degree.",
+      "courses": ["TETS27", "TETS57", "TETS36"],
+      "choose": 2
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["IMDA"],
+      "sv": "Det är även möjligt att välja en masterprofil inom något av följande huvudområden: … Datateknik",
+      "en": "The master profile Computer Science and Engineering is in the huvudområde Datateknik.",
+      "mainFields": ["Datateknik"]
+    },
+    {
+      "kind": "other",
+      "heading": "Profiler",
+      "specialisations": ["IMDA"],
+      "sv": "Examenskravet om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi ska för dessa profiler uppfyllas av valbara kurser inom programplanen. Minst 18 av dessa 30 hp ska ingå i en enskild profil inom huvudområde Industriell ekonomi.",
+      "en": "With a master profile outside Industriell ekonomi, the 30 hp at avancerad nivå in Industriell ekonomi must come from elective courses in the programme plan. At least 18 of those 30 hp must belong to one single profile in Industriell ekonomi."
+    },
+    {
+      "kind": "profile",
+      "heading": "Termin 7 HT 2027",
+      "specialisations": ["IMDA"],
+      "sv": "TDDE01 … Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling. … TBMI26 … Spår: Maskininlärning. … TDDD41 … Spår: Maskininlärning. … TDDE07 … Spår: Maskininlärning. … TDDE31 … Spår: Maskininlärning. … TDDE41 … Spår: Mjukvaruutveckling. … TDDD04 … Spår: Mjukvaruutveckling. … TDDE15 … Spår: Maskininlärning. … TDDE45 … Spår: Mjukvaruutveckling.",
+      "en": "The profile must include at least 18 hp within one of its two tracks. Machine learning track: TDDE01, TBMI26, TDDD41, TDDE07, TDDE31, TDDE15. Software development track: TDDE41, TDDD04, TDDE45."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Det är även möjligt att välja en masterprofil inom något av följande huvudområden: … Elektroteknik /Electrical Engineering/ - individuell masterprofil, kräver beslut av programnämnden … Energi- och miljöteknik /Energy and Environmental Engineering/ - individuell masterprofil, kräver beslut av programnämnden … Maskinteknik /Mechanical Engineering/ - individuell masterprofil, kräver beslut av programnämnden",
+      "en": "You can also have an individual master profile in the huvudområde Elektroteknik, Energi- och miljöteknik or Maskinteknik. It needs a decision by the programme board."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Tillämpad matematik /Applied Mathematics/ - masterprofilen Finansiell Matematik om minst 60 hp kurser på avancerad nivå + 30 hp examensarbete från civilingenjörsprogrammet i Teknisk fysik och elektroteknik, 6CYYY får ingå som masterprofil på I-programmet. … Examenskravet om minst 30 hp på avancerad nivå inom huvudområde Industriell ekonomi ska för dessa profiler uppfyllas av valbara kurser inom programplanen. Minst 18 av dessa 30 hp ska ingå i en enskild profil inom huvudområde Industriell ekonomi.",
+      "en": "The master profile Finansiell matematik from the Applied Physics and Electrical Engineering programme (6CYYY) may be your master profile, with the huvudområde Tillämpad matematik: at least 60 hp of courses at avancerad nivå plus the 30 hp thesis. The 30 hp at avancerad nivå in Industriell ekonomi must then come from elective courses in the programme plan, at least 18 of them from one single profile in Industriell ekonomi."
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "Teknisk inriktning om minst 70 hp. Däri ska ingå: … kandidatprojekt på G2-nivå omfattande minst 15 hp",
+      "en": "A technical specialisation of at least 70 hp, which must include a bachelor's project of at least 15 hp at G2 level. The specialisation starts in term 4.",
+      "minCredits": 70
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 7 HT 2027",
+      "specialisations": ["IIMA"],
+      "sv": "I maskinteknisk inriktning väljs antingen spår Konstruktion eller Produktion. För spår Konstruktion är TMKT39 Maskinelement + TMME14 Maskinelement fk obligatoriska kurser. För spår Produktion är TMAI02 Automatiserad konstruktion och produktion",
+      "en": "The technical specialisation Mechanical Engineering has two tracks, and you choose one. In the design track (Konstruktion), TMKT39 Machine Elements and TMME14 Machine Elements, Second Course are compulsory. In the production track (Produktion) it is TMAI02 Automated Design and Production.",
+      "courses": ["TMKT39", "TMME14", "TMAI02"]
+    },
+    {
+      "kind": "limit",
+      "heading": "Examenskrav",
+      "sv": "Valbara kurser från programplanen så att kravet på minst 300 hp uppnås varav högst 12 hp språk/kultur. … TINT01 … THEN18 … TEIM13 … TINT02 … TEIE88 … TGTU91 … TGTU94 … Kursen ingår i summan om max 12 hp språk/kultur/breddning.",
+      "en": "At most 12 hp of the elective courses can be language, culture or broadening courses. The plan has this note on TINT01, THEN18, TEIM13, TINT02, TEIE88, TGTU91 and TGTU94; those taken in years 1 to 3 count towards the 12 too.",
+      "courses": ["TINT01", "THEN18", "TEIM13", "TINT02", "TEIE88", "TGTU91", "TGTU94"],
+      "maxCredits": 12
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som ingår i en inriktning eller profil får ingå som valbara kurser i examen även för studenter med annan inriktning/profil.",
+      "en": "Courses in any specialisation or profile of the programme may count as elective courses in the degree, also when you follow another one."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivillig kurs ingår ej i utbildningsprogrammet.",
+      "en": "Voluntary courses (F) are not part of the programme."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't both be in the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 8 VT 2028",
+      "sv": "TDEI74 … Kursen flyttar till termin 7 (åk 4, HT) och utgår ur termin 8 (åk 4, VT) från och med kull 2024. Från och med 2028 ges alltså inget VT-tillfälle av kursen.",
+      "en": "TDEI74 Business Analytics moves to term 7 (autumn) for students admitted in 2024 or later. From 2028 on it is not given in the spring.",
+      "courses": ["TDEI74"]
+    },
+    {
+      "kind": "other",
+      "heading": "Termin 8 VT 2028",
+      "specialisations": ["IIMA"],
+      "sv": "TMMS21 … Ges i termin 8 för kull HT23 och tidigare. För kull HT24 och senare ligger kursen i termin 6",
+      "en": "TMMS21 Mechatronics is given in term 8 for students admitted in autumn 2023 or earlier. For those admitted in autumn 2024 or later it is in term 6.",
+      "courses": ["TMMS21"]
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "Minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser från programplanen.",
+      "en": "At least 45 hp in total from courses at grundnivå (G1, G2) and avancerad nivå (A) in mathematics or applications of mathematics. The programme's compulsory courses cover this.",
+      "minCredits": 45
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is in the prerequisites of the thesis course's syllabus."
+    }
+  ],
+  "remarks": [
+    "mainFields: the text allows six (\"Tillåtna huvudområden för masterexamen ...\" under Självständigt arbete, and Profiler), but Examensbenämning names Industriell ekonomi only. Only Elektroteknik, Energi- och miljöteknik and Maskinteknik need a decision by the programme board; Datateknik has its own profile in the plan (IMDA), and Tillämpad matematik goes through the profile Finansiell matematik of 6CYYY.",
+    "The 30 hp at avancerad nivå in Industriell ekonomi is required whatever the huvudområde of the degree is.",
+    "IMIM (Industriell marknadsföring): the text says two of the courses marked o/v must be in the degree, but the plan marks none there, neither for HT 2024 nor for HT 2023. The electives (V) are TEIM10, TEIE42, TDEI74 and TEIM09. The rule therefore has no courses and no choose.",
+    "IMKV: TMQU13 is struck through in the plan (not given spring 2028), so in practice TMQU04 is the only choice.",
+    "IMDA tracks: \"at least 18 hp in one track or the other\" can't be expressed with minCredits and courses, since 18 hp spread over both tracks would pass. The rule carries only words. The software track has exactly 18 hp (TDDE41, TDDD04, TDDE45), so all three are needed there. The same note stands on every O/V row of IMDA in terms 7 to 9, in Swedish only.",
+    "The 18 of 30 hp in a single Industriell ekonomi profile (IMDA) has no numbers in the rule either: they would look like 18 hp in the field as a whole. It also holds for individual profiles, which have no code.",
+    "The profile Finansiell matematik is not in this programme's plan, so its rule has no specialisation code, and no numbers, because without a code they would count for everyone.",
+    "IIMA tracks: the two row notes disagree. On TMAI02 it says the production track has TMAI02 (the sentence breaks off after the name), on TMME14 it says TMPS27 Produktionssystem, a code that is not in the plan. The English page says TMAI01 on one row and TMPS27 on the other. The rule uses the note on TMAI02, the code the plan marks O/V. TMKT39 is in term 5.",
+    "IIMA rule has no choose: the design track needs two courses (TMKT39 and TMME14), the production track one.",
+    "The 12 hp limit lists only the courses whose plan row has the note. TGTU84 and TGTU95 (term 7 to 9 electives about society and philosophy) have no such note, so they are left out; whether the board counts them is not on the page.",
+    "TEIE88 is counted as språk/kultur/breddning by its row note, although Examenskrav says språk/kultur only.",
+    "TDEI74 still stands in term 8 for IMDB, IMIM and IMSS, not struck through, but the note on the IMDB row says there is no spring occasion from 2028. The note is on the Swedish page only.",
+    "TAOP04 stands in term 7 (HT 2027), but its row note says it is given in even years only. By that note it is not given in HT 2027.",
+    "Row note on TPPE32 and TPPE33 (IMFI) about TAMS29 and TAMS32 is for the 2019 admission, so it is not a rule here.",
+    "Innehåll gives the 300 hp \"i normalfallet\" as 50 hp mathematics, 150 hp industrial economics and 100 hp other technology. That describes the normal case and is not written as a requirement, so it is not a rule.",
+    "PhD courses can count after an application to the programme board; no number, so not a rule."
+  ]
+}

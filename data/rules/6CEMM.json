@@ -1,0 +1,126 @@
+{
+  "programme": "6CEMM",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CEMM/5728",
+  "mainFields": ["Energi- och miljöteknik", "Industriell ekonomi", "Maskinteknik"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i energi-miljö-management, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser samt valfria kurser ur programplanen inklusive examensarbete så att 300 hp uppnås.",
+      "en": "The degree needs 300 hp of passed courses: all compulsory courses, courses of your choice from the programme plan, and the thesis.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet … examensarbete på 30 hp på avancerad nivå inom huvudområdet",
+      "en": "At least 90 hp must be at avancerad nivå. The 30 hp thesis counts towards the 90.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Däri skall ingå: … kurser om minst 30 hp på avancerad nivå inom huvudområdet",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde. The thesis comes on top of these.",
+      "minAdvancedCredits": 30,
+      "mainFields": ["Energi- och miljöteknik", "Industriell ekonomi", "Maskinteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden inom civilingenjörsprogrammet i energi-miljö-management: … energi- och miljöteknik … industriell ekonomi … maskinteknik",
+      "en": "The huvudområden allowed in the programme are Energi- och miljöteknik, Industriell ekonomi and Maskinteknik.",
+      "mainFields": ["Energi- och miljöteknik", "Industriell ekonomi", "Maskinteknik"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Innehåll",
+      "sv": "Under termin 7-9 skall samtliga studerande följa en valfri masterprofil om minst 60 hp inklusive projektkurs om 12 hp. … specialisering om minst 60 hp inom samma masterprofil (inkl. projektkurs)",
+      "en": "In terms 7 to 9 every student must follow one master profile of their choice: at least 60 hp within the same profile, including a 12 hp project course.",
+      "minCredits": 60
+    },
+    {
+      "kind": "main-field",
+      "heading": "Mål",
+      "specialisations": ["EMTE"],
+      "sv": "Teknik för hållbar utveckling inom huvudområdet Maskinteknik",
+      "en": "The master profile Technology for Sustainable Development is in the huvudområde Maskinteknik.",
+      "mainFields": ["Maskinteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Mål",
+      "specialisations": ["EMSV"],
+      "sv": "Systemverktyg för hållbar utveckling inom huvudområdet Energi- och miljöteknik",
+      "en": "The master profile System Tools for Sustainable Development is in the huvudområde Energi- och miljöteknik.",
+      "mainFields": ["Energi- och miljöteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Mål",
+      "specialisations": ["EMHF"],
+      "sv": "Hållbart företagande inom huvudområdet Industriell ekonomi",
+      "en": "The master profile Sustainable Business Development is in the huvudområde Industriell ekonomi.",
+      "mainFields": ["Industriell ekonomi"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Innehåll",
+      "specialisations": ["EMTE"],
+      "sv": "Under termin 7-9 skall samtliga studerande följa en valfri masterprofil om minst 60 hp inklusive projektkurs om 12 hp. … TMPM11 … O/V … TSFS23 … O/V",
+      "en": "Technology for Sustainable Development: the profile must include a 12 hp project course. The plan has two, both marked O/V (compulsory/elective): TMPM11 Technology for Sustainable Development and TSFS23 Electrical Power for Sustainable Transition.",
+      "courses": ["TMPM11", "TSFS23"]
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "Däri skall ingå: … examensarbete på 30 hp på avancerad nivå inom huvudområdet … kraven för godkänt examensarbete examinerat vid Tekniska högskolan vid Linköpings universitet.",
+      "en": "A 30 hp thesis at avancerad nivå in the huvudområde, passed and examined at the Institute of Technology at Linköping University (LiTH).",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För civilingenjörsexamen bör examensarbete väljas som motsvarar masterprofilens inriktning.",
+      "en": "The thesis should be chosen to match the direction of your master profile."
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "At least 45 hp in total from courses at grundnivå (G1, G2) and avancerad nivå (A) in mathematics or applications of mathematics. The programme's compulsory courses cover this.",
+      "minCredits": 45
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is in the prerequisites of the thesis course's syllabus."
+    }
+  ],
+  "remarks": [
+    "EMTE: the plan marks the project courses TMPM11 and TSFS23 O/V, but this syllabus never explains the mark (6CMMM and 6CDPU do). It only says that the profile includes a project course of 12 hp. The rule names the two courses and has no choose, because no words say \"one of them\".",
+    "The 60 hp in the profile are courses in terms 7 to 9; the text does not say that the thesis counts, so includesThesis is not set.",
+    "The ties between profile and huvudområde stand in the list of areas under Mål (Fördjupade kunskaper), not under Examenskrav. The degree can be taken in any of the three huvudområden; the thesis \"bör\" (should) match the profile.",
+    "Examenskrav says \"valfria kurser ur programplanen\" where other programmes say \"valbara\"; translated as courses of your choice.",
+    "No row in terms 7 to 9 of the plan has a note.",
+    "PhD courses can count after an application to the programme board; no number, so not a rule."
+  ]
+}

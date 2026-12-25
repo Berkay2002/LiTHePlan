@@ -7,6 +7,8 @@ import { withEvaluatedProfileMetadata } from "@/lib/profile-evaluation";
 import { getClientIP, profileReadLimiter } from "@/lib/rate-limit";
 import { createClient } from "@/utils/supabase/server";
 
+const NO_SUCH_ROW = "PGRST116";
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -15,7 +17,7 @@ export async function GET(
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check (50 req/min for reads)
-  const rateLimitResult = await profileReadLimiter.limit(clientIP);
+  const rateLimitResult = profileReadLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on profile by ID", {
       requestId,
@@ -74,6 +76,11 @@ export async function GET(
       );
     }
 
+    // "No such row" is an answer; anything else says nothing about whether the plan exists
+    if (error && error.code !== NO_SUCH_ROW) {
+      throw error;
+    }
+
     // If not found by profile ID, check if it might be a user ID (backward compatibility)
     const { data: userProfile, error: userError } = await supabase
       .from("academic_profiles")
@@ -95,6 +102,10 @@ export async function GET(
       return NextResponse.redirect(
         new URL(`/profile/${userProfile.id}`, request.url)
       );
+    }
+
+    if (userError && userError.code !== NO_SUCH_ROW) {
+      throw userError;
     }
 
     logger.warn("Profile not found", {

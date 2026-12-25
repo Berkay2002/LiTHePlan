@@ -1,0 +1,91 @@
+{
+  "programme": "6MTSL",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MTSL/6590",
+  "mainFields": [
+    "Transportsystem"
+  ],
+  "remarks": [
+    "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
+    "The syllabus says nothing about courses from outside the programme plan: \"Valbara kurser från programplanen\" (electives from the plan) fill the degree. The university's general rules on applying to the programme board stand further down the page.",
+    "The plan has no specialisations and no row notes.",
+    "The 60 hp in the huvudområde: \"där\" is read as part of the 90 hp at avancerad nivå, thesis included. The Swedish text says \"minst 60 hp\", the English \"60 ECTS\".",
+    "The degree requirements bar courses from \"kandidatexamen, högskoleingenjörsexamen eller motsvarande\"; the English page names only the bachelor's degree.",
+    "Left out: the thesis must be based on scientific content of high quality and be done in close contact with the research groups. It limits no course and no credits."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "Valbara kurser från programplanen avslutade så att kravet på minst 120 hp uppnås.",
+      "en": "The degree is at least 120 hp. Elective courses from the programme plan fill it up.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "Samtliga obligatoriska kurs från programplanen avslutade.",
+      "en": "All compulsory courses in the programme plan must be completed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp kurser på avancerad nivå, inklusive examensarbete (30 hp), där minst 60 hp (examensarbete och kurser) är inom huvudområde Transportsystem.",
+      "en": "At least 90 hp must be at avancerad nivå, the 30 hp thesis included. At least 60 hp of them, thesis and courses together, must be in the huvudområde Transportsystem (Transportation Systems Engineering).",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp kurser på avancerad nivå, inklusive examensarbete (30 hp), där minst 60 hp (examensarbete och kurser) är inom huvudområde Transportsystem.",
+      "en": "Of the 90 hp at avancerad nivå, at least 60 hp (thesis and courses together) must be in the huvudområde Transportsystem (Transportation Systems Engineering).",
+      "mainFields": [
+        "Transportsystem"
+      ],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "Examensarbete (30 hp) på avancerad nivå, inom huvudområde Transportsystem, examinerat vid Tekniska högskolan vid Linköpings universitet.",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Transportsystem (Transportation Systems Engineering), examined at the Institute of Technology at Linköping University.",
+      "mainFields": [
+        "Transportsystem"
+      ],
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "language",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Examensarbetet ska skrivas och presenteras på engelska.",
+      "en": "The thesis must be written and presented in English."
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet krävs att studenten är antagen till programmet och har minst 60 hp från kurser ur programplanen, varav minst 30 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the thesis you must be admitted to the programme and have at least 60 hp of courses from the programme plan, of which at least 30 hp must be at avancerad nivå in the huvudområde.",
+      "mainFields": [
+        "Transportsystem"
+      ],
+      "minCredits": 60,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't both count towards the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kurser från kandidatexamen, högskoleingenjörsexamen eller motsvarande får aldrig ingå i masterexamen.",
+      "en": "Courses from your bachelor's degree, högskoleingenjör degree or the equivalent can never be part of the master's degree."
+    }
+  ]
+}

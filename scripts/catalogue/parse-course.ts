@@ -1,0 +1,150 @@
+import type { ExamModule } from "@/types/course";
+import { cells, paragraphs, required, text } from "./html";
+
+/** One line of the course page's own "Course offered for" table. */
+export interface OfferedRow {
+  /** As printed: "2/4", "-". */
+  block: string;
+  campus: string;
+  ecv: string;
+  /** Of teaching. "Swedish/English": in English when someone in the group doesn't know Swedish. */
+  language: string;
+  period: string;
+  /** "/program/6cddd/5723": which plan the line belongs to. */
+  plan: string | null;
+  programme: string;
+  term: string;
+  /** The specialisation's name, or null for the programme as a whole. */
+  title: string;
+}
+
+export interface CoursePage {
+  code: string;
+  content: string;
+  credits: number;
+  director: string;
+  /** "The course is disused…" with its replacement, when the page says so. */
+  disused: string;
+  /** Which edition of the syllabus the page shows, "HT 2027". */
+  edition: string;
+  examiner: string;
+  level: string;
+  mainFields: string[];
+  modules: ExamModule[];
+  name: string;
+  offered: OfferedRow[];
+  prerequisites: string;
+  /** Every syllabus section's text by its Swedish or English heading. */
+  sections: Record<string, string>;
+}
+
+const number = (value: string) => Number(value.replace(",", "."));
+
+function parseSections(html: string, heading: RegExp) {
+  const parts = html.split(heading);
+  const sections: Record<string, string> = {};
+  for (let index = 1; index < parts.length; index += 2) {
+    sections[text(parts[index])] = parts[index + 1];
+  }
+  return sections;
+}
+
+export function parseCourse(html: string): CoursePage {
+  const [, title, amount] = required(
+    /<h1>([\s\S]*?),\s*([\d.,]+)\s*(?:credits|hp)\s*<\/h1>/,
+    html,
+    "h1"
+  );
+  const code = required(
+    /<p class="subtitle">([A-ZÅÄÖ0-9]{6})<\/p>/,
+    html,
+    "code"
+  )[1];
+  const overview = html.slice(
+    html.indexOf('id="overview"'),
+    html.indexOf('id="syllabus"')
+  );
+  const syllabus = html.slice(
+    html.indexOf('id="syllabus"'),
+    html.indexOf("<aside", html.indexOf('id="syllabus"'))
+  );
+  const examination = html.slice(
+    html.indexOf('id="examination"'),
+    html.indexOf('id="commonRules"')
+  );
+  const facts = parseSections(
+    overview.slice(0, overview.indexOf("overview-deviation-link")),
+    /<h2 class="overview-label">([\s\S]*?)<\/h2>/
+  );
+  const raw = parseSections(syllabus, /<h2>([\s\S]*?)<\/h2>/);
+  const sections = Object.fromEntries(
+    Object.entries(raw).map(([name, body]) => [name, paragraphs(body)])
+  );
+  const section = (...names: string[]) =>
+    names.map((name) => sections[name]).find(Boolean) ?? "";
+  const fact = (...names: string[]) =>
+    text(names.map((name) => facts[name]).find(Boolean) ?? "");
+
+  const examRows = [
+    ...examination.matchAll(/<tr>\s*(<td>[\s\S]*?)<\/tr>/g),
+  ].map((row) => cells(row[1]));
+  const modules = examRows.map(([module, name, scope, grading]) => ({
+    code: module,
+    credits: number(
+      required(/^([\d.,]+) (?:credits|hp)$/, scope, `${code} ${module}`)[1]
+    ),
+    grading,
+    name,
+  }));
+
+  const offered = [
+    ...overview.matchAll(
+      /<tr>\s*(<td class="match-content-width">[\s\S]*?)<\/tr>/g
+    ),
+  ].map((row) => {
+    const [programme, name, term, period, block, language, campus, ecv] = cells(
+      row[1]
+    );
+    return {
+      block,
+      campus,
+      ecv,
+      language,
+      period,
+      plan: row[1].match(/href="(?:\/en)?(\/program\/[^"]+)"/)?.[1] ?? null,
+      programme,
+      term,
+      title: name,
+    };
+  });
+
+  return {
+    code,
+    content: section("Course content", "Kursinnehåll"),
+    credits: number(amount),
+    director: fact(
+      "Director of studies or equivalent",
+      "Studierektor eller motsvarande"
+    ),
+    disused: text(
+      overview.match(
+        /<div class="overview-disused-message">([\s\S]*?)<\/div>/
+      )?.[1] ?? ""
+    ),
+    edition: text(
+      html.match(
+        /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/
+      )?.[1] ?? ""
+    ),
+    examiner: fact("Examiner", "Examinator"),
+    level: section("Advancement level", "Fördjupningsnivå"),
+    mainFields: section("Main field of study", "Huvudområde")
+      .split(", ")
+      .filter(Boolean),
+    modules,
+    name: text(title),
+    offered,
+    prerequisites: section("Prerequisites", "Rekommenderade förkunskaper"),
+    sections,
+  };
+}

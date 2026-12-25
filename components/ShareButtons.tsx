@@ -6,6 +6,7 @@ import { Check, Share2 } from "lucide-react";
 import type { ReactElement } from "react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { accountsEnabled } from "@/lib/accounts";
 import type { StudentProfile } from "@/types/profile";
 import { createClient } from "@/utils/supabase/client";
 
@@ -333,6 +334,10 @@ export function ShareButtons({
       setSaving(false);
     }
   };
+
+  if (!accountsEnabled) {
+    return null;
+  }
 
   const buttonState: ShareButtonVisualState = saving ? "saving" : shareState;
   const effectiveHideText = iconOnly || hideTextOnMobile;

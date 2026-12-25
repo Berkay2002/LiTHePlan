@@ -1,0 +1,333 @@
+{
+  "programme": "6CITE",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CITE/5711",
+  "mainFields": [
+    "Informationsteknologi",
+    "Datateknik",
+    "Elektroteknik",
+    "Medicinsk teknik"
+  ],
+  "remarks": [
+    "TFYB12 or TFYA87: the syllabus sentence lacks its verb (\"Minst en av följande kurser vara avklarad\"). The plan's rows say \"TFYB12 eller TFYA87 ska ingå i examen för antagningsår 2022 och senare\", so it is a requirement.",
+    "Row notes that only repeat a syllabus rule have no rule of their own: TFYB12 and TFYA87, and \"Ingår i alternativobligatorium i profilen\" on the O/V rows of Programmering och algoritmer.",
+    "TAOP04 Matematisk optimering stands in the plan for term 7 (autumn 2027) with the note \"Vartannatårskurs. Kursen ges jämna år\" (every other year, even years). 2027 is odd, so it may not be given then. Not made a rule.",
+    "Industriell ekonomi: \"Antingen TDEI74 eller TEIO13 läses i profilen\" means one of the two, but `choose` is left out because scripts/catalogue/rules.ts doesn't recognise \"Antingen … eller\" as the number 1. The note stands on the term 8 rows only; TDEI74 is also marked O/V in term 9, without a note.",
+    "Industriell ekonomi is a profile here, but not a huvudområde the degree can be taken in: its 30 hp at avancerad nivå in an allowed huvudområde may have to come from courses outside the profile. The sentences for Industriell ekonomi and Medicinsk informatik are therefore split in two rules, one about the profile and one about the huvudområde.",
+    "Säkra system: the text asks for \"två valbara kurser\" without naming them, so the rule carries no `courses` or `choose`. It doesn't say whether the O/V choice between TDDE21 and TDDE63 is one of the two; the plan gives that choice as a requirement of its own.",
+    "Storskalig mjukvaruutveckling: the text gives 30 hp at avancerad nivå and no total for the profile (36 hp in 6CDDD).",
+    "TINT02's row note only points to the course's syllabus; what that syllabus requires was not read.",
+    "Left out as advice: \"Studenter bör … välja ett examensarbete som motsvarar profilens allmänna inriktning\" (the thesis should match the profile).",
+    "Left out: PhD courses can be counted after an application to the programme board (no number in the text)."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla civilingenjörsexamen i informationsteknologi, 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … valbara kurser ur programplanen så att 300 hp uppnås.",
+      "en": "The degree is 300 hp. Elective courses from the programme plan fill it up to 300 hp.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "samtliga obligatoriska kurser ur programplanen",
+      "en": "All compulsory courses in the programme plan must be passed."
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "en masterprofil med tillhörande obligatoriska och valbara kurser",
+      "en": "You must complete a master's profile with its compulsory and elective courses."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kursfordringar om minst 90 hp på avancerad nivå. Där ska ingå: kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen. examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen.",
+      "en": "At least 90 hp must be at avancerad nivå. They must include at least 30 hp of courses in the huvudområde of your master's degree and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Där ska ingå: kurser om minst 30 hp på avancerad nivå inom huvudområdet för masterexamen.",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde of your master's degree. The thesis comes on top of them.",
+      "mainFields": [
+        "Informationsteknologi",
+        "Datateknik",
+        "Elektroteknik",
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För att kunna ta ut den masterexamen som krävs för att få civilingenjörsexamen från programmet, är de tillåtna huvudområdena informationsteknologi, datateknik, elektroteknik, och medicinsk teknik.",
+      "en": "The master's degree you need for the civilingenjör degree from this programme can be taken in these huvudområden: Informationsteknologi, Datateknik, Elektroteknik and Medicinsk teknik.",
+      "mainFields": [
+        "Informationsteknologi",
+        "Datateknik",
+        "Elektroteknik",
+        "Medicinsk teknik"
+      ]
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "examensarbete på 30 hp på avancerad nivå inom huvudområdet för masterexamen. examensarbete på 30 hp på avancerad nivå examinerat på Tekniska högskolan vid Linköpings universitet.",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde of your master's degree, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls via obligatoriska kurser på programmet.",
+      "en": "At least 45 hp must be in mathematics or applications of mathematics, at grundnivå and avancerad nivå together. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "one-of",
+      "heading": "Examenskrav",
+      "sv": "Minst en av följande kurser vara avklarad med godkänt resultat: TFYB12 Fysik för informationsteknologi … TFYA87 Fysik och mekanik",
+      "en": "At least one of these courses must be passed: TFYB12 Physics for Information Technology, TFYA87 Physics and Mechanics.",
+      "courses": [
+        "TFYB12",
+        "TFYA87"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "limit",
+      "heading": "Examenskrav",
+      "sv": "Maximalt kan 30 hp av kurser som inte är klassade som teknik, naturvetenskap eller medicin räknas med i programexamen.",
+      "en": "At most 30 hp of courses that are not classed as technology, natural science or medicine can count towards the degree.",
+      "maxCredits": 30
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får inte ingå i examen samtidigt. Om kurser delvis överlappar varandra kan del av kurs få räknas in. Beslut i dessa fall görs av programnämnden.",
+      "en": "Courses whose content overlaps can't both count towards the degree. If they overlap in part, part of a course may be counted. The programme board decides in these cases."
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "Andra kurser kan, efter särskilt beslut av programnämnden, inräknas.",
+      "en": "Other courses than those in the programme plan can be counted after a special decision by the programme board."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "De obligatoriska kurserna måste ingå i examen, de valbara får ingå i examen medan frivilliga inte kan räknas in i civilingenjörsexamen.",
+      "en": "Compulsory courses (O) must be part of the degree and elective courses (V) may be. Voluntary courses (F) can't count towards the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "För studier inom Tekniska högskolans utbytesprogram görs en helhetsbedömning så att motsvarande nivå uppnåtts. Detta innebär inga specifika kurskrav, kurserna skall läsas i linje med programmets inriktning.",
+      "en": "Studies in the Institute of Technology's exchange programmes are assessed as a whole, so that an equivalent level is reached. No specific courses are required, but the courses must be in line with the programme's direction."
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs kurser om minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't have them must make an individual plan with the study counsellor, in which the unfinished courses from terms 1 to 6 come first; the planning must follow the programme board's guidelines.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is stated under the entry requirements in the thesis course's syllabus."
+    },
+    {
+      "kind": "access",
+      "heading": "Termin 8 VT 2028",
+      "sv": "TINT02 Interkulturell kompetens och interkulturell kommunikation, fortsättningskurs … Se förkunskapskrav i kursplan kring utlandsstudier eller motsvarande.",
+      "en": "TINT02 Intercultural Competence and Intercultural Communication, Continued Course: see the entry requirements in the course syllabus about studies abroad or the equivalent.",
+      "courses": [
+        "TINT02"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Individuell masterprofil i samband med utlandsstudier kan upprättas i samråd med utbildningsledaren.",
+      "en": "An individual master's profile can be set up in connection with studies abroad, in consultation with the utbildningsledare (programme director)."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DAIM"
+      ],
+      "sv": "AI och maskininlärning … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå.",
+      "en": "AI and Machine Learning: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
+      "minCredits": 36,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DDAS"
+      ],
+      "sv": "Datorsystem … Obligatoriska och valbara kurser i profilen, minst 48 hp ska ingå",
+      "en": "Computer Systems Architecture: compulsory and elective courses in the profile, at least 48 hp.",
+      "minCredits": 48
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Termin 9 HT 2028",
+      "specialisations": [
+        "DDAS"
+      ],
+      "sv": "TDDE21 Avancerad projektkurs: Säkra distribuerade och inbyggda system … Obligatorisk i profilen Datorsystem för studenter med antagningsår 2020 och senare.",
+      "en": "Computer Systems Architecture: TDDE21 Advanced Project Course: Secure Distributed and Embedded Systems is compulsory in the profile for students admitted in 2020 or later.",
+      "courses": [
+        "TDDE21"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DIND"
+      ],
+      "sv": "Industriell ekonomi … Obligatoriska kurser i profilen, kompletteras med övrigt kursutbud",
+      "en": "Industrial Economics: the compulsory courses in the profile, supplemented with other courses."
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "DIND"
+      ],
+      "sv": "Industriell ekonomi … kompletteras med övrigt kursutbud för att totalt uppnå minst 30 hp på avancerad nivå i för programmet tillåtet huvudområde för masterexamen.",
+      "en": "Industrial Economics: the profile's courses are supplemented with other courses, to reach a total of at least 30 hp at avancerad nivå in a huvudområde that the programme allows for the master's degree.",
+      "mainFields": [
+        "Informationsteknologi",
+        "Datateknik",
+        "Elektroteknik",
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 8 VT 2028",
+      "specialisations": [
+        "DIND"
+      ],
+      "sv": "Antingen TDEI74 eller TEIO13 läses i profilen.",
+      "en": "Industrial Economics: either TDEI74 Business Analytics or TEIO13 Leadership and Organizational Change is taken in the profile.",
+      "courses": [
+        "TDEI74",
+        "TEIO13"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DMEI"
+      ],
+      "sv": "Medicinsk informatik … Obligatoriska och valbara kurser i profilen, minst 36 hp ska ingå",
+      "en": "Medical Informatics: compulsory and elective courses in the profile, at least 36 hp.",
+      "minCredits": 36
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "DMEI"
+      ],
+      "sv": "Medicinsk informatik … kompletteras med övrigt kursutbud för att totalt uppnå minst 30 hp på avancerad nivå i för programmet tillåtet huvudområde för masterexamen.",
+      "en": "Medical Informatics: the profile's courses are supplemented with other courses, to reach a total of at least 30 hp at avancerad nivå in a huvudområde that the programme allows for the master's degree.",
+      "mainFields": [
+        "Informationsteknologi",
+        "Datateknik",
+        "Elektroteknik",
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DPAL"
+      ],
+      "sv": "Programmering och algoritmer … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå.",
+      "en": "Programming and Algorithms: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
+      "minCredits": 36,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "DPAL"
+      ],
+      "sv": "Programmering och algoritmer … Därav minst två av TATA64, TDDD08, TDDD14, TDDD20, TDDE34",
+      "en": "Programming and Algorithms: at least two of TATA64, TDDD08, TDDD14, TDDD20 and TDDE34.",
+      "courses": [
+        "TATA64",
+        "TDDD08",
+        "TDDD14",
+        "TDDD20",
+        "TDDE34"
+      ],
+      "choose": 2
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DSPE"
+      ],
+      "sv": "Spelprogrammering … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå.",
+      "en": "Computer Games Programming: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
+      "minCredits": 36,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DSMU"
+      ],
+      "sv": "Storskalig mjukvaruutveckling … Obligatoriska och valbara kurser i profilen, minst 30 hp på avancerad nivå.",
+      "en": "Large Scale Software Engineering: compulsory and elective courses in the profile, at least 30 hp at avancerad nivå.",
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "DSEC"
+      ],
+      "sv": "Säkra system … Obligatoriska och två valbara kurser i profilen.",
+      "en": "Secure Systems: the compulsory courses and two elective courses in the profile."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 9 HT 2028",
+      "specialisations": [
+        "DSEC"
+      ],
+      "sv": "En av TDDE63 eller TDDE21 ska läsas i profilen Säkra system",
+      "en": "Secure Systems: one of TDDE63 Advanced Project Course: Information Security and TDDE21 Advanced Project Course: Secure Distributed and Embedded Systems must be taken in the profile.",
+      "courses": [
+        "TDDE63",
+        "TDDE21"
+      ],
+      "choose": 1
+    }
+  ]
+}

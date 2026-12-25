@@ -26,7 +26,7 @@
   <img src="public/litheplan-screenshot.png" alt="LiTHePlan Application Screenshot" width="100%"/>
 </div>
 
-LiTHePlan is a modern web application that solves the course planning challenge for Linköping University (LiTH) civil engineering master's students. With **339 curated courses** across **29 program specializations**, students can discover cross-disciplinary opportunities, build validated 90hp study plans, and share profiles with academic advisors.
+LiTHePlan is a modern web application that solves the course planning challenge for Linköping University (LiTH) civil engineering master's students. With the courses of terms 7 to 9 in the **15 civilingenjör programmes**, students can discover cross-disciplinary opportunities, build validated 90hp study plans, and share profiles with academic advisors.
 
 ### The Problem
 
@@ -37,7 +37,7 @@ LiTHePlan is a modern web application that solves the course planning challenge 
 
 ### The Solution
 
-- **Unified Course Catalog**: 339 master's level courses (terms 7-9) with advanced filtering
+- **Unified Course Catalog**: The courses of terms 7-9 with advanced filtering
 - **Interactive Profile Builder**: Visual drag-and-drop pinboard with real-time validation
 - **Automatic Validation**: Ensures 90hp total and 60hp advanced-level requirements
 - **Profile Sharing**: Cloud-synced profiles with unique URLs for advisor collaboration
@@ -48,7 +48,7 @@ LiTHePlan is a modern web application that solves the course planning challenge 
 ## Key Features
 
 ### Smart Course Discovery
-- **Comprehensive Catalog**: 339 curated master's level courses (terms 7-9) from 29 program specializations
+- **Comprehensive Catalog**: The courses of terms 7-9 in all 15 civilingenjör programmes, read from the university's own pages
 - **Advanced Filtering**: Multi-criteria search by term, level, block, pace, campus, and program
 - **Dual View Modes**: Toggle between grid and list layouts with server-side pagination
 - **Conflict Detection**: Automatically identifies and resolves mutually exclusive course selections
@@ -134,7 +134,7 @@ LiTHePlan/
 │   ├── profile-utils.ts       # Profile CRUD logic
 │   ├── course-conflict-utils.ts # Conflict detection
 │   ├── api-validation.ts      # Zod schemas
-│   ├── rate-limit.ts          # Redis rate limiting
+│   ├── rate-limit.ts          # Limits on calls per IP
 │   └── logger.ts              # Structured logging
 │
 ├── types/
@@ -153,23 +153,24 @@ LiTHePlan/
 
 ## 🗄 Database
 
-### Course Database
+### Course data
 
-**339 curated courses** from Linköping University's master's level programs (terms 7-9), covering **15 civil engineering programs** and additional specialization areas.
+The courses are a file in the repo, `data/courses.json`, not rows in the database. It holds terms 7 to 9 for the 15
+civilingenjör programmes, for students admitted HT 2024, and says which day it was read.
 
-**Statistics:**
-- **Advanced Level**: 79.4% (269 courses)
-- **Basic Level**: 20.6% (70 courses)
-- **Linköping Campus**: 83.2% (282 courses)
-- **Norrköping Campus**: 15.6% (53 courses)
-- **Standard 6hp Courses**: 89.7% (304 courses)
+- `bun run data:build` reads the programme and course pages on https://studieinfo.liu.se (one at a time, kept in
+  `.cache/studieinfo/`; delete that folder to read them again) and writes the file. It stops when a page says something it
+  doesn't understand.
+- `bun run data:check` checks the finished file.
 
-**Programs Covered:**
-Civil engineering programs in Computer Science, Electrical Engineering, Mechanical Engineering, Industrial Engineering, Biomedical Engineering, Media Technology, Applied Mathematics, and more.
+> The data is preliminary: the university can still change courses, periods and blocks. Always check
+> studieinfo.liu.se before you apply.
 
-### Data Management
+### Accounts
 
-> **Note on Data Currency**: The course database is maintained through an automated crawler that runs periodically (every 3-6 months) to update course information, remove deprecated courses, and add new offerings. While this ensures reasonable data freshness, always verify critical course details with official Linköping University sources and your academic advisor before finalizing your study plan.
+Sign-in, saved plans and shared links use Supabase, and are on when its settings are there. Set
+`NEXT_PUBLIC_ACCOUNTS_ENABLED=false` to turn them off, for example while the database is paused: the catalogue and
+planning without an account work the same.
 
 ## Architecture Highlights
 
@@ -205,21 +206,18 @@ const saveProfile = async (profile: StudentProfile) => {
 - Reliable fallback ensures no data loss
 - Transparent to consuming components
 
-### Server-Side Filtering
+### Course list
 
-All course filtering happens in `/api/courses` using PostgreSQL:
+`/api/courses` answers from `data/courses.json`:
 
 ```typescript
-// Offloads filtering to database, reduces client bundle
 const response = await fetch('/api/courses?term=7&level=avancerad+nivå');
 const { courses, pagination } = await response.json();
 ```
 
-**Performance:** Sub-500ms response times with pagination and caching.
-
 ### Conflict Detection System
 
-Parses course `notes` field for restriction patterns:
+Compares the course codes each course excludes (plans saved earlier only have the `notes` text, so that is read too):
 
 ```typescript
 // Example: "The course may not be included in a degree together with: TSBK02"
@@ -239,7 +237,7 @@ if (conflicts.length > 0) {
 ### Security Measures
 - **Row-Level Security (RLS)**: Users can only access their own profiles
 - **Input Validation**: Zod schemas with strict mode prevent injection attacks
-- **Rate Limiting**: Upstash Redis with sliding window algorithm
+- **Rate Limiting**: counted per server instance
   - Courses API: 100 requests/minute per IP
   - Profile writes: 10 requests/minute per IP
 - **HTTPS Only**: Enforced in production

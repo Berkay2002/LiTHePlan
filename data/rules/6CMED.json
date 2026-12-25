@@ -1,0 +1,363 @@
+{
+  "programme": "6CMED",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CMED/5750",
+  "mainFields": [
+    "Elektroteknik",
+    "Medicinsk teknik",
+    "Teknisk fysik"
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
+      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
+      "minCredits": 300
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … samtliga obligatoriska kurser på programmet",
+      "en": "You must pass all the programme's compulsory courses."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp)",
+      "en": "You must pass at least 90 hp at avancerad nivå, including the thesis (30 hp).",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "Of the 90 hp at avancerad nivå, 60 hp (courses and thesis together) must be in the huvudområde (main field) of the degree.",
+      "mainFields": [
+        "Elektroteknik",
+        "Medicinsk teknik",
+        "Teknisk fysik"
+      ],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … ett examensarbete omfattande 30 hp på avancerad nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet",
+      "en": "You must pass a thesis of 30 hp at avancerad nivå, or the equivalent, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 45 hp sammantaget från kurser på grundläggande nivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "You must pass at least 45 hp of mathematics or applications of mathematics, at any level. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen i medicinsk teknik är teknisk fysik, elektroteknik samt medicinsk teknik.",
+      "en": "The master's degree can be taken in one of these main fields: Teknisk fysik (Applied Physics), Elektroteknik (Electrical Engineering) or Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Elektroteknik",
+        "Medicinsk teknik",
+        "Teknisk fysik"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "För utbildningen gäller att: … den studerande fr o m termin 7 följer en masterprofil … kurser som är obligatoriska för masterprofilen anges i programplanen … utöver obligatoriska kurser skall ett antal valbara kurser läsas, så att examensfordringarna uppfylls",
+      "en": "From term 7 you follow a master profile. Its compulsory courses are the ones in the programme plan; beside them you must take elective courses so that the degree requirements are met."
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … en masterprofil med tillhörande obligatoriska och valbara kurser",
+      "en": "For the degree you must complete a master profile with its compulsory and elective courses."
+    },
+    {
+      "kind": "profile",
+      "heading": "Fördjupade kunskaper i något/några tillämpade ämnen",
+      "sv": "Masterprofilen innehåller kurser omfattande 54 högskolepoäng och består av kurser inom ett väldefinierat tekniskt område, där en av kurserna är en projektkurs.",
+      "en": "The master profile has 54 hp of courses in a well-defined technical field, one of them a project course."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Undantagsvis kan någon enstaka kurs efter beslut av programnämnden få bytas ut, se särskilda regler för masterprofilerna.",
+      "en": "In exceptional cases a single course of a profile may be exchanged after a decision by the programme board."
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEBA"
+      ],
+      "sv": "Huvudområde elektroteknik: … Medicinsk bildanalys och visualisering",
+      "en": "This profile belongs to the main field Elektroteknik (Electrical Engineering).",
+      "mainFields": [
+        "Elektroteknik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMO",
+        "MEEH"
+      ],
+      "sv": "Huvudområde medicinsk teknik: … Medicintekniska modeller … E-hälsa",
+      "en": "This profile belongs to the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Medicinsk teknik"
+      ]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMA"
+      ],
+      "sv": "Huvudområde teknisk fysik: … Medicintekniska material",
+      "en": "This profile belongs to the main field Teknisk fysik (Applied Physics).",
+      "mainFields": [
+        "Teknisk fysik"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEBA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicinsk bildanalys och visualisering … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEBA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicinsk bildanalys och visualisering … De obligatoriska kurserna inom profilen medför att kravet på 30 hp på avancerad nivå inom huvudområdet elektroteknik är uppfyllt. Med aktiva val av valbara kurser kan även 30 hp på avancerad nivå inom huvudområdet medicinsk teknik uppnås.",
+      "en": "The profile's compulsory courses meet the requirement of 30 hp at avancerad nivå in the main field Elektroteknik (Electrical Engineering). By choosing the right electives you can also reach 30 hp at avancerad nivå in the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Elektroteknik",
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMO"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicintekniska modeller … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMO"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicintekniska modeller … De obligatoriska kurserna inom profilen medför att kravet på 30 hp på avancerad nivå inom huvudområdet medicinsk teknik är uppfyllt.",
+      "en": "The profile's compulsory courses meet the requirement of 30 hp at avancerad nivå in the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEEH"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … E-hälsa … Profilens obligatoriska kurser framgår av programplanen. Profilens valbara kurser framgår av programplanen och av dessa ska minst 6 hp väljas.",
+      "en": "The profile's compulsory courses are the ones in the programme plan. At least 6 hp must be chosen from the profile's elective courses.",
+      "minElectiveCredits": 6
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEEH"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … E-hälsa … Bland de obligatoriska kurserna ska en av kurserna TDDD38 Avancerad programmering i C++, TDDD97 Webbprogrammering eller TDDC73 Interaktionsprogrammering väljas.",
+      "en": "Among the compulsory courses, one of TDDD38 Advanced Programming in C++, TDDD97 Web Programming and TDDC73 Interaction Programming must be chosen.",
+      "courses": [
+        "TDDD38",
+        "TDDD97",
+        "TDDC73"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEEH"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … E-hälsa … De obligatoriska kurserna inom profilen medför att kravet på 30 hp på avancerad nivå inom huvudområdet medicinsk teknik är uppfyllt.",
+      "en": "The profile's compulsory courses meet the requirement of 30 hp at avancerad nivå in the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicintekniska material … Profilens obligatoriska kurser framgår av programplanen.",
+      "en": "The profile's compulsory courses are the ones in the programme plan."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicintekniska material … Bland de obligatoriska kurserna ska en av kurserna TBMT14 Projektkurs i medicinsk teknik, CDIO eller TFYA99 Projektkurs i teknisk fysik, CDIO ingå. … Inom profilen medicintekniska material ska en av kurserna TFYB13 och TBMT39 väljas.",
+      "en": "Among the compulsory courses, one project course must be chosen, in biomedical engineering or in applied physics. The syllabus names them with older codes (TBMT14, TFYA99); the plan for term 9 names TBMT39 Project Course in Biomedical Engineering and TFYB13 Project Course in Applied Physics.",
+      "courses": [
+        "TBMT39",
+        "TFYB13"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": [
+        "MEMA"
+      ],
+      "sv": "Kurskrav för dessa masterprofiler … Medicintekniska material … De obligatoriska kurserna inom profilen medför att kravet på 30 hp på avancerad nivå inom huvudområdet teknisk fysik är uppfyllt. Med aktiva val av valbara kurser kan även 30 hp på avancerad nivå inom huvudområdet medicinsk teknik uppnås.",
+      "en": "The profile's compulsory courses meet the requirement of 30 hp at avancerad nivå in the main field Teknisk fysik (Applied Physics). By choosing the right electives you can also reach 30 hp at avancerad nivå in the main field Medicinsk teknik (Biomedical Engineering).",
+      "mainFields": [
+        "Teknisk fysik",
+        "Medicinsk teknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Det finns möjlighet att läsa kurser efter en individuell masterprofil. Individuell masterprofil upprättas i samråd med studievägledningen och beslut fattas av programnämnd efter ansökan. Ansökan om att få följa individuell masterprofil ska vara väl motiverad. Individuell masterprofil i samband med utlandsstudier upprättas i samråd med utbildningsledaren.",
+      "en": "You can apply for an individual master profile. It is drawn up with the study counsellors, or with the director of studies when it is tied to studies abroad, the application must be well motivated, and the programme board decides."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Även noteringen o/v kan förekomma och innebär att någon av ett antal kurser ska väljas.",
+      "en": "Where courses are marked O/V in the programme plan, one of a group of courses must be chosen."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivilliga kurser får läsas, men ej räknas med i de 300 hp som krävs för examen.",
+      "en": "Voluntary courses (marked F) may be taken, but don't count towards the 300 hp of the degree."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara.",
+      "en": "Other courses can count as electives after a decision by the programme board."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't be counted in the degree together."
+    },
+    {
+      "kind": "other",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Alla kurser i MED-programmets programplan (utom frivilliga kurser ) för termin 7-9 får läsas som valbara av samtliga studerande vid programmet oberoende av masterprofil.",
+      "en": "All courses in the programme plan for terms 7 to 9, except voluntary ones, may be taken as electives by every student of the programme, whatever the master profile."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan): … Samhälleliga villkor inklusive ekonomiskt, socialt och ekologiskt hållbar utveckling (MTS) … ska minst 6 hp läsas med godkänt resultat bland kurserna … TKMJ24 Miljöteknik … TKMJ15 Miljömanagement … TGTU94 Teknik och etik … TGTU84 Mångfald och genus inom teknikutveckling … TFYA85 Alternativa energikällor och deras tillämpningar … TGT100 Åtgärder för att möta den globala klimatförändringen",
+      "en": "At least 6 hp must be passed from this list on society and sustainable development: TKMJ24 Environmental Engineering; TKMJ15 Environmental Management Strategies; TGTU94 Technology and Ethics; TGTU84 Diversity and Gender in Engineering; TFYA85 Alternative Energy Sources and their Applications; TGT100 Responding to Global Climate Change.",
+      "minCredits": 6,
+      "courses": [
+        "TKMJ24",
+        "TKMJ15",
+        "TGTU94",
+        "TGTU84",
+        "TFYA85",
+        "TGT100"
+      ]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan): … Företags- och affärsmässiga villkor … ska minst 6 hp läsas med godkänt resultat bland kurserna … TEAE01 Industriell ekonomi … TEAE05 Resursteori … TBMI32 E-hälsa: från idé till genomslag",
+      "en": "At least 6 hp must be passed from this list on business: TEAE01 Industrial Economics, Basic Course; TEAE05 Resource Theory; TBMI32 eHealth: from Idea to Impact.",
+      "minCredits": 6,
+      "courses": [
+        "TEAE01",
+        "TEAE05",
+        "TBMI32"
+      ]
+    },
+    {
+      "kind": "not-together",
+      "heading": "Särskilda kurskrav",
+      "sv": "TEIO94 och TEIO95 eller TBMI32 får ej samtidigt räknas med i examen.",
+      "en": "TEIO94 and TEIO95 or TBMI32 can't be counted in the degree at the same time."
+    },
+    {
+      "kind": "language",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan): … Att kommunicera på främmande språk … ska något av följande krav vara uppfyllt … Godkänt examensarbete skrivet på engelska … Godkänt resultat på kurs i engelska (eller annat främmande språk) om minst 6hp … Utlandsstudier knutna till utbildningen under minst ett halvt år i icke-skandinaviskt land. Minst 30 hp ska ha tillgodoräknats inom MED-programmet.",
+      "en": "To show that you can communicate in a foreign language, one of these must be met: a passed thesis written in English; a passed course of at least 6 hp in English or another foreign language; or studies abroad, tied to the programme, for at least half a year in a non-Scandinavian country, with at least 30 hp credited within the programme."
+    },
+    {
+      "kind": "limit",
+      "heading": "Särskilda kurskrav",
+      "sv": "Maximalt kan 18hp av kurser utanför programplanen, inom språk, ekonomi, ledarskap eller annat område relevant för utbildningen, räknas med i examen.",
+      "en": "At most 18 hp of courses from outside the programme plan can count towards the degree, in languages, economics, leadership or another field relevant to the programme.",
+      "maxCredits": 18
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you start the master's thesis is in the entry requirements of the thesis course's own syllabus."
+    }
+  ],
+  "remarks": [
+    "minCredits on a profile's rule from \"Kurskrav för dessa masterprofiler\" is the least amount of the profile's ELECTIVE courses, on top of its compulsory (and O/V) ones, not the size of the whole profile.",
+    "MEMA: the syllabus names the project courses TBMT14 and TFYA99, which aren't in the plan. The plan marks TBMT39 and TFYB13 O/V in term 9, with a note that one of them must be chosen. The rule quotes both and has the plan's codes.",
+    "The size 54 hp stands only in the goals (\"Mål\"), not under \"Profiler\", so that rule has no minCredits. It adds up for MEBA, MEMO and MEEH (compulsory, O/V and 6 hp of electives), but for MEMA the text asks for no electives and the plan's compulsory and O/V courses give 48 hp.",
+    "\"TEIO94 och TEIO95 eller TBMI32 får ej samtidigt räknas med\" can be read in two ways (TBMI32 excludes the pair, or TEIO94 excludes each of the others), so the rule has no `courses`. TEIO94 and TEIO95 aren't in the plan.",
+    "MEEH: TBMI32 is marked O/V in the profile's table, but its note points to the business list, not to a choice within the profile.",
+    "MEMO: TBMT09 is compulsory but struck through in the plan (term 8), with no other term.",
+    "The heading \"Kurskrav för dessa masterprofiler\" adds \"(för antagna 2014 och tidigare, se Studiehandboken för respektive år)\": that doesn't concern HT 2024.",
+    "The notes on rows for MEEH (TDDD38, TDDD97, TDDC73) and for the MTS and business lists say the same as the syllabus and have no rules of their own.",
+    "PhD courses can be counted after an application to the programme board; the text gives no number, so there is no rule.",
+    "MEMA: with TBMT39 instead of TFYB13 the claim that the compulsory courses give 30 hp in Teknisk fysik depends on the other courses. Not checked: their course pages aren't in the cache.",
+    "\"varav 60 hp (kurser + examensarbete) inom huvudområdet\" has no \"minst\"; read as a minimum."
+  ]
+}

@@ -1,6 +1,7 @@
 import { addBreadcrumb, captureException } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
 import { errorResponse, successResponse } from "@/lib/api-response";
 import { logger } from "@/lib/logger";
 import { authLimiter, getClientIP } from "@/lib/rate-limit";
@@ -29,18 +30,24 @@ async function resolveLoginEmail(identifier: string): Promise<string | null> {
     .eq("username", identifier)
     .maybeSingle();
 
-  if (error || !data?.email) {
-    return null;
+  if (error) {
+    throw error;
   }
 
-  return normalizeEmail(data.email);
+  return data?.email ? normalizeEmail(data.email) : null;
 }
 
 export async function POST(request: NextRequest) {
   const requestId = logger.generateRequestId();
   const clientIP = getClientIP(request.headers);
 
-  const rateLimitResult = await authLimiter.limit(clientIP);
+  if (!accountsEnabled) {
+    return NextResponse.json(errorResponse(SIGN_IN_UNAVAILABLE, requestId), {
+      status: 503,
+    });
+  }
+
+  const rateLimitResult = authLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on login route", {
       requestId,
@@ -101,6 +108,11 @@ export async function POST(request: NextRequest) {
       password,
     });
 
+    // No answer or a server error says nothing about the password
+    if (error && !(error.status && error.status < 500)) {
+      throw error;
+    }
+
     if (error) {
       logger.warn("Login failed due to invalid credentials", {
         requestId,
@@ -132,9 +144,8 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    return NextResponse.json(
-      errorResponse("Authentication unavailable", requestId),
-      { status: 500 }
-    );
+    return NextResponse.json(errorResponse(SIGN_IN_UNAVAILABLE, requestId), {
+      status: 503,
+    });
   }
 }

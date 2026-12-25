@@ -1,0 +1,92 @@
+{
+  "programme": "6MMAT",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MMAT/6588",
+  "mainFields": [
+    "Matematik"
+  ],
+  "remarks": [
+    "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
+    "The English page has no syllabus text for this programme (only the names of the degree), so nothing could be compared.",
+    "TAOP04 Matematisk optimering is compulsory and stands only in term 1 (autumn 2027), with the note \"Vartannatårskurs. Kursen ges jämna år\" (every other year, even years). 2027 is odd, so it may not be given then; the plan doesn't show it in autumn 2028. The page doesn't solve this. Not made a rule.",
+    "TAOP04 is marked O for the whole programme but V under Ekonomisk modellering och optimering.",
+    "TAMS48 (term 3) is marked O, but its row note says \"Ingår i ett alternativobligatorium för MMAT. Se utbildningsplan.\" (part of a choice between compulsory courses, see the syllabus). The syllabus says nothing about such a choice, and MMAT can mean the programme or the specialisation Matematik. Probably the choice is with TGTU98, but the page doesn't say so: not made a rule.",
+    "TGTU98 is marked O in term 2 (spring 2028) and is struck through there, so it isn't given then. The page doesn't say what replaces it.",
+    "TAMS81's row note is about the five-year programmes TB and KB, not this one. Left out.",
+    "The notes on TATA27, TATA66, TATA64, TATA78 and TATB10 say that courses in the same timetable module are coordinated and can be taken at the same time. They are information, not requirements.",
+    "The 60 hp in the huvudområde: \"varav\" is read as part of the 90 hp at avancerad nivå, thesis included.",
+    "The syllabus, unlike those of 6MICS, 6MIND, 6MMEC, 6MSUS and 6MTSL, doesn't say that courses from the bachelor's degree can't be counted again. The thesis's own entry requirements aren't mentioned either.",
+    "The sentence about the thesis says \"minst 30 hp\", another one \"ett examensarbete på 30 hp\". The plan has only the 30 hp thesis."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "godkänt resultat på valfria kurser så att kravet på 120 hp uppnås",
+      "en": "The degree is 120 hp. Elective courses fill it up to 120 hp.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "godkänt resultat på alla obligatoriska kurser",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Termin 2 VT 2028",
+      "sv": "Ej obligatorisk för studenter som läst TGTU98 eller TGTU95 på kandidatprogrammet i matematik.",
+      "en": "TGTU98 Mathematics, Science and Society is not compulsory for students who took TGTU98 or TGTU95 in the bachelor's programme in mathematics.",
+      "courses": [
+        "TGTU98"
+      ]
+    },
+    {
+      "kind": "profile",
+      "heading": "Inriktningar",
+      "sv": "Utbildningen innehåller rekommenderade inriktningar/spår, men det går även att välja kurser från flera spår.",
+      "en": "The specialisations (tracks) are recommended. You can also choose courses from several of them."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav minst 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "90 hp must be at avancerad nivå, the 30 hp thesis included. At least 60 hp of them, courses and thesis together, must be in the huvudområde.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav minst 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "Of the 90 hp at avancerad nivå, at least 60 hp (courses and thesis together) must be in the huvudområde Matematik (Mathematics).",
+      "mainFields": [
+        "Matematik"
+      ],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "examensarbete omfattande minst 30 hp på avancerad nivå presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
+      "en": "The degree needs a thesis of at least 30 hp at avancerad nivå, presented and passed according to the rules of the Institute of Technology.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "limit",
+      "heading": "Examenskrav",
+      "sv": "Maximalt kan 18hp av kurser utanför programplanen räknas med i examen.",
+      "en": "At most 18 hp of courses from outside the programme plan can count towards the degree.",
+      "maxCredits": 18
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "En kurs som innehållsmässigt överlappar en annan kurs kan inte räknas med i examen.",
+      "en": "A course whose content overlaps with another course can't count towards the degree."
+    }
+  ]
+}

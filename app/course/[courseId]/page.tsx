@@ -1,28 +1,14 @@
 // app/course/[courseId]/page.tsx
 
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { catalogue, getCourse, listedCourses } from "@/lib/catalogue";
 import type { Course } from "@/types/course";
-import { createClient } from "@/utils/supabase/server";
 import CoursePageClient from "./CoursePageClient";
-
-// ISR: Revalidate every hour for fresh course data
-export const revalidate = 3600;
 
 const COURSE_NOT_FOUND_METADATA: Metadata = {
   title: "Course Not Found",
-  description: "This course does not exist in our database.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
-
-const COURSE_METADATA_FALLBACK: Metadata = {
-  title: "Course Details",
-  description:
-    "View course details at Linköping University using LiTHePlan, an unofficial student planning tool",
+  description: "This course does not exist in our course list.",
   robots: {
     index: false,
     follow: false,
@@ -101,34 +87,10 @@ function buildCourseKeywords(course: Course, courseId: string) {
   ].join(", ");
 }
 
-// Generate static params for all 339 courses at build time
-export async function generateStaticParams() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// Every course page is built from the course file; no database is asked
+export const generateStaticParams = () =>
+  listedCourses.map((course) => ({ courseId: course.id }));
 
-  if (!(supabaseUrl && supabaseServiceKey)) {
-    console.warn("Supabase credentials not found for generateStaticParams");
-    return [];
-  }
-
-  const { createClient: createServiceClient } = await import(
-    "@supabase/supabase-js"
-  );
-  const supabase = createServiceClient(supabaseUrl, supabaseServiceKey);
-
-  const { data: courses } = await supabase
-    .from("courses")
-    .select("id")
-    .order("id");
-
-  return (
-    courses?.map((course) => ({
-      courseId: course.id,
-    })) || []
-  );
-}
-
-// Generate dynamic metadata for each course page
 export async function generateMetadata({
   params,
 }: {
@@ -136,59 +98,40 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const baseUrl =
     process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
+  const { courseId } = await params;
+  const course = getCourse(courseId);
 
-  try {
-    const { courseId } = await params;
-
-    // Use read-only client for metadata (no cookies needed)
-    const supabase = createSupabaseClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
-    );
-
-    const { data: course } = await supabase
-      .from("courses")
-      .select("*")
-      .eq("id", courseId)
-      .single();
-
-    const courseData = course as Course | null;
-
-    if (!courseData) {
-      return COURSE_NOT_FOUND_METADATA;
-    }
-
-    const description = buildCourseDescription(courseData, courseId);
-    const title = `${courseId} ${courseData.name} - LiTHePlan`;
-    const keywords = buildCourseKeywords(courseData, courseId);
-
-    return {
-      title,
-      description,
-      keywords,
-      openGraph: {
-        title: `${title} - LiTHePlan`,
-        description,
-        type: "article",
-        images: ["/web-app-manifest-512x512.png"],
-        url: `${baseUrl}/course/${courseId}`,
-        siteName: "LiTHePlan",
-        locale: "en_US",
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: `${title} - LiTHePlan`,
-        description,
-        images: ["/web-app-manifest-512x512.png"],
-      },
-      alternates: {
-        canonical: `${baseUrl}/course/${courseId}`,
-      },
-    };
-  } catch (error) {
-    console.error("Error generating course metadata:", error);
-    return COURSE_METADATA_FALLBACK;
+  if (!course) {
+    return COURSE_NOT_FOUND_METADATA;
   }
+
+  const description = buildCourseDescription(course, courseId);
+  const title = `${courseId} ${course.name} - LiTHePlan`;
+  const keywords = buildCourseKeywords(course, courseId);
+
+  return {
+    title,
+    description,
+    keywords,
+    openGraph: {
+      title: `${title} - LiTHePlan`,
+      description,
+      type: "article",
+      images: ["/web-app-manifest-512x512.png"],
+      url: `${baseUrl}/course/${courseId}`,
+      siteName: "LiTHePlan",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} - LiTHePlan`,
+      description,
+      images: ["/web-app-manifest-512x512.png"],
+    },
+    alternates: {
+      canonical: `${baseUrl}/course/${courseId}`,
+    },
+  };
 }
 
 export default async function CoursePage({
@@ -197,22 +140,24 @@ export default async function CoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const supabase = await createClient();
+  // The listed course goes into a guest's saved plan, so the long texts stay out of it
+  const course = listedCourses.find((one) => one.id === courseId);
 
-  // Fetch course data
-  const { data: course, error } = await supabase
-    .from("courses")
-    .select("*")
-    .eq("id", courseId)
-    .single();
-
-  if (error || !course) {
+  if (!course) {
     notFound();
   }
 
-  // ISR: Static course shell prerendered, revalidated every hour
-  // Course data is fetched server-side, so no Suspense needed
-  // ProfileProvider handles user-specific data client-side
-  // Related courses fetched client-side via API (/api/courses/[courseId]/related)
-  return <CoursePageClient course={course as Course} />;
+  return (
+    <CoursePageClient
+      about={{
+        admission: catalogue.admission,
+        builtAt: catalogue.builtAt,
+        source: catalogue.source,
+        terms: catalogue.terms,
+      }}
+      course={course}
+      notice={getCourse(courseId)?.specificInformation}
+      prerequisites={getCourse(courseId)?.prerequisites}
+    />
+  );
 }

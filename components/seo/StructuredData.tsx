@@ -31,15 +31,14 @@ export default function StructuredData() {
           "query-input": "required name=search_term_string",
         },
         disclaimer:
-          "This is an unofficial student project. Course data is manually curated and may not reflect current university offerings. Always verify with official Linköping University sources.",
+          "This is an unofficial student project. Course data is read from studieinfo.liu.se and may not reflect the latest changes. Always verify with official Linköping University sources.",
       },
       {
         "@type": "ItemList",
         "@id": `${baseUrl}/#courselist`,
         name: "Linköping University Course Catalog",
         description:
-          "339 curated master's level courses for Linköping University civil engineering students",
-        numberOfItems: 339,
+          "Master's level courses for Linköping University civil engineering students",
         itemListElement: [
           {
             "@type": "ListItem",
