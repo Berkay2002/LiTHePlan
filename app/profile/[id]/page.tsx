@@ -106,9 +106,10 @@ export default async function SharedPlanPage({ params }: Props) {
   if (isSavedPlanId(id)) {
     return (
       <SitePage>
-        {/* Without JavaScript the browser never moves the plan into its place. */}
+        {/* Without JavaScript the browser never moves the plan into its place. The layer comes before Tailwind's base,
+            whose own rule for [hidden] is important too. The plan comes after the footer in the document. */}
         <noscript>
-          <style>{`#opening{display:none}[hidden][id^="S:"]{display:block!important}`}</style>
+          <style>{`#opening{display:none}@layer theme{[hidden][id^="S:"]{display:block!important}}[id^="S:"]{--columns:2.5rem}body{display:flex;flex-direction:column}.site-footer{order:1}`}</style>
         </noscript>
         <Suspense
           fallback={<NoPlan id="opening" title="Opening the saved plan" />}

@@ -42,13 +42,17 @@ export const describeIssue = (issue: PlanIssue, name: NameTerm): ReactNode => {
       return (
         <>
           <span className="mark">{joinWords(issue.courseIds)} clash</span>:{" "}
-          {describePlaces(issue.places)}.
+          {describePlaces(issue.places).replaceAll(
+            /(block|period) /g,
+            "$1\u00a0"
+          )}
+          .
         </>
       );
     case "excluded":
       return `${joinWords(issue.courseIds)} can’t both count in one degree.`;
     case "not-given":
-      return `${issue.courseId} is given in term ${joinWords(issue.givenIn.map(name))}, not in term ${name(issue.term)}.`;
+      return `${issue.courseId} is given in ${issue.givenIn.length > 1 ? "terms" : "term"} ${joinWords(issue.givenIn.map(name))}, not in term ${name(issue.term)}.`;
     default:
       return `${issue.courseId} isn’t in the course list.`;
   }

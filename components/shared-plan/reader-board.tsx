@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
+  describeCredits,
   describeTime,
   findContinuing,
+  isHalfHere,
   layoutTerm,
 } from "@/components/plan/places";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
@@ -27,6 +29,7 @@ function PieceLink({
   again,
   course,
   goesOn,
+  isHalf = false,
   note,
   term,
 }: {
@@ -35,6 +38,8 @@ function PieceLink({
   course: Course;
   /** The same course takes the block above as well, so only the bar is drawn. */
   goesOn?: boolean;
+  /** Only this period's half of the credits. */
+  isHalf?: boolean;
   note?: string;
   term: MasterProgramTerm;
 }) {
@@ -59,8 +64,11 @@ function PieceLink({
       <span className="reader-bar">
         <b>{course.id}</b>
         <YoursToo id={course.id} />
-        {again ? null : (
-          <span className="reader-credits">{course.credits} hp</span>
+        {again && !isHalf ? null : (
+          <span className="reader-credits">
+            {describeCredits(course, isHalf).replace(" hp", "")}
+            <span className={isHalf ? "reader-unit" : undefined}> hp</span>
+          </span>
         )}
         <span className="sr-only">
           , {course.level}, {describeTime(course, term)}
@@ -187,6 +195,7 @@ export function ReaderBoard({
                     above.startsIn === startsIn &&
                     above.span === span
                 )}
+                isHalf={span === 1 && isHalfHere(one, term)}
                 key={one.id}
                 term={term}
               />
