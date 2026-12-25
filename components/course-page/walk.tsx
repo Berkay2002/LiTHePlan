@@ -26,15 +26,22 @@ export function EarlyWalk() {
 
 const hrefOf = (id: string) => `/course/${id}`;
 
+/** The browser's own list of steps in this tab. Typed here because TypeScript doesn't know it yet, and older browsers don't have it. */
+interface Steps {
+  currentEntry: { index: number } | null;
+  entries: () => { key: string; url: string | null }[];
+  traverseTo: (key: string) => void;
+}
+
 /** Back to the list as it was left, at the same place in it, where the browser can tell which step that was. */
 function goBack(from: string): boolean {
-  const { navigation } = window;
-  const { index } = navigation?.currentEntry ?? {};
+  const { navigation } = window as Window & { navigation?: Steps };
+  const list = new URL(from, window.location.href).href;
   const entry = navigation
     ?.entries()
-    .slice(0, index)
-    .findLast(({ url }) => url === new URL(from, window.location.href).href);
-  if (!entry) {
+    .slice(0, navigation.currentEntry?.index)
+    .findLast(({ url }) => url === list);
+  if (!(navigation && entry)) {
     return false;
   }
   navigation.traverseTo(entry.key);

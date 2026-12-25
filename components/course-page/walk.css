@@ -2,7 +2,7 @@
   /* One line above the course, in the list's own order */
   .walk {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.75rem;
     align-items: center;
     border-block: 1px solid var(--rule);
@@ -110,6 +110,24 @@
     transition: transform 140ms var(--ease-out);
   }
 
+  /* On a phone it stands beside the facts, where there is room, and the terms come sooner */
+  @media (max-width: 47.99rem) {
+    .course-aside {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .course-aside > * {
+      grid-column: 1;
+    }
+
+    .course-aside > .maybe {
+      grid-row: 1 / span 5;
+      grid-column: 2;
+      align-self: end;
+      margin: 0;
+    }
+  }
+
   .maybe:active {
     transform: scale(0.97);
   }
@@ -123,6 +141,10 @@
     .walk-name {
       display: inline;
       color: var(--soft);
+    }
+
+    .walk {
+      grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
     }
 
     .walk-list {

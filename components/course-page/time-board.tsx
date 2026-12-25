@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { FlyingPiece } from "@/components/ui/flying-piece";
 import { cutSlabs } from "@/lib/course-page";
 import {
   STUDY_BLOCKS,
@@ -32,6 +33,7 @@ export function TimeBoard({
   code,
   credits,
   isAdvanced,
+  isFlying,
   isPressed,
   offering,
   rivals = [],
@@ -39,6 +41,8 @@ export function TimeBoard({
   code: string;
   credits: number;
   isAdvanced: boolean;
+  /** Its first piece comes from the page before, or goes on to the next. */
+  isFlying?: boolean;
   /** Just put in the plan by a press: the piece goes down into its place. */
   isPressed?: boolean;
   offering: Offering;
@@ -129,19 +133,26 @@ export function TimeBoard({
           </span>
         );
       })}
-      {cutSlabs(alone, credits).map((slab) => (
-        <span
-          className={`time-slab time-slab-${kind}`}
-          key={`${slab.period}-${slab.from}`}
-          style={{
-            gridColumn: `${slab.period + 1} / span ${slab.span}`,
-            gridRow: `${slab.from + 1} / ${slab.to + 2}`,
-          }}
-        >
-          <b>{code}</b>
-          {slab.credits ? <span>{slab.credits} hp</span> : null}
-        </span>
-      ))}
+      {cutSlabs(alone, credits).map((slab, index) => {
+        const piece = (
+          <span
+            className={`time-slab time-slab-${kind}`}
+            key={`${slab.period}-${slab.from}`}
+            style={{
+              gridColumn: `${slab.period + 1} / span ${slab.span}`,
+              gridRow: `${slab.from + 1} / ${slab.to + 2}`,
+            }}
+          >
+            <b>{code}</b>
+            {slab.credits ? <span>{slab.credits} hp</span> : null}
+          </span>
+        );
+        return isFlying && index === 0 ? (
+          <FlyingPiece key="flying">{piece}</FlyingPiece>
+        ) : (
+          piece
+        );
+      })}
       {isStep ? (
         <span className="time-step">
           {ends[1].map((end) => (

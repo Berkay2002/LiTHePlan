@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     COLOURS_LIGHT: JSON.stringify(coloursIn(":root")),
     LOGO: readFileSync("assets/logo.svg", "utf8").replace(/\s*\n\s*/g, ""),
   },
+  // A course's piece flies from the list to its page, and from page to page: components/ui/flying-piece.tsx
+  experimental: { viewTransition: true },
   // A shared plan's own noindex can arrive after the head, once the database has answered.
   headers: () =>
     Promise.resolve([

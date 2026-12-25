@@ -200,6 +200,7 @@ export function CourseWays({
                 ? capitalise(sayBuilding(laterAfter[index], later.length))
                 : ""
             }
+            isFirst={index === 0}
             isMasterOnly={masterTerms.length === course.term.length}
             isOnly={ways.length === 1}
             isSuited={suited.length === 1 && suited[0] === way}
@@ -219,6 +220,7 @@ export function CourseWays({
 
 function WayToTake({
   after,
+  isFirst,
   isMasterOnly,
   isOnly,
   isSuited,
@@ -229,6 +231,7 @@ function WayToTake({
 }: {
   /** How many of the courses that build on it come after it here. */
   after: string;
+  isFirst: boolean;
   isMasterOnly: boolean;
   isOnly: boolean;
   /** The only way for the visitor's programme, or the only way there is. */
@@ -261,6 +264,7 @@ function WayToTake({
           code={course.id}
           credits={course.credits}
           isAdvanced={course.level === "avancerad nivå"}
+          isFlying={isFirst}
           isPressed={isHere && isPressed}
           offering={offering}
           rivals={rivalsIn(others, term, clashes)}
