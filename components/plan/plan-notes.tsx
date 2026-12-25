@@ -49,15 +49,18 @@ function TextButton({
   );
 }
 
-function describeChange({ credits, level, term, time }: PlanChange): string {
-  const parts = [
-    credits && `gives ${credits.to} hp, not ${credits.from}`,
-    level && `is ${level.to}, not ${level.from}`,
-    time &&
-      `is in ${describeTime(time.to, term)}, not ${describeTime(time.from, term)}`,
-  ].filter((part): part is string => Boolean(part));
-  return joinWords(parts);
-}
+/** "6 hp, period 1, block 4": only what differs, as it was (`from`) or as it is (`to`). */
+const describeSide = (
+  { credits, level, term, time }: PlanChange,
+  side: "from" | "to"
+): string =>
+  [
+    credits && `${credits[side]} hp`,
+    level?.[side],
+    time && describeTime(time[side], term),
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 /** What the student has to know about the plan as a whole. Clashes are told where they are, in their own term. */
 export function PlanNotes({ removed }: { removed: RemovedCourses }) {
@@ -96,14 +99,17 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
             {changes.map((change) => (
               <li key={change.courseId}>
                 <p>
-                  <b>{change.courseId}</b> {describeChange(change)}.
+                  <b>{change.courseId}</b> is now {describeSide(change, "to")}.
+                  You saved it as {describeSide(change, "from")}.
                 </p>
               </li>
             ))}
           </ul>
           <p>
             The plan below shows how it is now.{" "}
-            <TextButton onClick={acceptChanges}>Save it like this</TextButton>
+            <TextButton onClick={acceptChanges}>
+              Save it as it is now
+            </TextButton>
           </p>
         </section>
       ) : null}
@@ -201,7 +207,7 @@ function noteFor(
       key: `term-${courseId}`,
       text: (
         <>
-          <b>{courseId}</b> is listed for term {listed}, not term{" "}
+          <b>{courseId}</b> is given in term {listed}, not term{" "}
           {termNumber(term)}.
           {issue.otherAutumn
             ? " Ask your study counsellor whether you can take it then."
@@ -240,7 +246,7 @@ function findCourseNotes({ courses, plan }: Planning): Note[] {
           text: (
             <details>
               <summary>
-                <b>{id}</b> has entry requirements you must meet
+                <b>{id}</b> has entry requirements
               </summary>
               {course.entryRequirements}
             </details>

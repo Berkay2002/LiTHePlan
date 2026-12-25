@@ -34,16 +34,16 @@ export function CourseRules({ courseId }: { courseId: string }) {
             <RuleWords courses={courses} text={en} />
           </p>
           <p className="rule-source" lang="sv">
-            {sv}{" "}
-            <span lang="en">
-              On Studieinfo:{" "}
-              {programmes.map(({ code, url }, index) => (
-                <Fragment key={code}>
-                  {index > 0 ? ", " : null}
-                  <a href={url}>{code}</a>
-                </Fragment>
-              ))}
-            </span>
+            {sv}
+          </p>
+          <p className="rule-source">
+            On Studieinfo:{" "}
+            {programmes.map(({ code, url }, index) => (
+              <Fragment key={code}>
+                {index > 0 ? ", " : null}
+                <a href={url}>{code}</a>
+              </Fragment>
+            ))}
           </p>
         </div>
       ))}

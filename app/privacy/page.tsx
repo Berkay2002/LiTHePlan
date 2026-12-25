@@ -4,8 +4,8 @@ import {
   LegalPage,
   LegalPart,
   PRIVATE_MESSAGE,
-  PROJECT,
 } from "@/components/legal/legal-page";
+import { REPOSITORY_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -89,7 +89,7 @@ export default function Page() {
             a private message on GitHub
           </a>
           . The site is a student project, made by the owner of{" "}
-          <a className="underline" href={PROJECT}>
+          <a className="underline" href={REPOSITORY_URL}>
             its GitHub page
           </a>
           , who is responsible for what is saved.

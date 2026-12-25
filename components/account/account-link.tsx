@@ -8,13 +8,13 @@ import { useAccount } from "./use-account";
 
 /** The header's way in: "Sign in", or "Account" for somebody who has done that. Nothing when accounts are off. */
 export function AccountLink(props: Omit<ComponentProps<typeof Link>, "href">) {
-  const { status, unsaved, user } = useAccount();
+  const { problem, status, unsaved, user } = useAccount();
   const pathname = usePathname();
   if (!accountsEnabled) {
     return null;
   }
   const href = user ? "/account" : "/login";
-  const isStuck = unsaved && (status === "problem" || status === "ask");
+  const isStuck = unsaved && (problem !== null || status === "ask");
   return (
     <Link
       {...props}

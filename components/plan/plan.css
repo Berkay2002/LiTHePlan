@@ -77,7 +77,8 @@
 
   .piece-new {
     color: var(--ink);
-    border: 2px dashed var(--ink);
+    outline: 2px dashed var(--ink);
+    outline-offset: -2px;
   }
 
   .piece-credits {
@@ -92,7 +93,7 @@
     justify-self: center;
     width: var(--seam);
     margin-block: var(--half);
-    color: var(--piece);
+    color: var(--ink);
     pointer-events: none;
   }
 
@@ -180,7 +181,7 @@
     gap: 3px;
   }
 
-  .rivals > div {
+  .rivals > div:not(.piece) {
     display: grid;
     gap: 3px;
     min-width: 0;
@@ -205,6 +206,10 @@
     font-size: 1.5rem;
   }
   /* ---------- The plan page: title and sums ---------- */
+  .plan {
+    min-height: 100svh;
+  }
+
   .plan-head {
     display: grid;
     gap: 1rem;
@@ -221,6 +226,7 @@
 
   .plan-lead {
     max-width: 46ch;
+    text-wrap: balance;
   }
 
   .sums {
@@ -254,6 +260,32 @@
     display: none;
   }
 
+  .plan .notice .text-link {
+    display: block;
+  }
+
+  /* The page comes as an empty plan. With a saved one (EarlyPlan), or a board to draw, it waits. */
+  [data-plan="saved"] .plan[data-waiting] > :not(.plan-head),
+  [data-plan="saved"] .plan[data-waiting] .sums {
+    visibility: hidden;
+  }
+
+  @media (min-width: 44rem) {
+    .plan[data-waiting] > :is(.plan-terms, .plan-foot) {
+      visibility: hidden;
+    }
+  }
+
+  /* Nobody has read the plan, so there is nothing to draw. */
+  @media (scripting: none) {
+    .plan .sums,
+    .plan .term-tabs-track,
+    .plan .plan-terms,
+    .plan .plan-foot {
+      display: none;
+    }
+  }
+
   /* ---------- What to check ---------- */
   .plan-notes {
     max-width: 70ch;
@@ -270,7 +302,7 @@
     margin-top: 0.5rem;
   }
 
-  .plan summary {
+  :is(.plan-notes, .plan-counting) summary {
     display: block;
     width: fit-content;
     padding-block: 0.625rem;
@@ -278,12 +310,12 @@
     list-style: none;
   }
 
-  .plan summary::-webkit-details-marker {
+  :is(.plan-notes, .plan-counting) summary::-webkit-details-marker {
     display: none;
   }
 
   /* A cross that loses its upright when the text is open. */
-  .plan summary::after {
+  :is(.plan-notes, .plan-counting) summary::after {
     display: inline-block;
     width: 0.75rem;
     height: 0.75rem;
@@ -294,7 +326,8 @@
       linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
   }
 
-  .plan [open] > summary::after {
+  .plan-notes [open] > summary::after,
+  .plan-counting[open] > summary::after {
     background-size:
       100% 2px,
       0 0;
@@ -326,6 +359,7 @@
     position: sticky;
     top: var(--message, 0px);
     z-index: 20;
+    container-type: inline-size;
     background: var(--ground);
     border-bottom: 1px solid var(--rule);
   }
@@ -367,12 +401,34 @@
     height: 2rem;
   }
 
+  /* On a narrow phone, or with large text, the words come before the picture. */
+  @container (max-width: 22.5rem) {
+    .term-tabs button {
+      gap: 0.375rem;
+    }
+
+    .term-tabs .figure {
+      height: 1.375rem;
+    }
+  }
+
+  @container (max-width: 17rem) {
+    .term-tabs .figure {
+      display: none;
+    }
+
+    .term-tabs b {
+      font-size: min(1rem, 8cqi);
+    }
+  }
+
   /* ---------- The terms ---------- */
   .plan-terms {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding-top: 1.25rem;
+    outline: none;
     scroll-margin-top: 3.5rem;
   }
 
@@ -401,6 +457,9 @@
   @media (max-width: 43.99rem) {
     .plan-term-head h2 {
       position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
       clip-path: inset(50%);
     }
 
@@ -431,6 +490,8 @@
 
   .period-head {
     display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
     align-items: center;
     justify-content: space-between;
     min-height: 2.75rem;
@@ -442,6 +503,7 @@
 
   .period-open {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     color: var(--soft);
   }
@@ -451,8 +513,8 @@
   }
 
   .period-open button {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: max(44px, 2rem);
+    height: max(44px, 2rem);
     font-size: 1.5rem;
     font-weight: 300;
     font-variant-numeric: tabular-nums;
@@ -461,7 +523,8 @@
   }
 
   .period-open button:last-child {
-    margin-right: -0.75rem;
+    /* So that the number, not its room, ends at the margin. */
+    margin-right: calc((max(44px, 2rem) - 0.83em) / -2);
   }
 
   .period-open button span {
@@ -531,7 +594,7 @@
     font-size: 1.1875rem;
     font-weight: 700;
     line-height: 1.15;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   .list-facts .piece-code {
@@ -684,6 +747,12 @@
     max-width: 30rem;
   }
 
+  .plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
   .plan-foot p {
     max-width: 60ch;
   }
@@ -707,7 +776,8 @@
 
   .plan-key i[data-kind="solid"] {
     background: var(--piece);
-    border-color: var(--piece);
+    background-clip: border-box;
+    border-color: var(--piece-edge);
   }
 
   .plan-key i[data-kind="open"] {
@@ -771,6 +841,7 @@
     .sum-pieces [data-kind="solid"],
     .sum-pieces i {
       background: var(--piece);
+      box-shadow: inset 0 0 0 1px var(--piece-edge);
     }
 
     .sum-pieces i {
@@ -809,7 +880,8 @@
       gap: 0 var(--columns);
     }
 
-    .plan-foot > button {
+    .plan-actions {
+      justify-content: flex-end;
       justify-self: end;
     }
 

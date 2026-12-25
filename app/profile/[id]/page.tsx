@@ -13,6 +13,7 @@ import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import { isSavedPlanId } from "@/lib/saved-plan";
 import { planFromLink, type SharedPlan } from "@/lib/shared-plan";
+import { SITE_URL } from "@/lib/site";
 import { termNumber } from "@/lib/term-names";
 import { openPlan, readAddress } from "./open-plan";
 
@@ -20,8 +21,7 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-const addressOf = (id: string) =>
-  `${new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app").host}/profile/${id}`;
+const addressOf = (id: string) => `${new URL(SITE_URL).host}/profile/${id}`;
 
 const describePlan = (
   plan: SharedPlan
@@ -106,9 +106,10 @@ export default async function SharedPlanPage({ params }: Props) {
   if (isSavedPlanId(id)) {
     return (
       <SitePage>
-        {/* Without JavaScript the browser never moves the plan into its place. */}
+        {/* Without JavaScript the browser never moves the plan into its place. The layer comes before Tailwind's base,
+            whose own rule for [hidden] is important too. The plan comes after the footer in the document. */}
         <noscript>
-          <style>{`#opening{display:none}[hidden][id^="S:"]{display:block!important}`}</style>
+          <style>{`#opening{display:none}@layer theme{[hidden][id^="S:"]{display:block!important}}[id^="S:"]{--columns:2.5rem}body{display:flex;flex-direction:column}.site-footer{order:1}`}</style>
         </noscript>
         <Suspense
           fallback={<NoPlan id="opening" title="Opening the saved plan" />}

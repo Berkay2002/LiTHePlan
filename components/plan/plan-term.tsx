@@ -69,10 +69,11 @@ export function PlanTerm({
               <ClashNote issue={issue} key={issue.courseIds.join()} />
             ))}
           </div>
-          {plan ? <LargeBoard {...shared} /> : null}
+          <LargeBoard {...shared} />
         </>
-      ) : null}
-      {!hasBoard && plan ? <TermList clashes={clashes} {...shared} /> : null}
+      ) : (
+        <TermList clashes={clashes} {...shared} />
+      )}
     </section>
   );
 }

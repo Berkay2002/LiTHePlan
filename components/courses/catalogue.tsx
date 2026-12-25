@@ -1,6 +1,7 @@
 "use client";
 
 import { FadersHorizontalIcon } from "@phosphor-icons/react";
+import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { setLaunch } from "@/components/plan/flight";
@@ -9,14 +10,15 @@ import { usePlan } from "@/components/plan/plan-provider";
 import { PlanQuestions } from "@/components/plan/plan-questions";
 import { PlanStrip, showList } from "@/components/plan/plan-strip";
 import { usePlaceCounts } from "@/components/plan/use-plan-places";
+import { useIsWide } from "@/components/plan/use-wide";
 import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
-import { occasionsIn, termsOf } from "@/lib/course-occasions";
-import { countFilters } from "@/lib/course-query";
+import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { LeftOutProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
+import { listFilters } from "./active-filters";
 import { CourseList, WaitingRows } from "./course-list";
 import { CourseSheet } from "./course-sheet";
 import { type FilterOptions, Filters } from "./filters";
@@ -25,6 +27,10 @@ import { Results } from "./results";
 import { SearchField } from "./search-field";
 import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
+
+const FilterSelects = dynamic(() =>
+  import("./filter-selects").then((module) => module.FilterSelects)
+);
 
 export function Catalogue({
   firstCourses,
@@ -44,7 +50,8 @@ export function Catalogue({
 }) {
   const planning = usePlan();
   const { coursesFailed, plan, retryCourses } = planning;
-  const catalogue = useCatalogue();
+  const catalogue = useCatalogue(programmes);
+  const isWide = useIsWide();
   const {
     change,
     choosePlace,
@@ -65,7 +72,8 @@ export function Catalogue({
   const programme = programmes.find(({ code }) => code === query.programme);
   const nameTerm = (term: MasterProgramTerm) =>
     termNumber(term, programme?.kind);
-  const filterCount = countFilters(query) + (fits ? 1 : 0);
+  const filterCount =
+    listFilters(query, programme, nameTerm).length + (fits ? 1 : 0);
   const hasPlan =
     plan !== null && Object.values(plan.terms).some((term) => term.length > 0);
 
@@ -88,13 +96,13 @@ export function Catalogue({
         remove(course.id);
         return;
       }
-      const inTerms = wanted ? [wanted] : termsOf(course);
-      if (inTerms.some((one) => occasionsIn(course, one).length > 1)) {
-        // Given twice in a term: the sheet shows both times.
-        setOpenCourse(course);
-        return;
+      const isSwap = Object.values(latest.current.plan?.terms ?? {}).some(
+        (inTerm) => inTerm.some((other) => doCoursesConflict(course, other))
+      );
+      if (!isSwap) {
+        // A swap takes a course out too, and only the message says so and can undo it.
+        keepQuiet();
       }
-      keepQuiet();
       setLaunch(course.id, row?.querySelector(".figure"));
       add(course, wanted ?? undefined);
     },
@@ -148,17 +156,33 @@ export function Catalogue({
           text={query.text}
         />
         <button
-          aria-label={
-            filterCount > 0 ? `Filters, ${filterCount} in use` : "Filters"
-          }
           className="filter-button"
           onClick={() => setOpenSheet("filters")}
           type="button"
         >
           <FadersHorizontalIcon aria-hidden="true" size={20} weight="bold" />
           <span className="filter-word">Filters</span>
-          {filterCount > 0 ? <b>{filterCount}</b> : null}
+          {filterCount > 0 ? (
+            <b>
+              {filterCount}
+              <span className="sr-only"> in use</span>
+            </b>
+          ) : null}
         </button>
+        <div
+          className="filter-selects"
+          data-count={programme?.specialisations.length ? 3 : 2}
+        >
+          {isWide ? (
+            <FilterSelects
+              countWith={countWith}
+              onChange={change}
+              options={options}
+              programme={programme}
+              query={query}
+            />
+          ) : null}
+        </div>
       </PlanStrip>
 
       <div className="wrap browse" id="courses">

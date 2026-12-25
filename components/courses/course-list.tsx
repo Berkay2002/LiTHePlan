@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  startTransition,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { describePart, findWeightyPart } from "@/lib/course-words";
@@ -14,14 +21,14 @@ import type { ProgrammeOption } from "./programme-choice";
 import { findRowState } from "./row-state";
 
 const FIRST = 40;
-const MORE = 60;
+const MORE = 24;
 /** How far ahead of the reader the next rows are made. */
-const AHEAD = "1500px";
+const AHEAD = "2000px";
 
 /** How long the list had grown when it was left, so that coming back to it finds the same place. */
 let grownTo = FIRST;
 
-export function CourseList({
+export const CourseList = memo(function List({
   courses,
   onOpen,
   onToggle,
@@ -53,10 +60,12 @@ export function CourseList({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShown(({ count, of }) => {
-            grownTo = count + MORE;
-            return { count: grownTo, of };
-          });
+          startTransition(() =>
+            setShown(({ count, of }) => {
+              grownTo = count + MORE;
+              return { count: grownTo, of };
+            })
+          );
         }
       },
       { rootMargin: AHEAD }
@@ -106,7 +115,7 @@ export function CourseList({
       ) : null}
     </ul>
   );
-}
+});
 
 const WAITING_ROWS = 7;
 
