@@ -134,5 +134,9 @@ export async function signOut({ forget }: { forget: boolean }) {
     // The cookie goes either way
   }
   forgetSession();
-  getAccountSync().leave({ forget });
+  if (forget) {
+    getAccountSync().forget();
+  } else {
+    getAccountSync().leave();
+  }
 }

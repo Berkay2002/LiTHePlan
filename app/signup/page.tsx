@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { Entrance } from "@/components/account/entrance";
 import { SignUp } from "@/components/account/sign-up";
+import { readSessionUser } from "@/lib/account-session";
+import { accountsEnabled } from "@/lib/accounts";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
@@ -12,6 +16,9 @@ export default async function Page({
 }: {
   searchParams: Promise<{ token_hash?: string }>;
 }) {
+  if (accountsEnabled && readSessionUser((await cookies()).toString())) {
+    redirect("/account");
+  }
   const { token_hash: tokenHash } = await searchParams;
   return (
     <Entrance

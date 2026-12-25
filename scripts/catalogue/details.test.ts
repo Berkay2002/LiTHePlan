@@ -4,8 +4,8 @@ import catalogueFile from "@/data/courses.json";
 import type { CourseDetails } from "@/lib/course-details";
 import type { Catalogue } from "@/types/course";
 import { findDetailProblems } from "./check";
-import { readLiterature, readOutcomes } from "./details";
-import { namedCourses, refuseCircles } from "./prerequisites";
+import { readContinues, readLiterature, readOutcomes } from "./details";
+import { inSupplementary, namedCourses, refuseCircles } from "./prerequisites";
 
 const catalogue = catalogueFile as unknown as Catalogue;
 const details = data as Record<string, CourseDetails>;
@@ -171,6 +171,72 @@ describe("courses read by hand", () => {
   });
 });
 
+/** Read off both language pages by hand, as above. */
+const NEXT_BY_HAND: [string, string[], string][] = [
+  ["TAOP34", ["TAOP18"], "Supply chain optimization."],
+  // In a list on the English page, and "Bildgenererande teknik inom medicinen" on the Swedish one
+  [
+    "TBMT01",
+    ["TBME08", "TBMT59"],
+    "• Medical Imaging\n• Biomedical Modeling and Simulation",
+  ],
+  // Codes only
+  [
+    "TMES17",
+    ["TMES21", "TMES45", "TMES53", "TMPE10"],
+    "TMES21, TMES53, TMES45, TMPE10",
+  ],
+  // Two of the three are older courses
+  [
+    "TSKS35",
+    ["TSKS36"],
+    "TSKS36 Digital and Wireless Communications, TSKS14 Multiple antenna communications, TSKS12 Modern channel coding, inference and learning.",
+  ],
+  // Subjects, not courses
+  ["TMME50", [], "Courses in aircraft design and in mechatronics."],
+  // "Artificial Intelligence for Interactive Media" is not Artificial Intelligence
+  [
+    "TNM096",
+    ["TNM108"],
+    "Artificial Intelligence for Interactive Media\nMachine Learning for Social Media",
+  ],
+  // Only on the Swedish page
+  ["TDDE10", ["TDDE22"], "Datastrukturer och algoritmer"],
+  ["THEN18", [], ""],
+];
+
+describe("courses to go on with, read by hand", () => {
+  it.each(NEXT_BY_HAND)("%s", (id, ids, text) => {
+    expect(details[id].continues).toEqual({ ids, text });
+  });
+
+  it("ends at the next heading, and is empty without its own", () => {
+    expect(
+      readContinues(
+        "Supplementary Courses\nX\nAbout teaching and examination language\nSwedish"
+      )
+    ).toBe("X");
+    expect(readContinues("Påbyggnadskurs: X, Y")).toBe("X, Y");
+    expect(readContinues("Other\nNo supplementary courses")).toBe("");
+  });
+});
+
+describe("the mark for Swedish text", () => {
+  it("stands on what the English page leaves out, and nowhere else", () => {
+    const course = (id: string) =>
+      catalogue.courses.find((one) => one.id === id);
+    expect(details.TEAE09.swedish).toEqual(["outcomes", "teaching"]);
+    expect(details.TEIE42.swedish).toEqual(["teaching"]);
+    expect(details.TDDE10.swedish).toEqual(["continues"]);
+    expect(details.TDDE01.swedish).toBeUndefined();
+    // Nothing in either language is not Swedish
+    expect(details.TFKE59.swedish).toBeUndefined();
+    expect(course("TEAE09")?.swedish).toEqual(["content"]);
+    expect(course("TNSL15")?.swedish).toEqual(["prerequisites"]);
+    expect(course("TSBK38")?.swedish).toBeUndefined();
+  });
+});
+
 describe("learning outcomes", () => {
   it("reads marks typed by hand", () => {
     expect(
@@ -247,6 +313,18 @@ describe("courses that prerequisites name", () => {
     expect(find("Solid Mechanics, Economics")).toEqual([]);
     // Means the course in TDDE91 only
     expect(find("Artificial Intelligence", "TNM108")).toEqual([]);
+  });
+
+  it("trusts a name more in a list of courses, but not one that two have", () => {
+    expect(
+      namedCourses(
+        "TNM108",
+        ["Solid Mechanics, Economics, Artificial Intelligence"],
+        known,
+        ours,
+        inSupplementary
+      )
+    ).toEqual(["TDDC17", "TMHL22"]);
   });
 
   it("never lets a course build on itself, straight or in a circle", () => {

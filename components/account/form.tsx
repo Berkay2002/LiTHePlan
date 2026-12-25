@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TextField } from "@/components/ui/field";
@@ -20,8 +20,8 @@ export const checkEmail = (email: string): string | undefined => {
     return;
   }
   return email && !email.includes("@")
-    ? "Enter your e-mail address. Usernames no longer work here."
-    : "Enter your whole e-mail address, like name@example.com.";
+    ? "Enter your email address. Usernames no longer work here."
+    : "Enter your whole email address, like name@example.com.";
 };
 
 export const checkNewPassword = (password: string): string | undefined =>
@@ -79,6 +79,38 @@ export function AccountForm({
   );
 }
 
+/** Takes the form's place when a mail is on its way, and the keyboard's place with it. */
+export function Mailed({
+  children,
+  onAgain,
+}: {
+  children: ReactNode;
+  /** Shows the form again. */
+  onAgain: () => void;
+}) {
+  const place = useRef<HTMLDivElement>(null);
+  useEffect(() => place.current?.focus(), []);
+  return (
+    <div className="account-form" ref={place} role="status" tabIndex={-1}>
+      {children}
+      <Button
+        onClick={() => {
+          onAgain();
+          // Once the form stands there
+          setTimeout(() =>
+            document
+              .querySelector<HTMLElement>(".account-form [name=email]")
+              ?.focus()
+          );
+        }}
+        quiet
+      >
+        Change the address or send again
+      </Button>
+    </div>
+  );
+}
+
 export function Fault({ children }: { children?: ReactNode }) {
   return children ? (
     <p className="account-fault" role="alert">
@@ -87,14 +119,21 @@ export function Fault({ children }: { children?: ReactNode }) {
   ) : null;
 }
 
-export function EmailField({ error }: { error?: string }) {
+export function EmailField({
+  defaultValue,
+  error,
+}: {
+  defaultValue?: string;
+  error?: string;
+}) {
   return (
     <TextField
       autoCapitalize="none"
       autoComplete="username"
+      defaultValue={defaultValue}
       error={error}
       inputMode="email"
-      label="E-mail address"
+      label="Email address"
       name="email"
       spellCheck={false}
       type="email"

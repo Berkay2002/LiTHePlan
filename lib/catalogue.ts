@@ -19,6 +19,7 @@ const toListed = ({
   content: _content,
   modules: _modules,
   prerequisites: _prerequisites,
+  swedish: _swedish,
   ...listed
 }: CatalogueCourse): ListedCourse => listed;
 

@@ -138,6 +138,8 @@ export interface CatalogueCourse extends Course {
   prerequisites?: string;
   /** The course page's "Specific information" as it stands: exclusions, but also "not generally selectable from term 7". */
   specificInformation?: string;
+  /** The fields in Swedish, because the English page leaves them out. */
+  swedish?: ("content" | "prerequisites")[];
   url: string;
 }
 
@@ -195,5 +197,5 @@ export type CatalogueAbout = Pick<
 /** What the list, the filters and the plan need. Sent to the browser once, as /courses.json. */
 export type ListedCourse = Omit<
   CatalogueCourse,
-  "content" | "modules" | "prerequisites"
+  "content" | "modules" | "prerequisites" | "swedish"
 >;
