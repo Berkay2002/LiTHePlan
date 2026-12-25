@@ -53,7 +53,7 @@ export default function NotFound({ words }: { words?: ReactNode }) {
                 <li key={term}>
                   <Link className="state-row" href={`/?term=${term}`}>
                     <span className="state-large state-count">{count}</span>
-                    <span>
+                    <span className="state-link">
                       courses in term {term}, {season}
                     </span>
                   </Link>

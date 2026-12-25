@@ -231,6 +231,20 @@
       grid-column: 1;
     }
 
+    /* No rules to show yet: the words stand under the field where the programme is chosen. */
+    .rules-head:only-child {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .rules-head:only-child > h2 {
+      grid-column: 1;
+    }
+
+    .rules-head:only-child > :not(h2) {
+      grid-column: 2;
+    }
+
     .rules-head .text-link {
       grid-column: 3;
       align-self: end;

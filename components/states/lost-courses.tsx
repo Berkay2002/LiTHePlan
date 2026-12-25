@@ -36,7 +36,7 @@ export function LostCourses({ children }: { children: ReactNode }) {
                 <CourseFigure course={course} term={term} />
                 <span>
                   <b className="state-large">{course.id}</b>
-                  <span>{course.name}</span>
+                  <span className="state-link">{course.name}</span>
                   <span className="state-soft">
                     {capitalise(describeTime(course, term))}, {course.credits}{" "}
                     hp
