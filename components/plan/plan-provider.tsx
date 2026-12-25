@@ -241,7 +241,12 @@ export function PlanProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo((): PlanContextValue => {
-    const saved = snapshot?.plan ?? null;
+    // A sample plan is codes until the list is there: until then it isn't read, not empty.
+    const isWaitingForDemo =
+      !(everyCourse || coursesFailed) &&
+      snapshot?.plan.metadata.total_credits === 0 &&
+      getDemoPlan() !== null;
+    const saved = isWaitingForDemo ? null : (snapshot?.plan ?? null);
     const plan = saved && everyCourse ? refreshPlan(saved, everyCourse) : saved;
     const current = plan ?? EMPTY_PLAN;
 

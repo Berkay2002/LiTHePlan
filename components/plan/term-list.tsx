@@ -53,7 +53,9 @@ function ListPiece({
       <span className="list-name">{course.name}</span>
       <span className="list-facts">
         <span className="piece-code">{course.id}</span>{" "}
-        {describeCredits(course, isHalf)}
+        <span className="whitespace-nowrap">
+          {describeCredits(course, isHalf)}
+        </span>
         {countsInDegree(course) ? "" : ", doesn’t count"}
       </span>
       <span className="list-block">
