@@ -58,6 +58,10 @@ function ListPiece({
       <span className="list-block">
         <BlockWords blocks={blocks} />
       </span>
+      <span className="sr-only">
+        , {course.level}
+        {clashes ? ", clashes" : ""}
+      </span>
     </button>
   );
 }

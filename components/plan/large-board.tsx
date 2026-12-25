@@ -69,7 +69,6 @@ export function LargeBoard({
         <div className="large-unplaced">
           {unplaced.map((course) => (
             <button
-              aria-label={`${course.id} ${course.name}, ${course.credits} hp, ${course.level}, ${describeTime(course, term)}`}
               className={`piece piece-${levelOf(course)}`}
               data-piece={course.id}
               key={course.id}
@@ -81,7 +80,11 @@ export function LargeBoard({
               )}
               type="button"
             >
-              <PieceText course={course} isHalf={isHalfHere(course, term)} />
+              <PieceText
+                course={course}
+                isHalf={isHalfHere(course, term)}
+                spoken={`${course.level}, ${describeTime(course, term)}`}
+              />
               <span className="piece-note">No set block</span>
             </button>
           ))}

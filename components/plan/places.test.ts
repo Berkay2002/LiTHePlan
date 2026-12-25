@@ -11,6 +11,7 @@ import {
   findContinuing,
   findFreeTerms,
   isHalfHere,
+  joinRows,
   layoutTerm,
   listPeriod,
 } from "./places";
@@ -25,6 +26,19 @@ describe("layoutTerm", () => {
     expect(layout.steps).toMatchObject([{ from: 4, to: 1 }]);
     expect(layout.pieces).toHaveLength(2);
     expect(layout.gaps).toHaveLength(6);
+  });
+
+  it("draws a course on full time once, over all four blocks, and leaves split blocks apart", () => {
+    const [full] = joinRows(layoutTerm(pick(["NBID87"]), 7).pieces);
+    expect(full).toMatchObject({ block: 1, rows: 4 });
+    const [course] = pick(["NBID87"]);
+    const split = [1, 3].map((block) => ({
+      block: block as 1 | 3,
+      course,
+      span: 1 as const,
+      startsIn: 1 as const,
+    }));
+    expect(joinRows(split)).toHaveLength(2);
   });
 
   it("puts two courses in one place as a clash, and never loses a place", () => {
