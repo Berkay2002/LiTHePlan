@@ -11,6 +11,7 @@ export const COURSE_EXAMINATION_TYPES = [
   "PROJ",
   "SEM",
   "UPG",
+  "MUN",
 ] as const;
 
 export type CourseExaminationType = (typeof COURSE_EXAMINATION_TYPES)[number];
