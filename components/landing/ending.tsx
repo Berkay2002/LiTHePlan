@@ -5,7 +5,7 @@ import { Start } from "./start";
 export function Ending(props: ComponentProps<typeof Start>) {
   return (
     <section className="ending">
-      <h2 className="wrap">Which programme are you in?</h2>
+      <h2 className="wrap">Now plan yours.</h2>
       <Start {...props} />
       <p className="wrap">Free, and made by a student.</p>
     </section>

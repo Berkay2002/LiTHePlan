@@ -17,7 +17,7 @@ const KINDS: Record<string, string> = {
 export function Choice() {
   const courses = CHOICE.map(known);
   return (
-    <section className="choice wrap">
+    <section className="versus wrap">
       <h2>
         {courses.map(({ id, name }, index) => (
           <span key={id}>
@@ -27,25 +27,25 @@ export function Choice() {
           </span>
         ))}
       </h2>
-      <div className="choice-sides">
+      <div className="versus-sides">
         {courses.map((course) => (
           <div key={course.id}>
-            <p className="choice-hours">
+            <p className="versus-hours">
               <b>{course.hours?.scheduled}</b> hours in the timetable
             </p>
-            <p className="choice-exam">
+            <p className="versus-exam">
               {groupExams(course.modules).map(({ credits, kind }) => (
                 <span key={kind} style={{ "--hp": credits } as CSSProperties}>
                   <b>{KINDS[kind]}</b> {credits} hp
                 </span>
               ))}
             </p>
-            <p className="choice-term">Given in term {inTerms(course.id)}</p>
+            <p className="versus-term">Given in term {inTerms(course.id)}</p>
             <MaybeButton id={course.id} />
           </div>
         ))}
       </div>
-      <div className="choice-ways">
+      <div className="versus-ways">
         <p>Maybe keeps a course beside your plan, and out of the sum.</p>
         <Link className="button" href={compareHref([...CHOICE])}>
           Compare them

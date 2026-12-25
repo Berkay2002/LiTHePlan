@@ -24,7 +24,9 @@ export function EveryProgramme() {
               .map(({ code, count, name: programme }) => (
                 <li key={code} style={{ "--count": count } as CSSProperties}>
                   <Link href={`/programme/${code}`} prefetch={false}>
-                    <span>{shortenProgramme(programme)}</span>{" "}
+                    {/* A number never stands alone on the next line */}
+                    <span>{shortenProgramme(programme)}</span>
+                    {"\u00a0"}
                     <b>
                       {count}
                       <span className="sr-only"> courses</span>

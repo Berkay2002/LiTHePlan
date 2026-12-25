@@ -37,6 +37,7 @@
 
   .landing-words {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     padding-block: 0.375rem 1.75rem;
     container-type: inline-size;
   }
@@ -146,13 +147,14 @@
 
   .landing-board {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     container-type: inline-size;
   }
 
   .landing-term h3 {
     height: var(--label);
-    font-size: 1.375rem;
+    font-size: min(1.375rem, 8cqi);
     font-weight: 700;
     font-stretch: 112%;
     white-space: nowrap;
@@ -160,7 +162,7 @@
 
   .landing-term h3 span {
     margin-left: 0.375rem;
-    font-size: 1rem;
+    font-size: min(1rem, 5.6cqi);
     font-weight: 400;
     font-stretch: 100%;
     color: var(--soft);
@@ -181,7 +183,26 @@
     padding: 0.5rem 0.625rem 0.625rem;
     line-height: 1.15;
     hyphens: auto;
+    hyphenate-limit-chars: 10 4 3;
     overflow-wrap: break-word;
+  }
+
+  /* Safari would split words that fit: there only where the text is so large that they don't. */
+  @supports not (hyphenate-limit-chars: 10) {
+    .landing-open,
+    .landing-top {
+      hyphens: manual;
+
+      @container (max-width: 15rem) {
+        hyphens: auto;
+      }
+
+      @media (min-width: 64rem) {
+        @container (max-width: 50rem) {
+          hyphens: auto;
+        }
+      }
+    }
   }
 
   .landing-open {
@@ -287,8 +308,12 @@
       gap: var(--apart);
     }
 
+    .landing-term h3 {
+      font-size: min(1.375rem, 3.7cqi);
+    }
+
     .landing-term h3 span {
-      font-size: 0.9375rem;
+      font-size: min(0.9375rem, 2.5cqi);
     }
 
     .landing-open,

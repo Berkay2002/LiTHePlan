@@ -37,14 +37,16 @@ function Neighbour({
   const [term, period, block] = at.split("-");
   return (
     <button
-      aria-label={`${count} fit in term ${term}, period ${period}, block ${block}`}
       className="one-near one-near-open"
       data-side={side}
       onClick={() => show(at)}
       type="button"
     >
       <span>
-        {count} <small>fit</small>
+        {count} <small>fit</small>{" "}
+        <span className="sr-only">
+          in term {term}, period {period}, block {block}
+        </span>
       </span>
     </button>
   );
@@ -105,7 +107,7 @@ export function OnePlace({ programme }: { programme: string }) {
                     <b>{course.id}</b> <span>{course.name}</span>
                   </a>
                   <button
-                    aria-label={`Put ${course.id} in the example plan`}
+                    aria-label={`Add ${course.id} to the example plan`}
                     data-press={course.key}
                     onClick={() => {
                       wasPressed.current = "out";
@@ -136,7 +138,7 @@ export function OnePlace({ programme }: { programme: string }) {
                 }}
                 type="button"
               >
-                Take it out
+                Remove <span className="sr-only">{inPlace.id}</span>
               </button>
             </div>
           ) : null}

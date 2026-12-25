@@ -114,18 +114,13 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
       data-period={period}
       style={{ gridColumn: period, gridRow: block }}
     >
-      <a
-        aria-label={`${course.id} ${course.name}, ${where}`}
-        className="landing-top"
-        href={`#${ONE_PLACE}`}
-        onClick={onClick}
-      >
+      <a className="landing-top" href={`#${ONE_PLACE}`} onClick={onClick}>
         <b>{course.id}</b> <span>{course.name}</span>
+        <span className="sr-only">, {where}</span>
       </a>
     </div>
   ) : (
     <a
-      aria-label={`${count} fit in ${where}`}
       className="landing-open"
       href={`#${ONE_PLACE}`}
       onClick={onClick}
@@ -133,8 +128,9 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
     >
       <b>
         {count} <small>fit</small>
-      </b>
-      <span lang="en">{place.names}</span>
+      </b>{" "}
+      <span className="sr-only">in {where}: </span>
+      <span>{place.names}</span>
     </a>
   );
 }

@@ -12,6 +12,10 @@
     line-height: 0.95;
   }
 
+  .landing :is(.find-last a, .pair-sum a, .versus-sides, .one li a) {
+    overflow-wrap: anywhere;
+  }
+
   .landing section > p,
   .landing dd {
     text-wrap: pretty;
@@ -143,7 +147,7 @@
   }
 
   .one-near b {
-    font-size: 3.5rem;
+    font-size: min(3.5rem, 17vw);
   }
 
   .one-near-open {
@@ -241,7 +245,8 @@
 
   .find h3 a {
     display: inline-flex;
-    gap: 0.625rem;
+    flex-wrap: wrap;
+    gap: 0 0.625rem;
     align-items: baseline;
     min-height: 2.75rem;
     text-decoration: underline;
@@ -290,7 +295,7 @@
   }
 
   .find-steps > li:nth-child(2) .find-pieces span {
-    font-size: 1rem;
+    font-size: 4vw;
   }
 
   .find-steps > li:nth-child(3) .find-pieces {
@@ -299,7 +304,7 @@
   }
 
   .find-steps > li:nth-child(3) .find-pieces span {
-    font-size: 1.5rem;
+    font-size: 5.6vw;
   }
 
   .find-last {
@@ -375,7 +380,7 @@
   .find-search button {
     display: grid;
     place-items: center;
-    width: 4.5rem;
+    width: min(4.5rem, 19vw);
     color: var(--on-ink);
     background: var(--ink);
   }
@@ -399,7 +404,7 @@
 
   .pair-sum > div {
     display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
+    grid-template-columns: min(9rem, 37vw) minmax(0, 1fr);
     gap: 1rem;
     align-items: end;
     line-height: 1.2;
@@ -409,7 +414,7 @@
     display: flex;
     justify-content: flex-end;
     font-family: var(--display);
-    font-size: 9.5rem;
+    font-size: min(9.5rem, 39vw);
     font-weight: 900;
     line-height: 0.74;
   }
@@ -456,6 +461,11 @@
     background: var(--page);
   }
 
+  /* In the dark theme the band is the lighter one. */
+  .dark .deep {
+    background: var(--open);
+  }
+
   .deep-course {
     font-size: 1.375rem;
     font-weight: 300;
@@ -474,64 +484,64 @@
   }
 
   /* ---------- One or the other ---------- */
-  .choice {
+  .versus {
     padding-block: var(--rest);
   }
 
   /* The question is the head of the two columns. */
-  .choice h2,
-  .choice-sides {
+  .versus h2,
+  .versus-sides {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 1rem;
   }
 
-  .choice h2 {
+  .versus h2 {
     font-size: min((100vw - 3rem) * 0.105, 6.25rem);
   }
 
-  .choice-sides {
+  .versus-sides {
     margin-top: 1.5rem;
   }
 
-  .choice-hours b {
+  .versus-hours b {
     display: block;
-    font-size: 5.5rem;
+    font-size: min(5.5rem, 22.5vw);
     font-weight: 300;
     font-stretch: 112%;
     line-height: 0.95;
     letter-spacing: -0.04em;
   }
 
-  .choice-hours {
+  .versus-hours {
     line-height: 1.2;
   }
 
-  .choice-exam {
+  .versus-exam {
     display: grid;
     gap: 3px;
     margin-top: 1.25rem;
   }
 
-  .choice-exam span {
+  .versus-exam span {
     height: calc(var(--hp) * 2.25rem);
     padding: 0.5rem 0.75rem;
     color: var(--on-piece);
     background: var(--piece);
   }
 
-  .choice-term {
+  .versus-term {
     margin-top: 0.75rem;
   }
 
-  .choice .maybe {
+  .versus .maybe {
     width: 100%;
     min-height: 3.5rem;
     margin-top: 1.25rem;
     font-size: 1.0625rem;
   }
 
-  .choice-ways {
+  .versus-ways {
     display: grid;
     gap: 1.25rem;
     margin-top: 1.25rem;
@@ -582,7 +592,7 @@
     place-items: center;
     height: 5rem;
     font-family: var(--display);
-    font-size: min(5.6vw, 2rem);
+    font-size: min(5.3vw, 2rem);
     font-weight: 900;
     line-height: 1;
     color: var(--on-piece);
@@ -613,7 +623,7 @@
   .send-link {
     display: block;
     margin-top: 1.75rem;
-    font-size: 1.5rem;
+    font-size: min(1.5rem, 7vw);
     font-weight: 300;
     font-stretch: 100%;
     line-height: 1.3;
@@ -647,7 +657,7 @@
   }
 
   .paper {
-    padding: 1.25rem 1rem 1.5rem;
+    padding: 1.25rem min(1rem, 4vw) 1.5rem;
     margin-top: 2.5rem;
     font-size: 0.875rem;
     line-height: 1.25;
@@ -665,6 +675,7 @@
     font-size: 1.375rem;
     font-stretch: 112%;
     line-height: 1.1;
+    text-wrap: balance;
   }
 
   .paper table {
@@ -687,6 +698,11 @@
   .paper td:first-child {
     font-weight: 700;
     font-stretch: 100%;
+  }
+
+  .paper td:nth-child(2) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 
   .paper td:nth-child(3) {
@@ -720,17 +736,16 @@
     width: fit-content;
     padding-block: max(0.375rem, (2.75rem - 0.95em) / 2);
     font-family: var(--display);
-    font-size: calc(1.125rem + var(--count) * var(--step));
+    font-size: min(1.125rem + var(--count) * var(--step), 10vw);
     font-weight: 900;
     line-height: 0.95;
   }
 
   .every b {
-    margin-left: 0.25em;
     font-family: var(--font-anek), sans-serif;
     font-size: max(0.6em, 0.9375rem);
-    line-height: 1;
     font-weight: 300;
+    line-height: 1;
     white-space: nowrap;
   }
 
@@ -943,7 +958,7 @@
     }
 
     .find-pieces span {
-      font-size: min(1.35vw, 1.375rem);
+      font-size: min(1.22vw, 1.22rem);
     }
 
     .find-steps > li:nth-child(2) .find-pieces {
@@ -951,7 +966,7 @@
     }
 
     .find-steps > li:nth-child(2) .find-pieces span {
-      font-size: min(2.1vw, 2.25rem);
+      font-size: min(1.9vw, 1.95rem);
     }
 
     .find-steps > li:nth-child(3) .find-pieces {
@@ -960,7 +975,7 @@
     }
 
     .find-steps > li:nth-child(3) .find-pieces span {
-      font-size: min(3vw, 3.25rem);
+      font-size: min(2.65vw, 2.8rem);
     }
 
     .find-last {
@@ -1025,39 +1040,39 @@
       padding-block: 7rem;
     }
 
-    .choice h2 {
+    .versus h2 {
       gap: 0 4rem;
       font-size: var(--h2);
     }
 
-    .choice-sides {
+    .versus-sides {
       gap: 0 4rem;
       margin-top: 3rem;
     }
 
-    .choice-hours b {
+    .versus-hours b {
       font-size: 14rem;
     }
 
-    .choice-exam {
+    .versus-exam {
       display: flex;
       margin-top: 2rem;
     }
 
-    .choice-exam span {
+    .versus-exam span {
       flex: var(--hp);
       height: 8rem;
       padding: 1rem 1.25rem;
       font-size: 1.25rem;
     }
 
-    .choice .maybe {
+    .versus .maybe {
       min-height: 4.5rem;
       margin-top: 2rem;
       font-size: 1.375rem;
     }
 
-    .choice-ways {
+    .versus-ways {
       display: flex;
       gap: 3rem;
       align-items: center;
@@ -1076,7 +1091,7 @@
 
     .ruler-pieces span {
       height: 12rem;
-      font-size: min(1.95vw, 2.25rem);
+      font-size: min(1.9vw, 1.9rem);
     }
 
     .ruler-body li {
@@ -1147,7 +1162,7 @@
     }
 
     .ask > div:nth-of-type(n + 4) h3 b {
-      font-size: min(9.4vw, 9.4rem);
+      font-size: min(8.2vw, 8.2rem);
     }
 
     .ending {
