@@ -473,8 +473,8 @@
   }
 
   .nothing {
-    overflow-wrap: anywhere;
     padding-block: 1.5rem;
+    overflow-wrap: anywhere;
   }
 
   .nothing-count {

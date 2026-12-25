@@ -64,6 +64,34 @@ export const student = (page: Page) => {
       ).toBeVisible();
     },
 
+    /** On a computer the filters stand above the list; on a phone they open in a sheet. */
+    async filterByPlace(place: {
+      block: number;
+      period: number;
+      term: number;
+    }) {
+      if (isComputer(page)) {
+        for (const name of [
+          `Term ${place.term}`,
+          `Period ${place.period}`,
+          `Block ${place.block}`,
+        ]) {
+          await page.getByRole("button", { exact: true, name }).click();
+        }
+        return;
+      }
+      await page.getByRole("button", { name: /^Filters/ }).click();
+      const filters = page.getByRole("dialog", { name: "Filters" });
+      for (const name of [
+        `^Term ${place.term}`,
+        `^Period ${place.period}, block ${place.block}`,
+        "^Show \\d+ course",
+      ]) {
+        await filters.getByRole("button", { name: new RegExp(name) }).click();
+      }
+      await expect(filters).toBeHidden();
+    },
+
     async search(text: string) {
       await page.getByRole("searchbox", { name: "Search courses" }).fill(text);
     },
