@@ -15,11 +15,10 @@
    (`restrictions.ts`), a new kind of examination (`examination.ts`), a Swedish page that contradicts the English one. Read the page, then add the case and a test.
 3. Then it stops at the rules: change `admission` and `url` in each `rules/*.json`. The check lists every quote, number and course code that is no longer on the page.
    It can't see a requirement that is **new**: read the headings Profiler, Examenskrav and Särskilda kurskrav on each page.
-4. Run `data:check` and the tests, then read the diff.
+4. Each `look: do the prerequisites of X mean Y?` is a new pair for `buildsOn`: read the text, and add to `ONLY_IN` or `NOT_IN` (`prerequisites.ts`) when it means a subject.
+5. Run `data:check` and the tests, then read the diff.
 
 Between terms, delete only the pages you want to read again: `en_program_*` and `program_*` for the plans, `*kurs_*` for the courses.
-
-5. Each `look: do the prerequisites of X mean Y?` is a new pair for `buildsOn`: read the text, and add to `ONLY_IN` or `NOT_IN` (`prerequisites.ts`) when it means a subject.
 
 ## `course-details.json`
 What only a course's own page and the comparison need, by course code. Read it through `lib/course-details.ts`, on the server only.
