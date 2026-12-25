@@ -14,6 +14,30 @@ const LINE = 1.5;
 
 const y = (block: number) => (block - 1) * (HEIGHT + GAP);
 
+/** Two courses in one place: pushed apart, as in the large plan. `x` and `top` are the place's own corner. */
+export function FigureClash({
+  isMine,
+  top,
+  x,
+}: {
+  /** One of the two is the course the figure is about: a piece that flies to the plan starts here. */
+  isMine?: boolean;
+  top: number;
+  x: number;
+}) {
+  return (
+    <g className="figure-clash" data-mine={isMine ? "" : undefined}>
+      <rect height={HEIGHT / 2 - 0.5} width={WIDTH * 0.75} x={x} y={top} />
+      <rect
+        height={HEIGHT / 2 - 0.5}
+        width={WIDTH * 0.75}
+        x={x + WIDTH * 0.25}
+        y={top + HEIGHT / 2 + 0.5}
+      />
+    </g>
+  );
+}
+
 /** The course's own piece in one place. */
 function Mine({
   block,
@@ -24,7 +48,7 @@ function Mine({
   block: StudyBlock;
   /** Across both periods. */
   isWide: boolean;
-  kind: "clash" | "open" | "solid";
+  kind: "open" | "solid";
   period: number;
 }) {
   const width = isWide ? WIDTH * 2 + GAP : WIDTH;
@@ -107,15 +131,24 @@ export function CourseFigure({
             blocks[period].includes(block) &&
             !(period === 2 && runsThrough(block))
         )
-        .map(({ block, isTaken, key, period }) => (
-          <Mine
-            block={block}
-            isWide={runsThrough(block)}
-            key={key}
-            kind={isTaken ? "clash" : plain}
-            period={period}
-          />
-        ))}
+        .map(({ block, isTaken, key, period }) =>
+          isTaken ? (
+            <FigureClash
+              isMine
+              key={key}
+              top={y(block)}
+              x={(period - 1) * (WIDTH + GAP)}
+            />
+          ) : (
+            <Mine
+              block={block}
+              isWide={runsThrough(block)}
+              key={key}
+              kind={plain}
+              period={period}
+            />
+          )
+        )}
       {isStep ? (
         <rect
           className="figure-solid"

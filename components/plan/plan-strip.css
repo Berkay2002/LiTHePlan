@@ -43,11 +43,10 @@
 
   .strip {
     position: sticky;
-    top: calc(var(--message, 0px) - var(--plan-height));
+    top: calc(var(--plan-height) * -1);
     z-index: 20;
     height: calc(var(--plan-height) + var(--row));
     pointer-events: none;
-    transition: top 200ms var(--ease-out);
   }
 
   .strip-panel {
@@ -75,6 +74,9 @@
   }
 
   .strip-small-sum {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
     font-size: 0.9375rem;
     white-space: nowrap;
   }
@@ -218,6 +220,12 @@
     }
   }
 
+  html {
+    --pad-shut: 0.375rem;
+    --label-shut: 1.125rem;
+    --place-shut: 0.875rem;
+  }
+
   @media (min-width: 64rem) {
     .strip-head,
     .strip,
@@ -226,11 +234,10 @@
       --sum: clamp(4rem, 6vw, 5.5rem);
       --facts: calc(var(--sum) * 0.9 + 1rem);
       --label: 1.75rem;
-      --label-shut: 1.125rem;
       --pad: 0.75rem;
-      --pad-shut: 0.375rem;
-      --place-open: clamp(3.75rem, 8vh, 5.5rem);
-      --place-shut: 0.875rem;
+      --names: 1.375rem;
+      --hint: 1.75rem;
+      --place-open: clamp(3.5rem, 12vh - 2.25rem, 5.5rem);
       --row-shut: 3.375rem;
       --shrink: calc(
         2 *
@@ -238,6 +245,8 @@
         var(--facts) +
         var(--label) -
         var(--label-shut) +
+        var(--names) +
+        var(--hint) +
         4 *
         (var(--place-open) - var(--place-shut)) +
         var(--row) -
@@ -248,6 +257,8 @@
         2 +
         var(--facts) +
         var(--label) +
+        var(--names) +
+        var(--hint) +
         4 *
         var(--place-open) +
         9px
@@ -388,23 +399,65 @@
         (var(--place-open) - var(--place-shut))
       );
       --seam: 1.25rem;
+      grid-template-rows:
+        [names] calc(var(--names) * (1 - var(--p)))
+        [b1] var(--place) [b2] var(--place) [b3] var(--place) [b4] var(--place)
+        [b5];
+      grid-template-columns: [blocks] 1.25rem [p1] minmax(0, 1fr) [p2] minmax(
+          0,
+          1fr
+        ) [end];
+      margin-top: calc(var(--row-seam) * -1);
       contain: layout style;
     }
 
+    /* The plan says what stands where; shut, there is no room for it. */
+    .strip-name,
+    .strip-block,
+    .strip-hint {
+      font-size: 0.875rem;
+      line-height: 1.2;
+      color: var(--soft);
+      opacity: calc(1 - var(--p) * 4);
+    }
+
+    .strip-block {
+      grid-column: blocks;
+      align-self: center;
+      white-space: nowrap;
+    }
+
+    .strip-name {
+      grid-row: names;
+      align-self: start;
+    }
+
+    .strip-hint {
+      position: absolute;
+      bottom: 0;
+      height: var(--hint);
+      font-size: 1rem;
+      transform: translateY(
+        calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
+      );
+    }
+
+    /* In columns: a name that doesn't fit under its code goes to the next column, outside the piece. Never half a name. */
     .strip .piece {
-      padding: calc(0.4375rem * (1 - var(--p))) 0.625rem 0;
+      flex-wrap: wrap;
+      column-gap: 1rem;
+      place-content: flex-start;
+      padding: calc(0.375rem * (1 - var(--p))) 0.625rem 0;
     }
 
     .strip .piece-code {
+      width: 100%;
       font-size: calc(1.375rem - var(--p) * 0.5625rem);
       line-height: calc(1.5rem - var(--p) * 0.625rem);
     }
 
     .strip .piece-name {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      -webkit-line-clamp: 2;
+      width: 100%;
       line-height: 1.15;
       opacity: calc(1 - var(--p) * 2.5);
     }
@@ -412,6 +465,10 @@
     .strip .gap {
       flex-wrap: wrap;
       align-content: center;
+    }
+
+    .strip .gap[aria-pressed="true"] {
+      padding-inline: 0.625rem;
     }
 
     /* Shut, an open place is only its line: a number there would be too small to press. */
@@ -447,17 +504,23 @@
       display: none;
     }
 
-    /* Shut, two that clash stand side by side, so that both codes can still be read. */
+    /* Shut, two that clash stand side by side, so that both codes can be read, and still pushed apart. */
     .strip[data-shut] .clash {
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
       gap: 3px;
+      overflow: visible;
     }
 
     .strip[data-shut] .clash .piece {
       padding-inline: 0.375rem;
       margin-inline: 0;
       border-radius: 2px;
+      translate: 0 -1.5px;
+    }
+
+    .strip[data-shut] .clash .piece:nth-child(even) {
+      translate: 0 1.5px;
     }
 
     .strip[data-shut] .clash .piece-code {
@@ -531,7 +594,7 @@
     }
 
     .strip {
-      top: var(--message, 0px);
+      top: 0;
     }
 
     @supports (animation-timeline: view()) {
@@ -545,6 +608,38 @@
     html:has(.strip) {
       scroll-padding-top: 10rem;
     }
+
+    /* A message takes the shut plan's place, once the course has landed there. The search row stays as it is. */
+    html:has(.strip[data-shut]) .toast {
+      min-height: calc(
+        2 *
+        var(--pad-shut) +
+        var(--label-shut) +
+        4 *
+        var(--place-shut) +
+        9px
+      );
+    }
+
+    html:has(.strip[data-shut]) .toast[data-open] {
+      transition-delay: 500ms;
+    }
+  }
+
+  /* In a low window a place holds a code and two lines of a smaller name. */
+  @media (min-width: 64rem) and (max-height: 53rem) {
+    .strip .piece {
+      padding-top: calc(0.25rem * (1 - var(--p)));
+    }
+
+    .strip .piece-code {
+      line-height: calc(1.25rem - var(--p) * 0.375rem);
+    }
+
+    .strip .piece-name {
+      font-size: 0.875rem;
+      line-height: 1.1;
+    }
   }
 
   /* The plan stays in place, but there is no room to draw it small. */
@@ -552,12 +647,6 @@
     (min-width: 64rem) and (prefers-reduced-motion: reduce) {
     .strip-reopen:not([hidden]) {
       display: none;
-    }
-  }
-
-  @media (min-width: 64rem) and (max-height: 53rem) {
-    .strip .piece-name {
-      -webkit-line-clamp: 1;
     }
   }
 }
