@@ -68,7 +68,7 @@
     height: var(--plan-height);
   }
 
-  .strip-small .plan-figure {
+  .strip-small .plan-mini {
     flex: 0 1 auto;
     min-width: 0;
     height: 3rem;
@@ -116,7 +116,7 @@
       opacity 200ms var(--ease-out);
   }
 
-  .strip-chip .plan-figure {
+  .strip-chip .plan-mini {
     flex: none;
     height: 1.25rem;
   }
@@ -147,7 +147,7 @@
     }
 
     .strip-row:has(#search:not(:placeholder-shown))
-      :is(.strip-goal, .strip-chip .plan-figure) {
+      :is(.strip-goal, .strip-chip .plan-mini) {
       display: none;
     }
 
@@ -177,7 +177,7 @@
       width: 6.75rem;
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       height: 0.9375rem;
     }
 
@@ -192,7 +192,7 @@
       width: 2rem;
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       display: none;
     }
   }
@@ -209,7 +209,7 @@
       --row: 4rem;
     }
 
-    .strip-small .plan-figure {
+    .strip-small .plan-mini {
       height: 4rem;
     }
 
@@ -497,7 +497,7 @@
       );
     }
 
-    .strip-chip .plan-figure {
+    .strip-chip .plan-mini {
       display: none;
     }
 

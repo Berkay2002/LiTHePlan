@@ -25,7 +25,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 ## Where things are
 
 - `app/`: the addresses. `app/globals.css`: the design tokens and the base, nothing else.
-- `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`.
+- `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`. It stays loaded when the visitor goes on to another page, so two folders must never style the same class name.
 - `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. `lib/plan-store.ts` reads and saves it.
 - `lib/`: logic without React, with its test beside it.
 - `data/`: the courses. `scripts/catalogue/` builds them.
