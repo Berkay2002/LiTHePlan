@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Catalogue } from "@/types/course";
+import type { Catalogue, RemovedCourse } from "@/types/course";
 import { findProblems } from "./check";
 import { toExamination } from "./examination";
 import { toOfferings } from "./offerings";
@@ -282,6 +282,19 @@ describe("what the proof of December 2026 found missing", () => {
         ?.specialisations.find(({ code }) => code === "TMSO")?.name
     ).toBe("Master Profile in Mathematical Statistics and Optimization");
   });
+});
+
+it("lists as removed only courses that are gone, and replacements that exist", () => {
+  const read = (file: string) =>
+    JSON.parse(readFileSync(`data/${file}`, "utf8"));
+  const codes = (read("courses.json") as Catalogue).courses.map(({ id }) => id);
+  const removed: RemovedCourse[] = read("removed-courses.json");
+  expect(removed.filter(({ code }) => codes.includes(code))).toEqual([]);
+  expect(
+    removed.filter(
+      ({ replacedBy }) => replacedBy && !codes.includes(replacedBy)
+    )
+  ).toEqual([]);
 });
 
 describe("the wordings of an exclusion", () => {

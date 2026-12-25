@@ -195,6 +195,19 @@ export interface Catalogue {
   terms: Record<StudyTerm, string>;
 }
 
+/** `data/removed-courses.json`: courses that were on the site before and are not in the catalogue. */
+export interface RemovedCourse {
+  code: string;
+  kind: "closed" | "not-given" | "not-in-plans";
+  name: string;
+  nameSv: string;
+  /** Whole sentences, ready to show. */
+  reason: string;
+  /** Only when the university names one; it is in the catalogue. */
+  replacedBy?: string;
+  url: string;
+}
+
 /** What a page says about where the course data comes from. */
 export type CatalogueAbout = Pick<
   Catalogue,

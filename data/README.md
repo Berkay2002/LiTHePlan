@@ -23,7 +23,8 @@ Between terms, delete only the pages you want to read again: `en_program_*` and 
 - `programmes` and `leftOut`: is a programme gone, or can one now be planned?
 - `credits`, `levelCode` and `excludes` of courses that were there before: they change what a finished plan is worth.
 - `offerings`: a course that moved to another term, period or module.
-- Courses that are gone: students have them in saved plans.
+- Courses that are gone: students have them in saved plans. Add each one to `removed-courses.json` by hand: its page says "The course is
+  disused" and names the replacement, or the plans strike it through. A test stops you if a course there is back.
 
 ## Oddities in the source
 - `6*` is the credits of the whole course, printed once per period. Count it once.
