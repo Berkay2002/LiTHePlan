@@ -22,6 +22,7 @@ export function Results({
   catalogue: {
     change,
     choosePlace,
+    corrected,
     countWith,
     elsewhere,
     fits,
@@ -88,6 +89,7 @@ export function Results({
         <>
           <ListHead
             compared={isMaybe && found ? found.map(({ id }) => id) : []}
+            corrected={corrected}
             count={found?.length ?? null}
             counts={counts}
             countWith={countWith}
@@ -135,7 +137,7 @@ export function Results({
               onFits={setFits}
               onMaybe={setMaybe}
               onReset={reset}
-              text={text}
+              text={corrected ?? text}
             />
           ) : null}
           {elsewhere.length > 0 ? (

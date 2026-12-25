@@ -62,7 +62,7 @@ export function Catalogue({
 }) {
   const planning = usePlan();
   const { coursesFailed, plan, retryCourses } = planning;
-  const catalogue = useCatalogue(programmes);
+  const catalogue = useCatalogue(programmes, leftOut);
   const isWide = useIsWide();
   const {
     change,

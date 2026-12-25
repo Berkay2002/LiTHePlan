@@ -16,12 +16,15 @@ import {
   countFilters,
   EMPTY_QUERY,
   findCourses,
+  forgive,
+  isTooShort,
   readQuery,
   readSort,
   sortCourses,
   writeQuery,
 } from "@/lib/course-query";
 import { useMaybe } from "@/lib/maybe-list";
+import { findProgrammes, type LeftOutProgramme } from "@/lib/programme-search";
 import type { ListedCourse, Programme } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
@@ -43,7 +46,10 @@ const readAddress = () => {
 };
 
 /** What the student is looking for, what that finds, and the address that says it. */
-export function useCatalogue(programmes: Pick<Programme, "code">[]) {
+export function useCatalogue(
+  programmes: Pick<Programme, "code" | "name" | "nameSv">[],
+  leftOut: LeftOutProgramme[]
+) {
   const { courses, plan, programme: chosen, setProgramme } = useCourses();
   // An old link, or a programme that is no longer in the data.
   const isKnown = programmes.some(({ code }) => code === chosen);
@@ -76,7 +82,19 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     () => ({ ...filters, programme }),
     [filters, programme]
   );
-  const sought = useDeferredValue(query);
+  const asked = useDeferredValue(query);
+  const corrected = useMemo(
+    () =>
+      courses &&
+      findProgrammes([...programmes, ...leftOut], asked.text).length === 0
+        ? forgive(courses, asked.text)
+        : null,
+    [asked.text, courses, leftOut, programmes]
+  );
+  const sought = useMemo(
+    () => (corrected ? { ...asked, text: corrected } : asked),
+    [asked, corrected]
+  );
   // Together with `sought`: before it there would be a glimpse of all courses.
   const isAsked = useDeferredValue(isAddressRead);
   const fits = fitsWith !== null;
@@ -210,7 +228,10 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   );
   /** What the words find outside the student's programme: often what somebody looks for by its code. */
   const elsewhere = useMemo(() => {
-    const isWider = sought.programme && sought.text.trim() && !isMaybe;
+    const isWider =
+      sought.programme &&
+      sought.text.trim() &&
+      !(isTooShort(sought.text) || isMaybe);
     if (!(search && found && isWider)) {
       return [];
     }
@@ -270,6 +291,7 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
       },
       [setProgramme]
     ),
+    corrected,
     countWith: useCallback(
       (next: Partial<CourseQuery>) =>
         search?.({ ...sought, ...next }).length ?? null,

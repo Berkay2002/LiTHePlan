@@ -8,9 +8,9 @@ import {
 } from "@/components/compare/words";
 import { joinWords } from "@/components/plan/places";
 import { SitePage } from "@/components/site/site-page";
-import removed from "@/data/removed-courses.json";
 import { getCourse, listedById } from "@/lib/catalogue";
 import { compareHref, readCompared } from "@/lib/compare";
+import { removedCourses } from "@/lib/removed-courses";
 
 interface Props {
   params: Promise<{ codes: string }>;
@@ -69,7 +69,7 @@ export default async function Page({ params }: Props) {
     ...codes
       .filter((code) => !getCourse(code))
       .map((code) => {
-        const gone = removed.find((one) => one.code === code);
+        const gone = removedCourses.find((one) => one.code === code);
         return gone
           ? `${code} ${gone.name} isn’t in the course list any more. ${gone.reason.replaceAll("'", "’")}`
           : `No course here has the code ${code}.`;

@@ -56,7 +56,7 @@ function PieceLink({
       {/* The dash stays with the word before it. The one word too long for the narrowest place may divide. */}
       <span className="reader-name">
         {course.name
-          .replace(" - ", "\u00a0– ")
+          .replace(" – ", "\u00a0– ")
           .replace("harmaceutical", "harma\u00adceutical")}
       </span>
       <span className="reader-foot">

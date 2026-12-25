@@ -4,6 +4,7 @@ import { Select as Base } from "@base-ui/react/select";
 import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { useMedia } from "@/components/plan/use-wide";
+import { useBack } from "./use-back";
 
 /** Two and a half rows. */
 const ENOUGH = 130;
@@ -38,15 +39,21 @@ export function Select<Value extends number | string>({
   const field = useRef<HTMLButtonElement>(null);
   /** With some room below it the list hangs there, shorter if it must, so that it doesn't cover the plan above it. */
   const [hangs, setHangs] = useState(true);
+  /** Its rows can be wider than the field: then it grows towards the middle of the page, never out in the margin. */
+  const [align, setAlign] = useState<"end" | "start">("start");
   const isPhone = useMedia("(max-width: 47.99rem)");
   const isSheet = isPhone || groups.length > 1;
+  useBack(isOpen && isSheet, () => setIsOpen(false));
   return (
     <div className={`field ${className}`}>
       <Base.Root
         modal={isSheet}
         onOpenChange={(next) => {
-          const bottom = field.current?.getBoundingClientRect().bottom ?? 0;
-          setHangs(window.innerHeight - bottom > ENOUGH);
+          const place = field.current?.getBoundingClientRect();
+          if (place) {
+            setHangs(window.innerHeight - place.bottom > ENOUGH);
+            setAlign(place.left > window.innerWidth / 2 ? "end" : "start");
+          }
           setIsOpen(next);
         }}
         onValueChange={onChange}
@@ -63,7 +70,7 @@ export function Select<Value extends number | string>({
             <Base.Backdrop className="sheet-backdrop select-backdrop" />
           ) : null}
           <Base.Positioner
-            align="start"
+            align={align}
             alignItemWithTrigger={false}
             className={`select-positioner ${isSheet ? "sheet-viewport" : ""}`}
             collisionAvoidance={hangs ? { side: "none" } : undefined}

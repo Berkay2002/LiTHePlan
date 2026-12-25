@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
-import removed from "@/data/removed-courses.json";
-import type { RemovedCourse } from "@/types/course";
+import { removedCourses } from "@/lib/removed-courses";
 import { useCode } from "./gone-switch";
 import "./course-page.css";
 
@@ -12,7 +11,7 @@ const REPLACED = /^(.*) \w+ (replaces it.*)\.$/;
 /** A course that was here: its code thin, as everything that is open, and the one that takes its place in full weight. */
 export function GoneCourse() {
   const code = useCode();
-  const course = (removed as RemovedCourse[]).find((one) => one.code === code);
+  const course = removedCourses.find((one) => one.code === code);
   if (!course) {
     return null;
   }

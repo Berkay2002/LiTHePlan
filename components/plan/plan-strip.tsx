@@ -305,7 +305,7 @@ export function PlanStrip({
                 )}
                 <span
                   className={
-                    isMaster ? "" : "max-lg:sr-only @max-[44rem]/page:sr-only"
+                    isMaster ? "" : "max-lg:sr-only @max-[60rem]/page:sr-only"
                   }
                 >
                   {" "}
