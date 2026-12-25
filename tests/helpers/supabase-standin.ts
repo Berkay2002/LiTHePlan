@@ -130,7 +130,7 @@ function answerToken(url: URL, body: Record<string, string>): Answer {
   if (grant === "refresh_token") {
     user = state.users.find(({ id }) => body.refresh_token === `refresh-${id}`);
   } else if (grant === "pkce") {
-    // The code in the address after Google: here simply the person's e-mail address
+    // The code in the address after Google: here simply the person's email address
     user = state.users.find(({ email }) => email === body.auth_code);
   } else {
     user = state.users.find(

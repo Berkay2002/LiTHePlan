@@ -45,7 +45,7 @@ const inAccount = async (userId: string) => {
 
 const signIn = async (page: Page, email: string, password = PASSWORD) => {
   await page.goto("/login");
-  await page.getByLabel("E-mail address").fill(email);
+  await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { exact: true, name: "Sign in" }).click();
 };
@@ -131,6 +131,20 @@ test("two different plans: asks which to keep, and puts the other aside", async 
   ).toBeVisible();
   await page.getByRole("main").getByRole("link", { name: "Open" }).click();
   await expect(page.getByRole("main")).toContainText("TSBK07");
+
+  // Removing it can be taken back, and the other tab follows.
+  await page.goto("/account");
+  const second = await context.newPage();
+  await second.goto("/account");
+  const asideHere = page.getByRole("heading", { name: "Plans put aside" });
+  const asideThere = second.getByRole("heading", { name: "Plans put aside" });
+  await expect(asideThere).toBeVisible();
+  await page.getByRole("button", { exact: true, name: "Remove" }).click();
+  await expect(asideHere).toBeHidden();
+  await expect(asideThere).toBeHidden();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(asideHere).toBeFocused();
+  await expect(asideThere).toBeVisible();
 });
 
 test("a wrong password, a taken address and a short password are explained", async ({
@@ -139,11 +153,11 @@ test("a wrong password, a taken address and a short password are explained", asy
   const user = await makeUser();
   await signIn(page, user.email, "wrong-password");
   await expect(page.getByRole("alert").filter({ hasText: /./ })).toHaveText(
-    "The e-mail address or the password is wrong."
+    "The email address or the password is wrong."
   );
 
   await page.goto("/signup");
-  await page.getByLabel("E-mail address").fill(`${randomUUID()}@example.com`);
+  await page.getByLabel("Email address").fill(`${randomUUID()}@example.com`);
   await page.getByLabel("New password").fill("short");
   await page.getByRole("button", { name: "Create an account" }).click();
   await expect(page.getByRole("main")).toContainText(
@@ -237,7 +251,7 @@ test("signing out on a shared computer leaves nothing behind", async ({
   await page
     .getByRole("button", { name: "Sign out and clear this browser" })
     .click();
-  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page).toHaveURL(/\/courses$/);
   const left = await page.evaluate(() => JSON.stringify({ ...localStorage }));
   expect(left).not.toContain("TDDE01");
   expect(await page.context().cookies()).toEqual([]);
@@ -261,6 +275,12 @@ test("deleting the account removes its plan and keeps the one in the browser", a
   const { users } = (await tell("/__state")) as { users: { id: string }[] };
   expect(users.map(({ id }) => id)).not.toContain(user.id);
   expect(await inAccount(user.id)).toBeNull();
+
+  // It may be the last copy, so clearing the browser can be taken back.
+  await page.getByRole("button", { name: "Clear this browser too" }).click();
+  await expect(page.getByRole("main")).toContainText("0 hp");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("main")).toContainText("6 hp");
   await student(page).expectPlan({ 7: ["TDDE01"] });
 });
 

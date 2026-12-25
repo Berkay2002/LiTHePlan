@@ -14,10 +14,7 @@ export default async function Page({
 }) {
   const { token_hash: tokenHash } = await searchParams;
   return (
-    <Entrance
-      intro="When you save it, your other devices are signed out within an hour."
-      title="New password"
-    >
+    <Entrance title="New password">
       <NewPassword tokenHash={tokenHash} />
     </Entrance>
   );
