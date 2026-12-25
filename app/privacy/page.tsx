@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlanHere } from "@/components/account/plan-here";
 import {
   LegalPage,
   LegalPart,
@@ -22,12 +23,14 @@ export default function Page() {
     >
       <LegalPart light="for everyone" title="In your browser">
         <p>
-          Your plan, your programme, and whether you chose the light or the dark
-          theme. Clear the site’s data in your browser and they are gone.
+          Your plan and earlier copies of it, your programme, the theme you
+          chose, and which account the plan belongs to. Clear the site’s data in
+          your browser and they are gone.
         </p>
+        <PlanHere />
         <p>
-          A link that you share has the plan’s course codes in it, and nothing
-          about you.
+          A link that you share holds the plan’s course codes and your
+          programme, and nothing else about you.
         </p>
       </LegalPart>
       <LegalPart light="if you make one" title="In your account">
@@ -43,8 +46,16 @@ export default function Page() {
           <div>
             <dt>Your plan</dt>
             <dd>
-              Only you can open it. The exception is a plan you shared with the
-              old site’s link: whoever has that link can still open it.
+              Only you, and the person who runs the site, can open it. The
+              exception is a plan saved on the old site: anyone who has its old
+              link can open it, also after you change it.
+            </dd>
+          </div>
+          <div>
+            <dt>Your user name</dt>
+            <dd>
+              From the old site, or made from your e-mail address. It isn’t used
+              any more.
             </dd>
           </div>
           <div>
@@ -63,8 +74,9 @@ export default function Page() {
           </div>
         </dl>
         <p>
-          While you are signed in, your browser keeps a cookie that says so. The
-          site has no other cookies.
+          While you are signed in, your browser keeps a cookie that says so.
+          Signing in with Google, or asking for a link by e-mail, leaves one
+          more, which recognises you when you come back. The site has no others.
         </p>
       </LegalPart>
       <LegalPart light="who else handles it" title="Behind the site">
@@ -88,7 +100,7 @@ export default function Page() {
           <a className="underline" href={PRIVATE_MESSAGE}>
             a private message on GitHub
           </a>
-          . The site is a student project, made by the owner of{" "}
+          . The site is one person’s own project, made by the owner of{" "}
           <a className="underline" href={REPOSITORY_URL}>
             its GitHub page
           </a>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LegalPage
-      intro="A free site by a student, for students. This is what you can expect from it."
+      intro="One person’s own project, free to use. This is what you can expect from it."
       title="Terms"
     >
       <LegalPart light="not the university’s" title="A planner">
