@@ -19,9 +19,7 @@ export function useLeavingSheet(sheet: ReactElement<SheetProps> | null) {
   if (sheet) {
     last.current = sheet;
   }
-  return (
-    sheet ?? (last.current && cloneElement(last.current, { open: false }))
-  );
+  return sheet ?? (last.current && cloneElement(last.current, { open: false }));
 }
 
 /** From the bottom on a phone, in the middle on a computer. */

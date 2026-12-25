@@ -12,7 +12,7 @@ const DESCRIPTION = `Unofficial course planner for engineering students at LinkÃ
 export const viewport: Viewport = {
   themeColor: [
     { color: "#e0dedc", media: "(prefers-color-scheme: light)" },
-    { color: "#1c070e", media: "(prefers-color-scheme: dark)" },
+    { color: "#3a1322", media: "(prefers-color-scheme: dark)" },
   ],
   viewportFit: "cover",
 };
@@ -82,11 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      className={anek.variable}
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html className={anek.variable} lang="en" suppressHydrationWarning>
       <head>
         <StructuredData />
       </head>

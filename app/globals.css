@@ -78,16 +78,16 @@
 }
 
 .dark {
-  --ground: #1c070e;
-  --gap: #35161f;
+  --ground: #3a1322;
+  --gap: #4f2434;
   --gap-hover: #45202b;
-  --taken: #6e4b55;
-  --ink: #f0e9e6;
-  --on-ink: #2a0a15;
-  --soft: #bfa6ac;
-  --sheet: #2a0f18;
-  --on-mark: #2a0a15;
-  --rule: #4b2934;
+  --taken: #8b6470;
+  --ink: #f5eeea;
+  --on-ink: #3a0f1e;
+  --soft: #d8c2c7;
+  --sheet: #522637;
+  --on-mark: #3a0f1e;
+  --rule: #74485a;
   color-scheme: dark;
 }
 

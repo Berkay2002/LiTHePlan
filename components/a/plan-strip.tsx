@@ -75,15 +75,13 @@ export function PlanStrip({
         <div className="strip-panel">
           <div className="wrap strip-plan">
             <p className="strip-facts">
-              <span className="strip-total">{evaluation.totalCredits}</span>
-              <span className="strip-of">
-                of {MASTER_PROGRAM_TARGET_CREDITS} hp
-              </span>
+              <span className="strip-sum">
+                <b>{evaluation.totalCredits}</b>{" "}
+                <span>of {MASTER_PROGRAM_TARGET_CREDITS} hp</span>
+              </span>{" "}
               <span className="strip-advanced">
-                <span aria-hidden="true" className="key-solid lg:hidden" />
                 <b>{evaluation.advancedCredits}</b> of{" "}
-                {MASTER_PROGRAM_MIN_ADVANCED_CREDITS}{" "}
-                <span className="max-lg:sr-only">avancerad nivå</span>
+                {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} avancerad nivå
               </span>
             </p>
             {MASTER_PROGRAM_TERMS.map((term) => {
@@ -95,7 +93,7 @@ export function PlanStrip({
                   <p className="strip-label">
                     <b>Term {term}</b>
                     <span className="max-lg:hidden">{terms[term]}</span>
-                    <span className="strip-credits">{credits} hp</span>
+                    <span className="strip-credits max-lg:hidden">{credits} hp</span>
                   </p>
                   <TermBoard
                     counts={counts}

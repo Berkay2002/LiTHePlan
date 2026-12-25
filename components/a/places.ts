@@ -39,9 +39,9 @@ export interface TermLayout {
   /** Two or more courses in one place. */
   clashes: { block: StudyBlock; courses: Course[]; period: StudyPeriod }[];
   gaps: { block: StudyBlock; period: StudyPeriod }[];
+  pieces: Piece[];
   /** Courses that change block between the periods. */
   steps: { course: Course; from: StudyBlock; to: StudyBlock }[];
-  pieces: Piece[];
   /** Given in this term, but without a timetable block. */
   unplaced: Course[];
 }
@@ -174,13 +174,12 @@ export function countPerPlace(
 }
 
 const list = (blocks: number[]) =>
-  `block${blocks.length > 1 ? "s" : ""} ${blocks.join(" and ")}`;
+  blocks.length > 1
+    ? `blocks ${blocks.slice(0, -1).join(", ")} and ${blocks.at(-1)}`
+    : `block ${blocks[0]}`;
 
 /** "period 1, block 4, then period 2, block 1" */
-export function describeTime(
-  course: Course,
-  term: MasterProgramTerm
-): string {
+export function describeTime(course: Course, term: MasterProgramTerm): string {
   const first = getCourseBlocksForPeriod(course, 1, term);
   const second = getCourseBlocksForPeriod(course, 2, term);
   const inFirst = courseAppearsInPeriod(course, 1, term);

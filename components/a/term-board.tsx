@@ -68,7 +68,9 @@ export function TermBoard({
           aria-hidden="true"
           className={`step step-${levelOf(course)}`}
           key={course.id}
-          style={{ gridRow: `${Math.min(from, to)} / ${Math.max(from, to) + 1}` }}
+          style={{
+            gridRow: `${Math.min(from, to)} / ${Math.max(from, to) + 1}`,
+          }}
         />
       ))}
       {pieces.map(({ block, course, isContinued, span, startsIn }) => (

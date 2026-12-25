@@ -64,9 +64,7 @@ export const CourseRow = memo(function Row({
         }
         aria-pressed={inTerm !== null}
         className="row-add"
-        onClick={(event) =>
-          onToggle(course, event.currentTarget.closest("li"))
-        }
+        onClick={(event) => onToggle(course, event.currentTarget.closest("li"))}
         type="button"
       >
         {inTerm ? (

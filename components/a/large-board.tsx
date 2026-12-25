@@ -1,6 +1,4 @@
-import {
-  type MasterProgramTerm,
-} from "@/lib/profile-constants";
+import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
 import { layoutTerm, type Place } from "./places";

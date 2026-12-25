@@ -193,8 +193,8 @@ export function Filters({
           )}
         </div>
         <p className="field-help">
-          The week’s hours are divided into four timetable blocks. Two courses in
-          the same block and period clash.
+          The week’s hours are divided into four timetable blocks. Two courses
+          in the same block and period clash.
         </p>
       </fieldset>
       <label className="switch">

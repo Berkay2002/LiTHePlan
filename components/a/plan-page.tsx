@@ -90,15 +90,8 @@ export function PlanPage({
 }: {
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const {
-    clear,
-    evaluation,
-    issues,
-    plan,
-    programme,
-    saved,
-    termOf,
-  } = usePlan();
+  const { clear, evaluation, issues, plan, programme, saved, termOf } =
+    usePlan();
   const counts = usePlaceCounts();
   const router = useRouter();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
@@ -192,7 +185,7 @@ export function PlanPage({
             needed={MASTER_PROGRAM_MIN_ADVANCED_CREDITS}
             solid={advancedCredits}
           >
-            of {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå
+            of {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} avancerad nivå
           </Credits>
           {bestArea ? (
             <Credits
@@ -270,10 +263,8 @@ export function PlanPage({
       <div className="wrap plan-foot">
         <p>
           The number in an open place is how many{" "}
-          {programme
-            ? "of your programme’s courses"
-            : "courses"}{" "}
-          fit there without a clash.
+          {programme ? "of your programme’s courses" : "courses"} fit there
+          without a clash.
         </p>
         {isEmpty || !plan ? null : (
           <button className="text-link" onClick={() => clear()} type="button">

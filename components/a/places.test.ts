@@ -46,7 +46,8 @@ describe("countPerPlace", () => {
     for (const { block, period } of layoutTerm(plan.terms[7], 7).gaps) {
       expect(counts.get(`7-${period}-${block}`)).toBeGreaterThan(0);
     }
-    expect(counts.get("7-1-2")).toBe(0);
+    // Taken, but TEAE01 is given in this place or in period 2, where it fits.
+    expect(counts.get("7-1-2")).toBe(1);
   });
 });
 

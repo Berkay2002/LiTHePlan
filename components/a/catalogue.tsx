@@ -225,14 +225,16 @@ export function Catalogue({
 
   const showList = useCallback(() => {
     const top = list.current?.getBoundingClientRect().top ?? 0;
-    const strip = document.querySelector(".strip-panel");
-    const collapsed = Number.parseFloat(
-      strip ? getComputedStyle(strip).getPropertyValue("--shut-px") : "0"
-    );
+    const strip = document.querySelector<HTMLElement>(".strip");
+    const track = document.querySelector(".strip-track");
+    const travel = track
+      ? Number.parseFloat(getComputedStyle(track, "::before").height)
+      : 0;
+    const shut = (strip?.offsetHeight ?? 0) - travel;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollBy({
       behavior: calm ? "auto" : "smooth",
-      top: top - (collapsed || 180),
+      top: top - shut,
     });
   }, []);
 
@@ -282,7 +284,7 @@ export function Catalogue({
         } as Place)
       : null;
 
-  /** Above the plan on a phone; beside the search, where it stays in view, on a computer. */
+  /** Above the plan on a phone; in the search row, where it stays in view, on a computer. */
   const chooseProgramme = (className: string) => (
     <Select
       className={className}
@@ -300,16 +302,6 @@ export function Catalogue({
         </option>
       ))}
     </Select>
-  );
-  const filterForm = (
-    <Filters
-      countAt={countAt}
-      fits={fits}
-      onChange={change}
-      onFits={(on) => setFitsWith(on ? "latest" : null)}
-      options={options}
-      query={query}
-    />
   );
   const termSheet = useLeavingSheet(
     openTerm && (
@@ -345,7 +337,10 @@ export function Catalogue({
         <Address onRead={readAddress} />
       </Suspense>
       <div className="wrap intro">
-        <h1>Choose your courses for terms 7, 8 and 9</h1>
+        <h1>
+          Choose your courses{" "}
+          <span className="light">for terms 7, 8 and 9</span>
+        </h1>
         {chooseProgramme("lg:hidden")}
       </div>
 
@@ -381,8 +376,37 @@ export function Catalogue({
               </button>
             ) : null}
           </label>
+          <Select
+            className="max-lg:hidden"
+            label="Term"
+            onChange={(term) =>
+              change({
+                term: term ? (Number(term) as MasterProgramTerm) : null,
+              })
+            }
+            value={query.term ? `${query.term}` : null}
+          >
+            <option value="">All terms</option>
+            {MASTER_PROGRAM_TERMS.map((term) => (
+              <option key={term} value={term}>
+                Term {term}
+              </option>
+            ))}
+          </Select>
+          <Select
+            className="max-lg:hidden"
+            label="Level"
+            onChange={(level) =>
+              change({ level: level as CourseQuery["level"] })
+            }
+            value={query.level}
+          >
+            <option value="">Both levels</option>
+            <option value="avancerad nivå">Avancerad nivå</option>
+            <option value="grundnivå">Grundnivå</option>
+          </Select>
           <button
-            className="filter-button lg:hidden"
+            className="filter-button"
             onClick={() => setAreFiltersOpen(true)}
             type="button"
           >
@@ -393,9 +417,6 @@ export function Catalogue({
       </PlanStrip>
 
       <div className="wrap browse" ref={list}>
-        <aside aria-label="Filters" className="browse-filters max-lg:hidden">
-          {filterForm}
-        </aside>
         <section aria-label="Courses" className="browse-list">
           <div className="list-head">
             <h2 aria-live="polite">
@@ -511,7 +532,14 @@ export function Catalogue({
         open={areFiltersOpen}
         title="Filters"
       >
-        {filterForm}
+        <Filters
+          countAt={countAt}
+          fits={fits}
+          onChange={change}
+          onFits={(on) => setFitsWith(on ? "latest" : null)}
+          options={options}
+          query={query}
+        />
       </Sheet>
       {termSheet}
       <CourseSheet
@@ -523,4 +551,3 @@ export function Catalogue({
     </>
   );
 }
-

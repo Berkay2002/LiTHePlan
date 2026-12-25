@@ -32,10 +32,12 @@ export function SiteFooter() {
           <h2>The course data</h2>
           <p>
             Read on {readOn} from{" "}
-            <a href={catalogue.source}>Studieinfo, the university’s own pages</a>
+            <a href={catalogue.source}>
+              Studieinfo, the university’s own pages
+            </a>
             , for students admitted in{" "}
-            {catalogue.admission.replace("HT", "autumn")}. Course plans for coming
-            terms are preliminary and can change.
+            {catalogue.admission.replace("HT", "autumn")}. Course plans for
+            coming terms are preliminary and can change.
           </p>
         </div>
         <div>

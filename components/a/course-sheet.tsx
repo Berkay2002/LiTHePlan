@@ -1,6 +1,9 @@
 "use client";
 
-import { type PlanContextValue, usePlan } from "@/components/plan/plan-provider";
+import {
+  type PlanContextValue,
+  usePlan,
+} from "@/components/plan/plan-provider";
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
 import { findFits } from "@/lib/plan-checks";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
