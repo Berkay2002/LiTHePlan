@@ -6,6 +6,7 @@ import type { Programme } from "@/types/course";
 const LINKS = [
   { href: "/courses", label: "Courses" },
   { href: "/profile/edit", label: "My plan" },
+  { href: "/compare", label: "Compare two courses" },
   { href: "/about", label: "How it works" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

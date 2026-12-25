@@ -1,0 +1,50 @@
+@layer components {
+  /* One line, that a phone moves sideways. It stays while the page scrolls, since the list is very long. */
+  .letters {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    /* The first letter, and not its place to press, stands in line with the page */
+    margin-inline: -0.9375rem;
+    margin-top: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--ground);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .letters a {
+    display: grid;
+    flex: none;
+    place-items: center;
+    /* Half a letter at the edge of a phone says that there are more */
+    min-width: clamp(2.75rem, 100vw / 7.5, 3.25rem);
+    min-height: 2.75rem;
+    font-size: 1.125rem;
+    font-stretch: 112%;
+  }
+
+  .all-courses li[id] {
+    scroll-margin-top: 2.75rem;
+  }
+
+  /* In several columns, or near the end, it can't come to the top */
+  .all-courses li:target .programme-letter {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (min-width: 48rem) {
+    .letters a {
+      flex: 0 1 2.75rem;
+      min-width: 0;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .letters a:hover {
+      background: var(--hover);
+    }
+  }
+}

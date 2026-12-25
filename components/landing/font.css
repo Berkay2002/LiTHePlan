@@ -1,0 +1,21 @@
+/* The visitor's own letters, as narrow as the logo's: see app/fonts/fallback.css */
+@font-face {
+  font-family: shoulders-arial;
+  font-weight: 900;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  ascent-override: 145.3%;
+  descent-override: 31.5%;
+  line-gap-override: 0%;
+  size-adjust: 67.7%;
+}
+
+@font-face {
+  font-family: shoulders-roboto;
+  font-weight: 900;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  ascent-override: 121.9%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+  size-adjust: 80.7%;
+}

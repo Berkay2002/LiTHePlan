@@ -13,7 +13,8 @@
   }
 
   .degree-head h1 {
-    font-size: min(2.25rem, 10.5vw);
+    /* "Master’s Programme" is just over ten times as wide as it is high, and always gets one line on a phone */
+    font-size: min(2.25rem, (100vw - 2rem) / 10.3);
     line-height: 1;
     letter-spacing: -0.025em;
     hyphens: auto;
@@ -423,7 +424,9 @@
         display: none;
       }
 
-      .names-row::details-content {
+      /* Here a folded row looks like an open one */
+      .names-row::details-content,
+      .names-row:not([open])::details-content {
         display: grid;
         grid-template-columns: 5rem repeat(2, minmax(0, 1fr));
         gap: 0.5rem 2rem;
@@ -433,7 +436,7 @@
 
       .names-row .names-title {
         display: block;
-        grid-row: 1 / span 2;
+        grid-row: 1;
         grid-column: 1;
       }
 
@@ -448,6 +451,13 @@
 
       .names-place[data-place="second"] {
         grid-column: 3;
+      }
+
+      /* One course in both periods, and nothing in period 1 alone: period 2 stands beside it, and not under a gap */
+      .names-place[data-place="both"]:not(:has(li + li)):has(
+          + [data-place="second"]
+        ) {
+        grid-column: 2;
       }
 
       .names-row h4 {
@@ -515,7 +525,7 @@
       min-height: 2.25rem;
     }
 
-    .names-row ul {
+    .names-row ul:has(li + li) {
       columns: 2 14rem;
       column-gap: 2rem;
     }
