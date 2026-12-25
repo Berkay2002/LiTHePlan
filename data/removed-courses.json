@@ -1,0 +1,366 @@
+[
+  {
+    "code": "TANA09",
+    "name": "Numerical Algorithms in Computer Science",
+    "nameSv": "Datatekniska beräkningar",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TANA24 replaces it.",
+    "replacedBy": "TANA24",
+    "url": "https://studieinfo.liu.se/en/kurs/TANA09"
+  },
+  {
+    "code": "TATA54",
+    "name": "Number Theory",
+    "nameSv": "Talteori",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TATA54"
+  },
+  {
+    "code": "TBMT09",
+    "name": "Physiological Pressures and Flows",
+    "nameSv": "Fysiologiska tryck och flöden",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TBMT09"
+  },
+  {
+    "code": "TBMT14",
+    "name": "Biomedical Engineering - Project Course",
+    "nameSv": "Projektkurs i medicinsk teknik, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TBMT39 replaces it.",
+    "replacedBy": "TBMT39",
+    "url": "https://studieinfo.liu.se/en/kurs/TBMT14"
+  },
+  {
+    "code": "TBMT32",
+    "name": "Perspectives on Biomedical Engineering",
+    "nameSv": "Medicintekniska utblickar",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then. Some programmes have it earlier, in term 2.",
+    "url": "https://studieinfo.liu.se/en/kurs/TBMT32"
+  },
+  {
+    "code": "TDDD37",
+    "name": "Database Technology",
+    "nameSv": "Databasteknik",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026. Some programmes have it earlier, in term 5.",
+    "url": "https://studieinfo.liu.se/en/kurs/TDDD37"
+  },
+  {
+    "code": "TDDE50",
+    "name": "Megagame - Design for Sustainable Development in the Light of Climate Change",
+    "nameSv": "Megagame - design för hållbar utveckling i ett förändrat klimat",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TDDE50"
+  },
+  {
+    "code": "TDDE58",
+    "name": "Wireless Connectivity",
+    "nameSv": "Trådlösa kommunikationsnätverk",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TDDE58"
+  },
+  {
+    "code": "TFBI25",
+    "name": "Environmental Health Assessment and Toxicology",
+    "nameSv": "Miljöhälsobedömning och toxikologi",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2027. Some programmes have it earlier, in term 5.",
+    "url": "https://studieinfo.liu.se/en/kurs/TFBI25"
+  },
+  {
+    "code": "TFTB48",
+    "name": "Biomedical Materials",
+    "nameSv": "Biomedicinska material",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TFTB48"
+  },
+  {
+    "code": "TFYA30",
+    "name": "Supramolecular Chemistry",
+    "nameSv": "Supramolekylär kemi",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025.",
+    "url": "https://studieinfo.liu.se/en/kurs/TFYA30"
+  },
+  {
+    "code": "TFYA99",
+    "name": "Project Course in Applied Physics, CDIO",
+    "nameSv": "Projektkurs i teknisk fysik, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TFYB13 replaces it.",
+    "replacedBy": "TFYB13",
+    "url": "https://studieinfo.liu.se/en/kurs/TFYA99"
+  },
+  {
+    "code": "TFYM02",
+    "name": "Solid State Physics II",
+    "nameSv": "Fasta tillståndets fysik II",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TFYM02"
+  },
+  {
+    "code": "TFYM03",
+    "name": "Nanophysics",
+    "nameSv": "Nanofysik",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026, and says that the course is cancelled then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TFYM03"
+  },
+  {
+    "code": "TGTU59",
+    "name": "Responding to Global Climate Change",
+    "nameSv": "Den globala klimatförändringen",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026. TGT100 replaces it in part.",
+    "replacedBy": "TGT100",
+    "url": "https://studieinfo.liu.se/en/kurs/TGTU59"
+  },
+  {
+    "code": "TGTU95",
+    "name": "Philosophy of Science and Technology",
+    "nameSv": "Vetenskapens och teknologins filosofi",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TGTU95"
+  },
+  {
+    "code": "TKMJ32",
+    "name": "Integrated Product Service Engineering",
+    "nameSv": "Integrerad produkt- och tjänsteutveckling",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TKMJ60 replaces it.",
+    "replacedBy": "TKMJ60",
+    "url": "https://studieinfo.liu.se/en/kurs/TKMJ32"
+  },
+  {
+    "code": "TMHP06",
+    "name": "Fluid Power Systems, Advanced Course",
+    "nameSv": "Fluidmekanisk systemteknik, avancerad kurs",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMHP06"
+  },
+  {
+    "code": "TMKT78",
+    "name": "Product Development",
+    "nameSv": "Product Development",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMKT78"
+  },
+  {
+    "code": "TMMI46",
+    "name": "Industrial Automation",
+    "nameSv": "Industriell automation",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMMI46"
+  },
+  {
+    "code": "TMMV63",
+    "name": "Computational Aerodynamics",
+    "nameSv": "Beräkningsmetoder för aerodynamik",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMMV63"
+  },
+  {
+    "code": "TMPR07",
+    "name": "Virtual Manufacturing",
+    "nameSv": "Virtuell produktion",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMPR07"
+  },
+  {
+    "code": "TMPS22",
+    "name": "Assembly Technology",
+    "nameSv": "Monteringsteknik",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMPS22"
+  },
+  {
+    "code": "TMPS27",
+    "name": "Production Systems",
+    "nameSv": "Produktionssystem",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TMPS27"
+  },
+  {
+    "code": "TNE089",
+    "name": "Electromagnetic Compatibility (EMC) and Printed Circuit Board (PCB) Design",
+    "nameSv": "Elektromagnetisk kompatibilitet och mönsterkortdesign",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TNE111 replaces it.",
+    "replacedBy": "TNE111",
+    "url": "https://studieinfo.liu.se/en/kurs/TNE089"
+  },
+  {
+    "code": "TNE093",
+    "name": "Solar Cell Technology",
+    "nameSv": "Solcellsteknik",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNE093"
+  },
+  {
+    "code": "TNE103",
+    "name": "Organic Electronics 1",
+    "nameSv": "Organisk elektronik 1",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNE103"
+  },
+  {
+    "code": "TNG033",
+    "name": "Programming in C++",
+    "nameSv": "Programmering i C++",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026. Some programmes have it earlier, in term 3 and 5.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNG033"
+  },
+  {
+    "code": "TNK098",
+    "name": "Planning of Public Transportation and Railway Traffic",
+    "nameSv": "Planering av kollektivtrafik och järnvägstrafik",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNK098"
+  },
+  {
+    "code": "TNK121",
+    "name": "Communication Network Analysis",
+    "nameSv": "Analys av kommunikationsnätverk",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNK121"
+  },
+  {
+    "code": "TNM084",
+    "name": "Procedural Methods for Images",
+    "nameSv": "Procedurella metoder för bilder",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026, and says that the course is cancelled then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNM084"
+  },
+  {
+    "code": "TNM100",
+    "name": "Structural Methods for User Experience (UX)",
+    "nameSv": "Strukturerade metoder för användarupplevelse (UX)",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026. TNM125 replaces it.",
+    "replacedBy": "TNM125",
+    "url": "https://studieinfo.liu.se/en/kurs/TNM100"
+  },
+  {
+    "code": "TNM103",
+    "name": "Sound Technology",
+    "nameSv": "Ljudteknik",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNM103"
+  },
+  {
+    "code": "TNM110",
+    "name": "Graphic Design and Communication",
+    "nameSv": "Grafisk design och kommunikation",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2025.",
+    "url": "https://studieinfo.liu.se/en/kurs/TNM110"
+  },
+  {
+    "code": "TNM113",
+    "name": "Procedural Sound Design for User Interfaces",
+    "nameSv": "Procedurell ljuddesign för användargränssnitt",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2025. TNM126 replaces it.",
+    "replacedBy": "TNM126",
+    "url": "https://studieinfo.liu.se/en/kurs/TNM113"
+  },
+  {
+    "code": "TSBB11",
+    "name": "Images and Graphics, Project Course CDIO",
+    "nameSv": "Bilder och grafik, projektkurs, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TSBB22 replaces it.",
+    "replacedBy": "TSBB22",
+    "url": "https://studieinfo.liu.se/en/kurs/TSBB11"
+  },
+  {
+    "code": "TSEK06",
+    "name": "VLSI Design",
+    "nameSv": "VLSI-konstruktion, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026. TSEK09 replaces it.",
+    "replacedBy": "TSEK09",
+    "url": "https://studieinfo.liu.se/en/kurs/TSEK06"
+  },
+  {
+    "code": "TSEK38",
+    "name": "Radio Frequency Transceiver Design",
+    "nameSv": "Konstruktion av radiotransceivers",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TSEK38"
+  },
+  {
+    "code": "TSFS22",
+    "name": "Fault detection and diagnosis of technical systems",
+    "nameSv": "Feldetektion och diagnos av tekniska system",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TSFS22"
+  },
+  {
+    "code": "TSIT12",
+    "name": "Quantum Electronics and Quantum Optics",
+    "nameSv": "Kvantelektronik och kvantoptik",
+    "kind": "not-given",
+    "reason": "The programme plans list the course for spring 2028, but it is struck through: it isn't given then.",
+    "url": "https://studieinfo.liu.se/en/kurs/TSIT12"
+  },
+  {
+    "code": "TSKS23",
+    "name": "Project Course in Signal Processing, Communications and Networking, CDIO",
+    "nameSv": "Projektkurs i signalbehandling, kommunikation och nätverk, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TSKS25 replaces it.",
+    "replacedBy": "TSKS25",
+    "url": "https://studieinfo.liu.se/en/kurs/TSKS23"
+  },
+  {
+    "code": "TSRT04",
+    "name": "Introduction in Matlab",
+    "nameSv": "Introduktionskurs i Matlab",
+    "kind": "not-in-plans",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for spring 2027. Some programmes have it earlier, in term 4.",
+    "url": "https://studieinfo.liu.se/en/kurs/TSRT04"
+  },
+  {
+    "code": "TSRT10",
+    "name": "Automatic Control - Project Course",
+    "nameSv": "Reglerteknisk projektkurs, CDIO",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025. TSRT28 replaces it.",
+    "replacedBy": "TSRT28",
+    "url": "https://studieinfo.liu.se/en/kurs/TSRT10"
+  },
+  {
+    "code": "TSTE14",
+    "name": "Analog Filters",
+    "nameSv": "Analoga filter",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026.",
+    "url": "https://studieinfo.liu.se/en/kurs/TSTE14"
+  }
+]

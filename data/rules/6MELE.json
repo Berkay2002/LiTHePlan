@@ -2,11 +2,9 @@
   "programme": "6MELE",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/en/program/6MELE/6577",
-  "mainFields": [
-    "Elektroteknik"
-  ],
+  "mainFields": ["Elektroteknik"],
   "remarks": [
-    "The Swedish page has no degree rules: it says \"Var god se den engelska versionen för en komplett utbildningsplan.\" All quotes come from the English page, so `url` is the English page and the headings are the English page's. The full build in scripts/catalogue/rules.ts compares `url` with the Swedish address and will stop on this file until it allows that.",
+    "The Swedish page has no degree rules: it says \"Var god se den engelska versionen för en komplett utbildningsplan.\" All quotes come from the English page, so `url` is the English page and the headings are the English page's.",
     "Compulsory courses per specialisation: the syllabus and the plan disagree. Embedded digital systems: the plan also marks THEN24 as compulsory. Micro electronics: the plan also marks THEN24 and TSEK07 as compulsory. The syllabus leaves the answer to the plan (\"are given by the Curriculum\").",
     "\"VLSI Project\" has no code in the rules, because no course in the plan has exactly that title. It is almost certainly TSEK09 Project Course in VLSI Design, compulsory in both specialisations.",
     "The English syllabus asks for \"30 ECTS courses\" in the main field, without \"at least\".",
@@ -35,35 +33,23 @@
       "heading": "Education profiles",
       "sv": "During the second and third semester it is compulsory for the student to follow one of the two specializations: … Embedded digital systems with focus on digital system-on-chip design and embedded systems … Micro electronics with emphasis on design of mixed analogue/digital and radio-frequency integrated circuits",
       "en": "In terms 2 and 3 you must follow one of the two specialisations: Embedded digital systems or Micro electronics.",
-      "specialisations": [
-        "ELID",
-        "ELME"
-      ]
+      "specialisations": ["ELID", "ELME"]
     },
     {
       "kind": "compulsory",
       "heading": "Education profiles",
-      "specialisations": [
-        "ELID"
-      ],
+      "specialisations": ["ELID"],
       "sv": "A specialization consists of a set of compulsory courses, and the compulsory courses for each specialization are given by the Curriculum. For the Embedded digital systems specialization the compulsory courses are: … VLSI Project … Application-Specific Integrated Circuits",
       "en": "Embedded digital systems: the programme plan says which courses are compulsory. The syllabus names the VLSI project and TSTE87 Application-Specific Integrated Circuits.",
-      "courses": [
-        "TSTE87"
-      ]
+      "courses": ["TSTE87"]
     },
     {
       "kind": "compulsory",
       "heading": "Education profiles",
-      "specialisations": [
-        "ELME"
-      ],
+      "specialisations": ["ELME"],
       "sv": "A specialization consists of a set of compulsory courses, and the compulsory courses for each specialization are given by the Curriculum. … and for the Micro electronics specialization the compulsory courses are: … VLSI Project … Advanced integrated circuits … Radio Frequency Integrated Circuits",
       "en": "Micro electronics: the programme plan says which courses are compulsory. The syllabus names the VLSI project, TSEK13 Advanced Integrated Circuits and TSEK03 Radio Frequency Integrated Circuits.",
-      "courses": [
-        "TSEK13",
-        "TSEK03"
-      ]
+      "courses": ["TSEK13", "TSEK03"]
     },
     {
       "kind": "advanced",
@@ -78,9 +64,7 @@
       "heading": "Degree requirements",
       "sv": "At least 90 ECTS on advanced level including 30 ECTS courses from the main field of study Electrical Engineering",
       "en": "30 hp of courses at avancerad nivå must be in the huvudområde Elektroteknik (Electrical Engineering). The thesis comes on top of them.",
-      "mainFields": [
-        "Elektroteknik"
-      ],
+      "mainFields": ["Elektroteknik"],
       "minAdvancedCredits": 30
     },
     {
@@ -88,9 +72,7 @@
       "heading": "Degree requirements",
       "sv": "Master's thesis (30 ECTS) on advanced level, in the main field of study Electrical Engineering, examined at the Faculty of Science and Engineering",
       "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Elektroteknik (Electrical Engineering), examined at the Faculty of Science and Engineering.",
-      "mainFields": [
-        "Elektroteknik"
-      ],
+      "mainFields": ["Elektroteknik"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -99,6 +81,15 @@
       "heading": "Degree requirements",
       "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
       "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }
