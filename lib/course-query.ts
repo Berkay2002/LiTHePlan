@@ -124,6 +124,10 @@ const toCode = (text: string) =>
     .replaceAll("o", "0")
     .replace(LIKE_ONE, "1");
 
+/** One letter is in nearly every course, and a sign in none. */
+export const isTooShort = (text: string) =>
+  text.trim() !== "" && toWords(simplify(text)).join("").length < 2;
+
 const SMALL_WORDS = new Set([
   "and",
   "for",
@@ -211,7 +215,7 @@ const programmeMatches = (course: ListedCourse, query: CourseQuery): boolean =>
 /** Best first: the code, how a name begins, whole words in a name, anywhere in a name, the subject or the examiner. Null = no match. */
 const rankText = (course: ListedCourse, text: string): number | null => {
   const words = toWords(text);
-  if (words.length === 0) {
+  if (words.join("").length < 2) {
     return 0;
   }
   const known = readSearchText(course);
@@ -237,6 +241,130 @@ const rankText = (course: ListedCourse, text: string): number | null => {
   }
   return words.every((word) => known.everything.includes(word)) ? 4 : null;
 };
+
+/** From this length a wrong letter still says which word was meant. */
+const FORGIVEN_FROM = 5;
+const HAS_DIGIT = /\d/;
+
+/** One letter wrong, too many or missing, or two that changed places. */
+const isOneOff = (typed: string, word: string): boolean => {
+  if (Math.abs(typed.length - word.length) > 1 || typed === word) {
+    return false;
+  }
+  let at = 0;
+  while (typed[at] === word[at]) {
+    at++;
+  }
+  const rest = typed.slice(at);
+  const other = word.slice(at);
+  return (
+    rest.slice(1) === other.slice(1) ||
+    rest.slice(1) === other ||
+    rest === other.slice(1) ||
+    (rest[0] === other[1] &&
+      rest[1] === other[0] &&
+      rest.slice(2) === other.slice(2))
+  );
+};
+
+/** Every word in the list once, without codes. Only somebody who writes a word wrong needs it, so it waits for that. */
+const vocabularies = new WeakMap<object, string[]>();
+
+const readVocabulary = (courses: ReadonlyMap<string, ListedCourse>) => {
+  const known = vocabularies.get(courses);
+  if (known) {
+    return known;
+  }
+  const words = new Set<string>();
+  for (const course of courses.values()) {
+    for (const word of toWords(readSearchText(course).everything)) {
+      if (!HAS_DIGIT.test(word)) {
+        words.add(word);
+      }
+    }
+  }
+  const vocabulary = [...words];
+  vocabularies.set(courses, vocabulary);
+  return vocabulary;
+};
+
+/** The words that can have been meant: whole ones, then those that only begin like it. */
+const findNear = (typed: string, vocabulary: string[]) => {
+  if (typed.length < FORGIVEN_FROM || HAS_DIGIT.test(typed)) {
+    return [];
+  }
+  const whole = vocabulary.filter((word) => isOneOff(typed, word));
+  const longer = vocabulary.filter(
+    (word) =>
+      word.length > typed.length &&
+      [-1, 0, 1].some((more) =>
+        isOneOff(typed, word.slice(0, typed.length + more))
+      )
+  );
+  return [
+    ...whole.map((word) => ({ isWhole: true, word })),
+    ...longer.map((word) => ({ isWhole: false, word })),
+  ];
+};
+
+/**
+ * What was probably meant by words that no course has, with one wrong letter forgiven in each long one: the reading most
+ * courses share. Null when some course has the words as they are, or when none is near them.
+ */
+export function forgive(
+  courses: ReadonlyMap<string, ListedCourse>,
+  text: string
+): string | null {
+  const wanted = simplify(text).trim();
+  const words = toWords(wanted);
+  if (!words.some((word) => word.length >= FORGIVEN_FROM)) {
+    return null;
+  }
+  for (const course of courses.values()) {
+    if (rankText(course, wanted) !== null) {
+      return null;
+    }
+  }
+  const vocabulary = readVocabulary(courses);
+  const choices = words.map((word) => [
+    { isWhole: true, word },
+    ...findNear(word, vocabulary),
+  ]);
+  const readings = new Map<string, { course: ListedCourse; votes: number }>();
+  for (const course of courses.values()) {
+    const { everything } = readSearchText(course);
+    const meant = choices.flatMap(
+      (near) => near.find(({ word }) => everything.includes(word)) ?? []
+    );
+    if (meant.length === words.length) {
+      const reading = meant.map(({ word }) => word).join(" ");
+      const votes = readings.get(reading)?.votes ?? 0;
+      const vote = meant.every(({ isWhole }) => isWhole) ? courses.size : 1;
+      readings.set(reading, { course, votes: votes + vote });
+    }
+  }
+  const [best] = [...readings].sort(([, a], [, b]) => b.votes - a.votes);
+  if (!best) {
+    return null;
+  }
+  // With its accents again
+  const [reading, { course }] = best;
+  const written = toWords(
+    [
+      course.name,
+      course.nameSv,
+      ...course.huvudomraden,
+      ...(course.orientations ?? []),
+      course.examinator ?? "",
+    ]
+      .join(" ")
+      .toLowerCase()
+  );
+  return reading
+    .split(" ")
+    .map((word) => written.find((one) => simplify(one) === word) ?? word)
+    .join(" ");
+}
 
 const languageMatches = (course: ListedCourse, query: CourseQuery) =>
   !query.language || (course.language?.includes(query.language) ?? false);

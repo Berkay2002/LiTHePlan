@@ -1,6 +1,5 @@
 import "server-only";
 
-import removed from "@/data/removed-courses.json";
 import { catalogue, listedById } from "@/lib/catalogue";
 import { todaysCourse } from "@/lib/course-occasions";
 import { forProgramme } from "@/lib/course-query";
@@ -11,8 +10,9 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import { removedCourses } from "@/lib/removed-courses";
 import type { SavedPlanRow } from "@/lib/saved-plan";
-import type { Programme, RemovedCourse } from "@/types/course";
+import type { Programme } from "@/types/course";
 import { createEmptyTerms, type StudentProfileTerms } from "@/types/profile";
 
 /** A course in the plan that the list doesn't have today. */
@@ -39,7 +39,7 @@ export interface SharedPlan {
 }
 
 const removedById = new Map(
-  (removed as RemovedCourse[]).map((course) => [course.code, course])
+  removedCourses.map((course) => [course.code, course])
 );
 
 const describeGone = (

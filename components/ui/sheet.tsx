@@ -3,6 +3,7 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { XIcon } from "@phosphor-icons/react";
 import { cloneElement, type ReactElement, type ReactNode, useRef } from "react";
+import { useBack } from "./use-back";
 
 interface SheetProps {
   children: ReactNode;
@@ -34,6 +35,7 @@ export function Sheet({
   title,
   wide,
 }: SheetProps) {
+  useBack(open, onClose);
   return (
     <Drawer.Root onOpenChange={(next) => !next && onClose()} open={open}>
       <Drawer.Portal>

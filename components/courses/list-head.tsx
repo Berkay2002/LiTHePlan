@@ -13,6 +13,7 @@ import {
   type CourseQuery,
   type CourseSort,
   EMPTY_QUERY,
+  isTooShort,
 } from "@/lib/course-query";
 import {
   MASTER_PROGRAM_TERMS,
@@ -53,6 +54,7 @@ const SortSelect = dynamic(
 /** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */
 export function ListHead({
   compared,
+  corrected,
   count,
   counts,
   countWith,
@@ -74,6 +76,8 @@ export function ListHead({
 }: {
   /** The Maybe courses in the list, when it holds nothing else. */
   compared: string[];
+  /** What was searched for instead of the words in the field, which nothing has. */
+  corrected: string | null;
   /** Null until the course list is here. */
   count: number | null;
   /** How many courses fit in each open place of the plan. */
@@ -143,7 +147,7 @@ export function ListHead({
         />
         <p
           aria-live="polite"
-          className={count === 0 ? "sr-only" : "list-count"}
+          className={count === 0 && !corrected ? "sr-only" : "list-count"}
         >
           {count === null ? (
             !coursesFailed && (
@@ -152,9 +156,12 @@ export function ListHead({
               </span>
             )
           ) : (
-            <>
-              <b>{count}</b> <span>{describeCount(count, fits, text)}</span>
-            </>
+            <Count
+              corrected={corrected}
+              count={count}
+              fits={fits}
+              text={text}
+            />
           )}
         </p>
         {isWide || (isMaybe && maybeCount === 0) ? null : (
@@ -249,7 +256,7 @@ function ListTitle({
 }) {
   if (isMaybe) {
     return (
-      <div className="list-title">
+      <div className="list-title list-title-short">
         <h2>Maybe</h2>
         {compared.length > 1 ? (
           <Link
@@ -267,11 +274,16 @@ function ListTitle({
     );
   }
   return (
-    <div className="list-title">
+    <div className={programme ? "list-title" : "list-title list-title-short"}>
       <h2>{programme ? shortenProgramme(programme.name) : "All programmes"}</h2>
       <button className="text-link" onClick={onChange} type="button">
-        {programme ? "Change" : "Choose yours"}
-        <span className="sr-only"> programme</span>
+        {programme ? (
+          <>
+            Change<span className="sr-only"> programme</span>
+          </>
+        ) : (
+          "Choose your programme"
+        )}
       </button>
     </div>
   );
@@ -310,12 +322,32 @@ function Narrow({
   );
 }
 
-function describeCount(count: number, fits: boolean, text: string) {
+function Count({
+  corrected,
+  count,
+  fits,
+  text,
+}: {
+  corrected: string | null;
+  count: number;
+  fits: boolean;
+  text: string;
+}) {
+  if (isTooShort(text)) {
+    return <span>Write at least two letters</span>;
+  }
   const noun = count === 1 ? "course" : "courses";
   const verb = count === 1 ? "fits" : "fit";
-  return [noun, fits && verb, text && `for “${text}”`]
-    .filter(Boolean)
-    .join(" ");
+  const words = [noun, fits && verb, text && `for “${corrected ?? text}”`];
+  return (
+    <>
+      <b>{count}</b>{" "}
+      <span>
+        {words.filter(Boolean).join(" ")}
+        {corrected ? `, as nothing has “${text}”` : null}
+      </span>
+    </>
+  );
 }
 
 /** What narrows the list; a press takes one away. */

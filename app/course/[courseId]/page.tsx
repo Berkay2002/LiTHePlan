@@ -4,8 +4,8 @@ import { CourseData } from "@/components/course-page/course-data";
 import { CoursePage } from "@/components/course-page/course-page";
 import { joinWords } from "@/components/plan/places";
 import { SitePage } from "@/components/site/site-page";
-import removed from "@/data/removed-courses.json";
 import { catalogue, getCourse } from "@/lib/catalogue";
+import { removedCourses } from "@/lib/removed-courses";
 import { describeCourse, titleCourse } from "@/lib/search-words";
 
 interface Props {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const code = (await params).courseId.toUpperCase();
   const course = getCourse(code);
   if (!course) {
-    const gone = removed.find((one) => one.code === code);
+    const gone = removedCourses.find((one) => one.code === code);
     return { title: gone ? `${code} ${gone.name}` : "Course not found" };
   }
   const seasons = [...new Set(course.offerings.map(({ term }) => term))].map(
