@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
-import { showToast, Toaster } from "@/components/ui/toast";
+import { showToast } from "@/components/ui/toast";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import type { StudentProfile } from "@/types/profile";
 
@@ -45,5 +45,5 @@ export function PlanToasts() {
     showToast(message, { action: { label: "Undo", onClick: undo } });
   }, [plan, undo]);
 
-  return <Toaster />;
+  return null;
 }
