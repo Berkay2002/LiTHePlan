@@ -19,6 +19,13 @@ export const getClient = (): Promise<Client> => {
   client ??= import("@/utils/supabase/client").then((module) => {
     const created = module.createClient();
     created.auth.onAuthStateChange((event, session) => {
+      if (getDemoPlan()) {
+        // The sample plan is nobody's. Whoever signs in from here goes on in a tab that shows their own
+        if (event === "SIGNED_IN") {
+          window.location.replace("/profile/edit");
+        }
+        return;
+      }
       if (session) {
         getAccountSync().setUser({
           email: session.user.email,
@@ -38,6 +45,22 @@ export const getClient = (): Promise<Client> => {
   return client;
 };
 
+/**
+ * Asks Supabase whether the account still exists, and signs this browser out if it doesn't. A session goes on for up to
+ * an hour after the account was deleted, on another device or here while the answer got lost.
+ */
+export async function signOutIfGone(): Promise<boolean> {
+  const { error } = await (await getClient()).auth.getUser();
+  const isGone =
+    error?.code === "user_not_found" ||
+    error?.name === "AuthSessionMissingError";
+  if (isGone) {
+    forgetSession();
+    getAccountSync().setUser(null);
+  }
+  return isGone;
+}
+
 const cloud = createAccountCloud(async (userId) => {
   const current = await getClient();
   const { data, error } = await current.auth.getSession();
@@ -53,12 +76,13 @@ const cloud = createAccountCloud(async (userId) => {
     throw new Error("Another account is signed in");
   }
   return current;
-});
+}, signOutIfGone);
 
 export const getAccountSync = (): AccountSync => {
   sync ??= createAccountSync({
     cloud,
     getStorage: () => window.localStorage,
+    isSignedIn: (id) => readSessionUser(document.cookie)?.id === id,
     store: getBrowserStore(),
   });
   return sync;
@@ -82,8 +106,12 @@ export function startAccount(): () => void {
       account.refresh();
     }
   };
-  const onStorage = ({ key }: StorageEvent) => {
+  const onStorage = ({ key, newValue }: StorageEvent) => {
     if (key === LINK_KEY) {
+      if (newValue === null) {
+        // Taken away at sign-out
+        account.setUser(readSessionUser(document.cookie));
+      }
       account.check();
     }
   };

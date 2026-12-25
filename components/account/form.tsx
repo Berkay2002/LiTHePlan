@@ -20,8 +20,8 @@ export const checkEmail = (email: string): string | undefined => {
     return;
   }
   return email && !email.includes("@")
-    ? "Write your e-mail address. User names no longer work here."
-    : "Write your whole e-mail address, like name@example.com.";
+    ? "Enter your e-mail address. Usernames no longer work here."
+    : "Enter your whole e-mail address, like name@example.com.";
 };
 
 export const checkNewPassword = (password: string): string | undefined =>
@@ -43,7 +43,7 @@ export function AccountForm({
   /** What the button says while the answer is on its way, or null. */
   busy: string | null;
   children: ReactNode;
-  fault?: string;
+  fault?: ReactNode;
   label: string;
   onSend: (values: { email: string; password: string }) => void;
 }) {
