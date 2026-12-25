@@ -14,9 +14,6 @@ import {
 const WIDTH = 24;
 const HEIGHT = 8;
 const GAP = 2;
-const BETWEEN = 12;
-const LABEL = 14;
-const TERM_WIDTH = WIDTH * 2 + GAP;
 
 const placesOf = (courses: PlacedCourse[], term: MasterProgramTerm) =>
   new Set(
@@ -41,41 +38,35 @@ export function PlanFigure({
 }) {
   const kind = kindOf(usePlan().programme);
   return (
-    <svg
-      aria-hidden="true"
-      className="plan-figure"
-      viewBox={`0 0 ${TERM_WIDTH * 3 + BETWEEN * 2} ${LABEL + HEIGHT * 4 + GAP * 3}`}
-    >
-      {MASTER_PROGRAM_TERMS.map((term, index) => {
+    <div aria-hidden="true" className="plan-figure">
+      {MASTER_PROGRAM_TERMS.map((term) => {
         const mine = placesOf(only, term);
         const both = placesOf(shared, term);
-        const left = index * (TERM_WIDTH + BETWEEN);
-        const places = STUDY_PERIODS.map((period) =>
-          STUDY_BLOCKS.map((block) => {
-            const place = `${period}-${block}`;
-            const rest = both.has(place) ? "taken" : "gap";
-            return (
-              <rect
-                className={`figure-${mine.has(place) ? "solid" : rest}`}
-                height={HEIGHT}
-                key={`${term}-${place}`}
-                rx={1}
-                width={WIDTH}
-                x={left + (period - 1) * (WIDTH + GAP)}
-                y={LABEL + (block - 1) * (HEIGHT + GAP)}
-              />
-            );
-          })
-        );
         return (
-          <g key={term}>
-            <text x={left} y={9}>
-              Term {termNumber(term, kind)}
-            </text>
-            {places}
-          </g>
+          <div key={term}>
+            Term {termNumber(term, kind)}
+            <svg viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}>
+              {STUDY_PERIODS.map((period) =>
+                STUDY_BLOCKS.map((block) => {
+                  const place = `${period}-${block}`;
+                  const rest = both.has(place) ? "taken" : "gap";
+                  return (
+                    <rect
+                      className={`figure-${mine.has(place) ? "solid" : rest}`}
+                      height={HEIGHT}
+                      key={place}
+                      rx={1}
+                      width={WIDTH}
+                      x={(period - 1) * (WIDTH + GAP)}
+                      y={(block - 1) * (HEIGHT + GAP)}
+                    />
+                  );
+                })
+              )}
+            </svg>
+          </div>
         );
       })}
-    </svg>
+    </div>
   );
 }

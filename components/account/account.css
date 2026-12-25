@@ -75,15 +75,20 @@
   }
 
   .plan-figure {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7%;
+    margin-block: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--soft);
+    white-space: nowrap;
+  }
+
+  .plan-figure svg {
     display: block;
     width: 100%;
     height: auto;
-    margin-block: 0.75rem;
-  }
-
-  .plan-figure text {
-    font-size: 9px;
-    fill: var(--soft);
+    margin-top: 0.25rem;
   }
 
   /* ---------- One line about saving ---------- */
@@ -340,8 +345,8 @@
     }
 
     .account-top .where b {
+      margin-top: -0.125em;
       font-size: 5.5rem;
-      line-height: 0.9;
     }
   }
 }

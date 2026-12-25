@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { SitePage } from "@/components/site/site-page";
+import { REPOSITORY_URL } from "@/lib/site";
 import "./legal.css";
 
-/** The project's own page, and the way to write to its maker without writing in public. */
-export const PROJECT = "https://github.com/Berkay2002/LiTHePlan";
-export const PRIVATE_MESSAGE = `${PROJECT}/security/advisories/new`;
+/** The way to write to the site's maker without writing in public. */
+export const PRIVATE_MESSAGE = `${REPOSITORY_URL}/security/advisories/new`;
 
 export function LegalPage({
   children,

@@ -3,6 +3,7 @@
 import "./plan.css";
 import { LinkSimpleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
+import { AccountState } from "@/components/account/account-state";
 import { CourseSheet } from "@/components/courses/course-sheet";
 import type { ProgrammeOption } from "@/components/courses/programme-choice";
 import { Button } from "@/components/ui/button";
@@ -61,8 +62,7 @@ export function PlanPage({
   removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { evaluation, plan, programme, setProgramme, termOf } =
-    usePlan();
+  const { evaluation, plan, programme, setProgramme, termOf } = usePlan();
   const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
@@ -123,6 +123,7 @@ export function PlanPage({
       </div>
 
       <div className="wrap">
+        <AccountState />
         <PlanNotices />
         <PlanNotes removed={removed} />
       </div>
