@@ -7,12 +7,6 @@ import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { useFreshPlan, usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { keepQuiet } from "@/components/ui/toast";
-import {
-  countAfter,
-  endOf,
-  type LaterCourse,
-  sayBuilding,
-} from "@/lib/course-after";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
 import {
@@ -22,7 +16,7 @@ import {
   partInWords,
   type Way,
 } from "@/lib/course-page";
-import { findClashesWith } from "@/lib/plan-checks";
+import { findClashesWith, findRivals } from "@/lib/plan-checks";
 import { findRoom } from "@/lib/plan-with";
 import {
   MASTER_PROGRAM_TERMS,
@@ -31,6 +25,7 @@ import {
 import { offeringsFor } from "@/lib/programme-offerings";
 import {
   getCourseBlocksForPeriod,
+  STUDY_BLOCKS,
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
 import type { Course, ListedCourse } from "@/types/course";
@@ -42,15 +37,19 @@ const rivalsIn = (
   term: MasterProgramTerm,
   clashesWith: string[]
 ): Rival[] =>
-  courses.flatMap((other) =>
-    STUDY_PERIODS.flatMap((period) =>
-      getCourseBlocksForPeriod(other, period, term).map((block) => ({
+  STUDY_PERIODS.flatMap((period) =>
+    STUDY_BLOCKS.flatMap((block) => {
+      const here = courses.filter((other) =>
+        getCourseBlocksForPeriod(other, period, term).includes(block)
+      );
+      const rivals = findRivals(here);
+      return here.map((other) => ({
         block,
         code: other.id,
-        isClash: clashesWith.includes(other.id),
+        isClash: clashesWith.includes(other.id) || rivals.includes(other),
         period,
-      }))
-    )
+      }));
+    })
   );
 
 /** "compulsory in Secure Systems", "elective": what the plan of the visitor's programme says. */
@@ -79,14 +78,11 @@ const sayPart = (
 /** Every term the course is given in, drawn as the time it takes there, with your own plan around it. */
 export function CourseWays({
   course,
-  later,
   masterTerms,
   specialisations,
   terms,
 }: {
   course: ListedCourse;
-  /** The courses that build on it. */
-  later: LaterCourse[];
   /** Terms the course only has in the plans of master's programmes. */
   masterTerms: MasterProgramTerm[];
   /** The names of those that have the course, by code. */
@@ -160,22 +156,12 @@ export function CourseWays({
       : "";
   };
   const suited = ways.filter(isForYou);
-  const laterAfter = ways.map(({ offering }) =>
-    countAfter(later, endOf(offering))
-  );
-  // Only where the choice of term makes a difference
-  const isLaterTold = new Set(laterAfter).size > 1;
   return (
     <>
       <p className="ways-yours">{yours}</p>
       <div className="ways" data-count={Math.min(ways.length, 3)} ref={buttons}>
         {ways.map((way, index) => (
           <WayToTake
-            after={
-              isLaterTold
-                ? capitalise(sayBuilding(laterAfter[index], later.length))
-                : ""
-            }
             isFirst={index === 0}
             isMasterOnly={masterTerms.length === course.term.length}
             isOnly={ways.length === 1}
@@ -195,7 +181,6 @@ export function CourseWays({
 }
 
 function WayToTake({
-  after,
   isFirst,
   isMasterOnly,
   isOnly,
@@ -205,8 +190,6 @@ function WayToTake({
   season,
   way: { course, offering, term },
 }: {
-  /** How many of the courses that build on it come after it here. */
-  after: string;
   isFirst: boolean;
   isMasterOnly: boolean;
   isOnly: boolean;
@@ -253,7 +236,6 @@ function WayToTake({
         {offering.continues ? <p>Goes on into the next term</p> : null}
         {note ? <p>{note}</p> : null}
         {doubt ? <p>{doubt}</p> : null}
-        {after ? <p>{after}</p> : null}
         <Standing
           clashes={clashes}
           course={course}

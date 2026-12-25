@@ -1,3 +1,4 @@
+import { describeTime } from "@/components/plan/places";
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { termNumber } from "@/lib/term-names";
@@ -90,6 +91,34 @@ export const listWays = <C extends Course>(course: C): Way<C>[] =>
       )
   );
 
+/**
+ * When a course is given in a term, for a picture that can't show that only one of two times is taken:
+ * "period 1, block 4 in Norrköping, or period 2, block 4 in Linköping", "period 1 or period 2, block 2".
+ */
+export function timesInWords(
+  course: Course,
+  term: StudyTerm,
+  /** "term 9", or "term 3" for a master's student. */
+  nameTerm: (term: StudyTerm) => string
+): string {
+  const ways = listWays(course).filter((way) => way.term === term);
+  const times = ways.map(({ course: one }) => describeTime(one, term));
+  const [first] = ways;
+  const goesOn = first?.offering.continues;
+  if (goesOn) {
+    return `${times[0]}, goes on into ${nameTerm(goesOn.term)}`;
+  }
+  if (new Set(ways.map(({ offering }) => offering.campus)).size > 1) {
+    return ways
+      .map(({ offering }, index) => `${times[index]} in ${offering.campus}`)
+      .join(", or ");
+  }
+  const blocks = new Set(times.map((time) => time.split(", ")[1]));
+  return blocks.size === 1 && times.length > 1
+    ? `${times.map((time) => time.split(", ")[0]).join(" or ")}, ${[...blocks][0]}`
+    : times.join(", or ");
+}
+
 /** "Taught in Linköping, in English". The internships are "Distans" in the source, but at a workplace. */
 export function teachingInWords(
   course: Pick<CatalogueCourse, "language" | "name" | "offerings">
@@ -106,7 +135,7 @@ export function teachingInWords(
     "Swedish/English":
       ", in Swedish, or in English when someone in the group doesn’t know Swedish",
   };
-  return place + (languages[course.language ?? ""] ?? "");
+  return place + (languages[course.language ?? ""] ?? ", language not stated");
 }
 
 const SAYS_NOTHING = /^\W*$/;
@@ -254,9 +283,14 @@ export function nameSpecialisations({
   }));
 }
 
+/** Two profiles by what a student has read before. As a subject, "Elective in External" says nothing. */
+const BY_BACKGROUND = ["External", "Internal"];
+
 /** In a sentence: two of different kinds can have the same name. */
-export const sayName = ({ kind, name }: NamedSpecialisation) =>
-  kind ? `the ${kind} ${name}` : name;
+export const sayName = ({ kind, name }: NamedSpecialisation) => {
+  const said = BY_BACKGROUND.includes(name) ? "profile" : kind;
+  return said ? `the ${said} ${name}` : name;
+};
 
 /** "Bioengineering, term 9", or nothing for a note that stands wherever the course does. */
 function whereInPlan(
@@ -516,6 +550,19 @@ export function rankHours(
         more: others.filter((one) => one > scheduled).length,
         others: others.length,
       };
+}
+
+/** More or less only where it holds for over half of them: 48 hours is the middle, not much. */
+export function sayRank(
+  { fewer, more, others }: HoursRank,
+  total: number
+): string {
+  if (fewer * 2 > others) {
+    return `More scheduled than in ${fewer} of the ${others} other courses with ${total} hours.`;
+  }
+  return more * 2 > others
+    ? `Less scheduled than in ${more} of the ${others} other courses with ${total} hours.`
+    : `About as much scheduled as in most courses with ${total} hours: ${fewer} have less, ${more} have more.`;
 }
 
 /** Cuts a text where it names one of these courses, by code or name: words, and the course those words mean. */

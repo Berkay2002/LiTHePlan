@@ -12,7 +12,7 @@ import type { Offering } from "@/types/course";
 export interface Rival {
   block: StudyBlock;
   code: string;
-  /** False for two courses the university lets you read together in one block. */
+  /** It wants the place at the same time as this course, or as another one in the plan. False for two that can be read together. */
   isClash: boolean;
   period: 1 | 2;
 }
@@ -119,9 +119,7 @@ export function TimeBoard({
         return (
           <span
             className={isShared ? "time-shared" : "time-others"}
-            data-clash={
-              isShared && there.some(({ isClash }) => isClash) ? "" : undefined
-            }
+            data-clash={there.some(({ isClash }) => isClash) ? "" : undefined}
             data-step={isStep && first.period === 1 ? "" : undefined}
             key={place}
             style={{ gridColumn: first.period + 1, gridRow: first.block + 1 }}

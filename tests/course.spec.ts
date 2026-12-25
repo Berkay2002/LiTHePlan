@@ -50,6 +50,77 @@ test.describe("a course page", () => {
     await expect(sums).toContainText("0 without it");
   });
 
+  test("counts only one of two courses that exclude each other", async ({
+    page,
+  }) => {
+    await page.goto("/course/TANA21");
+    await page
+      .getByRole("button", { name: /^Add to term/ })
+      .first()
+      .click();
+    await expect(
+      page.getByRole("button", { name: /^Remove from term/ })
+    ).toBeVisible();
+    await page.goto("/course/TANA24");
+    const sums = page.getByRole("region", { name: "Your plan with it" });
+    await expect(sums).toContainText(
+      "TANA21 and TANA24 can’t both count in one degree."
+    );
+    await expect(sums).toContainText("6 of 90 hp");
+    // It can't be a maybe once it is in the plan
+    await expect(page.getByRole("button", { name: "Maybe" })).toBeVisible();
+    await page.goto("/course/TANA21");
+    await expect(sums).toBeVisible();
+    await expect(page.getByRole("button", { name: "Maybe" })).toBeHidden();
+  });
+
+  test("counts what comes after for the student who reads", async ({
+    page,
+  }) => {
+    await page.goto("/course/TPPE82");
+    const after = page.locator("#after");
+    await expect(after).toContainText("1 of the 2 comes after it");
+    await expect(after).toContainText("only in master’s programmes");
+    // The sentence stands once on the page
+    await expect(page.getByText(/comes? after/)).toHaveCount(1);
+  });
+
+  test("draws a clash in the plan as two pieces pushed apart", async ({
+    page,
+  }) => {
+    await page.goto("/course/TNM108?demo=half");
+    const clash = page.locator(".time-others[data-clash] .time-rival");
+    await expect(clash).toHaveText(["TDDD04", "TDTS08"]);
+    const [first, second] = await clash.evaluateAll((pieces) =>
+      pieces.map((piece) => piece.getBoundingClientRect().x)
+    );
+    expect(second).toBeGreaterThan(first + 10);
+  });
+
+  test("shows outcomes that are written as running text", async ({ page }) => {
+    await page.goto("/course/TAOP18");
+    await page.getByText("What you can do afterwards").click();
+    await expect(
+      page.getByText("ability to model optimization problems")
+    ).toBeVisible();
+  });
+
+  test("hides each programme again", async ({ page }) => {
+    await page.goto("/course/TDDE01");
+    await page.getByText("Show each programme").click();
+    await page.getByText("Hide each programme").click();
+    await expect(page.getByText("Show each programme")).toBeVisible();
+  });
+
+  test("lets the hours fill the width", async ({ page }) => {
+    await page.goto("/course/TDDD49");
+    const [lines, room] = await page
+      .locator(".hours-lines > span, .hours-body")
+      .evaluateAll((all) => all.map((one) => one.getBoundingClientRect().width))
+      .then((widths) => widths.slice(0, 2).sort((a, b) => a - b));
+    expect(room - lines).toBeLessThan(1);
+  });
+
   test("opens the visitor's own programme first", async ({ page }) => {
     await page.addInitScript(() =>
       localStorage.setItem("litheplan-programme", "6CDDD")
@@ -90,6 +161,8 @@ test.describe("a course page", () => {
     await page.goto("/course/TDDE01");
     await expect(page.locator("#after")).toContainText("Bayesian Learning");
     await expect(page.locator("#hours")).toContainText("48 scheduled");
+    // Nothing to press that can't answer
+    await expect(page.locator("article button:visible")).toHaveText(["term 7"]);
     await expect(
       page.getByRole("link", { name: "TDDE01 on Studieinfo" })
     ).toBeVisible();

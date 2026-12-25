@@ -29,8 +29,7 @@
 
   .hours-body {
     --in-row: 80;
-    /* Whole pixels, or some lines come out thicker than others */
-    --pitch: round(down, 100cqi / var(--in-row), 1px);
+    --pitch: calc(100cqi / var(--in-row));
     display: grid;
     gap: 0.5rem;
     container-type: inline-size;
@@ -91,13 +90,6 @@
 
   .hours-rank {
     color: var(--soft);
-  }
-
-  /* A sharp screen shows no difference between lines of 4 and 4.4 pixels */
-  @media (min-resolution: 2dppx) {
-    .hours-body {
-      --pitch: calc(100cqi / var(--in-row));
-    }
   }
 
   @media (min-width: 48rem) {

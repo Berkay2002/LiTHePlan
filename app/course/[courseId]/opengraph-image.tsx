@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { capitalise, describeTime } from "@/components/plan/places";
+import { capitalise } from "@/components/plan/places";
 import { catalogue, getCourse } from "@/lib/catalogue";
 import { idsAfter } from "@/lib/course-after";
 import { courseDetails } from "@/lib/course-details";
+import { listWays, timesInWords } from "@/lib/course-page";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -70,8 +71,15 @@ export default async function Image({
   );
   const label = (term: MasterProgramTerm) =>
     `Term ${termNumber(term, isForMasters ? "master" : "civilingenjör")}`;
+  // Given twice in a term, both times are drawn and the words say that it is one of them
+  const waysIn = (term: MasterProgramTerm) =>
+    listWays({ ...course, offerings }).filter((way) => way.term === term);
+  const isTwice =
+    terms.length > 1 && terms.some((term) => waysIn(term).length > 1);
   const { place, width } =
-    FIGURES[Math.min(Math.max(terms.length, 1), 3) as 1 | 2 | 3];
+    FIGURES[
+      isTwice ? 2 : (Math.min(Math.max(terms.length, 1), 3) as 1 | 2 | 3)
+    ];
 
   return sharePicture(
     <div
@@ -139,9 +147,13 @@ export default async function Image({
           <div key={term} style={{ display: "flex", flexDirection: "column" }}>
             <ShareTerm
               codes={false}
-              courses={[course]}
-              label={label(term)}
-              place={place}
+              courses={waysIn(term).map((way) => way.course)}
+              label={
+                terms.length > 1 && waysIn(term).length > 1
+                  ? `${label(term)}, either time`
+                  : label(term)
+              }
+              place={terms.length > 2 ? FIGURES[3].place : place}
               term={term}
               width={width}
             />
@@ -155,7 +167,11 @@ export default async function Image({
                   textWrap: "balance",
                 }}
               >
-                {capitalise(describeTime(course, term))}
+                {capitalise(
+                  timesInWords({ ...course, offerings }, term, (other) =>
+                    label(other).toLowerCase()
+                  )
+                )}
               </div>
             ) : null}
           </div>

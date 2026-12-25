@@ -1,5 +1,6 @@
 "use client";
 
+import { joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { findArea } from "@/components/plan/plan-sums";
 import { listWays } from "@/lib/course-page";
@@ -36,12 +37,11 @@ export function PlanWith({
   }
   const goals = (programme && allGoals[programme]) || COMMON_GOALS;
   const [{ term }] = listWays(course);
-  const { after, before } = weighCourse(
+  const { after, before, insteadOf, isCounted } = weighCourse(
     plan,
     course,
     termOf(course.id) ?? term
   );
-  const isCounted = after.totalCredits > before.totalCredits;
   const area = findArea(after, goals);
   const areaBefore =
     before.advancedByArea.find((one) => one.area === area?.area)?.credits ?? 0;
@@ -50,7 +50,9 @@ export function PlanWith({
     .filter((list) => list.programme === programme)
     .map(({ ids, specialisation }) => ({
       all: ids.length,
-      have: ids.filter((id) => id === course.id || planned.has(id)).length,
+      have: ids.filter(
+        (id) => id === course.id || (planned.has(id) && !insteadOf.includes(id))
+      ).length,
       specialisation,
     }))
     .sort((a, b) => b.have / b.all - a.have / a.all);
@@ -61,6 +63,13 @@ export function PlanWith({
       <h2 id="with-it">
         Your plan <span>with it</span>
       </h2>
+      {insteadOf.length > 0 ? (
+        <p>
+          {insteadOf.length === 1
+            ? `${insteadOf[0]} and ${course.id} can’t both count in one degree. Counted here without ${insteadOf[0]}.`
+            : `${course.id} can’t count in one degree with ${joinWords(insteadOf, "or")}. Counted here without them.`}
+        </p>
+      ) : null}
       <ul>
         <li>
           <b>{after.totalCredits}</b> of {goals.total} hp
