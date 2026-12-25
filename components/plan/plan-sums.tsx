@@ -59,6 +59,13 @@ function Sum({
   );
 }
 
+/** A narrow column breaks the line before the number, never after it. */
+const Needed = ({ hp }: { hp: number }) => (
+  <>
+    , <span className="whitespace-nowrap">{hp} needed</span>
+  </>
+);
+
 /** The best huvudområde among those the student's degree can be taken in. */
 export const findArea = (
   { advancedByArea }: ProfileEvaluation,
@@ -102,10 +109,11 @@ export function PlanSums({
       <div className="sum-parts">
         <Sum className="sum-advanced" value={advancedCredits}>
           hp avancerad nivå
-          {goals.advanced === null ? "" : `, ${goals.advanced} needed`}
+          {goals.advanced === null ? null : <Needed hp={goals.advanced} />}
         </Sum>
         <Sum className="sum-area" value={area?.credits ?? 0}>
-          hp in {areaName}, {goals.area} needed
+          hp in {areaName}
+          <Needed hp={goals.area} />
         </Sum>
       </div>
     </div>

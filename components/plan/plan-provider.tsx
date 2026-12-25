@@ -87,7 +87,7 @@ export interface PlanContextValue {
   programme: string | null;
   question: PlanQuestion | null;
   remove: (courseId: string) => void;
-  /** Puts a whole plan in place of the student's own, as one change that `undo` takes back. */
+  /** Puts a whole plan in place of the student's own. No message and no `undo`: the page that does it has its own. */
   replaceAll: (terms: StudentProfile["terms"]) => void;
   retryCourses: () => void;
   /** False when the browser refused to save. */
@@ -327,8 +327,10 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       programme,
       question,
       remove: (id) => change((before) => takeOut(before, { id })),
-      replaceAll: (terms) =>
-        change((before) => withEvaluatedProfileMetadata({ ...before, terms })),
+      replaceAll(terms) {
+        change((before) => withEvaluatedProfileMetadata({ ...before, terms }));
+        setLastChange(null);
+      },
       retryCourses: loadCourses,
       saved: snapshot?.saved ?? true,
       setProgramme,

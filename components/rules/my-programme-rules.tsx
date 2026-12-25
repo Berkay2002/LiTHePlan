@@ -74,10 +74,7 @@ export function MyProgrammeRules() {
             {isFailed ? "The rules couldn’t be loaded." : "Opening the rules"}
           </p>
         ) : (
-          <p>
-            Choose your programme above, and its own rules for the degree stand
-            here.
-          </p>
+          <p>Choose your programme above to see its degree rules here.</p>
         )}
         {isFailed ? (
           <Button onClick={load} quiet>
