@@ -11,6 +11,7 @@ import { PlanStrip, showList } from "@/components/plan/plan-strip";
 import { usePlaceCounts } from "@/components/plan/use-plan-places";
 import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
+import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { LeftOutProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
@@ -88,7 +89,13 @@ export function Catalogue({
         remove(course.id);
         return;
       }
-      keepQuiet();
+      const isSwap = Object.values(latest.current.plan?.terms ?? {}).some(
+        (inTerm) => inTerm.some((other) => doCoursesConflict(course, other))
+      );
+      if (!isSwap) {
+        // A swap takes a course out too, and only the message says so and can undo it.
+        keepQuiet();
+      }
       setLaunch(course.id, row?.querySelector(".figure"));
       add(course, wanted ?? undefined);
     },

@@ -142,6 +142,7 @@
 
   .list-terms {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     margin-left: auto;
   }
@@ -465,6 +466,10 @@
     color: var(--ink);
   }
 
+  .programme-group h3 span {
+    white-space: nowrap;
+  }
+
   .programme-unit {
     margin-left: auto;
   }
@@ -552,7 +557,7 @@
     .programme-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 4rem;
+      gap: 0 clamp(2rem, 5cqi, 4rem);
     }
 
     .programme-columns > .programme-group {
@@ -604,6 +609,11 @@
     color: var(--soft);
   }
 
+  .option > :first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .option-count {
     font-size: 1.25rem;
     font-weight: 300;
@@ -617,22 +627,21 @@
 
   .time-picker {
     display: grid;
-    grid-template-rows: auto repeat(4, 2.75rem);
-    grid-template-columns: auto 1fr 1fr;
-    gap: 3px 0.875rem;
+    grid-template-rows: auto repeat(4, minmax(2.75rem, auto));
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: 3px min(0.875rem, 3vw);
   }
 
   .time-head,
   .time-side {
     min-height: 2.75rem;
-    padding-right: 0.75rem;
+    padding-right: min(0.75rem, 1vw);
     text-align: left;
-    white-space: nowrap;
     border-radius: var(--corner);
   }
 
   .time-head {
-    padding-left: 0.625rem;
+    padding-left: min(0.5rem, 2vw);
   }
 
   .time-head[aria-pressed="true"],
