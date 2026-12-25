@@ -32,8 +32,9 @@ const PLACES: Place[] = MASTER_PROGRAM_TERMS.flatMap((term) =>
   )
 );
 
-const SortSelect = dynamic(() =>
-  import("./filter-selects").then((module) => module.SortSelect)
+const SortSelect = dynamic(
+  () => import("./filter-selects").then((module) => module.SortSelect),
+  { loading: () => null }
 );
 
 /** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */

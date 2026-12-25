@@ -30,8 +30,11 @@ import { SearchField } from "./search-field";
 import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
 
-const FilterSelects = dynamic(() =>
-  import("./filter-selects").then((module) => module.FilterSelects)
+// `loading` gives a boundary: without it React can finish nothing on the page until the script is here, and every
+// letter typed meanwhile is lost.
+const FilterSelects = dynamic(
+  () => import("./filter-selects").then((module) => module.FilterSelects),
+  { loading: () => null }
 );
 
 export function Catalogue({

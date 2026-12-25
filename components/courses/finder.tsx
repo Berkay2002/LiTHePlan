@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const FinderSheet = dynamic(() =>
-  import("./finder-sheet").then((module) => module.FinderSheet)
+const FinderSheet = dynamic(
+  () => import("./finder-sheet").then((module) => module.FinderSheet),
+  { loading: () => null }
 );
 
 const FIELDS = "input, textarea, select, [contenteditable], [role=dialog]";
