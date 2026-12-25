@@ -4,6 +4,12 @@
   initial-value: 0;
 }
 
+@keyframes draw-together {
+  to {
+    --p: 1;
+  }
+}
+
 @layer components {
   /* ---------- Page ---------- */
   .wrap {
@@ -182,20 +188,15 @@
     margin-bottom: 0.375rem;
   }
 
-  .intro .field-label {
-    font-weight: 400;
-    margin-bottom: 0.125rem;
-  }
-
-  @media (max-width: 47.99rem) {
-    .intro .field-label {
-      clip-path: inset(50%);
-      height: 1px;
-      margin: 0;
-      overflow: hidden;
-      position: absolute;
-      width: 1px;
-    }
+  /* The first option says the same thing until a programme is chosen. */
+  .intro .field-label,
+  .search .field-label {
+    clip-path: inset(50%);
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
   }
 
   .field-help {
@@ -417,7 +418,7 @@
   .strip-plan {
     display: grid;
     gap: 0 0.625rem;
-    grid-template-columns: 3.75rem repeat(3, minmax(0, 1fr));
+    grid-template-columns: 4.375rem repeat(3, minmax(0, 1fr));
     padding-bottom: var(--pad);
   }
 
@@ -780,7 +781,7 @@
 
   .time-picker {
     display: grid;
-    gap: 3px;
+    gap: 3px 0.625rem;
     grid-template-columns: auto 1fr 1fr;
     grid-template-rows: auto repeat(4, 2.75rem);
   }
@@ -800,17 +801,27 @@
   }
 
   .time-place {
-    background: var(--sheet);
-    border-radius: var(--corner);
+    box-shadow: inset 0 -1px 0 var(--rule);
+    font-size: 1.375rem;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    font-weight: 300;
+    padding-left: 0.25rem;
+    text-align: left;
+    transition: background-color 160ms ease;
   }
 
   .time-place[aria-pressed="true"] {
     background: var(--mark);
+    border-radius: var(--corner);
+    box-shadow: none;
+    color: var(--on-mark);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .time-place:hover {
       background: var(--mark);
+      color: var(--on-mark);
     }
 
     .time-head:hover,
@@ -1065,7 +1076,11 @@
   }
 
   .credits-gap {
-    background: var(--gap);
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .credits-places .credits-gap {
+    border-radius: 0;
   }
 
   .credits-gap i {
@@ -1276,22 +1291,23 @@
 
   .lost-board {
     display: grid;
-    gap: 3px;
+    gap: 3px 0.625rem;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(4, clamp(4.5rem, 14vh, 8rem));
   }
 
   .lost-board span {
-    background: var(--gap);
-    border-radius: var(--corner);
+    box-shadow: inset 0 -1px 0 var(--rule);
   }
 
   .lost-board .lost-place {
     background: var(--mark);
+    border-radius: var(--corner);
+    box-shadow: none;
     color: var(--on-mark);
-    font-size: clamp(3.5rem, 12vh, 7rem);
+    font-size: clamp(3.25rem, min(12vh, 19vw), 7rem);
     font-stretch: 112%;
-    font-weight: 700;
+    font-weight: 300;
     letter-spacing: -0.03em;
     line-height: clamp(4.5rem, 14vh, 8rem);
     padding-left: 0.2em;
@@ -1370,10 +1386,8 @@
     }
 
     .intro {
-      align-items: end;
-      gap: 2rem;
-      grid-template-columns: 1fr minmax(18rem, 26rem);
-      padding-block: 1.5rem 1.75rem;
+      gap: 1.25rem;
+      padding-block: 1.25rem 1.5rem;
     }
 
     h1 {
@@ -1396,7 +1410,7 @@
       padding-inline: 0.5rem;
     }
 
-    .strip .piece-code {
+    .strip > .strip-panel .board > .piece .piece-code {
       display: block;
       font-size: 0.875rem;
       opacity: calc(1 - var(--p) * 2.5);
@@ -1469,18 +1483,22 @@
     }
 
     h1 {
-      font-size: 3.25rem;
+      font-size: clamp(2.75rem, 3.6vw, 4.25rem);
     }
 
     .site-header {
       padding-block: 0.75rem;
     }
 
+    .intro {
+      padding-block: 1.25rem 2.25rem;
+    }
+
     .strip,
     .strip-track {
       --label: 1.75rem;
       --label-shut: 1.375rem;
-      --place-open: 2.875rem;
+      --place-open: 3.625rem;
       --place-shut: 1.25rem;
       --search: 4rem;
     }
@@ -1515,16 +1533,17 @@
     }
 
     .strip .piece-code,
-    .strip .gap-count {
-      font-size: calc(1.0625rem - var(--p) * 0.1875rem);
-      line-height: 1.25rem;
+    .strip > .strip-panel .board > .piece .piece-code {
+      display: block;
+      font-size: calc(1.375rem - var(--p) * 0.5rem);
+      line-height: calc(1.5rem - var(--p) * 0.25rem);
       opacity: 1;
     }
 
     .strip .piece-name {
       display: block;
-      font-size: 0.8125rem;
-      line-height: 1.1;
+      font-size: 0.9375rem;
+      line-height: 1.2;
       opacity: calc(1 - var(--p) * 2.5);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1533,6 +1552,13 @@
 
     .strip .board {
       --seam: 0.625rem;
+    }
+
+    .strip .gap-count {
+      font-size: calc(2.125rem - var(--p) * 1.25rem);
+      font-weight: 300;
+      line-height: calc(2.5rem - var(--p) * 1.25rem);
+      opacity: 1;
     }
 
     .strip .gap {
@@ -1545,11 +1571,21 @@
     }
 
     .strip .clash .piece-code {
-      font-size: 0.9375rem;
+      font-size: calc(1rem - var(--p) * 0.125rem);
     }
 
     .strip .clash .piece-name {
       display: none;
+    }
+
+    .search {
+      display: grid;
+      gap: 0 2.5rem;
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+
+    .search .select select {
+      font-weight: 600;
     }
 
     .browse {

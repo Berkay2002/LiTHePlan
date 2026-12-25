@@ -30,6 +30,12 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import {
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+  type StudyBlock,
+  type StudyPeriod,
+} from "@/lib/term-plan-schedule";
 import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 import { CourseRow } from "./course-row";
@@ -165,20 +171,43 @@ export function Catalogue({
     setFitsWith(plan);
   }
 
-  const found = useMemo(() => {
+  /** Every search on the page goes through here, so that the figures and the list always agree. */
+  const search = useMemo(() => {
     if (!courses) {
-      return firstCourses;
+      return null;
     }
-    const matches = findCourses(courses.values(), sought);
-    if (!fitsWith || fitsWith === "latest") {
-      return matches;
-    }
-    const free = findFreeTerms(fitsWith, matches);
-    return matches.filter(({ id }) => {
-      const freeIn = free.get(id);
-      return sought.term ? freeIn?.includes(sought.term) : freeIn?.length;
-    });
-  }, [courses, sought, fitsWith, firstCourses]);
+    const all = [...courses.values()];
+    const free =
+      fitsWith && fitsWith !== "latest" ? findFreeTerms(fitsWith, all) : null;
+    return (wanted: CourseQuery) =>
+      findCourses(all, wanted).filter(({ id }) => {
+        const freeIn = free?.get(id);
+        return (
+          !free ||
+          (wanted.term ? freeIn?.includes(wanted.term) : freeIn?.length)
+        );
+      });
+  }, [courses, fitsWith]);
+
+  const found = useMemo(
+    () => search?.(sought) ?? firstCourses,
+    [search, sought, firstCourses]
+  );
+  const placeCounts = useMemo(
+    () =>
+      search &&
+      new Map(
+        STUDY_PERIODS.flatMap((period) =>
+          STUDY_BLOCKS.map((block) => [
+            `${period}-${block}`,
+            search({ ...sought, block, period }).length,
+          ])
+        )
+      ),
+    [search, sought]
+  );
+  const countAt = (period: StudyPeriod, block: StudyBlock) =>
+    placeCounts?.get(`${period}-${block}`) ?? null;
 
   const count = courses ? found.length : total;
   const filterCount = countFilters(query) + (fits ? 1 : 0);
@@ -253,8 +282,28 @@ export function Catalogue({
         } as Place)
       : null;
 
+  /** Above the plan on a phone; beside the search, where it stays in view, on a computer. */
+  const chooseProgramme = (className: string) => (
+    <Select
+      className={className}
+      label="Your programme"
+      onChange={(code) => {
+        setProgramme(code);
+        change({ specialisation: null });
+      }}
+      value={programme}
+    >
+      <option value="">Choose your programme</option>
+      {options.programmes.map(({ code, name }) => (
+        <option key={code} value={code}>
+          {name}
+        </option>
+      ))}
+    </Select>
+  );
   const filterForm = (
     <Filters
+      countAt={countAt}
       fits={fits}
       onChange={change}
       onFits={(on) => setFitsWith(on ? "latest" : null)}
@@ -297,21 +346,7 @@ export function Catalogue({
       </Suspense>
       <div className="wrap intro">
         <h1>Choose your courses for terms 7, 8 and 9</h1>
-        <Select
-          label="Your programme"
-          onChange={(code) => {
-            setProgramme(code);
-            change({ specialisation: null });
-          }}
-          value={programme}
-        >
-          <option value="">Choose your programme</option>
-          {options.programmes.map(({ code, name }) => (
-            <option key={code} value={code}>
-              {name}
-            </option>
-          ))}
-        </Select>
+        {chooseProgramme("lg:hidden")}
       </div>
 
       <PlanStrip
@@ -323,6 +358,7 @@ export function Catalogue({
         terms={terms}
       >
         <search className="wrap search">
+          {chooseProgramme("max-lg:hidden")}
           <label className="search-field">
             <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />
             <input

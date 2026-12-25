@@ -141,7 +141,7 @@ export function PlanPage({
     0,
     MASTER_PROGRAM_MIN_ADVANCED_CREDITS - advancedCredits
   );
-  let left = "Every sum this page checks is reached.";
+  let left = `${MASTER_PROGRAM_TARGET_CREDITS} hp and ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå are reached.`;
   if (remainingCredits > 0) {
     left = `${remainingCredits} hp left`;
     if (missingAdvanced > 0) {

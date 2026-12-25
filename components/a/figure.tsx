@@ -3,6 +3,7 @@ import {
   getCourseBlocksForPeriod,
   STUDY_BLOCKS,
   STUDY_PERIODS,
+  type StudyBlock,
 } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
 
@@ -31,8 +32,12 @@ export function CourseFigure({
   };
   const isOpen = course.level === "grundnivå";
   const y = (block: number) => (block - 1) * (HEIGHT + GAP);
-  const runsThrough = (block: 1 | 2 | 3 | 4) =>
-    blocks[1].includes(block) && blocks[2].includes(block);
+  /** One piece across both periods, unless the plan stands in the way in one of them. */
+  const runsThrough = (block: StudyBlock) =>
+    STUDY_PERIODS.every(
+      (period) =>
+        blocks[period].includes(block) && !used.has(`${period}-${block}`)
+    );
   const [from, to] = [blocks[1][0], blocks[2][0]];
   const isStep =
     blocks[1].length === 1 && blocks[2].length === 1 && from !== to;
@@ -61,11 +66,10 @@ export function CourseFigure({
               />
             );
           }
-          if (runsThrough(block) && period === 2 && !used.size) {
+          if (runsThrough(block) && period === 2) {
             return null;
           }
-          const width =
-            runsThrough(block) && !used.size ? WIDTH * 2 + GAP : WIDTH;
+          const width = runsThrough(block) ? WIDTH * 2 + GAP : WIDTH;
           const kind = isTaken ? "clash" : isOpen ? "open" : "solid";
           return (
             <rect

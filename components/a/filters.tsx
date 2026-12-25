@@ -3,7 +3,12 @@
 import { CaretDownIcon } from "@phosphor-icons/react";
 import type { CourseQuery } from "@/lib/course-query";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
-import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import {
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+  type StudyBlock,
+  type StudyPeriod,
+} from "@/lib/term-plan-schedule";
 import type { Programme } from "@/types/course";
 
 export interface FilterOptions {
@@ -56,17 +61,19 @@ function Choice<Value extends number | string>({
 
 export function Select({
   children,
+  className = "",
   label,
   onChange,
   value,
 }: {
   children: React.ReactNode;
+  className?: string;
   label: string;
   onChange: (value: string | null) => void;
   value: string | null;
 }) {
   return (
-    <label className="field">
+    <label className={`field ${className}`}>
       <span className="field-label">{label}</span>
       <span className="select">
         <select
@@ -91,12 +98,15 @@ const LEVEL_OPTIONS = [
 ] as const;
 
 export function Filters({
+  countAt,
   fits,
   onChange,
   onFits,
   options,
   query,
 }: {
+  /** How many courses of the current list are given in a place, whatever place is chosen. */
+  countAt: (period: StudyPeriod, block: StudyBlock) => number | null;
   fits: boolean;
   onChange: (change: Partial<CourseQuery>) => void;
   onFits: (fits: boolean) => void;
@@ -162,7 +172,7 @@ export function Filters({
                 (query.period ?? period) === period;
               return (
                 <button
-                  aria-label={`Period ${period}, block ${block}`}
+                  aria-label={`Period ${period}, block ${block}: ${countAt(period, block) ?? "some"} courses`}
                   aria-pressed={isChosen}
                   className="time-place"
                   key={`${period}-${block}`}
@@ -175,7 +185,9 @@ export function Filters({
                   }
                   style={{ gridColumn: period + 1, gridRow: block + 1 }}
                   type="button"
-                />
+                >
+                  {countAt(period, block)}
+                </button>
               );
             })
           )}
