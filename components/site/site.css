@@ -65,25 +65,24 @@
     text-underline-offset: 0.2em;
   }
   .site-footer {
-    padding-block: 2.5rem max(2.5rem, env(safe-area-inset-bottom));
+    padding-block: 2.5rem max(1.5rem, env(safe-area-inset-bottom));
     border-top: 1px solid var(--rule);
   }
 
   .site-footer-inner {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem var(--columns, 2.5rem);
   }
 
-  .site-footer h2 {
-    font-size: 1.0625rem;
-    font-weight: 700;
+  .site-footer .logo {
+    margin-bottom: 0.75rem;
   }
 
-  .site-footer p + p {
-    margin-top: 0.75rem;
+  .site-footer p {
+    max-width: 44ch;
   }
 
-  .site-footer a:not(li a) {
+  .site-footer p a {
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
@@ -92,7 +91,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.5rem;
-    margin-top: 0.5rem;
   }
 
   .footer-links a {
@@ -114,7 +112,11 @@
 
   @media (min-width: 48rem) {
     .site-footer-inner {
-      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-links {
+      grid-column: 1 / -1;
     }
   }
 

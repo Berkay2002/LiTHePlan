@@ -254,11 +254,29 @@
 
     /*
      * What moves up moves with transforms: the browser counts them as no layout shift, and draws them faster. The
-     * panel is cut off under the row, for the eye and for the mouse.
+     * ground slides up with it. Nothing is cut off, since a course that is added flies in from the list.
      */
     .strip-panel {
+      position: relative;
       height: calc(var(--plan-height) + var(--row));
-      clip-path: inset(0 0 calc(var(--p) * var(--shrink)));
+      pointer-events: none;
+      background: none;
+      isolation: isolate;
+    }
+
+    .strip-panel::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: var(--ground);
+      transform: translateY(calc(var(--p) * var(--shrink) * -1));
+    }
+
+    .strip-boards,
+    .strip-reopen,
+    .strip-row {
+      pointer-events: auto;
     }
 
     .strip-plan {
@@ -331,6 +349,11 @@
 
     .strip-label b {
       font-weight: 600;
+    }
+
+    .strip-label > span:not(.strip-credits) {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .strip-credits {
@@ -426,11 +449,11 @@
     }
 
     .strip[data-shut] .strip-panel {
-      background:
-        linear-gradient(var(--rule), var(--rule)) 0
-        calc(100% - var(--p) * var(--shrink)) / 100% 1px no-repeat,
-        var(--ground);
       box-shadow: none;
+    }
+
+    .strip[data-shut] .strip-panel::before {
+      box-shadow: inset 0 -1px var(--rule);
     }
 
     .strip-reopen:not([hidden]) {
