@@ -182,6 +182,11 @@
     gap: 3px var(--seam);
   }
 
+  /* Not a fifth block: a little apart from the four */
+  .reader-unplaced {
+    margin-top: 0.5rem;
+  }
+
   .reader-board ul {
     display: contents;
   }
