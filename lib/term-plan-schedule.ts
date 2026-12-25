@@ -109,11 +109,13 @@ export const getCourseBlocksForPeriod = (
     blockValues = blockValues.slice(period - 1, period);
   }
 
-  return blockValues
-    // "2/4" ("2+4" in old saved plans) takes both modules
-    .flatMap((block) => block.split(/[/+]/))
-    .map((block) => parseStudyBlock(block))
-    .filter((block): block is StudyBlock => block !== null);
+  return (
+    blockValues
+      // "2/4" ("2+4" in old saved plans) takes both modules
+      .flatMap((block) => block.split(/[/+]/))
+      .map((block) => parseStudyBlock(block))
+      .filter((block): block is StudyBlock => block !== null)
+  );
 };
 
 export const getCoursesForPeriod = <TCourse extends SchedulableCourse>(

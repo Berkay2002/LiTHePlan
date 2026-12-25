@@ -483,6 +483,9 @@ export function createAccountSync({
       sync();
     },
 
+    /** Another tab has saved or answered. */
+    check: () => sync(),
+
     getState: () => state,
 
     /** At sign-out. `forget` also takes the plan, and those put aside, out of this browser. */

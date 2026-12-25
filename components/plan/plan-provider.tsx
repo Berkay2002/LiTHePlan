@@ -10,16 +10,11 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { getBrowserStore, getDemoPlan } from "@/lib/browser-plan-store";
 import { forProgramme } from "@/lib/course-query";
-import { DEMO_PLANS } from "@/lib/demo-plans";
 import { findPlanIssues, type PlanIssue } from "@/lib/plan-checks";
 import type { PlanCodes } from "@/lib/plan-link";
-import {
-  createPlanStore,
-  PLAN_STORAGE_KEY,
-  type PlanStore,
-  refreshPlan,
-} from "@/lib/plan-store";
+import { PLAN_STORAGE_KEY, refreshPlan } from "@/lib/plan-store";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -95,30 +90,6 @@ const PlanContext = createContext<PlanContextValue | null>(null);
 
 const PROGRAMME_STORAGE_KEY = "litheplan-programme";
 
-let browserStore: PlanStore | undefined;
-
-const createMemoryStorage = () => {
-  const items = new Map<string, string>();
-  return {
-    getItem: (key: string) => items.get(key) ?? null,
-    removeItem: (key: string) => items.delete(key),
-    setItem: (key: string, value: string) => {
-      items.set(key, value);
-    },
-  };
-};
-
-const readDemo = (): PlanCodes | undefined =>
-  DEMO_PLANS[new URLSearchParams(window.location.search).get("demo") ?? ""];
-
-const getBrowserStore = (): PlanStore => {
-  if (!browserStore) {
-    const memory = readDemo() ? createMemoryStorage() : null;
-    browserStore = createPlanStore(() => memory ?? window.localStorage);
-  }
-  return browserStore;
-};
-
 const subscribeToPlan = (listener: () => void) =>
   getBrowserStore().subscribe(listener);
 const getPlanSnapshot = () => getBrowserStore().getSnapshot();
@@ -151,7 +122,10 @@ export function PlanProvider({ children }: { children: ReactNode }) {
   );
   const [coursesFailed, setCoursesFailed] = useState(false);
   const [question, setQuestion] = useState<PlanQuestion | null>(null);
-  const [previous, setPrevious] = useState<StudentProfile | null>(null);
+  const [lastChange, setLastChange] = useState<{
+    after: StudentProfile;
+    before: StudentProfile;
+  } | null>(null);
 
   const loadCourses = useCallback(async () => {
     setCoursesFailed(false);
@@ -162,7 +136,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       }
       const list: ListedCourse[] = await response.json();
       const catalogue = new Map(list.map((course) => [course.id, course]));
-      const demo = readDemo();
+      const demo = getDemoPlan();
       const store = getBrowserStore();
       if (demo && store.getSnapshot().plan.metadata.total_credits === 0) {
         store.update((plan) =>
@@ -213,8 +187,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
   const change = useCallback(
     (next: (plan: StudentProfile) => StudentProfile) => {
       const store = getBrowserStore();
-      setPrevious(store.getSnapshot().plan);
+      // Another tab can have changed the plan: undo takes back this change, not that one
+      store.refresh();
+      const before = store.getSnapshot().plan;
       store.update(next);
+      setLastChange({ after: store.getSnapshot().plan, before });
     },
     []
   );
@@ -322,19 +299,21 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       saved: snapshot?.saved ?? true,
       setProgramme,
       termOf: (courseId) => getCourseTermInProfile(current, courseId),
-      undo: previous
-        ? () => {
-            getBrowserStore().update(() => previous);
-            setPrevious(null);
-          }
-        : null,
+      // Not when something newer has taken its place, from another tab or from the account
+      undo:
+        lastChange && lastChange.after === saved
+          ? () => {
+              getBrowserStore().update(() => lastChange.before);
+              setLastChange(null);
+            }
+          : null,
     };
   }, [
     snapshot,
     courses,
     coursesFailed,
     question,
-    previous,
+    lastChange,
     change,
     loadCourses,
     programme,
