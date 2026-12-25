@@ -15,7 +15,7 @@ export async function GET(
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check (50 req/min for reads)
-  const rateLimitResult = await profileReadLimiter.limit(clientIP);
+  const rateLimitResult = profileReadLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on profile by ID", {
       requestId,

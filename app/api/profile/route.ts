@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check (10 req/min for writes)
-  const rateLimitResult = await profileWriteLimiter.limit(clientIP);
+  const rateLimitResult = profileWriteLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on profile write", {
       requestId,
@@ -182,7 +182,7 @@ export async function GET(request: NextRequest) {
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check (50 req/min for reads)
-  const rateLimitResult = await profileReadLimiter.limit(clientIP);
+  const rateLimitResult = profileReadLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on profile read", {
       requestId,

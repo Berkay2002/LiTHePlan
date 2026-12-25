@@ -61,16 +61,27 @@ export function createProfilePersistence({
   onCloudSaveError,
   realtimeStore,
 }: ProfilePersistenceOptions): ProfilePersistence {
+  // Whose saved plan has been read. Until it has, a save would replace a plan nobody has seen.
+  let loadedUserId: string | null = null;
+
   return {
     async loadProfile(user) {
+      if (user?.id !== loadedUserId) {
+        loadedUserId = null;
+      }
       if (user) {
         try {
           const cloudProfile = await cloudStore.load(user);
+          loadedUserId = user.id;
           if (cloudProfile) {
             return cloudProfile;
           }
         } catch (error) {
           onCloudLoadError?.(error);
+          if (loadedUserId === user.id) {
+            // Only a reload failed: the account's plan is on screen already, so keep it
+            return null;
+          }
         }
       }
 
@@ -78,7 +89,7 @@ export function createProfilePersistence({
     },
 
     async saveProfile(profile, user) {
-      if (!user) {
+      if (!user || loadedUserId !== user.id) {
         await localStore.save(profile);
         return;
       }
@@ -177,9 +188,12 @@ export function createBrowserProfilePersistence(): ProfilePersistence {
         .from("academic_profiles")
         .select("id")
         .eq("user_id", user.id)
-        .single();
+        // The same row that load() reads: some accounts have several
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
 
-      if (selectError && selectError.code !== "PGRST116") {
+      if (selectError) {
         throw selectError;
       }
 

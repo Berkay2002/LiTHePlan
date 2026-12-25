@@ -106,8 +106,8 @@ export function LoginForm({
       const payload = (await response.json()) as { error?: string };
 
       if (response.ok) {
-        router.push("/");
-        router.refresh();
+        // A full load: the session was made on the server, and the open page doesn't know of it
+        window.location.assign("/");
       } else {
         setError(payload.error ?? INVALID_LOGIN_MESSAGE);
       }
