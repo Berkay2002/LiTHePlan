@@ -13,6 +13,7 @@ import { Ways } from "./no-plan";
 import { PlanPaper } from "./plan-paper";
 import { PrintButton } from "./print-button";
 import { ReaderBoard } from "./reader-board";
+import { SharedFrom } from "./shared-from";
 import {
   asProfile,
   countCourses,
@@ -68,14 +69,14 @@ export function SharedPlanView({
                 </span>
               )}
             </h1>
-            <p className="shared-from">
+            <SharedFrom>
               Someone{" "}
               {plan.programme ? `in ${nameInText(plan.programme)} ` : ""}
               shared this plan with you.
               {plan.savedOn
                 ? ` It was saved on ${formatDate(plan.savedOn)}.`
                 : ""}
-            </p>
+            </SharedFrom>
           </div>
           {count > 0 ? (
             <p className="shared-sum">

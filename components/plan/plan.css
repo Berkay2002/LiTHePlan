@@ -850,6 +850,18 @@
     max-width: 30rem;
   }
 
+  /* The longest programme needs two lines on a phone */
+  .plan :is(.plan-title, .plan-foot) .select {
+    height: auto;
+    min-height: 3rem;
+    padding-block: 0.375rem;
+    line-height: 1.2;
+  }
+
+  .plan :is(.plan-title, .plan-foot) .select-value {
+    white-space: normal;
+  }
+
   .plan-actions {
     display: flex;
     flex-wrap: wrap;

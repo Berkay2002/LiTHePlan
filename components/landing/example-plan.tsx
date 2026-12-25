@@ -40,12 +40,14 @@ export function useExample() {
   return value;
 }
 
-/** "Abstract Algebra and 2 more": the shortest name, since a place is small. */
+/** "Abstract Algebra and 2 more": the shortest name, since a place is small. The end stays together, so that a line breaks before it. */
 const nameSome = (courses: Candidate[]) => {
   const [first] = courses
     .map(({ name }) => name)
     .sort((a, b) => a.length - b.length || a.localeCompare(b));
-  return courses.length > 1 ? `${first} and ${courses.length - 1} more` : first;
+  return courses.length > 1
+    ? `${first} and\u00a0${courses.length - 1}\u00a0more`
+    : first;
 };
 
 export const ONE_PLACE = "one-place";

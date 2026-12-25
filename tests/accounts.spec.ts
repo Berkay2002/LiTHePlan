@@ -131,6 +131,10 @@ test("two different plans: asks which to keep, and puts the other aside", async 
   ).toBeVisible();
   await page.getByRole("main").getByRole("link", { name: "Open" }).click();
   await expect(page.getByRole("main")).toContainText("TSBK07");
+  await expect(page.getByRole("main")).toContainText("A plan of your own");
+  await expect(
+    page.getByRole("button", { name: "Take this plan back" })
+  ).toBeVisible();
 
   // Removing it can be taken back, and the other tab follows.
   await page.goto("/account");

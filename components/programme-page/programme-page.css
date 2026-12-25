@@ -508,6 +508,11 @@
       grid-template-rows: auto 1fr;
       grid-template-columns: 17rem minmax(0, 1fr);
       gap: 0.875rem 3rem;
+
+      /* Without the choices, their column would take the drawing */
+      @media (scripting: none) {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .degree-choices {

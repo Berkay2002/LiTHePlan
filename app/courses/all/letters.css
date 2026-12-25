@@ -40,6 +40,14 @@
       flex: 0 1 2.75rem;
       min-width: 0;
     }
+
+    /* The line ends where the page does, and not at the edge of a letter's place to press */
+    .letters {
+      background:
+        linear-gradient(var(--rule), var(--rule)) 50% 100% /
+        calc(100% - 1.875rem) 1px no-repeat var(--ground);
+      border-bottom: 0;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {

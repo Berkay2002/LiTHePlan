@@ -13,6 +13,7 @@ import {
 } from "@/lib/plan-backup";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import type { StudentProfileTerms } from "@/types/profile";
+import { usePutAside } from "./shared-from";
 
 const countCourses = (count: number) =>
   `${count} ${count === 1 ? "course" : "courses"}`;
@@ -34,6 +35,7 @@ export function CopyPlan({
   terms: StudentProfileTerms;
 }) {
   const plan = useFreshPlan();
+  const isPutAside = usePutAside() !== null;
   const [isAsking, setIsAsking] = useState(false);
   const [isRefused, setIsRefused] = useState(false);
   const [isBack, setIsBack] = useState(false);
@@ -106,7 +108,7 @@ export function CopyPlan({
               evaluation.totalCourses > 0 ? setIsAsking(true) : put(terms)
             }
           >
-            Copy to my plan
+            {isPutAside ? "Take this plan back" : "Copy to my plan"}
           </Button>
           <p className="copy-plan-common" ref={common} tabIndex={-1}>
             {isBack ? "Your old plan is back. " : null}
