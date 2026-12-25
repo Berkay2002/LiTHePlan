@@ -17,6 +17,7 @@ import {
 import { courseDetails } from "@/lib/course-details";
 import {
   groupProgrammes,
+  joinLines,
   languageOf,
   shorten,
   splitNamed,
@@ -183,7 +184,7 @@ function LongText({
   /** Letters to show before the rest is folded. */
   wanted: number;
 }) {
-  const [start, rest] = splitText(text, wanted);
+  const [start, rest] = splitText(joinLines(text), wanted);
   return (
     <div lang={languageOf(text)}>
       {children ? <p>{children}</p> : null}

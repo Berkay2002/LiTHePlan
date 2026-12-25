@@ -83,7 +83,7 @@ function SignOut() {
         title="Sign out"
       >
         <p>
-          Do others use this computer too? Then clear the browser, so that the
+          Does anyone else use this device? Then clear the browser, so that the
           next person doesn’t find your plan in it. Plans you have put aside go
           with it.
         </p>

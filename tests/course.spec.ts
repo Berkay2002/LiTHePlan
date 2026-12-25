@@ -232,9 +232,13 @@ test.describe("a course page", () => {
     await page.goto("/course/TSBK07");
     await page.getByRole("button", { name: "Maybe" }).click();
     await page.reload();
-    await expect(
-      page.getByRole("button", { name: "On your maybe list" })
-    ).toHaveAttribute("aria-pressed", "true");
+    const maybe = page.getByRole("button", { name: "Maybe" });
+    await expect(maybe).toHaveAttribute("aria-pressed", "true");
+    // Nothing moves under the finger that takes it back
+    const before = await maybe.boundingBox();
+    await maybe.click();
+    await expect(maybe).toHaveAttribute("aria-pressed", "false");
+    expect(await maybe.boundingBox()).toEqual(before);
   });
 
   test("shows all but the plan without scripts", async ({

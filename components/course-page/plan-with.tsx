@@ -2,7 +2,7 @@
 
 import { joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
-import { findArea } from "@/components/plan/plan-sums";
+import { findArea, Needed } from "@/components/plan/plan-sums";
 import { listWays } from "@/lib/course-page";
 import { sayOnlyOne } from "@/lib/plan-exclusions";
 import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
@@ -78,20 +78,29 @@ export function PlanWith({
       </h2>
       <ul>
         <li>
-          <b>{after.totalCredits}</b> of {goals.total} hp
+          <b>{after.totalCredits}</b>{" "}
+          {after.totalCredits > goals.total ? (
+            <>
+              hp
+              <Needed hp={goals.total} />
+            </>
+          ) : (
+            `of ${goals.total} hp`
+          )}
           <small>{sayTotal()}</small>
         </li>
         <li>
-          <b>{after.advancedCredits}</b>{" "}
-          {goals.advanced === null ? "hp" : `of ${goals.advanced} hp`}{" "}
+          <b>{after.advancedCredits}</b> hp{" "}
           <span lang="sv">avancerad nivå</span>
+          {goals.advanced === null ? null : <Needed hp={goals.advanced} />}
           <small>
             {without(after.advancedCredits, before.advancedCredits)}
           </small>
         </li>
         {area ? (
           <li>
-            <b>{area.credits}</b> of {goals.area} hp in {area.area}
+            <b>{area.credits}</b> hp in {area.area}
+            <Needed hp={goals.area} />
             <small>{without(area.credits, areaBefore)}</small>
           </li>
         ) : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import { BookmarkSimpleIcon } from "@phosphor-icons/react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { useMaybe } from "@/lib/maybe-list";
 import "./maybe-button.css";
@@ -18,7 +19,13 @@ export function MaybeButton({ id }: { id: string }) {
       onClick={() => toggle(id)}
       type="button"
     >
-      {isMaybe ? "On your maybe list" : "Maybe"}
+      {/* The same bookmark as in the list. The word stays, so that nothing around the button moves */}
+      <BookmarkSimpleIcon
+        aria-hidden="true"
+        size={20}
+        weight={isMaybe ? "fill" : "regular"}
+      />
+      Maybe
     </button>
   );
 }

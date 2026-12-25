@@ -60,7 +60,7 @@ function Sum({
 }
 
 /** A narrow column breaks the line before the number, never after it. */
-const Needed = ({ hp }: { hp: number }) => (
+export const Needed = ({ hp }: { hp: number }) => (
   <>
     , <span className="whitespace-nowrap">{hp} needed</span>
   </>

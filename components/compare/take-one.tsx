@@ -63,7 +63,7 @@ export function TakeOne({
           }}
           quiet
         >
-          Remove
+          Remove from plan
         </Button>
       ) : (
         <Button

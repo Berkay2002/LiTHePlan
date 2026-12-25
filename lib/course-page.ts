@@ -177,7 +177,17 @@ export function splitText(text: string, wanted = 400): [string, string] {
     : [text, ""];
 }
 
-const POINT = /^[•·*-]\s+/;
+const POINT = /^(?:and )?[•·*-]\s+/;
+/** A line that ends in the middle of a sentence. "a)" and an address begin something of their own. */
+const BROKEN_LINE = /(?<=[^\s.:!?])\s*\n\s*(?=\p{Ll}(?!\)|\w*:))/gu;
+
+const AFTER_COMMA = /(?<=,)\s*\n\s*(?=\p{L}(?!\)|\w*:\/))/gu;
+
+/** Some texts were typed with a new line where the window ended. Without a full stop at its end a text is a loose list. */
+export const joinLines = (text: string) => {
+  const joined = text.replace(AFTER_COMMA, " ");
+  return /[.:!?]\s*$/.test(text) ? joined.replace(BROKEN_LINE, " ") : joined;
+};
 
 /** The university's lines, with the points of a list together and without the marks they were typed with. */
 export function readLines(text: string): (string | string[])[] {

@@ -3,9 +3,13 @@ import { Catalogue } from "@/components/courses/catalogue";
 import { EarlyChoice } from "@/components/courses/early-choice";
 import { leftOut, programmes } from "@/components/courses/programme-list";
 import { SitePage } from "@/components/site/site-page";
+import rules from "@/data/programme-rules.json";
 import { catalogue, listedCourses } from "@/lib/catalogue";
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+import { readGoals } from "@/lib/plan-goals";
+import type { ProgrammeRules } from "@/types/programme-rules";
 
+const goals = readGoals(rules as unknown as ProgrammeRules);
 const FIRST_ROWS = 12;
 
 const WITHOUT_SCRIPTS =
@@ -43,6 +47,7 @@ export default function Planner() {
           0,
           FIRST_ROWS
         )}
+        goals={goals}
         leftOut={leftOut}
         options={options}
         programmes={programmes}

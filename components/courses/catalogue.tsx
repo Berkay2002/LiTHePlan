@@ -15,6 +15,7 @@ import { useIsWide } from "@/components/plan/use-wide";
 import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
+import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import {
   type LeftOutProgramme,
@@ -46,6 +47,7 @@ const FilterSelects = dynamic(
 
 export function Catalogue({
   firstCourses,
+  goals,
   leftOut,
   options,
   programmes,
@@ -54,6 +56,8 @@ export function Catalogue({
 }: {
   /** Real courses for the page before any script has run. */
   firstCourses: ListedCourse[];
+  /** What each programme's degree asks of the courses. */
+  goals: Record<string, PlanGoals>;
   leftOut: LeftOutProgramme[];
   options: FilterOptions;
   programmes: ProgrammeOption[];
@@ -192,9 +196,10 @@ export function Catalogue({
     <>
       <PlanStrip
         counts={counts}
+        goals={(programme && goals[programme.code]) || COMMON_GOALS}
+        kind={programme?.kind}
         onCourse={setOpenCourse}
         onPlace={choosePlace}
-        programme={programme}
         selected={selected}
         terms={terms}
       >

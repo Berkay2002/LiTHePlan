@@ -221,7 +221,9 @@ test("a course the student isn't sure of is kept from the start page", async ({
   const maybe = page.locator(".versus").getByRole("button", { name: "Maybe" });
   await maybe.first().click();
   await expect(
-    page.locator(".versus").getByRole("button", { name: "On your maybe list" })
+    page
+      .locator(".versus")
+      .getByRole("button", { name: "Maybe", pressed: true })
   ).toHaveCount(1);
   await page.goto("/courses?all=1");
   await expect(page.getByRole("checkbox", { name: "Maybe 1" })).toBeAttached();

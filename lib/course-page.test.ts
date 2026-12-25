@@ -9,6 +9,7 @@ import {
   findNeighbours,
   groupProgrammes,
   joinAlike,
+  joinLines,
   leadOf,
   listWays,
   nameSpecialisations,
@@ -155,6 +156,25 @@ describe("readLines", () => {
       ["one", "two"],
       "And more.",
     ]);
+  });
+});
+
+describe("joinLines", () => {
+  it("joins a sentence that was typed on two lines, and leaves lists and addresses", () => {
+    expect(joinLines("Location and scale\nfamilies. More.")).toBe(
+      "Location and scale families. More."
+    );
+    for (const text of [
+      "Optimization:\nnetwork models.",
+      "Property Law\na) Contracts.",
+      "Read more\nhttps://liu.se/page.",
+      "the commons\nvarious instruments",
+      "One.\nTwo.",
+    ]) {
+      expect(joinLines(text)).toBe(text);
+    }
+    expect(joinLines(get("TAMS29").content ?? "")).not.toContain("\n");
+    expect(readLines(get("TMHL24").content ?? "")).toHaveLength(1);
   });
 });
 

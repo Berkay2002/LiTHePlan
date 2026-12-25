@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
-import { EARLY_COURSES } from "@/lib/plan-goals";
+import type { PlanGoals } from "@/lib/plan-goals";
 import {
-  MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
-  MASTER_PROGRAM_TARGET_CREDITS,
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
@@ -16,6 +14,7 @@ import type { Course, Programme } from "@/types/course";
 import { land } from "./flight";
 import { layoutTerm, type Place } from "./places";
 import { PlanFigure } from "./plan-figure";
+import { Needed } from "./plan-sums";
 import { TermBoard } from "./term-board";
 import { useArrowKeys } from "./use-arrow-keys";
 import "./plan.css";
@@ -56,27 +55,25 @@ export function showList(atOnce = false) {
 export function PlanStrip({
   children,
   counts,
+  goals,
+  kind,
   onCourse,
   onPlace,
-  programme,
   selected,
   terms,
 }: {
   /** The search field (`id="search"`) and what stands beside it. */
   children: ReactNode;
   counts: ReadonlyMap<string, number> | null;
+  goals: PlanGoals;
+  /** The student's own programme: a master's programme has its own term numbers. */
+  kind: Programme["kind"] | undefined;
   onCourse: (course: Course) => void;
   onPlace: (place: Place) => void;
-  /** The student's own: a master's programme has its own term numbers, and no known sums to reach. */
-  programme: Pick<Programme, "code" | "kind"> | undefined;
   selected: Place | null;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { evaluation, plan, termOf } = usePlan();
-  const kind = programme?.kind;
-  const neededAdvanced =
-    MASTER_PROGRAM_MIN_ADVANCED_CREDITS -
-    (EARLY_COURSES[programme?.code ?? ""]?.credits ?? 0);
   const [isShut, setIsShut] = useState(false);
   const [isTight, setIsTight] = useState(false);
   const track = useRef<HTMLDivElement>(null);
@@ -159,9 +156,16 @@ export function PlanStrip({
   }, [plan, termOf]);
 
   const numbers = MASTER_PROGRAM_TERMS.map((term) => termNumber(term, kind));
-  const isMaster = kind === "master";
   const { advancedCredits, termEvaluations, totalCredits } = evaluation;
-  const sum = isMaster ? "hp" : `of ${MASTER_PROGRAM_TARGET_CREDITS} hp`;
+  const isOver = totalCredits > goals.total;
+  const sum = isOver ? (
+    <>
+      hp
+      <Needed hp={goals.total} />
+    </>
+  ) : (
+    `of ${goals.total} hp`
+  );
 
   return (
     <>
@@ -213,13 +217,8 @@ export function PlanStrip({
                 <b>{advancedCredits}</b>{" "}
                 <span>
                   hp <span className="whitespace-nowrap">avancerad nivå</span>
-                  {isMaster ? null : (
-                    <>
-                      ,{" "}
-                      <span className="whitespace-nowrap">
-                        {neededAdvanced} needed
-                      </span>
-                    </>
+                  {goals.advanced === null ? null : (
+                    <Needed hp={goals.advanced} />
                   )}
                 </span>
               </p>
@@ -297,15 +296,12 @@ export function PlanStrip({
               <PlanFigure terms={plan?.terms ?? NOTHING} />
               <span>
                 <b>{totalCredits}</b>
-                {isMaster ? null : (
-                  <span className="strip-goal">
-                    {" "}
-                    of {MASTER_PROGRAM_TARGET_CREDITS}
-                  </span>
+                {isOver ? null : (
+                  <span className="strip-goal"> of {goals.total}</span>
                 )}
                 <span
                   className={
-                    isMaster ? "" : "max-lg:sr-only @max-[60rem]/page:sr-only"
+                    isOver ? "" : "max-lg:sr-only @max-[60rem]/page:sr-only"
                   }
                 >
                   {" "}

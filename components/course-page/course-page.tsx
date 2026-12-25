@@ -22,6 +22,7 @@ import {
   groupProgrammes,
   type JoinedRow,
   joinAlike,
+  joinLines,
   languageOf,
   leadOf,
   listWays,
@@ -388,7 +389,8 @@ const Named = ({ named, text }: { named: ListedCourse[]; text: string }) =>
     )
   );
 
-function LongText({ lead, text }: { lead?: boolean; text: string }) {
+function LongText({ lead, text: typed }: { lead?: boolean; text: string }) {
+  const text = joinLines(typed);
   const first = lead ? leadOf(text) : "";
   const [start, rest] = splitText(text.slice(first.length));
   return (
@@ -443,7 +445,7 @@ function Contents({
             isSwedish={swedish.includes("outcomes")}
             title="What you can do afterwards"
           >
-            {outcomes.intro ? <Lines text={outcomes.intro} /> : null}
+            {outcomes.intro ? <Lines text={joinLines(outcomes.intro)} /> : null}
             {outcomes.points.length > 0 ? (
               <ul>
                 {outcomes.points.map((point) => (
