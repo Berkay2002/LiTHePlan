@@ -82,4 +82,42 @@ describe("createProfilePersistence", () => {
     await persistence.saveProfile(createProfile(), user);
     expect(saveCloud).toHaveBeenCalledOnce();
   });
+
+  it("keeps saving to the account while a plan reloads, and after that reload fails", async () => {
+    const user = { email: "student@example.com", id: "user-1" };
+    const saveCloud = vi.fn().mockResolvedValue(undefined);
+    const saveLocal = vi.fn();
+    let failReload: (error: Error) => void = () => undefined;
+    const persistence = createProfilePersistence({
+      cloudStore: {
+        load: vi
+          .fn()
+          .mockResolvedValueOnce(createProfile())
+          .mockReturnValueOnce(
+            new Promise((_, reject) => {
+              failReload = reject;
+            })
+          )
+          .mockRejectedValue(new Error("cloud unavailable")),
+        save: saveCloud,
+      },
+      localStore: { clear: vi.fn(), load: createProfile, save: saveLocal },
+    });
+    await persistence.loadProfile(user);
+
+    const reload = persistence.loadProfile(user);
+    await persistence.saveProfile(createProfile(), user);
+    failReload(new Error("cloud unavailable"));
+    // Not the browser's old guest plan: it would replace the one on screen
+    expect(await reload).toBeNull();
+    await persistence.saveProfile(createProfile(), user);
+    expect(saveCloud).toHaveBeenCalledTimes(2);
+    expect(saveLocal).not.toHaveBeenCalled();
+
+    const other = { email: "other@example.com", id: "user-2" };
+    await persistence.loadProfile(other);
+    await persistence.saveProfile(createProfile(), other);
+    expect(saveCloud).toHaveBeenCalledTimes(2);
+    expect(saveLocal).toHaveBeenCalledOnce();
+  });
 });

@@ -66,7 +66,9 @@ export function createProfilePersistence({
 
   return {
     async loadProfile(user) {
-      loadedUserId = null;
+      if (user?.id !== loadedUserId) {
+        loadedUserId = null;
+      }
       if (user) {
         try {
           const cloudProfile = await cloudStore.load(user);
@@ -76,6 +78,10 @@ export function createProfilePersistence({
           }
         } catch (error) {
           onCloudLoadError?.(error);
+          if (loadedUserId === user.id) {
+            // Only a reload failed: the account's plan is on screen already, so keep it
+            return null;
+          }
         }
       }
 
