@@ -117,6 +117,6 @@ export async function deleteAccount(): Promise<Fault> {
     }
   }
   forgetSession();
-  getAccountSync().leave({ forget: false });
+  getAccountSync().leave();
   return null;
 }

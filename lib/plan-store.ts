@@ -180,8 +180,14 @@ export function createPlanStore(getStorage: () => PlanStorage) {
   return {
     getSnapshot,
 
-    /** Takes the plan out of this browser. The next one is a new plan, with an id of its own. */
-    forget() {
+    /**
+     * Takes the plan out of this browser. The next one is a new plan, with an id of its own.
+     * Returns the way back to exactly this plan, saved or not. False when there is no room for it any more.
+     */
+    forget(): () => boolean {
+      const shown = getSnapshot();
+      const text = readText();
+      const refusedBefore = refusedOver;
       try {
         getStorage().removeItem(PLAN_STORAGE_KEY);
         getStorage().removeItem(PLAN_BACKUP_KEY);
@@ -189,6 +195,19 @@ export function createPlanStore(getStorage: () => PlanStorage) {
         // A browser that refuses to remove has refused to store as well.
       }
       publish({ plan: createEmptyProfile(), saved: true });
+      return () => {
+        let isBack = true;
+        try {
+          if (text) {
+            getStorage().setItem(PLAN_STORAGE_KEY, text);
+          }
+        } catch {
+          isBack = false;
+        }
+        refusedOver = isBack ? refusedBefore : (readText() ?? null);
+        publish({ ...shown, saved: shown.saved && isBack });
+        return isBack;
+      };
     },
 
     /** Takes over what another tab has saved since this one last looked. */
