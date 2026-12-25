@@ -27,6 +27,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 - `app/`: the addresses. `app/globals.css`: the design tokens and the base, nothing else.
 - `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`. It stays loaded when the visitor goes on to another page, so two folders must never style the same class name.
 - `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. `lib/plan-store.ts` reads and saves it.
+- `assets/logo.svg`: the logo everywhere, share pictures too. It has a `viewBox`, its `height` in the header, and `currentColor` for ink. `app/icon.svg` is the small mark: `bun run icons` draws every icon file from it.
 - `lib/`: logic without React, with its test beside it.
 - `data/`: the courses. `scripts/catalogue/` builds them.
 
@@ -60,7 +61,6 @@ Use the roles in `app/globals.css`, never a raw colour. Tailwind's own colours a
 | Role | Only for |
 |---|---|
 | `clash`, `on-clash` | Two courses at the same time, and the words that say so. Not for errors, warnings or deleting. |
-| `logo-e` | The e in the logo |
 | `piece`, `on-piece` | A course on avancerad nivå |
 | `sheet` | Fields, buttons to press, a course on grundnivå (with an ink outline) |
 | `gap`, `taken` | In a small figure: an open place, and one your plan already uses |
