@@ -4,6 +4,7 @@ import type { ListedCourse } from "@/types/course";
 import {
   EMPTY_QUERY,
   findCourses,
+  forProgramme,
   readQuery,
   writeQuery,
 } from "./course-query";
@@ -98,6 +99,22 @@ describe("order and filters", () => {
       expect(find({ language })).toContain(both);
     }
     expect(find({ language: "English" }).length).toBeLessThan(courses.length);
+  });
+});
+
+describe("a course for one programme", () => {
+  it("has only the terms that programme gives it in, everywhere", () => {
+    const course = courses.find(({ id }) => id === "TDTS08") as ListedCourse;
+    expect(forProgramme(course, "6CDDD").term).toEqual(["7"]);
+    expect(forProgramme(course, null)).toBe(course);
+    for (const { code } of data.programmes) {
+      for (const one of courses.map((item) => forProgramme(item, code))) {
+        expect(one.term.length).toBeGreaterThan(0);
+        expect(new Set(one.offerings.map(({ term }) => `${term}`))).toEqual(
+          new Set(one.term)
+        );
+      }
+    }
   });
 });
 

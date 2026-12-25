@@ -1,3 +1,4 @@
+import { offeringsFor } from "@/lib/programme-offerings";
 import type { ListedCourse, Offering, StudyTerm } from "@/types/course";
 
 /** What the student is looking for. Kept in the page's address, so a search can be shared and the back button works. */
@@ -294,20 +295,26 @@ export function findCourses(
     .map(({ course }) => course);
 }
 
-/** Puts the student's own programme first where a course is given at different times for different programmes. */
+/**
+ * The course as a student of this programme meets it: only the terms their plan holds, and their own occasion first
+ * where a course is given at different times for different programmes.
+ */
 export function forProgramme(
   course: ListedCourse,
   programme: string | null
 ): ListedCourse {
-  if (
-    !(programme && course.offerings.some((offering) => offering.programmes))
-  ) {
+  if (!programme) {
     return course;
   }
   const isOwn = (offering: Offering) =>
     offering.programmes?.includes(programme) ? 0 : 1;
+  const offerings = [...offeringsFor(course, programme)].sort(
+    (a, b) => isOwn(a) - isOwn(b)
+  );
+  const terms = new Set(offerings.map(({ term }) => `${term}`));
   return {
     ...course,
-    offerings: [...course.offerings].sort((a, b) => isOwn(a) - isOwn(b)),
+    offerings,
+    term: course.term.filter((term) => terms.has(term)),
   };
 }
