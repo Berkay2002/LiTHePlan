@@ -16,6 +16,7 @@ import {
   type LaterCourse,
   lastStart,
   sayAfter,
+  sayGiven,
   termAt,
 } from "@/lib/course-after";
 import { listWays } from "@/lib/course-page";
@@ -69,6 +70,8 @@ export function CourseAfter({
   const wanted = choice?.planned === planned ? choice.term : planned;
   const here = places.find(({ term }) => term === (wanted ?? own)) ?? places[0];
 
+  const count = countAfter(later, here.end);
+
   const piece = useRef<HTMLElement>(null);
   const from = useRef<DOMRect | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: it moves when the term does
@@ -106,12 +109,13 @@ export function CourseAfter({
         {later.length === 1
           ? "One course builds on it"
           : `${later.length} courses build on it`}
+        {places.length === 1 && count < later.length ? (
+          <span>, {sayGiven(count, later.length)}</span>
+        ) : null}
       </h2>
-      <p className="after-say">
-        Take it in{" "}
-        {places.length === 1 ? (
-          `term ${numberOf(here.term)}`
-        ) : (
+      {places.length > 1 ? (
+        <p className="after-say">
+          Take it in{" "}
           <span className="after-terms-choice">
             {places.map(({ term }) => (
               <button
@@ -127,12 +131,12 @@ export function CourseAfter({
               </button>
             ))}
           </span>
-        )}
-        <span aria-live="polite">
-          {" and "}
-          <b>{sayAfter(countAfter(later, here.end), later.length)}</b>
-        </span>
-      </p>
+          <span aria-live="polite">
+            {" and "}
+            <b>{sayAfter(count, later.length)}</b>
+          </span>
+        </p>
+      ) : null}
       <ol className="after-terms">
         <li>{children}</li>
         {shown.map((term) => {

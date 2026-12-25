@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { HoursRank } from "@/lib/course-page";
 import type { CatalogueCourse } from "@/types/course";
 
-/** Hours in one row of lines on a phone. A computer puts two such rows side by side. */
+/** Hours in one row of lines. */
 const IN_ROW = 80;
 
 /** The course's own time: one line for every hour. Heavy ones are in the timetable, thin ones are the student's own. */
@@ -28,10 +28,7 @@ export function CourseHours({
   return (
     <section className="course-part hours" id="hours">
       <h2>{total} hours of work</h2>
-      <div
-        className="hours-body"
-        style={{ "--scheduled": Math.min(scheduled, 160) } as CSSProperties}
-      >
+      <div className="hours-body">
         <p className="hours-words">
           <span>
             <b>{scheduled}</b> scheduled

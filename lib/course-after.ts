@@ -71,6 +71,14 @@ export function sayAfter(count: number, all: number): string {
     : `${count} of the ${all} ${count === 1 ? "comes" : "come"} after it`;
 }
 
+/** And for a course with one time only, where some of them are given too early. */
+export function sayGiven(count: number, all: number): string {
+  if (count === 0) {
+    return all === 1 ? "but not after it" : "but none is given after it";
+  }
+  return `${count} ${count === 1 ? "is" : "are"} given after it`;
+}
+
 /** The same said on its own, beside a term. */
 export function sayBuilding(count: number, all: number): string {
   if (all === 1) {

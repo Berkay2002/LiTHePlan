@@ -117,7 +117,10 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           )}
           <div className="course-aside">
             <p className="course-worth">
-              <b>{course.credits} hp</b> <span lang="sv">{course.level}</span>
+              <b>{course.credits} hp</b>{" "}
+              <span lang="sv">
+                {course.level} ({course.levelCode})
+              </span>
             </p>
             {course.hours?.scheduled ? (
               <p>
@@ -165,21 +168,23 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
           {known}
         </CourseAfter>
       ) : null}
-      <CourseHours
-        hours={course.hours}
-        isAdvanced={course.level === "avancerad nivå"}
-        rank={rankHours(course, catalogue.courses)}
-      />
       <div className="course-pair">
-        <Contents course={course} details={details}>
-          {later.length > 0 ? null : known}
-        </Contents>
+        <div className="course-main">
+          <Contents course={course} details={details}>
+            {later.length > 0 ? null : known}
+          </Contents>
+          <Programmes courseId={course.id} rows={programmes} />
+        </div>
         <div className="course-side">
+          <CourseHours
+            hours={course.hours}
+            isAdvanced={course.level === "avancerad nivå"}
+            rank={rankHours(course, catalogue.courses)}
+          />
           <Parts course={course} />
           <Facts course={course} />
         </div>
       </div>
-      <Programmes courseId={course.id} rows={programmes} />
       <Close alike={details.alike} course={course} excluded={excluded} />
       <Beside
         course={course}
@@ -257,24 +262,23 @@ function Close({
   }
   // As many as can be compared with it at once
   const closest = alike.slice(0, MOST_COMPARED - 1);
+  const gone = excluded.filter(({ onSite }) => !onSite);
   return (
     <section className="course-part close">
       <h2>Close to it</h2>
       <ul className="close-list">
         {/* The university says this of one course and another, never of the others among themselves: only this one is named. */}
-        {excluded.map(({ id, name, onSite }) => (
-          <li data-excluded="" key={id}>
-            {onSite ? (
+        {excluded
+          .filter(({ onSite }) => onSite)
+          .map(({ id, name }) => (
+            <li data-excluded="" key={id}>
               <Link href={`/course/${id}`} prefetch={false}>
                 <b>{id}</b>
               </Link>
-            ) : (
-              <b>{id}</b>
-            )}
-            <span>{name ?? "Not in terms 7 to 9"}</span>
-            <strong>Can’t count in the same degree as {course.id}</strong>
-          </li>
-        ))}
+              <span>{name}</span>
+              <strong>Can’t count in the same degree as {course.id}</strong>
+            </li>
+          ))}
         {closest.map(({ id, words }) => (
           <li key={id}>
             <Link href={`/course/${id}`} prefetch={false}>
@@ -286,6 +290,14 @@ function Close({
           </li>
         ))}
       </ul>
+      {gone.length > 0 ? (
+        <p className="close-gone">
+          {joinWords(gone.map(({ id, name }) => (name ? `${id} ${name}` : id)))}{" "}
+          can’t count in the same degree as {course.id}.{" "}
+          {gone.length === 1 ? "It isn’t" : "They aren’t"} given in terms 7 to
+          9.
+        </p>
+      ) : null}
       {closest.length > 0 ? (
         <Link
           className="text-link"
@@ -347,7 +359,7 @@ function Contents({
     },
   ].filter((one): one is { text: string; title: string } => Boolean(one.text));
   return (
-    <div className="course-main">
+    <>
       {content ? (
         <section className="course-part">
           <h2>What it is about</h2>
@@ -392,7 +404,7 @@ function Contents({
           </Fold>
         ) : null}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -728,7 +740,6 @@ const readOn = new Intl.DateTimeFormat("en-GB", {
 
 function Facts({ course }: { course: CatalogueCourse }) {
   const facts = [
-    { name: "Level", value: `${course.level} (${course.levelCode})` },
     {
       name: "Huvudområde",
       value: joinWords(course.huvudomraden) || "Inget huvudområde",

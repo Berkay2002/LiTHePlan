@@ -136,7 +136,7 @@ export const doubtAbout = (id: string, term: StudyTerm): string | null =>
   DOUBTS[id]?.term === term ? DOUBTS[id].text : null;
 
 /** Splits a long text after a whole sentence, so that a page can show the start and fold the rest. */
-export function splitText(text: string, wanted = 600): [string, string] {
+export function splitText(text: string, wanted = 400): [string, string] {
   if (text.length < wanted * 1.6) {
     return [text, ""];
   }

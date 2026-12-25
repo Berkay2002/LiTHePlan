@@ -1,4 +1,8 @@
 @layer components {
+  .after > h2 span {
+    font-weight: 300;
+  }
+
   .after-say {
     font-size: 1.375rem;
     font-weight: 300;

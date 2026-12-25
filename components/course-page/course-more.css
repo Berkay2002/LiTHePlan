@@ -37,7 +37,6 @@
   .hours-body {
     --in-row: 80;
     /* Whole pixels, or some lines come out thicker than others */
-    --pitch: calc(100cqi / var(--in-row));
     --pitch: round(down, 100cqi / var(--in-row), 1px);
     display: grid;
     gap: 0.5rem;
@@ -223,8 +222,19 @@
     font-weight: 600;
   }
 
+  .close-gone {
+    max-width: 65ch;
+  }
+
   .close > .text-link {
     width: fit-content;
+  }
+
+  /* A sharp screen shows no difference between lines of 4 and 4.4 pixels */
+  @media (min-resolution: 2dppx) {
+    .hours-body {
+      --pitch: calc(100cqi / var(--in-row));
+    }
   }
 
   @media (min-width: 48rem) {
@@ -246,24 +256,8 @@
       font-size: 2rem;
     }
 
-    .hours-body {
-      --in-row: 160;
-    }
-
-    /* The second number begins where its lines do */
-    .hours-words {
-      gap: 0;
-      justify-content: start;
-    }
-
-    .hours-words span:first-child {
-      flex: none;
-      min-width: max(9rem, var(--scheduled) * var(--pitch));
-    }
-
-    .hours-lines span {
-      width: calc(80 * var(--pitch));
-      height: 4.5rem;
+    .close-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }
