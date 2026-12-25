@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
+import { putOwnFirst } from "@/lib/course-page";
 
 /**
  * The visitor's own programme stands open. The others are one press away, and all of them for
@@ -16,11 +17,7 @@ export function OwnFirst({
   rows: { codes: string[]; row: ReactNode }[];
 }) {
   const { programme } = usePlan();
-  const own =
-    rows.length === 1
-      ? rows[0]
-      : rows.find(({ codes }) => programme && codes.includes(programme));
-  const others = rows.filter((one) => one !== own);
+  const { more, others, own } = putOwnFirst(rows, programme);
   return (
     <div className="programmes">
       {own ? <ul className="course-programmes">{own.row}</ul> : children}
@@ -28,9 +25,7 @@ export function OwnFirst({
         <details>
           <summary>
             <span className="when-shut">
-              {own
-                ? `In ${others.flatMap(({ codes }) => codes).length + own.codes.length - 1} more`
-                : "Show each programme"}
+              {own ? `In ${more} more` : "Show each programme"}
             </span>
             <span className="when-open">
               {own ? "Hide the others" : "Hide each programme"}

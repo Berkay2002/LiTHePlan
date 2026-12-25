@@ -13,10 +13,12 @@ import {
   listWays,
   nameSpecialisations,
   noticeOf,
+  putOwnFirst,
   readLines,
   sayName,
   sayRank,
   splitText,
+  sumUpProgrammes,
   teachingInWords,
   timesInWords,
 } from "./course-page";
@@ -316,5 +318,52 @@ describe("timesInWords", () => {
 describe("what the source leaves out", () => {
   it("is said about the language", () => {
     expect(teachingInWords(get("TEIN02"))).toMatch(/, language not stated$/);
+  });
+});
+
+describe("putOwnFirst", () => {
+  it("counts every programme once, named or in “more”, for every course and choice", () => {
+    for (const course of courses) {
+      const rows = joinAlike(groupProgrammes(course, programmes)).map(
+        (row) => ({
+          codes: row.programmes.map(({ code }) => code),
+        })
+      );
+      const all = new Set(course.inProgrammes.map(({ code }) => code));
+      for (const { code } of programmes) {
+        const { more, others, own } = putOwnFirst(rows, code);
+        const opened = others.flatMap(({ codes }) => codes);
+        expect(more).toBe(opened.length);
+        expect(new Set([...(own?.codes ?? []), ...opened])).toEqual(all);
+        expect((own?.codes.length ?? 0) + more).toBe(all.size);
+      }
+    }
+  });
+});
+
+describe("a list typed as text", () => {
+  it("leaves no point sign in any text of any course", () => {
+    for (const { content, entryRequirements, prerequisites } of courses) {
+      for (const text of [content, entryRequirements, prerequisites]) {
+        expect(
+          readLines(text ?? "")
+            .flat()
+            .filter((line) => line.includes("•"))
+        ).toEqual([]);
+      }
+    }
+    // Two points in the middle of a line
+    expect(readLines("Know this • one • two")).toEqual([
+      "Know this",
+      ["one", "two"],
+    ]);
+  });
+});
+
+describe("sumUpProgrammes", () => {
+  it("says the choice from a group in one reading", () => {
+    expect(sumUpProgrammes(groupProgrammes(get("TDDE01"), programmes))).toBe(
+      "Compulsory in a specialisation in 4 programmes, in 2 you choose it from a group, elective in 2"
+    );
   });
 });

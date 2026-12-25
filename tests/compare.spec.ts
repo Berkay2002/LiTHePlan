@@ -149,3 +149,14 @@ test.describe("without JavaScript", () => {
     await expect(page).toHaveURL(/\/compare\/TDDE01-TBMI26-TSBB34$/);
   });
 });
+
+test("draws the points the university typed as a list", async ({ page }) => {
+  await page.goto("/compare/TDDE16-TEIM11");
+  const before = page.locator("section", {
+    has: page.getByRole("heading", { name: "What you should know before" }),
+  });
+  await expect(before.locator("li li").first()).toContainText(
+    "discrete mathematics"
+  );
+  await expect(before).not.toContainText("•");
+});

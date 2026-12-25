@@ -575,6 +575,22 @@
     text-underline-offset: 0.15em;
   }
 
+  .beside a.beside-more {
+    display: inline-flex;
+    align-items: center;
+    height: auto;
+    min-height: 2.75rem;
+    margin-right: 1.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .beside li:has(.beside-more) > a:first-child {
+    height: auto;
+    padding-bottom: 0;
+  }
+
   /* One course through both periods: its line isn't broken between them. */
   .beside-through {
     box-shadow: inset 0 -1px 0 var(--rule);
