@@ -184,6 +184,7 @@ test("walks through the list a course was opened from, and back to its place", a
     .getByRole("link", { name: new RegExp(`^Next: ${ids[at + 1]}`) })
     .click();
   await expect(page).toHaveURL(new RegExp(`/course/${ids[at + 1]}$`));
+  await expect(bar).toContainText(new RegExp(`${at + 2} of \\d+`));
   await page.keyboard.press("ArrowRight");
   await expect(page).toHaveURL(new RegExp(`/course/${ids[at + 2]}$`));
 
