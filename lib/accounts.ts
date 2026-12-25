@@ -19,7 +19,7 @@ export const mailEnabled = process.env.NEXT_PUBLIC_ACCOUNT_MAIL === "true";
 export const MIN_PASSWORD_LENGTH = 8;
 
 export const SIGN_IN_UNAVAILABLE =
-  "Signing in isn’t available right now. You can keep planning without an account: your plan is saved in this browser.";
+  "Signing in isn’t available right now. You can keep planning without an account.";
 
 /** Says "may": whether an address has an account is nobody else's business. */
 export const ADDRESS_TAKEN =
