@@ -28,8 +28,6 @@ export const placeKey = ({ block, period, term }: Place) =>
 export interface Piece {
   block: StudyBlock;
   course: Course;
-  /** Not the first piece of its course in this term. */
-  isContinued: boolean;
   /** 2 when it runs through both periods in the same block. */
   span: 1 | 2;
   startsIn: StudyPeriod;
@@ -92,7 +90,6 @@ export function layoutTerm(
         layout.pieces.push({
           block,
           course: here[0],
-          isContinued: false,
           span: runsThrough ? 2 : 1,
           startsIn: period,
         });
@@ -102,11 +99,6 @@ export function layoutTerm(
   }
 
   layout.pieces.sort((a, b) => a.startsIn - b.startsIn || a.block - b.block);
-  const named = new Set<string>();
-  for (const piece of layout.pieces) {
-    piece.isContinued = named.has(piece.course.id);
-    named.add(piece.course.id);
-  }
 
   for (const course of courses) {
     const blocks = blocksOf.get(course.id);

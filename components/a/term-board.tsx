@@ -9,7 +9,7 @@ const levelOf = (course: Course) =>
 function PieceText({ course }: { course: Course }) {
   return (
     <>
-      <span className="piece-code">{course.id}</span>
+      <span className="piece-code">{course.id}</span>{" "}
       <span className="piece-name">{course.name}</span>
     </>
   );
@@ -46,7 +46,7 @@ export function TermBoard({
         const count = counts?.get(key) ?? 0;
         return (
           <button
-            aria-label={`Term ${term}, period ${period}, block ${block} is open: ${count} courses fit`}
+            aria-label={`${count} fit in term ${term}, period ${period}, block ${block}`}
             aria-pressed={selectedKey === key}
             className="gap"
             key={key}
@@ -56,7 +56,7 @@ export function TermBoard({
           >
             {counts ? (
               <>
-                <span className="gap-count">{count}</span>
+                <span className="gap-count">{count}</span>{" "}
                 <span className="gap-word">fit</span>
               </>
             ) : null}
@@ -73,11 +73,10 @@ export function TermBoard({
           }}
         />
       ))}
-      {pieces.map(({ block, course, isContinued, span, startsIn }) => (
+      {pieces.map(({ block, course, span, startsIn }) => (
         <button
           aria-label={`${course.id} ${course.name}, ${course.level}, ${describeTime(course, term)}`}
           className={`piece piece-${levelOf(course)}`}
-          data-continued={isContinued || undefined}
           data-piece={course.id}
           data-step={stepping.has(course.id) ? startsIn : undefined}
           key={`${course.id}-${startsIn}-${block}`}

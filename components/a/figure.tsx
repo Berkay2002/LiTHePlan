@@ -70,7 +70,8 @@ export function CourseFigure({
             return null;
           }
           const width = runsThrough(block) ? WIDTH * 2 + GAP : WIDTH;
-          const kind = isTaken ? "clash" : isOpen ? "open" : "solid";
+          const plain = isOpen ? "open" : "solid";
+          const kind = isTaken ? "clash" : plain;
           return (
             <rect
               className={`figure-${kind}`}

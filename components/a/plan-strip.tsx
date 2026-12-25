@@ -14,6 +14,14 @@ import type { Place } from "./places";
 import { TermBoard } from "./term-board";
 import { useIsWide } from "./use-wide";
 
+/** How far the page scrolls while the plan draws together, in pixels. */
+export const findTravel = () => {
+  const track = document.querySelector(".strip-track");
+  return track
+    ? Number.parseFloat(getComputedStyle(track, "::before").height)
+    : 0;
+};
+
 /**
  * The whole plan. It stands open at the top of the page, draws together to a strip as the list scrolls,
  * and opens again on the way back. CSS does it with a scroll timeline; the effect below only stands in where that is missing.
@@ -46,9 +54,9 @@ export function PlanStrip({
     }
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const follow = () => {
-      const box = track.current?.getBoundingClientRect();
-      if (box && !still.matches) {
-        const progress = Math.min(1, Math.max(0, -box.top / box.height));
+      const top = track.current?.getBoundingClientRect().top;
+      if (top !== undefined && !still.matches) {
+        const progress = Math.min(1, Math.max(0, -top / findTravel()));
         strip.current?.style.setProperty("--p", `${progress}`);
       }
     };
@@ -93,7 +101,9 @@ export function PlanStrip({
                   <p className="strip-label">
                     <b>Term {term}</b>
                     <span className="max-lg:hidden">{terms[term]}</span>
-                    <span className="strip-credits max-lg:hidden">{credits} hp</span>
+                    <span className="strip-credits max-lg:hidden">
+                      {credits} hp
+                    </span>
                   </p>
                   <TermBoard
                     counts={counts}

@@ -45,7 +45,7 @@ import { setLaunch } from "./flight";
 import { LargeBoard } from "./large-board";
 import { findFreeTerms, type Place } from "./places";
 import { PlanQuestions, takenPlaces } from "./plan-questions";
-import { PlanStrip } from "./plan-strip";
+import { findTravel, PlanStrip } from "./plan-strip";
 import { Sheet, useLeavingSheet } from "./sheet";
 import { usePlaceCounts } from "./use-plan-places";
 
@@ -179,6 +179,12 @@ export function Catalogue({
     const all = [...courses.values()];
     const free =
       fitsWith && fitsWith !== "latest" ? findFreeTerms(fitsWith, all) : null;
+    // What is already in the plan isn't counted in its open places either.
+    if (free && fitsWith && fitsWith !== "latest") {
+      for (const { id } of Object.values(fitsWith.terms).flat()) {
+        free.delete(id);
+      }
+    }
     return (wanted: CourseQuery) =>
       findCourses(all, wanted).filter(({ id }) => {
         const freeIn = free?.get(id);
@@ -226,11 +232,7 @@ export function Catalogue({
   const showList = useCallback(() => {
     const top = list.current?.getBoundingClientRect().top ?? 0;
     const strip = document.querySelector<HTMLElement>(".strip");
-    const track = document.querySelector(".strip-track");
-    const travel = track
-      ? Number.parseFloat(getComputedStyle(track, "::before").height)
-      : 0;
-    const shut = (strip?.offsetHeight ?? 0) - travel;
+    const shut = (strip?.offsetHeight ?? 0) - findTravel();
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollBy({
       behavior: calm ? "auto" : "smooth",
@@ -295,7 +297,7 @@ export function Catalogue({
       }}
       value={programme}
     >
-      <option value="">Choose your programme</option>
+      <option value="">Your programme</option>
       {options.programmes.map(({ code, name }) => (
         <option key={code} value={code}>
           {name}

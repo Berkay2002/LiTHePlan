@@ -47,12 +47,8 @@ function Credits({
       <div aria-hidden="true" className="credits-places">
         {Array.from({ length: places }, (_, index) => {
           const start = index * PIECE;
-          const kind =
-            start + PIECE <= solid
-              ? "solid"
-              : start + PIECE <= solid + open
-                ? "open"
-                : "gap";
+          const rest = start + PIECE <= solid + open ? "open" : "gap";
+          const kind = start + PIECE <= solid ? "solid" : rest;
           const part = Math.max(0, solid + open - start) / PIECE;
           return (
             <span className={`credits-${kind}`} key={start}>

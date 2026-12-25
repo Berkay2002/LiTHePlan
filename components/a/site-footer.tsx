@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap site-footer-inner">
         <div>
-          <Logo size="2.5rem" />
+          <Logo size="min(2.5rem, 13vw)" />
           <p className="mt-4 max-w-[34ch]">
             Unofficial, and not affiliated with Linköping University.
           </p>
