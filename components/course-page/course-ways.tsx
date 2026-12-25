@@ -7,6 +7,12 @@ import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { keepQuiet, showToast } from "@/components/ui/toast";
+import {
+  countAfter,
+  endOf,
+  type LaterCourse,
+  sayBuilding,
+} from "@/lib/course-after";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
 import {
@@ -17,6 +23,7 @@ import {
   type Way,
 } from "@/lib/course-page";
 import { findClashesWith } from "@/lib/plan-checks";
+import { findRoom } from "@/lib/plan-with";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -70,15 +77,44 @@ const rivalsIn = (
     )
   );
 
+/** "compulsory in Secure Systems", "elective": what the plan of the visitor's programme says. */
+const sayPart = (
+  ecv: string,
+  places: ListedCourse["inProgrammes"],
+  names: Record<string, string>
+) => {
+  const words = partInWords(ecv);
+  const part = words[0].toLowerCase() + words.slice(1);
+  const inThese = [
+    ...new Set(
+      places.map(({ specialisation }) => names[`${specialisation}`] ?? "")
+    ),
+  ];
+  if (inThese.includes("")) {
+    return `${part} in your programme`;
+  }
+  // Elective in some specialisations is said of the rest of the programme
+  if (ecv === "E") {
+    return part;
+  }
+  return `${part} in ${inThese.length > 2 ? `${inThese.length} specialisations` : joinWords(inThese)}`;
+};
+
 /** Every term the course is given in, drawn as the time it takes there, with your own plan around it. */
 export function CourseWays({
   course,
+  later,
   masterTerms,
+  specialisations,
   terms,
 }: {
   course: ListedCourse;
+  /** The courses that build on it. */
+  later: LaterCourse[];
   /** Terms the course only has in the plans of master's programmes. */
   masterTerms: MasterProgramTerm[];
+  /** The names of those that have the course, by code. */
+  specialisations: Record<string, string>;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { plan, programme, question, termOf } = usePlan();
@@ -103,11 +139,12 @@ export function CourseWays({
   const isEmpty =
     plan !== null &&
     MASTER_PROGRAM_TERMS.every((term) => plan.terms[term].length === 0);
-  const own = PART_ORDER.filter((ecv) =>
-    course.inProgrammes.some(
+  const own = PART_ORDER.flatMap((ecv) => {
+    const places = course.inProgrammes.filter(
       (place) => place.code === programme && place.ecv === ecv
-    )
-  ).map(partInWords);
+    );
+    return places.length > 0 ? [sayPart(ecv, places, specialisations)] : [];
+  });
   const isUnstated = course.inProgrammes.some(
     ({ code, ecv }) => code === programme && !ecv
   );
@@ -118,7 +155,7 @@ export function CourseWays({
   if (programme && plan) {
     yours =
       own.length > 0
-        ? `${capitalise(own.join(" or ").toLowerCase())} in your programme`
+        ? `${capitalise(own.join(", otherwise "))}`
         : "Not in your programme’s plan";
     if (isUnstated) {
       yours =
@@ -147,12 +184,22 @@ export function CourseWays({
       : "";
   };
   const suited = ways.filter(isForYou);
+  const laterAfter = ways.map(({ offering }) =>
+    countAfter(later, endOf(offering))
+  );
+  // Only where the choice of term makes a difference
+  const isLaterTold = new Set(laterAfter).size > 1;
   return (
     <>
       <p className="ways-yours">{yours}</p>
       <div className="ways" data-count={Math.min(ways.length, 3)} ref={buttons}>
-        {ways.map((way) => (
+        {ways.map((way, index) => (
           <WayToTake
+            after={
+              isLaterTold
+                ? capitalise(sayBuilding(laterAfter[index], later.length))
+                : ""
+            }
             isMasterOnly={masterTerms.length === course.term.length}
             isOnly={ways.length === 1}
             isSuited={suited.length === 1 && suited[0] === way}
@@ -171,6 +218,7 @@ export function CourseWays({
 }
 
 function WayToTake({
+  after,
   isMasterOnly,
   isOnly,
   isSuited,
@@ -179,6 +227,8 @@ function WayToTake({
   season,
   way: { course, offering, term },
 }: {
+  /** How many of the courses that build on it come after it here. */
+  after: string;
   isMasterOnly: boolean;
   isOnly: boolean;
   /** The only way for the visitor's programme, or the only way there is. */
@@ -223,11 +273,13 @@ function WayToTake({
         {offering.continues ? <p>Goes on into the next term</p> : null}
         {note ? <p>{note}</p> : null}
         {doubt ? <p>{doubt}</p> : null}
+        {after ? <p>{after}</p> : null}
         <Standing
           clashes={clashes}
           course={course}
           isHere={isHere}
           isOnly={isOnly}
+          term={term}
         />
         {isHere ? (
           <Button
@@ -269,13 +321,15 @@ function Standing({
   course,
   isHere,
   isOnly,
+  term,
 }: {
   clashes: string[];
   course: ListedCourse;
   isHere: boolean;
   isOnly: boolean;
+  term: MasterProgramTerm;
 }) {
-  const { plan } = usePlan();
+  const { courses, move, plan, termNumber } = usePlan();
   const planned = MASTER_PROGRAM_TERMS.flatMap(
     (one) => plan?.terms[one] ?? []
   ).filter(({ id }) => id !== course.id);
@@ -290,8 +344,26 @@ function Standing({
     );
   }
   if (clashes.length > 0) {
+    const others =
+      plan && courses ? findRoom(plan, course, term, clashes, courses) : [];
     return (
-      <p className="way-standing mark">Clashes with {joinWords(clashes)}</p>
+      <>
+        <p className="way-standing mark">Clashes with {joinWords(clashes)}</p>
+        {others.map((way) => (
+          <button
+            className="text-link"
+            key={way.course.id}
+            onClick={() => {
+              keepQuiet();
+              move(way.course.id, way.term, way.course);
+            }}
+            type="button"
+          >
+            Move {way.course.id} to term {termNumber(way.term)}
+            {way.term === term ? ", at another time" : ""}
+          </button>
+        ))}
+      </>
     );
   }
   if (isHere) {
