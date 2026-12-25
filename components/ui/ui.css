@@ -513,7 +513,8 @@
   }
 
   .button,
-  .icon-button {
+  .icon-button,
+  .toast {
     display: none;
   }
 }
