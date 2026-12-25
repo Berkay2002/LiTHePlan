@@ -118,7 +118,6 @@ export function PlanPage({
             <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
             Share by link
           </Button>
-          <AccountState />
         </div>
         <PlanSums evaluation={evaluation} goals={goals} />
         {hasReached(evaluation, goals) ? (
@@ -129,6 +128,7 @@ export function PlanPage({
       </div>
 
       <div className="wrap">
+        <AccountState />
         <PlanNotices />
         <PlanNotes removed={removed} />
       </div>
