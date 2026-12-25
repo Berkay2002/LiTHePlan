@@ -179,6 +179,7 @@ export function Catalogue({
   };
 
   const list = {
+    isMaybeList: isMaybe,
     onOpen: setOpenCourse,
     onToggle: toggle,
     programme,

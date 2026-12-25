@@ -95,7 +95,8 @@ test("a course taken off the list stays in its place until the list is asked ane
   await sheet.getByRole("button", { name: "Close" }).click();
   await expect(page.getByRole("checkbox", { name: "Maybe 1" })).toBeChecked();
   await expect(me.row("TSIT02")).toBeVisible();
-  await expect(me.row("TSIT02")).not.toContainText("Maybe");
+  await expect(me.row("TSIT02")).toContainText("Taken off the list");
+  await expect(me.row("TDDD89")).not.toContainText("Taken off the list");
 
   await page.getByRole("checkbox", { name: "Maybe 1" }).uncheck();
   await page.getByRole("checkbox", { name: "Maybe 1" }).check();
