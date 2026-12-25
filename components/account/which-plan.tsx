@@ -140,11 +140,20 @@ export function WhichPlan() {
         description="This browser has one plan and your account has another."
         footer={
           <div className="which-answers">
-            <Button onClick={answer("mine")} quiet>
-              Keep this browser’s plan
+            {/* Each stands under its own plan, so it can be short */}
+            <Button
+              aria-label="Keep this browser’s plan"
+              onClick={answer("mine")}
+              quiet
+            >
+              This browser’s
             </Button>
-            <Button onClick={answer("theirs")} quiet>
-              Use my account’s plan
+            <Button
+              aria-label="Use my account’s plan"
+              onClick={answer("theirs")}
+              quiet
+            >
+              My account’s
             </Button>
             <button className="text-link" onClick={decideLater} type="button">
               Decide later
