@@ -32,13 +32,14 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 - `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. The list of all courses is 730 kB, so nobody fetches it before it is needed: `useCourses()` on a page that shows the list, `useFreshPlan()` on any other page that counts the plan. `lib/plan-store.ts` reads and saves it.
 - `lib/maybe-list.ts`: courses marked "Maybe", beside the plan and never counted in it. A course in the plan is decided and doesn't show its mark. `lib/course-walk.ts`: a page with a list calls `startWalk()` just before one of its courses opens, and the course page walks on from there.
 - `instrumentation-client.ts` turns page transitions off in Safari, whose engine crashes on them. Don't take it away without walking fast through courses in WebKit.
+- `lib/sheet-history.ts`: Back closes an open sheet. `Sheet` and `Select` in `components/ui` do it by themselves; anything new that covers the page calls `useBack()`.
 - `assets/logo.svg`: the logo everywhere, share pictures too: the name as outlines of Big Shoulders Display, weight 900 (Open Font License), Berkay's choice. It has a `viewBox`, its `height` in the header, and `currentColor` for ink. `app/icon.svg` is the small mark: `bun run icons` draws every icon file from it.
 - `lib/`: logic without React, with its test beside it.
 - `data/`: the courses. `scripts/catalogue/` builds them.
 
 ## The course data
 
-`data/courses.json` is read from the university's public pages, Studieinfo. Never edit it by hand and never fill in a value the source doesn't have: say "not stated". `data/README.md` explains the yearly update. The university types ', the site writes ’: `withApostrophes()` does that as the data is loaded.
+`data/courses.json` is read from the university's public pages, Studieinfo. Never edit it by hand and never fill in a value the source doesn't have: say "not stated". `data/README.md` explains the yearly update. The university types ' and " - ", the site writes ’ and " – ": `withApostrophes()` does that as the data is loaded.
 
 - A course's time is `offerings`: term, period and blocks. Never work out time or credits from the flat fields `term`, `period`, `block` and `pace`.
 - Read them through `offeringsFor(course, programme)`: some courses have a term that only master's students have.

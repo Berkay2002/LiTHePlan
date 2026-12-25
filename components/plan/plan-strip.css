@@ -119,9 +119,14 @@
     font-size: 0.9375rem;
     white-space: nowrap;
     opacity: 0;
-    transition:
-      width 200ms var(--ease-out),
-      opacity 200ms var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .strip-chip {
+      transition:
+        width 200ms var(--ease-out),
+        opacity 200ms var(--ease-out);
+    }
   }
 
   .strip-chip .plan-mini {
@@ -214,7 +219,15 @@
     .strip,
     .strip-track {
       --plan-height: 6.5rem;
-      --row: 4rem;
+    }
+
+    /* A phone lying down keeps the phone's row. */
+    @media (min-height: 30rem) {
+      .strip-head,
+      .strip,
+      .strip-track {
+        --row: 4rem;
+      }
     }
 
     .strip-small .plan-mini {
@@ -227,7 +240,8 @@
   }
 
   /*
-   * With large text a wide window can still be too narrow for three terms beside each other: then it has the small plan.
+   * With large text a wide window can still be too narrow for three terms beside each other: their codes would get smaller
+   * while all else grows. Then it has the small plan.
    * A media query doesn't notice that, a container does.
    */
   main:has(> .strip) {
@@ -241,7 +255,7 @@
   }
 
   @media (min-width: 64rem) {
-    @container page (min-width: 44rem) {
+    @container page (min-width: 60rem) {
       .strip-head,
       .strip,
       .strip-track {
@@ -612,7 +626,7 @@
   @media (min-width: 64rem) and (min-height: 40rem) and (
       prefers-reduced-motion: no-preference
     ) {
-    @container page (min-width: 44rem) {
+    @container page (min-width: 60rem) {
       .strip-head,
       .strip,
       .strip-track {

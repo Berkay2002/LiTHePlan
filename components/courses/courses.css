@@ -139,9 +139,13 @@
     view-transition-name: programme;
   }
 
-  /* "Maybe" is short: "Compare them" has room beside it on every phone. */
-  .list-title h2:has(+ a) {
+  /* "Maybe" and "All programmes" are short: what stands beside them has room on a phone. */
+  .list-title-short h2 {
     flex-basis: auto;
+  }
+
+  .list-title-short .text-link {
+    flex: 0 1 auto;
   }
 
   .undecided .list-title h2 {

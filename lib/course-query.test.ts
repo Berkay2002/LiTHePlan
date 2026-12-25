@@ -4,7 +4,9 @@ import type { ListedCourse } from "@/types/course";
 import {
   EMPTY_QUERY,
   findCourses,
+  forgive,
   forProgramme,
+  isTooShort,
   readQuery,
   readSort,
   sortCourses,
@@ -80,8 +82,57 @@ describe("the text of a search", () => {
 
   it("copes with signs and nonsense", () => {
     expect(ids("c++")).toContain("TDDD38");
-    expect(ids("(")).toHaveLength(courses.length);
     expect(ids("zzzz")).toEqual([]);
+  });
+
+  it("asks for two letters: one is in nearly every course, a sign in none", () => {
+    for (const text of ["å", "a", "(", " - ", "7"]) {
+      expect(isTooShort(text), text).toBe(true);
+      expect(ids(text), text).toHaveLength(courses.length);
+    }
+    for (const text of ["", "  ", "AI", "c#", "å ä"]) {
+      expect(isTooShort(text), text).toBe(false);
+    }
+  });
+});
+
+describe("a wrong letter", () => {
+  const byId = new Map(courses.map((course) => [course.id, course]));
+
+  it("is forgiven in a long word: missing, extra, another or in the wrong order", () => {
+    const meant: [string, string][] = [
+      ["machne learning", "machine learning"],
+      ["Machine Lerning", "machine learning"],
+      ["machhine learning", "machine learning"],
+      ["mashine learning", "machine learning"],
+      ["mahcine learning", "machine learning"],
+      ["machne learnin", "machine learnin"],
+      ["Datorgraffik", "datorgrafik"],
+      ["reglertekink", "reglerteknik"],
+      ["logistisc", "logistics"],
+    ];
+    for (const [typed, word] of meant) {
+      expect(find({ text: typed }), typed).toEqual([]);
+      const text = forgive(byId, typed);
+      expect(text, typed).toBe(word);
+      expect(find({ text: text ?? "" }).length, typed).toBeGreaterThan(0);
+    }
+  });
+
+  it("changes nothing that some course has, no code, no short word and no nonsense", () => {
+    for (const text of [
+      "machine learning",
+      "datorgrafik",
+      "TDDE99",
+      "TDDC1",
+      "logc",
+      "zzzzzzz",
+      "machne zzzzzzz",
+      "",
+      "å",
+    ]) {
+      expect(forgive(byId, text), text).toBeNull();
+    }
   });
 });
 

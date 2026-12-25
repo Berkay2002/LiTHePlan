@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { Fragment, useDeferredValue, useMemo, useState } from "react";
 import { useCourses } from "@/components/plan/plan-provider";
 import { Sheet } from "@/components/ui/sheet";
-import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+import {
+  EMPTY_QUERY,
+  findCourses,
+  forgive,
+  isTooShort,
+} from "@/lib/course-query";
 import { CourseList } from "./course-list";
 import "./courses.css";
 
@@ -35,16 +40,20 @@ export function FinderSheet({
   const [isOpen, setIsOpen] = useState(true);
   const sought = useDeferredValue(text.trim());
 
-  const found = useMemo(() => {
-    if (!(courses && sought)) {
-      return [];
+  const { corrected, found } = useMemo(() => {
+    if (!(courses && sought) || isTooShort(sought)) {
+      return { corrected: null, found: [] };
     }
     const all = [...courses.values()];
-    const own = findCourses(all, { ...EMPTY_QUERY, programme, text: sought });
-    const rest = findCourses(all, { ...EMPTY_QUERY, text: sought });
-    return [...new Set([...own, ...rest])]
-      .filter(({ id }) => !leaveOut.includes(id))
-      .slice(0, MOST);
+    const meant = forgive(courses, sought);
+    const query = { ...EMPTY_QUERY, text: meant ?? sought };
+    const own = findCourses(all, { ...query, programme });
+    return {
+      corrected: meant,
+      found: [...new Set([...own, ...findCourses(all, query)])]
+        .filter(({ id }) => !leaveOut.includes(id))
+        .slice(0, MOST),
+    };
   }, [courses, leaveOut, programme, sought]);
 
   const planned = Object.values(plan?.terms ?? {}).flat();
@@ -99,6 +108,14 @@ export function FinderSheet({
             value={text}
           />
         </label>
+        <p
+          aria-live="polite"
+          className={found.length > 0 && !corrected ? "sr-only" : ""}
+        >
+          {sought && courses
+            ? describeFound(found.length, sought, corrected)
+            : null}
+        </p>
         {groups.map(({ courses: here, name }) =>
           here.length > 0 ? (
             <Fragment key={name}>
@@ -113,9 +130,6 @@ export function FinderSheet({
             </Fragment>
           ) : null
         )}
-        <p aria-live="polite" className={found.length > 0 ? "sr-only" : ""}>
-          {sought && courses ? describeFound(found.length, sought) : null}
-        </p>
       </div>
     </Sheet>
   );
@@ -124,5 +138,18 @@ export function FinderSheet({
 /** As soon as the field is there: the sheet leaves the focus alone when it is already inside. */
 const focusField = (field: HTMLInputElement | null) => field?.focus();
 
-const describeFound = (count: number, text: string) =>
-  count === 0 ? `No course matches “${text}”.` : `${count} courses`;
+const describeFound = (
+  count: number,
+  text: string,
+  corrected: string | null
+) => {
+  if (isTooShort(text)) {
+    return "Write at least two letters.";
+  }
+  if (count === 0) {
+    return `No course matches “${text}”.`;
+  }
+  return corrected
+    ? `These are for “${corrected}”, as nothing has “${text}”.`
+    : `${count} courses`;
+};
