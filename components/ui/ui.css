@@ -385,28 +385,20 @@
     --message: 3.5rem;
   }
 
+  /* Moved out of sight, never `visibility: hidden`: a screen reader only reads what was there before the words. */
   .toast {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    visibility: hidden;
     min-height: 3.5rem;
     color: var(--on-ink);
     background: var(--ink);
     translate: 0 -100%;
-    transition:
-      translate 200ms var(--ease-out),
-      visibility 200ms;
+    transition: translate 200ms var(--ease-out);
   }
 
   .toast[data-open] {
-    visibility: visible;
     translate: none;
-  }
-
-  /* Hidden to the eye only: a quiet message is still read out. */
-  .toast:not([data-open]):has(p) {
-    visibility: visible;
   }
 
   .toast-content {
