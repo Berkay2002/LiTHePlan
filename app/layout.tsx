@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlanProvider } from "@/components/plan/plan-provider";
 import { ProfileProvider } from "@/components/profile/ProfileContext";
 import StructuredData from "@/components/seo/StructuredData";
 import { CommandPaletteProvider } from "@/components/shared/CommandPaletteContext";
@@ -105,9 +106,11 @@ export default function RootLayout({
           <TooltipProvider>
             <CommandPaletteProvider>
               <ProfileProvider>
-                {children}
-                <GlobalCommandPalette />
-                <Toaster />
+                <PlanProvider>
+                  {children}
+                  <GlobalCommandPalette />
+                  <Toaster />
+                </PlanProvider>
               </ProfileProvider>
             </CommandPaletteProvider>
           </TooltipProvider>

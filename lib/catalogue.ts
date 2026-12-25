@@ -1,0 +1,21 @@
+import "server-only";
+
+import data from "@/data/courses.json";
+import type { Catalogue, CatalogueCourse, ListedCourse } from "@/types/course";
+
+/** The whole course catalogue: a dated file in the repo, built by `bun run data:build`. No database. */
+export const catalogue = data as unknown as Catalogue;
+
+const byId = new Map(catalogue.courses.map((course) => [course.id, course]));
+
+export const getCourse = (id: string): CatalogueCourse | undefined =>
+  byId.get(id);
+
+const toListed = ({
+  content: _content,
+  modules: _modules,
+  prerequisites: _prerequisites,
+  ...listed
+}: CatalogueCourse): ListedCourse => listed;
+
+export const listedCourses: ListedCourse[] = catalogue.courses.map(toListed);

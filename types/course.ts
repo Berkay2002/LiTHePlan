@@ -1,5 +1,23 @@
 // types/course.ts
 
+export type StudyTerm = 7 | 8 | 9;
+
+/** When a course is given: the timetable blocks it takes in each period. An empty list means "not timetabled". */
+export interface Offering {
+  campus: string;
+  periods: { 1?: number[]; 2?: number[] };
+  /** Only set when the time differs between programmes: the ones this offering is for. */
+  programmes?: string[];
+  term: StudyTerm;
+}
+
+export interface ExamModule {
+  code: string;
+  credits: number;
+  grading: string;
+  name: string;
+}
+
 /**
  * Course interface representing a Swedish university course
  * Used for both mock data and final schema
@@ -30,6 +48,12 @@ export interface Course {
 
   /** Course name in English */
   name: string;
+
+  /** Course codes that can't be in the same degree, checked when the data is built. Missing in plans saved before 2027. */
+  excludes?: string[];
+
+  /** When the course is given; the truth that term, period, block and pace are derived from. Missing in old saved plans. */
+  offerings?: Offering[];
 
   /** Optional notes about course restrictions or warnings */
   notes?: string | null;
@@ -98,3 +122,49 @@ export function isValidCourse(course: unknown): course is Course {
       typeof courseObj.notes === "string")
   );
 }
+
+/** A course as `data/courses.json` holds it: everything in `Course`, plus what only the course page needs. */
+export interface CatalogueCourse extends Course {
+  content?: string;
+  excludes: string[];
+  huvudomraden: string[];
+  inProgrammes: {
+    code: string;
+    ecv: string;
+    specialisation: string | null;
+    term: StudyTerm;
+  }[];
+  levelCode: string;
+  modules: ExamModule[];
+  nameSv: string;
+  offerings: Offering[];
+  /** Free text from the programme plans, in the university's words. */
+  planNotes?: unknown;
+  prerequisites?: string;
+  url: string;
+}
+
+export interface Programme {
+  code: string;
+  name: string;
+  nameSv: string;
+  specialisations: { code: string; name: string }[];
+  url: string;
+}
+
+export interface Catalogue {
+  /** Which admission the plans are for, e.g. "HT 2024". */
+  admission: string;
+  /** The day the university's pages were read, YYYY-MM-DD. */
+  builtAt: string;
+  courses: CatalogueCourse[];
+  programmes: Programme[];
+  source: string;
+  terms: Record<StudyTerm, string>;
+}
+
+/** What the list, the filters and the plan need. Sent to the browser once, as /courses.json. */
+export type ListedCourse = Omit<
+  CatalogueCourse,
+  "content" | "modules" | "prerequisites"
+>;

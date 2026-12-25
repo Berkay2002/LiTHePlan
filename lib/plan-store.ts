@@ -1,0 +1,141 @@
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import { withEvaluatedProfileMetadata } from "@/lib/profile-evaluation";
+import type { Course } from "@/types/course";
+import {
+  createEmptyProfile,
+  createEmptyTerms,
+  type StudentProfile,
+} from "@/types/profile";
+
+/** Unchanged since the first version, so plans that guests saved years ago still open. */
+export const PLAN_STORAGE_KEY = "student_profile";
+/** An unreadable plan is moved here instead of being overwritten. */
+export const PLAN_BACKUP_KEY = "student_profile_unreadable";
+
+export interface PlanSnapshot {
+  plan: StudentProfile;
+  /** False when the browser refused to save, so the page can say so. */
+  saved: boolean;
+}
+
+type PlanStorage = Pick<Storage, "getItem" | "removeItem" | "setItem">;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const isSavedCourse = (value: unknown): value is Course =>
+  isRecord(value) &&
+  typeof value.id === "string" &&
+  typeof value.credits === "number";
+
+/** Reads what any earlier version of the site has saved. Throws when it isn't a plan at all. */
+export function parseSavedPlan(text: string): StudentProfile {
+  const saved: unknown = JSON.parse(text);
+  if (!(isRecord(saved) && isRecord(saved.terms))) {
+    throw new Error("Saved plan has no terms");
+  }
+
+  const fallback = createEmptyProfile();
+  const terms = createEmptyTerms();
+  for (const term of MASTER_PROGRAM_TERMS) {
+    const courses = saved.terms[term];
+    terms[term] = Array.isArray(courses) ? courses.filter(isSavedCourse) : [];
+  }
+
+  const readDate = (value: unknown, otherwise: Date) => {
+    const date = new Date(typeof value === "string" ? value : Number.NaN);
+    return Number.isNaN(date.getTime()) ? otherwise : date;
+  };
+
+  return withEvaluatedProfileMetadata({
+    ...fallback,
+    created_at: readDate(saved.created_at, fallback.created_at),
+    id: typeof saved.id === "string" ? saved.id : fallback.id,
+    name: typeof saved.name === "string" ? saved.name : fallback.name,
+    terms,
+    updated_at: readDate(saved.updated_at, fallback.updated_at),
+  });
+}
+
+export function createPlanStore(getStorage: () => PlanStorage) {
+  let snapshot: PlanSnapshot | null = null;
+  const listeners = new Set<() => void>();
+
+  const publish = (next: PlanSnapshot) => {
+    snapshot = next;
+    for (const listener of listeners) {
+      listener();
+    }
+  };
+
+  const read = (): PlanSnapshot => {
+    let text: string | null = null;
+    try {
+      text = getStorage().getItem(PLAN_STORAGE_KEY);
+      return {
+        plan: text ? parseSavedPlan(text) : createEmptyProfile(),
+        saved: true,
+      };
+    } catch {
+      if (text) {
+        try {
+          getStorage().setItem(PLAN_BACKUP_KEY, text);
+        } catch {
+          // Nothing more can be done: the browser refuses to store anything.
+        }
+      }
+      return { plan: createEmptyProfile(), saved: text !== null };
+    }
+  };
+
+  const getSnapshot = (): PlanSnapshot => {
+    snapshot ??= read();
+    return snapshot;
+  };
+
+  return {
+    getSnapshot,
+
+    /** Re-reads the storage; for when another tab has changed the plan. */
+    reload() {
+      publish(read());
+    },
+
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+
+    update(change: (plan: StudentProfile) => StudentProfile) {
+      const plan = change(getSnapshot().plan);
+      let saved = true;
+      try {
+        getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
+      } catch {
+        saved = false;
+      }
+      publish({ plan, saved });
+    },
+  };
+}
+
+export type PlanStore = ReturnType<typeof createPlanStore>;
+
+/** Replaces each saved course with today's facts; courses the catalogue no longer has keep what was saved. */
+export function refreshPlan(
+  plan: StudentProfile,
+  catalogue: ReadonlyMap<string, Course>
+): StudentProfile {
+  const terms = createEmptyTerms();
+  for (const term of MASTER_PROGRAM_TERMS as readonly MasterProgramTerm[]) {
+    terms[term] = plan.terms[term].map(
+      (course) => catalogue.get(course.id) ?? course
+    );
+  }
+  return withEvaluatedProfileMetadata({ ...plan, terms });
+}

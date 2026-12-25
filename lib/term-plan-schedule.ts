@@ -71,7 +71,27 @@ const parseStudyBlock = (
   return isStudyBlock(parsed) ? parsed : null;
 };
 
+/** The course's own offering for a term; undefined for plans saved before courses carried offerings. */
+const findOffering = (course: SchedulableCourse, term?: number) =>
+  course.offerings?.find((offering) => offering.term === term) ??
+  // Terms 7 and 9 are both autumns: a course listed for one is assumed to have the same time in the other.
+  course.offerings?.find(
+    (offering) => term !== undefined && Math.abs(offering.term - term) === 2
+  );
+
 export const courseAppearsInPeriod = (
+  course: SchedulableCourse,
+  period: StudyPeriod,
+  term?: number
+): boolean => {
+  const offering = findOffering(course, term);
+  if (offering) {
+    return offering.periods[period] !== undefined;
+  }
+  return isSavedInPeriod(course, period);
+};
+
+const isSavedInPeriod = (
   course: SchedulableCourse,
   period: StudyPeriod
 ): boolean =>
@@ -80,8 +100,14 @@ export const courseAppearsInPeriod = (
 
 export const getCourseBlocksForPeriod = (
   course: SchedulableCourse,
-  period: StudyPeriod
+  period: StudyPeriod,
+  term?: number
 ): StudyBlock[] => {
+  const offering = findOffering(course, term);
+  if (offering) {
+    return (offering.periods[period] ?? []).filter(isStudyBlock);
+  }
+
   const blockValues = normalizeScheduleValues(course.block);
 
   if (course.pace === "50%" && blockValues.length > 1) {
@@ -96,22 +122,27 @@ export const getCourseBlocksForPeriod = (
 
 export const getCoursesForPeriod = <TCourse extends SchedulableCourse>(
   courses: readonly TCourse[],
-  period: StudyPeriod
+  period: StudyPeriod,
+  term?: number
 ): TCourse[] =>
-  courses.filter((course) => courseAppearsInPeriod(course, period));
+  courses.filter((course) => courseAppearsInPeriod(course, period, term));
 
+/** A course that runs through both periods counts half of its credits in each. */
 export const getPeriodCredits = (
-  courses: readonly SchedulableCourse[]
+  courses: readonly SchedulableCourse[],
+  term?: number
 ): number =>
-  courses.reduce(
-    (sum, course) =>
-      sum + (course.pace === "50%" ? course.credits / 2 : course.credits),
-    0
-  );
+  courses.reduce((sum, course) => {
+    const runsThroughBoth = STUDY_PERIODS.every((period) =>
+      courseAppearsInPeriod(course, period, term)
+    );
+    return sum + (runsThroughBoth ? course.credits / 2 : course.credits);
+  }, 0);
 
 export const getBlockOccupancy = <TCourse extends SchedulableCourse>(
   courses: readonly TCourse[],
-  period: StudyPeriod
+  period: StudyPeriod,
+  term?: number
 ): BlockOccupancy<TCourse>[] => {
   const occupancy = new Map<
     StudyBlock,
@@ -119,7 +150,7 @@ export const getBlockOccupancy = <TCourse extends SchedulableCourse>(
   >(STUDY_BLOCKS.map((block) => [block, []]));
 
   for (const course of courses) {
-    for (const block of getCourseBlocksForPeriod(course, period)) {
+    for (const block of getCourseBlocksForPeriod(course, period, term)) {
       occupancy.get(block)?.push({
         course,
         isHalfPace: course.pace === "50%",
@@ -140,13 +171,14 @@ export const getBlockOccupancy = <TCourse extends SchedulableCourse>(
 
 export const getPeriodScheduleConflicts = <TCourse extends SchedulableCourse>(
   courses: readonly TCourse[],
-  period: StudyPeriod
+  period: StudyPeriod,
+  term?: number
 ): Map<string, ScheduleConflictInfo> => {
   const conflicts = new Map<string, ScheduleConflictInfo>();
-  const periodCourses = getCoursesForPeriod(courses, period);
+  const periodCourses = getCoursesForPeriod(courses, period, term);
 
   for (const course of periodCourses) {
-    const courseBlocks = getCourseBlocksForPeriod(course, period);
+    const courseBlocks = getCourseBlocksForPeriod(course, period, term);
     const blockConflicts = new Set<StudyBlock>();
     const conflictingCourses = new Set<string>();
 
@@ -155,7 +187,7 @@ export const getPeriodScheduleConflicts = <TCourse extends SchedulableCourse>(
         continue;
       }
 
-      const otherBlocks = getCourseBlocksForPeriod(otherCourse, period);
+      const otherBlocks = getCourseBlocksForPeriod(otherCourse, period, term);
       for (const block of courseBlocks) {
         if (otherBlocks.includes(block)) {
           blockConflicts.add(block);
@@ -180,12 +212,13 @@ export const getPeriodScheduleConflicts = <TCourse extends SchedulableCourse>(
 };
 
 export const createTermPlanSchedule = <TCourse extends SchedulableCourse>(
-  courses: readonly TCourse[]
+  courses: readonly TCourse[],
+  term?: number
 ): TermPlanSchedule<TCourse> => {
   const periods = Object.fromEntries(
     STUDY_PERIODS.map((period) => {
-      const periodCourses = getCoursesForPeriod(courses, period);
-      const blockOccupancy = getBlockOccupancy(periodCourses, period);
+      const periodCourses = getCoursesForPeriod(courses, period, term);
+      const blockOccupancy = getBlockOccupancy(periodCourses, period, term);
 
       return [
         period,
@@ -194,9 +227,9 @@ export const createTermPlanSchedule = <TCourse extends SchedulableCourse>(
           conflictBlocks: blockOccupancy
             .filter((block) => block.conflict)
             .map((block) => block.block),
-          conflicts: getPeriodScheduleConflicts(periodCourses, period),
+          conflicts: getPeriodScheduleConflicts(periodCourses, period, term),
           courses: periodCourses,
-          credits: getPeriodCredits(periodCourses),
+          credits: getPeriodCredits(periodCourses, term),
           period,
         },
       ];
