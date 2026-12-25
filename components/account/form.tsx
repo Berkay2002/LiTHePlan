@@ -62,6 +62,11 @@ export function AccountForm({
               .toLowerCase(),
             password: String(values.get("password") ?? ""),
           });
+          const form = event.currentTarget;
+          // Once the faults stand there
+          setTimeout(() =>
+            form.querySelector<HTMLElement>("[aria-invalid=true]")?.focus()
+          );
         }
       }}
     >

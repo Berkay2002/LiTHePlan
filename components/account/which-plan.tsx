@@ -137,7 +137,11 @@ export function WhichPlan() {
     const difference = comparePlans(mine, theirs.plan);
     return (
       <Sheet
-        description="This browser has one plan and your account has another."
+        description={
+          noRoomForCopy
+            ? NO_ROOM
+            : "This browser has one plan and your account has another. The one you don’t choose is put aside in this browser, on your account page."
+        }
         footer={
           <div className="which-answers">
             {/* Each stands under its own plan, so it can be short */}
@@ -182,7 +186,6 @@ export function WhichPlan() {
             title="In your account"
           />
         </div>
-        <p className="which-aside">{noRoomForCopy ? NO_ROOM : ASIDE}</p>
       </Sheet>
     );
   };

@@ -1,5 +1,11 @@
 @layer components {
   .code-title,
+  /* Large text on a small phone: long words break, and the way out stays on the screen */
+  .sheet-head > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .sheet-title {
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;

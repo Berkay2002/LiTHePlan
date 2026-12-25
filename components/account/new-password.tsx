@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { showToast } from "@/components/ui/toast";
@@ -75,9 +75,8 @@ export function ForgottenPassword() {
 }
 
 /** Reached by the link in the mail, or from the account page. */
-export function NewPassword() {
+export function NewPassword({ tokenHash }: { tokenHash?: string }) {
   const router = useRouter();
-  const tokenHash = useSearchParams().get("token_hash");
   const isOpened = useRef(false);
   const [mayChange, setMayChange] = useState<boolean | null>(
     tokenHash ? true : null

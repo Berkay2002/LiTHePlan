@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { openMailLink, signUp } from "@/lib/account-auth";
@@ -45,9 +45,8 @@ function Confirm({ tokenHash }: { tokenHash: string }) {
   );
 }
 
-export function SignUp() {
+export function SignUp({ tokenHash }: { tokenHash?: string }) {
   const router = useRouter();
-  const tokenHash = useSearchParams().get("token_hash");
   const { user } = useAccount();
   const [faults, setFaults] = useState<Faults>({});
   const [isBusy, setIsBusy] = useState(false);
