@@ -19,3 +19,5 @@ const toListed = ({
 }: CatalogueCourse): ListedCourse => listed;
 
 export const listedCourses: ListedCourse[] = catalogue.courses.map(toListed);
+
+export const listedById = new Map(listedCourses.map((course) => [course.id, course]));

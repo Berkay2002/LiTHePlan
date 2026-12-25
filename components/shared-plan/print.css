@@ -1,0 +1,235 @@
+/* The paper version of a plan. Every length in print is in pt or mm; printers leave out backgrounds, so none are used. */
+@media not print {
+  .plan-paper {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  body:has(.plan-paper) {
+    color: #000;
+    background: #fff;
+  }
+
+  /* Whatever else is on the page: header, footer, toasts, open sheets. */
+  body:has(.plan-paper) *:not(:has(.plan-paper), .plan-paper, .plan-paper *) {
+    display: none !important;
+  }
+
+  .plan-paper {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8mm;
+    font-size: 9.5pt;
+    line-height: 1.3;
+  }
+
+  .plan-paper > :not(h1, .paper-sum) {
+    grid-column: 1 / -1;
+  }
+
+  .plan-paper h1 {
+    font-size: 23pt;
+  }
+
+  .plan-paper h1 span {
+    display: block;
+    font-size: 14pt;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .paper-sum {
+    font-size: 11pt;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .paper-terms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6mm;
+    margin-top: 7mm;
+  }
+
+  .plan-paper h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1mm;
+    font-size: 13pt;
+  }
+
+  .plan-paper h2 span {
+    font-size: 9.5pt;
+  }
+
+  .paper-board {
+    display: grid;
+    grid-template-rows: auto repeat(4, 10mm);
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1mm 2mm;
+    font-size: 8pt;
+  }
+
+  .paper-board i {
+    border-bottom: 0.5pt solid #888;
+  }
+
+  .paper-board b,
+  .paper-key b {
+    display: flex;
+    align-items: center;
+    padding-inline: 1.5mm;
+    font-size: 9.5pt;
+    font-stretch: 112%;
+    background: #fff;
+    border: 0.5pt solid #000;
+    border-radius: 0.6mm;
+  }
+
+  .plan-paper b[data-level="advanced"] {
+    border-width: 2pt;
+  }
+
+  .plan-paper b[data-level="first"] {
+    font-weight: 400;
+  }
+
+  .paper-board div {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 0.5mm;
+  }
+
+  .paper-board div b {
+    font-size: 7.5pt;
+    line-height: 1;
+  }
+
+  .paper-board [data-clash] b:nth-child(odd) {
+    margin-right: 18%;
+  }
+
+  .paper-board [data-clash] b:nth-child(even) {
+    margin-left: 18%;
+  }
+
+  .paper-board u {
+    position: relative;
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: 2mm;
+    margin-block: 5mm;
+    text-decoration: none;
+  }
+
+  .paper-board u::before,
+  .paper-board u::after {
+    position: absolute;
+    inset-block: 0;
+    content: "";
+    border: 0 solid #000;
+  }
+
+  .paper-board u::before {
+    left: 0;
+    width: var(--lane);
+    border-right-width: 1pt;
+  }
+
+  .paper-board u::after {
+    right: 0;
+    left: calc(var(--lane) - 1pt);
+  }
+
+  .paper-board u[data-turn="down"]::before,
+  .paper-board u[data-turn="up"]::after {
+    border-top-width: 1pt;
+  }
+
+  .paper-board u[data-turn="down"]::after,
+  .paper-board u[data-turn="up"]::before {
+    border-bottom-width: 1pt;
+  }
+
+  .paper-key {
+    display: flex;
+    gap: 1.5mm;
+    align-items: center;
+    margin-top: 4mm;
+  }
+
+  .paper-key b {
+    font-size: 8pt;
+  }
+
+  .paper-key b + b,
+  .paper-key b:last-of-type {
+    margin-left: 4mm;
+  }
+
+  .plan-paper ul {
+    margin-top: 2mm;
+  }
+
+  .plan-paper .mark {
+    color: #000;
+  }
+
+  .plan-paper table {
+    width: 100%;
+    margin-top: 6mm;
+    border-collapse: collapse;
+  }
+
+  .plan-paper th {
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .plan-paper tbody {
+    border-top: 0.5pt solid #000;
+  }
+
+  .plan-paper tbody th {
+    padding-top: 1.2mm;
+    font-size: 11pt;
+    break-after: avoid;
+  }
+
+  .plan-paper tr {
+    break-inside: avoid;
+  }
+
+  .plan-paper td,
+  .plan-paper thead th {
+    padding: 0.55mm 3mm 0.55mm 0;
+    vertical-align: top;
+  }
+
+  .plan-paper tbody tr:last-child td {
+    padding-bottom: 2mm;
+  }
+
+  .plan-paper td:not(:first-child, :last-child) {
+    white-space: nowrap;
+  }
+
+  .plan-paper td:first-child {
+    font-weight: 600;
+  }
+
+  .paper-foot {
+    padding-top: 3mm;
+    margin-top: 4mm;
+    overflow-wrap: anywhere;
+    border-top: 0.5pt solid #000;
+    break-inside: avoid;
+  }
+}
