@@ -11,9 +11,14 @@ import { Logo } from "@/components/ui/logo";
 import { LINKS } from "./site-links";
 
 /** Only a phone has the menu, and it comes after the page: the sheet behind it is 40 kB of script. */
-// Without `loading` the whole page stands still until the menu has arrived
 const SiteMenu = dynamic(
-  () => import("./site-menu").then((module) => module.SiteMenu),
+  () =>
+    import("./site-menu").then(
+      (module) => module.SiteMenu,
+      // shortcut: without a network the menu stays shut until the next visit, and the footer has the links; load it again at a press if that isn't enough
+      () => () => null
+    ),
+  // Without this the whole page waits for the file, and what is typed meanwhile is lost
   { loading: () => null }
 );
 
