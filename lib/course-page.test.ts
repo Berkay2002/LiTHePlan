@@ -174,6 +174,9 @@ describe("joinLines", () => {
       expect(joinLines(text)).toBe(text);
     }
     expect(joinLines(get("TAMS29").content ?? "")).not.toContain("\n");
+    expect(joinLines(get("TDDD41").content ?? "")).toContain(
+      "rules,\nClustering:"
+    );
     expect(readLines(get("TMHL24").content ?? "")).toHaveLength(1);
   });
 });

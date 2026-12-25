@@ -181,7 +181,7 @@ const POINT = /^(?:and )?[•·*-]\s+/;
 /** A line that ends in the middle of a sentence. "a)" and an address begin something of their own. */
 const BROKEN_LINE = /(?<=[^\s.:!?])\s*\n\s*(?=\p{Ll}(?!\)|\w*:))/gu;
 
-const AFTER_COMMA = /(?<=,)\s*\n\s*(?=\p{L}(?!\)|\w*:\/))/gu;
+const AFTER_COMMA = /(?<=,)\s*\n\s*(?=\p{L}(?!\)|\w*:))/gu;
 
 /** Some texts were typed with a new line where the window ended. Without a full stop at its end a text is a loose list. */
 export const joinLines = (text: string) => {
