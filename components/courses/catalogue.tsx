@@ -148,16 +148,18 @@ export function Catalogue({
           text={query.text}
         />
         <button
-          aria-label={
-            filterCount > 0 ? `Filters, ${filterCount} in use` : "Filters"
-          }
           className="filter-button"
           onClick={() => setOpenSheet("filters")}
           type="button"
         >
           <FadersHorizontalIcon aria-hidden="true" size={20} weight="bold" />
           <span className="filter-word">Filters</span>
-          {filterCount > 0 ? <b>{filterCount}</b> : null}
+          {filterCount > 0 ? (
+            <b>
+              {filterCount}
+              <span className="sr-only"> in use</span>
+            </b>
+          ) : null}
         </button>
       </PlanStrip>
 

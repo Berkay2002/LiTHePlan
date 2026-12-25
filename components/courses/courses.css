@@ -89,6 +89,7 @@
   /* What the list holds. */
   .list-title {
     display: flex;
+    flex-wrap: wrap;
     gap: 0 1rem;
     align-items: last baseline;
     justify-content: space-between;
@@ -99,7 +100,9 @@
   }
 
   .list-title h2 {
+    flex: 1 1 12rem;
     text-wrap: balance;
+    overflow-wrap: anywhere;
     view-transition-name: programme;
   }
 
@@ -194,10 +197,19 @@
   }
 
   /* While somebody searches on a phone the hits come first: one line says how many. */
-  .list-head[data-text] > .list-title,
-  .list-head[data-text] > .list-terms,
-  .list-head[data-text] > .switch {
-    display: none;
+  @media (max-width: 47.99rem) {
+    .list-head[data-text] h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .list-head[data-text] > .list-title .text-link,
+    .list-head[data-text] > .list-terms,
+    .list-head[data-text] > .switch {
+      display: none;
+    }
   }
 
   /* One course on a line, or on three where the page is narrow. */
@@ -263,6 +275,10 @@
     flex-wrap: wrap;
     grid-area: facts;
     gap: 0 0.875rem;
+  }
+
+  .row-level {
+    overflow-wrap: anywhere;
   }
 
   .row-credits {
@@ -383,7 +399,7 @@
 
   [data-list="courses"] .early-rows {
     display: block;
-    padding-top: 7rem;
+    padding-top: 7.5rem;
   }
 
   @media (min-width: 80rem) {
@@ -399,7 +415,8 @@
 
   .programme-groups {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
   }
 
   .programme-tab {
@@ -524,7 +541,6 @@
   }
 
   .left-out-list .text-link {
-    padding-block: 0.5rem;
     text-align: left;
   }
 
@@ -668,7 +684,10 @@
   /* Beside the small plan there is room for the icon only. */
   @media (max-width: 47.99rem) {
     .strip[data-shut] .filter-word {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
   }
 
@@ -710,17 +729,12 @@
     }
 
     .list-title h2 {
+      flex: 0 1 auto;
       font-size: 1.625rem;
     }
 
     .nothing-count b {
       font-size: 4rem;
-    }
-
-    .list-head[data-text] > .list-title,
-    .list-head[data-text] > .list-terms,
-    .list-head[data-text] > .switch {
-      display: flex;
     }
   }
 

@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import data from "@/data/courses.json";
+import { EMPTY_QUERY } from "@/lib/course-query";
+import { findPlanIssues } from "@/lib/plan-checks";
+import type { ListedCourse } from "@/types/course";
+import { createEmptyTerms, type StudentProfile } from "@/types/profile";
+import { listFilters } from "./active-filters";
+import { findRowState } from "./row-state";
+
+const course = (id: string) => {
+  const found = (data.courses as unknown as ListedCourse[]).find(
+    (one) => one.id === id
+  );
+  if (!found) {
+    throw new Error(`${id} isn't in the data`);
+  }
+  return found;
+};
+const planWith = (term: 7 | 8 | 9, ...ids: string[]) =>
+  ({
+    metadata: {},
+    terms: { ...createEmptyTerms(), [term]: ids.map(course) },
+  }) as unknown as StudentProfile;
+const stateOf = (
+  id: string,
+  plan: StudentProfile,
+  term: 7 | 8 | 9 | null = null
+) => findRowState(course(id), plan, findPlanIssues(plan, null), term);
+
+describe("a row and the plan", () => {
+  it("speaks of the term where the course fits", () => {
+    // In term 7 both are in period 2, block 1. TDDD12 is given in term 8 too, for some.
+    expect(stateOf("TDDD12", planWith(7, "TDDE01"))).toMatchObject({
+      clashesWith: "",
+      inTerm: null,
+      term: 8,
+    });
+  });
+
+  it("says what is in the way in the term asked for", () => {
+    expect(stateOf("TDDD12", planWith(7, "TDDE01"), 7)).toMatchObject({
+      clashesWith: "TDDE01",
+      term: 7,
+    });
+  });
+
+  it("knows where a planned course stands, and its clashes there", () => {
+    expect(stateOf("TDDE01", planWith(7, "TDDE01", "TDDD12"))).toMatchObject({
+      clashesWith: "TDDD12",
+      inTerm: 7,
+      term: 7,
+    });
+  });
+
+  it("names a course that can't be in the same degree, whichever of the two says it", () => {
+    expect(stateOf("TNM108", planWith(8, "TDDE01")).excludedBy).toBe("TDDE01");
+    expect(stateOf("TDDE01", planWith(8, "TNM108")).excludedBy).toBe("TNM108");
+  });
+});
+
+describe("the filters in use", () => {
+  it("are named one by one, and each can be taken away", () => {
+    const query = {
+      ...EMPTY_QUERY,
+      block: 2,
+      examsWithout: ["TEN"],
+      period: 1,
+      term: 7,
+    } as const;
+    const filters = listFilters(
+      { ...query, examsWithout: ["TEN"] },
+      undefined,
+      (term) => term - 6
+    );
+    expect(filters.map(({ label }) => label)).toEqual([
+      "Term 1",
+      "Period 1, block 2",
+      "No written exam",
+    ]);
+    expect(filters[2].without).toEqual({ examsWithout: [] });
+  });
+});
