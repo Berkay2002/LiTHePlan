@@ -58,6 +58,11 @@ export default function GlobalError() {
             </div>
           </div>
         </main>
+        <footer className="site-footer">
+          <div className="wrap">
+            <p>Unofficial, and not affiliated with Linköping University.</p>
+          </div>
+        </footer>
       </body>
     </html>
   );

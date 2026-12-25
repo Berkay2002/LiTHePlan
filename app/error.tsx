@@ -74,6 +74,12 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
           </section>
         ) : null}
       </main>
+      {/* Not the whole footer: it reads the catalogue, a megabyte this page would have to load. */}
+      <footer className="site-footer">
+        <div className="wrap">
+          <p>Unofficial, and not affiliated with Linköping University.</p>
+        </div>
+      </footer>
     </>
   );
 }

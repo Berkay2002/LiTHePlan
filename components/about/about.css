@@ -118,6 +118,11 @@
       linear-gradient(var(--piece) 0 0) left bottom / 50% var(--bar) no-repeat;
   }
 
+  /* The course can also go down, from a low block to a high one. */
+  .about-step[data-down]::after {
+    transform: scaleY(-1);
+  }
+
   .about-key {
     display: grid;
     grid-template-columns: 3.25rem minmax(0, 1fr);

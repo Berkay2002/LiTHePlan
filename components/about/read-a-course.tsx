@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { layoutTerm } from "@/components/plan/places";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
+import { EXAMPLE_TERM } from "./example";
 
 const at = (period: number, block: number | string) =>
   ({
@@ -9,12 +10,20 @@ const at = (period: number, block: number | string) =>
     "--row": typeof block === "number" ? block + 1 : block,
   }) as CSSProperties;
 
-/** Term 8 with one course that changes block, large enough to explain itself. */
-export function ReadACourse({ course }: { course: Course }) {
-  const { gaps, pieces, steps } = layoutTerm([course], 8);
+/** A term with one course that changes block, large enough to explain itself. */
+export function ReadACourse({
+  course,
+  from,
+  to,
+}: {
+  course: Course;
+  from: number;
+  to: number;
+}) {
+  const { gaps, pieces } = layoutTerm([course], EXAMPLE_TERM);
   return (
     <div
-      aria-label={`${course.id} drawn in term 8: period 1, block 4, joined to period 2, block 1.`}
+      aria-label={`${course.id} drawn in term ${EXAMPLE_TERM}: period 1, block ${from}, joined to period 2, block ${to}.`}
       className="about-term"
       role="img"
     >
@@ -40,13 +49,11 @@ export function ReadACourse({ course }: { course: Course }) {
           style={at(period, block)}
         />
       ))}
-      {steps.map(({ from, to }) => (
-        <span
-          className="about-step"
-          key={from}
-          style={at(1, `${Math.min(from, to) + 1} / ${Math.max(from, to) + 2}`)}
-        />
-      ))}
+      <span
+        className="about-step"
+        data-down={from < to ? "" : undefined}
+        style={at(1, `${Math.min(from, to) + 1} / ${Math.max(from, to) + 2}`)}
+      />
       {pieces.map(({ block, startsIn }) => (
         <span
           className="about-piece"
