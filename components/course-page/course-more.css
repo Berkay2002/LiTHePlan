@@ -15,9 +15,10 @@
     font-weight: 300;
   }
 
+  /* With large text on a narrow phone, "60 needed" fits in one column only */
   .with ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(8rem, 34%), 1fr));
     gap: 0.875rem 1.25rem;
   }
 
