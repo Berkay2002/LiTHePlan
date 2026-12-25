@@ -61,12 +61,12 @@ export function PlanPage({
   removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { evaluation, plan, programme, setProgramme, termOf } =
-    usePlan();
+  const { evaluation, plan, programme, setProgramme, termOf } = usePlan();
   const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
   const board = useRef<HTMLDivElement>(null);
+  const hasPlan = useRef(false);
 
   useEffect(() => {
     const [, number] = TERM_IN_ADDRESS.exec(window.location.hash) ?? [];
@@ -78,6 +78,11 @@ export function PlanPage({
   useEffect(() => {
     if (plan && board.current) {
       land(board.current, (id) => termOf(id) !== null);
+      // The button that was pressed can have gone with its course: the keyboard goes on from the terms.
+      if (document.activeElement === document.body && hasPlan.current) {
+        board.current.focus({ preventScroll: true });
+      }
+      hasPlan.current = true;
     }
   }, [plan, termOf]);
 
@@ -133,7 +138,7 @@ export function PlanPage({
       </noscript>
 
       <TermTabs onChoose={showTerm} shown={shownTerm} />
-      <div className="wrap plan-terms" ref={board}>
+      <div className="wrap plan-terms" ref={board} tabIndex={-1}>
         {MASTER_PROGRAM_TERMS.map((term) => (
           <PlanTerm
             isShown={term === shownTerm}

@@ -77,7 +77,8 @@
 
   .piece-new {
     color: var(--ink);
-    border: 2px dashed var(--ink);
+    outline: 2px dashed var(--ink);
+    outline-offset: -2px;
   }
 
   .piece-credits {
@@ -92,7 +93,7 @@
     justify-self: center;
     width: var(--seam);
     margin-block: var(--half);
-    color: var(--piece);
+    color: var(--ink);
     pointer-events: none;
   }
 
@@ -180,7 +181,7 @@
     gap: 3px;
   }
 
-  .rivals > div {
+  .rivals > div:not(.piece) {
     display: grid;
     gap: 3px;
     min-width: 0;
@@ -221,6 +222,7 @@
 
   .plan-lead {
     max-width: 46ch;
+    text-wrap: balance;
   }
 
   .sums {
@@ -367,12 +369,23 @@
     height: 2rem;
   }
 
+  @media (max-width: 22.5rem) {
+    .term-tabs button {
+      gap: 0.375rem;
+    }
+
+    .term-tabs .figure {
+      height: 1.375rem;
+    }
+  }
+
   /* ---------- The terms ---------- */
   .plan-terms {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding-top: 1.25rem;
+    outline: none;
     scroll-margin-top: 3.5rem;
   }
 
@@ -674,8 +687,8 @@
   .plan-foot {
     display: grid;
     gap: 1rem;
-    justify-items: start;
     align-items: start;
+    justify-items: start;
     padding-block: 1.5rem 4rem;
   }
 
@@ -707,7 +720,8 @@
 
   .plan-key i[data-kind="solid"] {
     background: var(--piece);
-    border-color: var(--piece);
+    background-clip: border-box;
+    border-color: var(--piece-edge);
   }
 
   .plan-key i[data-kind="open"] {
@@ -771,6 +785,7 @@
     .sum-pieces [data-kind="solid"],
     .sum-pieces i {
       background: var(--piece);
+      box-shadow: inset 0 0 0 1px var(--piece-edge);
     }
 
     .sum-pieces i {

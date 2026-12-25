@@ -40,7 +40,14 @@ export function PlanFoot({
       </div>
       {children}
       {isEmpty ? null : (
-        <button className="text-link" onClick={() => clear()} type="button">
+        <button
+          className="text-link"
+          onClick={() => {
+            clear();
+            window.scrollTo({ behavior: "instant", top: 0 });
+          }}
+          type="button"
+        >
           Empty the plan
         </button>
       )}
