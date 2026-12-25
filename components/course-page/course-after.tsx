@@ -100,9 +100,7 @@ export function CourseAfter({
     ...places.map(({ term }) => term),
     ...later.map((one) => termAt(lastStart(one))),
   ];
-  const shown = ([7, 8, 9] as const).filter(
-    (term) => term >= Math.min(...moments) && term <= Math.max(...moments)
-  );
+  const shown = ([7, 8, 9] as const).filter((term) => moments.includes(term));
   return (
     <section className="course-part after" id="after">
       <h2>

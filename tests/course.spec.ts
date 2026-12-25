@@ -1,0 +1,157 @@
+import { expect, type Page, test } from "@playwright/test";
+
+const WALK = {
+  from: "/courses?programme=6CDDD&term=7",
+  ids: ["TDDD41", "TDDE01", "TSBK07"],
+  label: "Computer Science and Engineering, term 7",
+};
+
+/** As if the visitor came from a list of courses. */
+const comeFromList = (page: Page) =>
+  page.addInitScript(
+    (walk) => sessionStorage.setItem("course_walk", JSON.stringify(walk)),
+    WALK
+  );
+
+test.beforeEach(({ page }) => {
+  page.on("pageerror", (error) => {
+    throw error;
+  });
+});
+
+test.describe("a course page", () => {
+  test("shows what still comes after it in each term", async ({ page }) => {
+    await page.goto("/course/TDDE01");
+    const after = page.locator("#after");
+    await expect(after.locator("[data-over]")).toHaveCount(0);
+    await after.getByRole("button", { name: "term 9" }).click();
+    await expect(after).toContainText("none of the 6 comes after it");
+    await expect(after.locator("[data-over]")).toHaveCount(6);
+    // The piece itself moved down to the last term
+    await expect(
+      after.getByRole("listitem").filter({ hasText: "Term 9" }).first()
+    ).toContainText("TDDE01");
+  });
+
+  test("ends a clash by moving the other course", async ({ page }) => {
+    await page.goto("/course/TSBB08?demo=half");
+    const first = page.locator(".way").first();
+    await expect(first).toContainText("Clashes with TDDE45");
+    await page.getByRole("button", { name: "Move TDDE45 to term 9" }).click();
+    await expect(first).toContainText("Fits your plan");
+  });
+
+  test("says what the plan has with it and without it", async ({ page }) => {
+    await page.goto("/course/TSBK07");
+    const sums = page.getByRole("region", { name: "Your plan with it" });
+    await expect(sums).toHaveCount(0);
+    await page.getByRole("button", { name: "Add to term 8" }).click();
+    await expect(sums).toContainText("6 of 90 hp");
+    await expect(sums).toContainText("0 without it");
+  });
+
+  test("opens the visitor's own programme first", async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem("litheplan-programme", "6CDDD")
+    );
+    await page.goto("/course/TSBK07");
+    await expect(
+      page.locator('.programmes > ul a[href="/programme/6CDDD"]')
+    ).toBeVisible();
+    await expect(page.locator(".programmes > ul > li")).toHaveCount(1);
+  });
+
+  test("never takes hours nobody filled in for a course without teaching", async ({
+    page,
+  }) => {
+    await page.goto("/course/TAMS48");
+    await expect(page.locator("#hours")).toContainText("None scheduled yet");
+    await expect(page.locator("#hours")).not.toContainText("on your own");
+  });
+
+  test("keeps a course on the maybe list", async ({ page }) => {
+    await page.goto("/course/TSBK07");
+    await page.getByRole("button", { name: "Maybe" }).click();
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "On your maybe list" })
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("shows all but the plan without scripts", async ({
+    browser,
+    baseURL,
+  }) => {
+    const context = await browser.newContext({
+      baseURL,
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    await page.goto("/course/TDDE01");
+    await expect(page.locator("#after")).toContainText("Bayesian Learning");
+    await expect(page.locator("#hours")).toContainText("48 scheduled");
+    await expect(
+      page.getByRole("link", { name: "TDDE01 on Studieinfo" })
+    ).toBeVisible();
+    await context.close();
+  });
+});
+
+test.describe("walking through the list", () => {
+  test("goes on with the arrow keys and back to the list", async ({ page }) => {
+    await comeFromList(page);
+    await page.goto("/course/TDDE01");
+    const back = page.getByRole("link", { name: WALK.label }).first();
+    await expect(back).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(page).toHaveURL(/\/course\/TSBK07$/);
+    // The last one: there is nothing to go on to
+    await expect(page.locator('.walk-way[data-way="next"]')).toHaveCount(0);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowLeft");
+    await expect(page).toHaveURL(/\/course\/TDDE01$/);
+    await back.click();
+    await expect(page).toHaveURL(/\/courses\?programme=6CDDD&term=7/);
+  });
+
+  test("goes on with a swipe, and springs back from a short one", async ({
+    page,
+  }, { project }) => {
+    // biome-ignore lint/suspicious/noSkippedTests: only the phone of the two has touch
+    test.skip(project.name === "computer", "A computer has no finger");
+    await comeFromList(page);
+    await page.goto("/course/TDDE01");
+    await expect(page.locator(".walk-way").first()).toBeVisible();
+    const swipe = (from: number, to: number) =>
+      page.evaluate(
+        async ([start, end]) => {
+          const article = document.querySelector("article");
+          const send = (type: string, clientX: number) => {
+            const touch = { clientX, clientY: 400, identifier: 1 };
+            const event = new Event(type, { bubbles: true, cancelable: true });
+            Object.assign(event, {
+              changedTouches: [touch],
+              touches: type === "touchend" ? [] : [touch],
+            });
+            article?.dispatchEvent(event);
+          };
+          send("touchstart", start);
+          for (const step of [0.25, 0.5, 0.75, 1]) {
+            await new Promise((done) => setTimeout(done, 60));
+            send("touchmove", start + (end - start) * step);
+          }
+          send("touchend", end);
+        },
+        [from, to]
+      );
+    await swipe(300, 260);
+    await expect(page).toHaveURL(/\/course\/TDDE01$/);
+    await swipe(300, 90);
+    await expect(page).toHaveURL(/\/course\/TSBK07$/);
+  });
+
+  test("shows no bar to somebody who came another way", async ({ page }) => {
+    await page.goto("/course/TDDE01");
+    await expect(page.locator(".walk-way")).toHaveCount(0);
+  });
+});

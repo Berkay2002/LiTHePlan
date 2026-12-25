@@ -220,24 +220,13 @@ function Known({
       <Heading>What you should know before</Heading>
       <div className="course-text">
         {prerequisites ? (
-          <p lang={languageOf(prerequisites)}>
-            {splitNamed(prerequisites, named).map(
-              ({ id: code, words }, index) =>
-                code ? (
-                  <Link
-                    className="named"
-                    href={`/course/${code}`}
-                    // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed text
-                    key={index}
-                    prefetch={false}
-                  >
-                    {words}
-                  </Link>
-                ) : (
-                  words
-                )
-            )}
-          </p>
+          <div lang={languageOf(prerequisites)}>
+            {/* Some have the points of a list in the middle of a line */}
+            <Lines
+              say={(line) => <Named named={named} text={line} />}
+              text={prerequisites.replaceAll("•", "\n•")}
+            />
+          </div>
         ) : (
           <p>Not stated</p>
         )}
@@ -285,7 +274,7 @@ function Close({
               <b>{id}</b>
             </Link>
             <span>{listedById.get(id)?.name}</span>
-            <small>Both speak of {joinWords(words)}</small>
+            <small>Shares the words {joinWords(words)}</small>
             <FitNote id={id} />
           </li>
         ))}
@@ -311,18 +300,44 @@ function Close({
   );
 }
 
-const Lines = ({ text }: { text: string }) =>
-  readLines(text).map((part) =>
-    typeof part === "string" ? (
-      <p key={part}>{part}</p>
+/** A text with the courses it names as links. */
+const Named = ({ named, text }: { named: ListedCourse[]; text: string }) =>
+  splitNamed(text, named).map(({ id, words }, index) =>
+    id ? (
+      <Link
+        className="named"
+        href={`/course/${id}`}
+        // biome-ignore lint/suspicious/noArrayIndexKey: parts of one fixed text
+        key={index}
+        prefetch={false}
+      >
+        {words}
+      </Link>
     ) : (
-      <ul key={part[0]}>
-        {part.map((point) => (
-          <li key={point}>{point}</li>
+      words
+    )
+  );
+
+/* biome-ignore-start lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
+const Lines = ({
+  say = (line) => line,
+  text,
+}: {
+  say?: (line: string) => ReactNode;
+  text: string;
+}) =>
+  readLines(text).map((part, index) =>
+    typeof part === "string" ? (
+      <p key={index}>{say(part)}</p>
+    ) : (
+      <ul key={index}>
+        {part.map((point, at) => (
+          <li key={at}>{say(point)}</li>
         ))}
       </ul>
     )
   );
+/* biome-ignore-end lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
 
 function LongText({ lead, text }: { lead?: boolean; text: string }) {
   const first = lead ? leadOf(text) : "";

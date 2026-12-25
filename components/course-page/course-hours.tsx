@@ -30,12 +30,18 @@ export function CourseHours({
       <h2>{total} hours of work</h2>
       <div className="hours-body">
         <p className="hours-words">
-          <span>
-            <b>{scheduled}</b> scheduled
-          </span>{" "}
-          <span>
-            <b>{self}</b> on your own
-          </span>
+          {scheduled > 0 ? (
+            <>
+              <span>
+                <b>{scheduled}</b> scheduled
+              </span>{" "}
+              <span>
+                <b>{self}</b> on your own
+              </span>
+            </>
+          ) : (
+            "None scheduled yet"
+          )}
         </p>
         <div aria-hidden="true" className="hours-lines">
           {rows.map(({ heavy, light, row }) => (
@@ -48,14 +54,18 @@ export function CourseHours({
             </span>
           ))}
         </div>
-        {rank ? (
+        {scheduled > 0 ? (
           <p className="hours-rank">
-            {rank.fewer > rank.more
-              ? `More of it scheduled than in ${rank.fewer} of the ${rank.others} other courses with ${total} hours.`
-              : `Less of it scheduled than in ${rank.more} of the ${rank.others} other courses with ${total} hours.`}
+            Preliminary, from the university’s page.
+            {rank ? ` ${sayRank(rank, total)}` : null}
           </p>
         ) : null}
       </div>
     </section>
   );
 }
+
+const sayRank = ({ fewer, more, others }: HoursRank, total: number) =>
+  fewer > more
+    ? `More scheduled than in ${fewer} of the ${others} other courses with ${total} hours.`
+    : `Less scheduled than in ${more} of the ${others} other courses with ${total} hours.`;

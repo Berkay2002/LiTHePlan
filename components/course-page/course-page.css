@@ -133,6 +133,11 @@
     margin-top: auto;
   }
 
+  .way-text .text-link {
+    align-self: start;
+    margin-top: -0.5rem;
+  }
+
   .way-text p {
     line-height: 1.3;
   }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { capitalise, describeTime } from "@/components/plan/places";
 import { catalogue, getCourse } from "@/lib/catalogue";
+import { courseDetails } from "@/lib/course-details";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -62,6 +63,7 @@ export default async function Image({
   const terms = MASTER_PROGRAM_TERMS.filter((term) =>
     offerings.some((offering) => offering.term === term)
   );
+  const later = courseDetails(course.id).opens.length;
   const hasNoBlock = offerings.every(({ periods }) =>
     Object.values(periods).every((blocks) => blocks.length === 0)
   );
@@ -113,6 +115,13 @@ export default async function Image({
         >
           {`${course.credits} hp, ${course.level}`}
         </div>
+        {later > 0 ? (
+          <div style={{ fontSize: 36, fontWeight: 700, marginTop: 4 }}>
+            {later === 1
+              ? "One course builds on it"
+              : `${later} courses build on it`}
+          </div>
+        ) : null}
         <div style={{ color: SHARE_COLOURS.soft, fontSize: 28, marginTop: 8 }}>
           Unofficial, not from the university
         </div>

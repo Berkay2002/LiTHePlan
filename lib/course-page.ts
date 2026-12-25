@@ -171,7 +171,7 @@ export function readLines(text: string): (string | string[])[] {
 }
 
 /** Letters in large type: shorter looks lost, longer is tiring to read. */
-const LEAD = { least: 40, most: 320, wanted: 140 };
+const LEAD = { least: 40, most: 240, wanted: 140 };
 const SENTENCE_END =
   /(?<!\b(?:e\.g|i\.e|bl\.a|t\.ex|etc|incl|inkl|vs))[.!?](?=\s+[\p{Lu}\d]|$)/gu;
 
@@ -571,8 +571,8 @@ export function sumUpProgrammes(rows: ProgrammeRow[]): string {
   const text = [...counts]
     .map(([kind, count], index) =>
       index === 0
-        ? `${kind} in ${count} ${count === 1 ? "programme" : "programmes"}`
-        : `${kind} in ${count}`
+        ? `${kind} in ${count === 1 ? "one programme" : `${count} programmes`}`
+        : `${kind} in ${count === 1 ? "one" : count}`
     )
     .join(", ");
   return text.charAt(0).toUpperCase() + text.slice(1);
