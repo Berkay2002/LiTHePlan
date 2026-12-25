@@ -54,6 +54,18 @@ export function TimeBoard({
   const kind = isAdvanced ? "solid" : "open";
   const isTaken = (rival: Rival) =>
     periods[rival.period]?.includes(rival.block) ?? false;
+  /** Where it has the place to itself. A shared place is drawn on its own, with everybody in it. */
+  const alone = Object.fromEntries(
+    Object.entries(periods).map(([period, blocks]) => [
+      period,
+      blocks.filter(
+        (block) =>
+          !rivals.some(
+            (rival) => rival.period === Number(period) && rival.block === block
+          )
+      ),
+    ])
+  ) as Offering["periods"];
 
   return (
     <div
@@ -78,7 +90,12 @@ export function TimeBoard({
         </span>
       ))}
       {STUDY_PERIODS.flatMap((period) =>
-        STUDY_BLOCKS.map((block) => (
+        STUDY_BLOCKS.filter(
+          (block) =>
+            !rivals.some(
+              (rival) => rival.period === period && rival.block === block
+            )
+        ).map((block) => (
           <span
             className="time-gap"
             key={`${period}-${block}`}
@@ -89,48 +106,42 @@ export function TimeBoard({
       {[...new Set(rivals.map(placeOf))].map((place) => {
         const there = rivals.filter((rival) => placeOf(rival) === place);
         const [first] = there;
+        const isShared = isTaken(first);
+        const others = there.map(({ code: other }) => (
+          <span className="time-rival" key={other}>
+            {other}
+          </span>
+        ));
         return (
           <span
-            className="time-rival"
+            className={isShared ? "time-shared" : "time-others"}
             data-clash={
-              isTaken(first) && there.some(({ isClash }) => isClash)
-                ? ""
-                : undefined
+              isShared && there.some(({ isClash }) => isClash) ? "" : undefined
             }
-            data-half={isTaken(first) ? "" : undefined}
+            data-step={isStep && first.period === 1 ? "" : undefined}
             key={place}
             style={{ gridColumn: first.period + 1, gridRow: first.block + 1 }}
           >
-            {there.map(({ code: other }) => (
-              <span key={other}>{other}</span>
-            ))}
+            {isShared ? (
+              <b className={`time-own time-slab-${kind}`}>{code}</b>
+            ) : null}
+            {others}
           </span>
         );
       })}
-      {slabs.map((slab) => {
-        const inThere = rivals.filter(
-          (rival) =>
-            isTaken(rival) &&
-            (slab.span === 2 || rival.period === slab.period) &&
-            rival.block >= slab.from &&
-            rival.block <= slab.to
-        );
-        return (
-          <span
-            className={`time-slab time-slab-${kind}`}
-            data-clash={inThere.some(({ isClash }) => isClash) ? "" : undefined}
-            data-half={inThere.length > 0 ? "" : undefined}
-            key={`${slab.period}-${slab.from}`}
-            style={{
-              gridColumn: `${slab.period + 1} / span ${slab.span}`,
-              gridRow: `${slab.from + 1} / ${slab.to + 2}`,
-            }}
-          >
-            <b>{code}</b>
-            {slab.credits ? <span>{slab.credits} hp</span> : null}
-          </span>
-        );
-      })}
+      {cutSlabs(alone, credits).map((slab) => (
+        <span
+          className={`time-slab time-slab-${kind}`}
+          key={`${slab.period}-${slab.from}`}
+          style={{
+            gridColumn: `${slab.period + 1} / span ${slab.span}`,
+            gridRow: `${slab.from + 1} / ${slab.to + 2}`,
+          }}
+        >
+          <b>{code}</b>
+          {slab.credits ? <span>{slab.credits} hp</span> : null}
+        </span>
+      ))}
       {isStep ? (
         <span className="time-step">
           {ends[1].map((end) => (

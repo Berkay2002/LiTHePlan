@@ -3,7 +3,12 @@ import type { ListedCourse } from "@/types/course";
 
 /** Letters, digits and perhaps a last letter, also half finished or with a space or dash in it. */
 const CODE_LIKE = /[a-zåäö]{2,5}[\s_-]?[\da-z]{1,4}$/i;
-const MAX_CHANGES = 2;
+const DIGITS = /\d.*$/;
+
+/** One slip, or two when the letters are right: with more, any code is like any other. */
+const isNear = (code: string, id: string, changes: number) =>
+  changes <= 1 ||
+  (changes === 2 && code.replace(DIGITS, "") === id.replace(DIGITS, ""));
 
 /** How many letters have to be changed, added, removed or swapped with their neighbour to get from one to the other. */
 export function countChanges(from: string, to: string): number {
@@ -57,7 +62,7 @@ export function nearestCourses(
   const code = end.replace(/[\s_-]/g, "").toUpperCase();
   return all
     .map((course) => ({ changes: countChanges(code, course.id), course }))
-    .filter(({ changes }) => changes <= MAX_CHANGES)
+    .filter(({ changes, course }) => isNear(code, course.id, changes))
     .sort(
       (a, b) => a.changes - b.changes || a.course.id.localeCompare(b.course.id)
     )
