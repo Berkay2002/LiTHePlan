@@ -961,6 +961,10 @@
    "name": "Environmental Management",
    "nameSv": "Miljövård",
    "credits": 6,
+   "hours": {
+    "scheduled": 45,
+    "self": 115
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -1042,6 +1046,10 @@
    "name": "Molecular Environmental Toxicology",
    "nameSv": "Molekylär miljötoxikologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -1124,6 +1132,10 @@
    "name": "Internship in Ecology",
    "nameSv": "Yrkespraktik i ekologi",
    "credits": 9,
+   "hours": {
+    "scheduled": 48,
+    "self": 192
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -1209,6 +1221,10 @@
    "name": "Zoo Biology",
    "nameSv": "Djurparksbiologi",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 112,
+    "self": 88
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -1295,6 +1311,10 @@
    "name": "Internship in Ethology and animal biology",
    "nameSv": "Yrkespraktik i etologi och djurbiologi",
    "credits": 15,
+   "hours": {
+    "scheduled": 0,
+    "self": 400
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -1379,6 +1399,10 @@
    "name": "Case studies in conservation and sustainable development",
    "nameSv": "Fallstudier i naturvårdsbiologi och hållbar utveckling",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 196,
+    "self": 4
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -1472,6 +1496,10 @@
    "name": "Ecosystem Services in CSR and Conservation",
    "nameSv": "Ekosystemtjänster inom CSR och bevarandebiologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 120,
+    "self": 40
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -1556,6 +1584,10 @@
    "name": "Animal Cognition: Learning, Memory and Evolution",
    "nameSv": "Kognition hos djur: inlärning, minne och evolution",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 120,
+    "self": 80
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -1641,6 +1673,10 @@
    "name": "Stress and animal health",
    "nameSv": "Stress och djurhälsa",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 120,
+    "self": 80
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -1729,6 +1765,10 @@
    "name": "Experimental design for the life sciences",
    "nameSv": "Experimentell design för livsvetenskaperna",
    "credits": 1.5,
+   "hours": {
+    "scheduled": 0,
+    "self": 40
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -1800,6 +1840,10 @@
    "name": "Primate Biology",
    "nameSv": "Primatbiologi",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 184,
+    "self": 16
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -1896,6 +1940,10 @@
    "name": "Applied Population Ecology",
    "nameSv": "Tillämpad populationsekologi",
    "credits": 9,
+   "hours": {
+    "scheduled": 0,
+    "self": 240
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -1974,6 +2022,10 @@
    "name": "Internship in Ethology",
    "nameSv": "Yrkespraktik i etologi",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 0,
+    "self": 200
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -2072,6 +2124,10 @@
    "name": "Conservation biology methods: field techniques and mapping",
    "nameSv": "Bevarandebiologi: fältmetodik och kartläggning",
    "credits": 15,
+   "hours": {
+    "scheduled": 0,
+    "self": 400
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -2170,6 +2226,10 @@
    "name": "Behavioural Evo-Devo",
    "nameSv": "EvoDevo-perspektiv på beteende",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 50,
+    "self": 150
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2258,6 +2318,10 @@
    "name": "Community Ecology – theory and applications",
    "nameSv": "Samhällsekologi – teori och tillämpningar",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 40,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -2336,6 +2400,10 @@
    "name": "Methods in animal behaviour research",
    "nameSv": "Metoder inom beteendeforskning på djur",
    "credits": 7.5,
+   "hours": {
+    "scheduled": 80,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2421,6 +2489,10 @@
    "name": "Analytical Chemistry - Chromatography",
    "nameSv": "Analytisk kemi - Kromatografi",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -2520,6 +2592,10 @@
    "name": "Drug Discovery and Pharmaceutical Development",
    "nameSv": "Läkemedelsutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2645,6 +2721,10 @@
    "name": "Chemical Bonding",
    "nameSv": "Kemisk bindning",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2718,6 +2798,10 @@
    "name": "Material Synthesis",
    "nameSv": "Materialsyntes",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -2801,6 +2885,10 @@
    "name": "Applied Chemistry",
    "nameSv": "Tillämpad kemi",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2871,6 +2959,10 @@
    "name": "Molecular Analysis",
    "nameSv": "Molekylär analys",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -2943,6 +3035,10 @@
    "name": "Protein Chemistry",
    "nameSv": "Proteinkemi",
    "credits": 12,
+   "hours": {
+    "scheduled": 71,
+    "self": 249
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -3027,6 +3123,10 @@
    "name": "Molecular Synthesis",
    "nameSv": "Molekylär syntes",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -3095,6 +3195,10 @@
    "name": "Pharmacology",
    "nameSv": "Farmakologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 47,
+    "self": 113
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -3237,6 +3341,10 @@
    "name": "Pharmacology",
    "nameSv": "Farmakologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 45,
+    "self": 115
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -3318,6 +3426,10 @@
    "name": "Probability and Statistics, First Course",
    "nameSv": "Sannolikhetslära och statistik, grundkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -3466,6 +3578,10 @@
    "name": "Statistical Theory, Advanced Course",
    "nameSv": "Statistisk teori, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -3579,6 +3695,10 @@
    "name": "Stochastic Processes Applied to Financial Models",
    "nameSv": "Stokastiska processer för finansmarknadsmodeller",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -3682,6 +3802,10 @@
    "name": "Stochastic Processes",
    "nameSv": "Stokastiska processer",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -3807,6 +3931,10 @@
    "name": "Multivariate Statistical Methods",
    "nameSv": "Multivariat statistik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -3952,6 +4080,10 @@
    "name": "Statistical Modelling with Regression Methods",
    "nameSv": "Statistisk modellering med regressionsmetoder",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -4070,6 +4202,10 @@
    "name": "Probability Theory and Bayesian Networks",
    "nameSv": "Sannolikhetsteori och bayesianska nätverk",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -4204,6 +4340,10 @@
    "name": "Probability Theory, Second Course",
    "nameSv": "Sannolikhetslära, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -4345,6 +4485,10 @@
    "name": "Mathematical Modelling for Sustainable Development",
    "nameSv": "Matematisk modellering för hållbar utveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -4442,6 +4586,10 @@
    "name": "Experimental Design",
    "nameSv": "Statistisk försöksplanering",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -4610,6 +4758,10 @@
    "name": "Numerical Linear Algebra",
    "nameSv": "Numerisk linjär algebra",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -4748,6 +4900,10 @@
    "name": "Scientific Computing",
    "nameSv": "Beräkningsmatematik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -4988,6 +5144,10 @@
    "name": "Numerical Algorithms in Computer Science",
    "nameSv": "Beräkningsmatematik inom datateknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -5116,6 +5276,10 @@
    "name": "Computational Methods for Ordinary and Partial Differential Equations",
    "nameSv": "Beräkningsmetoder för ordinära och partiella differentialekvationer",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -5203,6 +5367,10 @@
    "name": "Mathematical Optimization",
    "nameSv": "Matematisk optimering",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -5331,6 +5499,10 @@
    "name": "Introduction to Optimization",
    "nameSv": "Optimeringslära grundkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -5437,6 +5609,10 @@
    "name": "Supply Chain Optimization",
    "nameSv": "Optimering av försörjningskedjor",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -5556,6 +5732,10 @@
    "name": "Optimization, Advanced Course",
    "nameSv": "Optimeringslära fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -5658,6 +5838,10 @@
    "name": "Combinatorial Optimization, Introductory Course",
    "nameSv": "Kombinatorisk optimering gk",
    "credits": 4,
+   "hours": {
+    "scheduled": 44,
+    "self": 63
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -5742,6 +5926,10 @@
    "name": "Large Scale Optimization",
    "nameSv": "Optimering av stora system",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -5869,6 +6057,10 @@
    "name": "Optimization of Complex Systems",
    "nameSv": "Optimering av komplexa system",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -6017,6 +6209,10 @@
    "name": "Engineering Optimization",
    "nameSv": "Optimering för ingenjörer",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -6314,6 +6510,10 @@
    "name": "Partial Differential Equations",
    "nameSv": "Partiella differentialekvationer",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -6443,6 +6643,10 @@
    "name": "Real Analysis, Honours Course",
    "nameSv": "Analys, överkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -6530,6 +6734,10 @@
    "name": "Vector Analysis",
    "nameSv": "Vektoranalys",
    "credits": 4,
+   "hours": {
+    "scheduled": 46,
+    "self": 61
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -6596,6 +6804,10 @@
    "name": "Complex Analysis",
    "nameSv": "Komplex analys",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -6680,6 +6892,10 @@
    "name": "Linear Algebra, Honours Course",
    "nameSv": "Linjär algebra, överkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -6786,6 +7002,10 @@
    "name": "Abstract Algebra",
    "nameSv": "Abstrakt algebra",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -6931,6 +7151,10 @@
    "name": "Graph Theory",
    "nameSv": "Grafteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -7111,6 +7335,10 @@
    "name": "Fourier and Wavelet Analysis",
    "nameSv": "Fourier- och waveletanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -7233,6 +7461,10 @@
    "name": "Ordinary Differential Equations and Dynamical Systems",
    "nameSv": "Ordinära differentialekvationer och dynamiska system",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -7336,6 +7568,10 @@
    "name": "Differential Geometry",
    "nameSv": "Differentialgeometri",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -7460,6 +7696,10 @@
    "name": "Theory of Relativity",
    "nameSv": "Relativitetsteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -7556,6 +7796,10 @@
    "name": "Complex Analysis, Second Course",
    "nameSv": "Komplex analys fk",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -7671,6 +7915,10 @@
    "name": "Project Course in Applied Mathematics",
    "nameSv": "Projektkurs i tillämpad matematik",
    "credits": 12,
+   "hours": {
+    "scheduled": 20,
+    "self": 300
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -7845,6 +8093,10 @@
    "name": "Matrix Analysis",
    "nameSv": "Matrisanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -7946,6 +8198,10 @@
    "name": "Discrete Mathematics",
    "nameSv": "Diskret matematik",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -8056,6 +8312,10 @@
    "name": "Mathematical Models in Biology",
    "nameSv": "Matematiska modeller i biologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -8328,6 +8588,10 @@
    "name": "Functional Analysis",
    "nameSv": "Funktionalanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -8429,6 +8693,10 @@
    "name": "Biochemistry and Cell Biology",
    "nameSv": "Biokemi och cellbiologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -8563,6 +8831,10 @@
    "name": "Anatomy and Physiology",
    "nameSv": "Anatomi och fysiologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -8723,6 +8995,10 @@
    "name": "Biomedical Modeling and Simulation",
    "nameSv": "Biomedicinsk modellering och simulering",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -8868,6 +9144,10 @@
    "name": "Medical Image Analysis",
    "nameSv": "Medicinsk bildanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -9035,6 +9315,10 @@
    "name": "eHealth: Aims and Applications",
    "nameSv": "E-hälsa: visioner och verktyg",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -9220,6 +9504,10 @@
    "name": "Medical Information Systems",
    "nameSv": "Medicinska informationssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -9425,6 +9713,10 @@
    "name": "Neural Networks and Learning Systems",
    "nameSv": "Neuronnät och lärande system",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -9762,6 +10054,10 @@
    "name": "eHealth Project",
    "nameSv": "E-hälsa: projekt",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -9896,6 +10192,10 @@
    "name": "eHealth: from Idea to Impact",
    "nameSv": "E-hälsa: från idé till genomslag",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -10042,6 +10342,10 @@
    "name": "Biomedical Signal Processing",
    "nameSv": "Analys av bioelektriska signaler",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -10216,6 +10520,10 @@
    "name": "Technology in Intensive Care and Surgery",
    "nameSv": "Teknik för intensivvård och kirurgi",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -10378,6 +10686,10 @@
    "name": "Systems biology",
    "nameSv": "Systembiologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -10459,6 +10771,10 @@
    "name": "Project Course in Biomedical Engineering",
    "nameSv": "Projektkurs i medicinsk teknik",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -10608,6 +10924,10 @@
    "name": "Systems Biology, Digital Twins and AI",
    "nameSv": "Systembiologi, digitala tvillingar och AI",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -10833,6 +11153,10 @@
    "name": "Signals and systems",
    "nameSv": "Signaler och system",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -10905,6 +11229,10 @@
    "name": "Biomedical Optics",
    "nameSv": "Biomedicinsk optik",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -11079,6 +11407,10 @@
    "name": "Medical Image Formation",
    "nameSv": "Bildgenererande teknik inom medicinen",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -11230,6 +11562,10 @@
    "name": "Artificial Intelligence",
    "nameSv": "Artificiell intelligens",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -11473,6 +11809,10 @@
    "name": "Applications of Discrete-Event Simulation",
    "nameSv": "Tillämpningar av diskret simulering",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -11544,6 +11884,10 @@
    "name": "Technical, Economic and Societal Evaluation of IT-products",
    "nameSv": "Teknisk, ekonomisk och samhällelig utvärdering av IT-produkter",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -11722,6 +12066,10 @@
    "name": "Interaction Programming",
    "nameSv": "Interaktionsprogrammering",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -11860,6 +12208,10 @@
    "name": "Software Engineering",
    "nameSv": "Programutvecklingsmetodik",
    "credits": 12,
+   "hours": {
+    "scheduled": 80,
+    "self": 240
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -11995,6 +12347,10 @@
    "name": "Software Security",
    "nameSv": "Software Security",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -12161,6 +12517,10 @@
    "name": "Software Testing",
    "nameSv": "Programvarutestning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -12333,6 +12693,10 @@
    "name": "Real Time Systems",
    "nameSv": "Realtidssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -12491,6 +12855,10 @@
    "name": "Logic Programming",
    "nameSv": "Logikprogrammering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -12699,6 +13067,10 @@
    "name": "Database Technology",
    "nameSv": "Databasteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -12941,6 +13313,10 @@
    "name": "Formal Languages and Automata Theory",
    "nameSv": "Formella språk och automatateori",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -13139,6 +13515,10 @@
    "name": "Design and Analysis of Algorithms",
    "nameSv": "Konstruktion och analys av algoritmer",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -13394,6 +13774,10 @@
    "name": "Design and Programming of Computer Games",
    "nameSv": "Design och programmering av datorspel",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -13535,6 +13919,10 @@
    "name": "Distributed Systems",
    "nameSv": "Distribuerade system",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -13683,6 +14071,10 @@
    "name": "Advanced Web Programming",
    "nameSv": "Avancerad webbprogrammering",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -13807,6 +14199,10 @@
    "name": "Advanced Programming in C++",
    "nameSv": "Avancerad programmering i C++",
    "credits": 6,
+   "hours": {
+    "scheduled": 84,
+    "self": 76
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -14203,6 +14599,10 @@
    "name": "Data Mining - Clustering and Association Analysis",
    "nameSv": "Data Mining - Clustering and Association Analysis",
    "credits": 6,
+   "hours": {
+    "scheduled": 26,
+    "self": 134
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -14421,6 +14821,10 @@
    "name": "Advanced Data Models and Databases",
    "nameSv": "Datamodeller och databaser, avancerad kurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -14672,6 +15076,10 @@
    "name": "Automated Planning",
    "nameSv": "Automatisk planering",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -14800,6 +15208,10 @@
    "name": "Programming in C# and .NET Framework",
    "nameSv": "Programmering i C# och .NET Framework",
    "credits": 4,
+   "hours": {
+    "scheduled": 40,
+    "self": 67
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -14914,6 +15326,10 @@
    "name": "Green Computing",
    "nameSv": "Grön IT",
    "credits": 4,
+   "hours": {
+    "scheduled": 24,
+    "self": 83
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -15003,6 +15419,10 @@
    "name": "Advanced Interaction Design",
    "nameSv": "Avancerad interaktionsdesign",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -15177,6 +15597,10 @@
    "name": "Compilers and Interpreters",
    "nameSv": "Kompilatorer och interpretatorer",
    "credits": 4,
+   "hours": {
+    "scheduled": 32,
+    "self": 75
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -15260,6 +15684,10 @@
    "name": "Multicore and GPU Programming",
    "nameSv": "Multicore- och GPU-Programmering",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -15508,6 +15936,10 @@
    "name": "Physical Interaction and Game Programming",
    "nameSv": "Fysisk interaktion och spelprogrammering",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -15631,6 +16063,10 @@
    "name": "Design - Strategy and Management",
    "nameSv": "Design - strategi och management",
    "credits": 6,
+   "hours": {
+    "scheduled": 16,
+    "self": 144
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -15727,6 +16163,10 @@
    "name": "Logic",
    "nameSv": "Logik",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -15795,6 +16235,10 @@
    "name": "Scientific Method",
    "nameSv": "Vetenskaplig metod",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -15945,6 +16389,10 @@
    "name": "Interactive Products",
    "nameSv": "Interaktiva produkter",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -16042,6 +16490,10 @@
    "name": "Algorithmic Problem Solving",
    "nameSv": "Algoritmisk problemlösning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -16238,6 +16690,10 @@
    "name": "Web Programming",
    "nameSv": "Webbprogrammering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -16392,6 +16848,10 @@
    "name": "Machine Learning",
    "nameSv": "Maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -16693,6 +17153,10 @@
    "name": "Software Entrepreneurship",
    "nameSv": "Mjukvarutekniskt entreprenörskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -16856,6 +17320,10 @@
    "name": "Design Studio II",
    "nameSv": "Designstudio II",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -16935,6 +17403,10 @@
    "name": "AI Robotics",
    "nameSv": "AI-robotik",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -17067,6 +17539,10 @@
    "name": "Bayesian Learning",
    "nameSv": "Bayesianska metoder",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -17259,6 +17735,10 @@
    "name": "Natural Language Processing",
    "nameSv": "Språkteknologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -17415,6 +17895,10 @@
    "name": "Object Oriented Programming in Java",
    "nameSv": "Objektorienterad programmering i Java",
    "credits": 6,
+   "hours": {
+    "scheduled": 86,
+    "self": 74
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -17551,6 +18035,10 @@
    "name": "Multi Agent Systems",
    "nameSv": "Multiagentsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -17671,6 +18159,10 @@
    "name": "Advanced Machine Learning",
    "nameSv": "Avancerad maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -17864,6 +18356,10 @@
    "name": "Text Mining",
    "nameSv": "Text Mining",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -17999,6 +18495,10 @@
    "name": "Programming C++",
    "nameSv": "Programmera C++",
    "credits": 6,
+   "hours": {
+    "scheduled": 110,
+    "self": 50
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -18217,6 +18717,10 @@
    "name": "Advanced Project Course - AI and Machine Learning",
    "nameSv": "Avancerad projektkurs: AI och maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -18335,6 +18839,10 @@
    "name": "Advanced Project Course - Game, App and Web Development",
    "nameSv": "Avancerad projektkurs: Spel-, app- och webbutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -18441,6 +18949,10 @@
    "name": "Advanced Project Course: Secure Distributed and Embedded Systems",
    "nameSv": "Avancerad projektkurs: Säkra distribuerade och inbyggda system",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -18620,6 +19132,10 @@
    "name": "Data Structures and Algorithms",
    "nameSv": "Datastrukturer och algoritmer",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -18723,6 +19239,10 @@
    "name": "Contemporary Perspective on Value Creation",
    "nameSv": "Samtida perspektiv på värdeskapande",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -18820,6 +19340,10 @@
    "name": "Codesign, Tools and Approaches",
    "nameSv": "Codesign, verktyg och angreppssätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -18902,6 +19426,10 @@
    "name": "Big Data Analytics",
    "nameSv": "Big Data Analytics",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -19093,6 +19621,10 @@
    "name": "Software Verification",
    "nameSv": "Mjukvaruverifiering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -19289,6 +19821,10 @@
    "name": "Studio 2",
    "nameSv": "Studio 2",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -19368,6 +19904,10 @@
    "name": "Thinking with Representations",
    "nameSv": "Representationer som tänkande",
    "credits": 6,
+   "hours": {
+    "scheduled": 84,
+    "self": 76
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -19467,6 +20007,10 @@
    "name": "Physical Interaction Design and Prototyping",
    "nameSv": "Fysisk interaktionsdesign och prototyping",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -19554,6 +20098,10 @@
    "name": "Software Architectures",
    "nameSv": "Programvaruarkitekturer",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -19715,6 +20263,10 @@
    "name": "Software Design and Construction",
    "nameSv": "Avancerad programvarudesign",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -19893,6 +20445,10 @@
    "name": "Databases and Information Security for Bioinformatics",
    "nameSv": "Databaser och informationssäkerhet för bioinformatik",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -20008,6 +20564,10 @@
    "name": "Methods and Tools for Large Distributed Projects",
    "nameSv": "Metoder och verktyg för stora distribuerade projekt",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -20138,6 +20698,10 @@
    "name": "Programming Project with Open Source Code",
    "nameSv": "Programmeringsprojekt med öppen källkod",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -20278,6 +20842,10 @@
    "name": "Foundations of AI and Machine Learning",
    "nameSv": "Grunderna i AI och maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -20449,6 +21017,10 @@
    "name": "Ethical Hacking",
    "nameSv": "Etisk hackning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -20583,6 +21155,10 @@
    "name": "Information Security: Privacy, System and Network Security",
    "nameSv": "Informationssäkerhet: privacy, system- och nätverkssäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -20734,6 +21310,10 @@
    "name": "Advanced Project Course: Information Security",
    "nameSv": "Avancerad projektkurs: Informationssäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 12,
+    "self": 148
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -20874,6 +21454,10 @@
    "name": "Sports Analytics",
    "nameSv": "Sports Analytics",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -20994,6 +21578,10 @@
    "name": "Programming of Parallel Computers - Methods and Tools",
    "nameSv": "Programmering av parallelldatorer - metoder och verktyg",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -21175,6 +21763,10 @@
    "name": "Compiler Construction",
    "nameSv": "Kompilatorkonstruktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -21356,6 +21948,10 @@
    "name": "Concurrent Programming and Operating Systems",
    "nameSv": "Processprogrammering och operativsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -21446,6 +22042,10 @@
    "name": "Deep Learning",
    "nameSv": "Djup maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -21623,6 +22223,10 @@
    "name": "Design for systemic transformation",
    "nameSv": "Design för systemisk transformation",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -21720,6 +22324,10 @@
    "name": "Humans in Cybersecurity",
    "nameSv": "Cybersäkerhet och människan",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -21842,6 +22450,10 @@
    "name": "Reinforcement Learning",
    "nameSv": "Förstärkningsinlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -21943,6 +22555,10 @@
    "name": "Imperative programming in C++",
    "nameSv": "Imperativ programmering i C++",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -22051,6 +22667,10 @@
    "name": "Professionalism in Computer Science",
    "nameSv": "Datavetenskaplig professionalism",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22138,6 +22758,10 @@
    "name": "Professionalism in Cybersecurity",
    "nameSv": "Professionalism för cybersäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22225,6 +22849,10 @@
    "name": "Studio 3",
    "nameSv": "Studio 3",
    "credits": 12,
+   "hours": {
+    "scheduled": 40,
+    "self": 280
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -22319,6 +22947,10 @@
    "name": "Secure Wireless Connectivity",
    "nameSv": "Säkra trådlösa kommunikationsnätverk",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22453,6 +23085,10 @@
    "name": "Security and Privacy in Machine Learning",
    "nameSv": "Säkerhet och integritet för maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22606,6 +23242,10 @@
    "name": "Management Control",
    "nameSv": "Ekonomisk styrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22726,6 +23366,10 @@
    "name": "Strategy and Management Control",
    "nameSv": "Strategisk ekonomistyrning: Modeller för en stärkt konkurrenskraft",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -22800,6 +23444,10 @@
    "name": "Digital Business Models",
    "nameSv": "Digitala affärsmodeller",
    "credits": 6,
+   "hours": {
+    "scheduled": 65,
+    "self": 95
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -22898,6 +23546,10 @@
    "name": "Business Analytics",
    "nameSv": "Business Analytics",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -23129,6 +23781,10 @@
    "name": "Advanced Digital Business Development",
    "nameSv": "Avancerad digital affärsutveckling",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -23210,6 +23866,10 @@
    "name": "Enterprise Systems",
    "nameSv": "Affärssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -23284,6 +23944,10 @@
    "name": "Computer Networks and Distributed Systems",
    "nameSv": "Datornät och distribuerade system",
    "credits": 8,
+   "hours": {
+    "scheduled": 62,
+    "self": 151
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -23368,6 +24032,10 @@
    "name": "Computer Networks",
    "nameSv": "Datornät",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -23547,6 +24215,10 @@
    "name": "System Design and Methodology",
    "nameSv": "Systemkonstruktion och metodik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -23683,6 +24355,10 @@
    "name": "Advanced Computer Architecture",
    "nameSv": "Datorarkitektur",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -23855,6 +24531,10 @@
    "name": "Advanced Networking",
    "nameSv": "Avancerade nätverk",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -23994,6 +24674,10 @@
    "name": "Industrial Economics, Basic Course",
    "nameSv": "Industriell ekonomi, grundkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 49,
+    "self": 111
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -24336,6 +25020,10 @@
    "name": "Resource Theory",
    "nameSv": "Resursteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -24494,6 +25182,10 @@
    "name": "Environmental Law",
    "nameSv": "Miljörätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -24572,6 +25264,10 @@
    "name": "Intellectual Property Rights",
    "nameSv": "Immaterialrätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -24659,6 +25355,10 @@
    "name": "Civil and Commercial Law",
    "nameSv": "Affärsrätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -24764,6 +25464,10 @@
    "name": "Sustainable Value Chain Strategies",
    "nameSv": "Hållbara värdekedjor",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -24877,6 +25581,10 @@
    "name": "Intellectual Property Rights",
    "nameSv": "Immaterialrätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -24974,6 +25682,10 @@
    "name": "Cybersecurity Law",
    "nameSv": "Cybersäkerhetsrätt",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -25086,6 +25798,10 @@
    "name": "Industrial Sales Management",
    "nameSv": "Industriell försäljning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -25211,6 +25927,10 @@
    "name": "Industrial Economics",
    "nameSv": "Industriell ekonomi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -25297,6 +26017,10 @@
    "name": "Corporate Strategies",
    "nameSv": "Affärsstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -25403,6 +26127,10 @@
    "name": "Computer Law",
    "nameSv": "Datajuridisk översiktskurs",
    "credits": 4,
+   "hours": {
+    "scheduled": 32,
+    "self": 75
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -25488,6 +26216,10 @@
    "name": "Organizing for Cybersecurity",
    "nameSv": "Organisation för cybersäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -25601,6 +26333,10 @@
    "name": "Advanced Project Course - Management and Innovation",
    "nameSv": "Projektkurs avancerad - Management och innovation",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -25698,6 +26434,10 @@
    "name": "Innovation and sustainability transition",
    "nameSv": "Innovation och hållbarhetsomställningar",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -25855,6 +26595,10 @@
    "name": "Industrial Market and Technology Strategies",
    "nameSv": "Industriella marknads- och teknikstrategier",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -25944,6 +26688,10 @@
    "name": "Industrial Market Research",
    "nameSv": "Industriell marknadsanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 49,
+    "self": 111
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -26038,6 +26786,10 @@
    "name": "International Business",
    "nameSv": "Internationellt företagande",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -26162,6 +26914,10 @@
    "name": "Industrial Service Development",
    "nameSv": "Industriell tjänsteutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 31,
+    "self": 129
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -26274,6 +27030,10 @@
    "name": "Industrial Marketing",
    "nameSv": "Industriell marknadsföring",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -26414,6 +27174,10 @@
    "name": "Intercultural Communication",
    "nameSv": "Interkulturell kommunikation",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -26502,6 +27266,10 @@
    "name": "Business Strategies",
    "nameSv": "Företagsstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -26577,6 +27345,10 @@
    "name": "Business Model Innovation Strategies",
    "nameSv": "Strategier för affärsmodellsinnovation",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -26666,6 +27438,10 @@
    "name": "Comprehensive Business Analysis",
    "nameSv": "Integrerat företagsprojekt",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -26764,6 +27540,10 @@
    "name": "Innovative Entrepreneurship",
    "nameSv": "Innovativt entreprenörskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 47,
+    "self": 113
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -26920,6 +27700,10 @@
    "name": "Project Based Organization and Management",
    "nameSv": "Avancerad projektverksamhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -27039,6 +27823,10 @@
    "name": "Leadership and Organizational Change",
    "nameSv": "Ledarskap och industriellt förändringsarbete",
    "credits": 6,
+   "hours": {
+    "scheduled": 88,
+    "self": 72
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -27262,6 +28050,10 @@
    "name": "Industrial Management",
    "nameSv": "Industriell organisation",
    "credits": 6,
+   "hours": {
+    "scheduled": 26,
+    "self": 134
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -27371,6 +28163,10 @@
    "name": "Leadership and Organisation",
    "nameSv": "Ledarskap och organisation",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -27554,6 +28350,10 @@
    "name": "Project Management and Organization",
    "nameSv": "Projektledning och organisation",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -27715,6 +28515,10 @@
    "name": "Corporate Social Responsibility",
    "nameSv": "Corporate Social Responsibility",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -27851,6 +28655,10 @@
    "name": "Project Management",
    "nameSv": "Projektledning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -27935,6 +28743,10 @@
    "name": "Innovation Management",
    "nameSv": "Innovationsledning",
    "credits": 6,
+   "hours": {
+    "scheduled": 80,
+    "self": 80
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -28173,6 +28985,10 @@
    "name": "Supply Chain Logistics",
    "nameSv": "Supply Chain Logistics",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -28293,6 +29109,10 @@
    "name": "Logistics Strategies",
    "nameSv": "Logistikstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -28395,6 +29215,10 @@
    "name": "Sustainable Logistics Systems",
    "nameSv": "Hållbara logistiksystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -28521,6 +29345,10 @@
    "name": "Basics in Logistics Management",
    "nameSv": "Grundläggande logistik",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -28616,6 +29444,10 @@
    "name": "Logistics Project",
    "nameSv": "Logistikprojekt",
    "credits": 12,
+   "hours": {
+    "scheduled": 50,
+    "self": 270
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -28705,6 +29537,10 @@
    "name": "Logistics and Quality in Health Care",
    "nameSv": "Logistik och kvalitet inom vården",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -28807,6 +29643,10 @@
    "name": "Logistics Analysis",
    "nameSv": "Logistikanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -28917,6 +29757,10 @@
    "name": "Strategic Purchasing",
    "nameSv": "Strategiskt inköp",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29037,6 +29881,10 @@
    "name": "Electrical Measurement Systems",
    "nameSv": "Elektriska mätsystem",
    "credits": 4,
+   "hours": {
+    "scheduled": 48,
+    "self": 59
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -29112,6 +29960,10 @@
    "name": "Experimental Physics",
    "nameSv": "Experimentell fysik",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29219,6 +30071,10 @@
    "name": "Quantum Mechanics",
    "nameSv": "Kvantmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29315,6 +30171,10 @@
    "name": "Biological Measurements",
    "nameSv": "Biomätteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -29392,6 +30252,10 @@
    "name": "Biomolecular Disease Processes",
    "nameSv": "Biomolekylära sjukdomsprocesser",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -29498,6 +30362,10 @@
    "name": "Proteomics",
    "nameSv": "Proteomik",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29604,6 +30472,10 @@
    "name": "Fundamentals of Chemistry",
    "nameSv": "Grundläggande kemi",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -29707,6 +30579,10 @@
    "name": "State of the Art in Molecular Life Science",
    "nameSv": "Trender inom molekylär Life Science",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29803,6 +30679,10 @@
    "name": "Biostructural Technologies",
    "nameSv": "Biomolekylär strukturanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -29912,6 +30792,10 @@
    "name": "Microbial Cell Factories",
    "nameSv": "Mikrobiella cellfabriker",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30000,6 +30884,10 @@
    "name": "Industrial Enzyme Technology",
    "nameSv": "Industriell enzymteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30101,6 +30989,10 @@
    "name": "Therapeutic Proteins",
    "nameSv": "Terapeutiska proteiner",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30204,6 +31096,10 @@
    "name": "Project course in Molecular Biology Techniques",
    "nameSv": "Projektkurs i molekylärbiologiska tekniker",
    "credits": 6,
+   "hours": {
+    "scheduled": 31,
+    "self": 129
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -30299,6 +31195,10 @@
    "name": "Structure Based Protein Targeting and Engineering, Project Course",
    "nameSv": "Projektkurs i strukturbaserad protein targeting och engineering",
    "credits": 6,
+   "hours": {
+    "scheduled": 12,
+    "self": 148
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -30404,6 +31304,10 @@
    "name": "Chemical Sensor Systems",
    "nameSv": "Kemiska sensorsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30520,6 +31424,10 @@
    "name": "Surface Science",
    "nameSv": "Ytvetenskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 68,
+    "self": 92
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -30609,6 +31517,10 @@
    "name": "Advanced Bioinformatics",
    "nameSv": "Avancerad bioinformatik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30733,6 +31645,10 @@
    "name": "Bioprocess Analytical Technologies",
    "nameSv": "Bioprocessanalytiska tekniker",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30826,6 +31742,10 @@
    "name": "Production of Biopharmaceuticals",
    "nameSv": "Produktion av biologiska läkemedel",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30907,6 +31827,10 @@
    "name": "Materials Science for Bioengineers",
    "nameSv": "Materialvetenskap för bioingenjörer",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -30984,6 +31908,10 @@
    "name": "Bioinformatics",
    "nameSv": "Bioinformatik",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -31063,6 +31991,10 @@
    "name": "Project Course in Nanotechnology",
    "nameSv": "Projektkurs i nanoteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 14,
+    "self": 146
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -31145,6 +32077,10 @@
    "name": "Biomaterials and Regenerative Technologies",
    "nameSv": "Biomaterial och regenerativ teknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -31226,6 +32162,10 @@
    "name": "Microfabrication for Bioengineering",
    "nameSv": "Mikrotillverkning för bioengineering",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -31307,6 +32247,10 @@
    "name": "Biotechnology Manufacturing",
    "nameSv": "Bioteknisk tillverkningsteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -31394,6 +32338,10 @@
    "name": "Design of Biotechnical Processes, Project Course",
    "nameSv": "Projektkurs i design av biotekniska produktionsprocesser",
    "credits": 6,
+   "hours": {
+    "scheduled": 28,
+    "self": 132
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -31484,6 +32432,10 @@
    "name": "Advanced Project Work in Applied Physics",
    "nameSv": "Projektlaborationer i fysik",
    "credits": 6,
+   "hours": {
+    "scheduled": 8,
+    "self": 152
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -31571,6 +32523,10 @@
    "name": "Mathematical Methods of Physics",
    "nameSv": "Fysikens matematiska metoder",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -31662,6 +32618,10 @@
    "name": "Chaos and Non-Linear Phenomena",
    "nameSv": "Kaos och icke-linjära fenomen",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -31752,6 +32712,10 @@
    "name": "Soft Condensed Matter Physics",
    "nameSv": "Mjuka material",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -31873,6 +32837,10 @@
    "name": "Optoelectronics",
    "nameSv": "Optoelektronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -31975,6 +32943,10 @@
    "name": "Semiconductor Technology",
    "nameSv": "Halvledarteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -32078,6 +33050,10 @@
    "name": "Analytical Mechanics",
    "nameSv": "Analytisk mekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -32194,6 +33170,10 @@
    "name": "Nanotechnology",
    "nameSv": "Nanoteknologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -32355,6 +33335,10 @@
    "name": "Surfaces and Interfaces",
    "nameSv": "Ytor och gränsskikt",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -32502,6 +33486,10 @@
    "name": "Alternative Energy Sources and their Applications",
    "nameSv": "Alternativa energikällor och deras tillämpningar",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -32655,6 +33643,10 @@
    "name": "Physics and Mechanics",
    "nameSv": "Fysik och mekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -32768,6 +33760,10 @@
    "name": "Computational Physics",
    "nameSv": "Beräkningsfysik",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -32872,6 +33868,10 @@
    "name": "Modern Optics",
    "nameSv": "Modern optik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -32986,6 +33986,10 @@
    "name": "Advanced Electromagnetics",
    "nameSv": "Avancerad elektromagnetism",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -33068,6 +34072,10 @@
    "name": "Elementary Particles and Quantum Fields",
    "nameSv": "Elementarpartiklar och kvantfält",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -33148,6 +34156,10 @@
    "name": "Advanced Quantum Mechanics",
    "nameSv": "Avancerad kvantmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -33233,6 +34245,10 @@
    "name": "Materials Science",
    "nameSv": "Materialvetenskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -33342,6 +34358,10 @@
    "name": "Physics for information technology",
    "nameSv": "Fysik för informationsteknologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -33455,6 +34475,10 @@
    "name": "Project Course in Applied Physics",
    "nameSv": "Projektkurs i teknisk fysik",
    "credits": 12,
+   "hours": {
+    "scheduled": 56,
+    "self": 264
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -33585,6 +34609,10 @@
    "name": "Thermodynamics and Statistical Mechanics",
    "nameSv": "Termodynamik och statistisk mekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -33653,6 +34681,10 @@
    "name": "Solid State Physics I",
    "nameSv": "Fasta tillståndets fysik I",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -33763,6 +34795,10 @@
    "name": "Growth and Characterization of Nanomaterials",
    "nameSv": "Tillväxt och karakterisering av nanomaterial",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -33874,6 +34910,10 @@
    "name": "Responding to Global Climate Change",
    "nameSv": "Åtgärder för att möta den globala klimatförändringen",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -34032,6 +35072,10 @@
    "name": "History of Technology",
    "nameSv": "Teknikhistoria",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -34249,6 +35293,10 @@
    "name": "Diversity and Gender in Engineering",
    "nameSv": "Mångfald och genus inom teknikutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -34423,6 +35471,10 @@
    "name": "Oral and Written Communication",
    "nameSv": "Retorik i teori och praktik",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -34665,6 +35717,10 @@
    "name": "Technology and Ethics",
    "nameSv": "Teknik och etik",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -34877,6 +35933,10 @@
    "name": "Ethical Issues in AI",
    "nameSv": "Etiska frågor inom AI",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -34990,6 +36050,10 @@
    "name": "English",
    "nameSv": "Engelska",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -35218,6 +36282,10 @@
    "name": "Communication, Ethics and Sustainable Development",
    "nameSv": "Kommunikation, etik och hållbar utveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [],
@@ -35318,6 +36386,10 @@
    "name": "Introduction to Intercultural Competence",
    "nameSv": "Introduktionskurs i interkulturell kompetens",
    "credits": 2,
+   "hours": {
+    "scheduled": 14,
+    "self": 39
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [],
@@ -35493,6 +36565,10 @@
    "name": "Intercultural Competence and Intercultural Communication, Continued Course",
    "nameSv": "Interkulturell kompetens och interkulturell kommunikation, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [],
@@ -35700,6 +36776,10 @@
    "name": "Environmental Management Strategies",
    "nameSv": "Miljömanagement",
    "credits": 6,
+   "hours": {
+    "scheduled": 31,
+    "self": 129
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -35872,6 +36952,10 @@
    "name": "Environmental Engineering",
    "nameSv": "Miljöteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 45,
+    "self": 115
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -36047,6 +37131,10 @@
    "name": "Resource Efficient Products",
    "nameSv": "Resurseffektiva produkter",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -36184,6 +37272,10 @@
    "name": "Biofuels for Transportation",
    "nameSv": "Biofuels for Transportation",
    "credits": 6,
+   "hours": {
+    "scheduled": 92,
+    "self": 68
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -36354,6 +37446,10 @@
    "name": "Industrial Ecology",
    "nameSv": "Industriell ekologi för ökad resurseffektivitet",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -36453,6 +37549,10 @@
    "name": "Industrial Symbiosis",
    "nameSv": "Industriell symbios",
    "credits": 6,
+   "hours": {
+    "scheduled": 49,
+    "self": 111
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -36566,6 +37666,10 @@
    "name": "Resource Efficient Products and Production",
    "nameSv": "Resurseffektiva produkter och produktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -36649,6 +37753,10 @@
    "name": "Advanced Ecodesign",
    "nameSv": "Avancerad miljödriven produktutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 51,
+    "self": 109
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -36737,6 +37845,10 @@
    "name": "Environmental Systems Analysis",
    "nameSv": "Miljösystemanalytiska verktyg",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -36838,6 +37950,10 @@
    "name": "Sustainable City Development",
    "nameSv": "Hållbar stadsutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -36930,6 +38046,10 @@
    "name": "Environmental and Energy Related Policy Instruments",
    "nameSv": "Policy och styrmedel inom miljö och energiområdet",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37017,6 +38137,10 @@
    "name": "Applied Product Development Methodology",
    "nameSv": "Tillämpad produktutvecklingsmetodik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37111,6 +38235,10 @@
    "name": "Perspectives on Energy and Environmental Systems",
    "nameSv": "Perspektiv på energi- och miljösystem",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -37201,6 +38329,10 @@
    "name": "Industrial Ecology",
    "nameSv": "Industriell ekologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37298,6 +38430,10 @@
    "name": "Project Course Advanced - Sustainable Business Development",
    "nameSv": "Projektkurs avancerad - Hållbart företagande",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -37370,6 +38506,10 @@
    "name": "Environment and innovation, development of business models",
    "nameSv": "Miljö och innovation, utveckling av affärsmodeller",
    "credits": 6,
+   "hours": {
+    "scheduled": 28,
+    "self": 132
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37487,6 +38627,10 @@
    "name": "Product-Service Engineering for the Circular Economy",
    "nameSv": "Produkt-tjänsteutveckling för den cirkulära ekonomin",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37615,6 +38759,10 @@
    "name": "Integrated Design and Production Challenge",
    "nameSv": "Integrerad konstruktions- och produktionsutmaning",
    "credits": 12,
+   "hours": {
+    "scheduled": 82,
+    "self": 238
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37700,6 +38848,10 @@
    "name": "Automated Design and Production",
    "nameSv": "Automatiserad konstruktion och produktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 122,
+    "self": 38
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -37810,6 +38962,10 @@
    "name": "Industrial Automation",
    "nameSv": "Industriell automation",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -37905,6 +39061,10 @@
    "name": "Aircraft and Vehicle Design",
    "nameSv": "Flyglära",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -38010,6 +39170,10 @@
    "name": "Aircraft Conceptual Design - Project Course",
    "nameSv": "Aircraft Conceptual Design - Project Course",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38091,6 +39255,10 @@
    "name": "Prototype Realization - Project Course",
    "nameSv": "Prototype Realization - Project Course",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -38171,6 +39339,10 @@
    "name": "Aircraft Systems Engineering - Project Course",
    "nameSv": "Aircraft Systems Engineering - Project Course",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -38252,6 +39424,10 @@
    "name": "Aircraft Conceptual Design",
    "nameSv": "Flygplansprojektering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38333,6 +39509,10 @@
    "name": "Aircraft Systems Engineering",
    "nameSv": "Flygplanssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38421,6 +39601,10 @@
    "name": "Building Energy Systems",
    "nameSv": "Building Energy Systems",
    "credits": 6,
+   "hours": {
+    "scheduled": 41,
+    "self": 119
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -38520,6 +39704,10 @@
    "name": "Industrial Energy Systems",
    "nameSv": "Industrial Energy Systems",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38626,6 +39814,10 @@
    "name": "Modelling of Energy Systems",
    "nameSv": "Modellering av energisystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 16,
+    "self": 144
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -38738,6 +39930,10 @@
    "name": "Strategic Development of Sustainable Energy Systems",
    "nameSv": "Strategisk utveckling av hållbara energisystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38832,6 +40028,10 @@
    "name": "Analysis and Modelling of Industrial Energy Systems",
    "nameSv": "Analys och modellering av industriella energisystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -38941,6 +40141,10 @@
    "name": "Energy Planning and Modelling of Communities",
    "nameSv": "Energiplanering och modellering av stadsdelar",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -39046,6 +40250,10 @@
    "name": "International Energy Management",
    "nameSv": "Internationell energimanagement",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39137,6 +40345,10 @@
    "name": "International Energy Markets",
    "nameSv": "Internationella energimarknader",
    "credits": 6,
+   "hours": {
+    "scheduled": 22,
+    "self": 138
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39270,6 +40482,10 @@
    "name": "Policies and Instruments for the Energy Conversion",
    "nameSv": "Policy och styrmedel för energiomställningen",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39351,6 +40567,10 @@
    "name": "Energy Management",
    "nameSv": "Energimanagement",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39453,6 +40673,10 @@
    "name": "Mechanics of Light Structures",
    "nameSv": "Hållfasthetslära: Lätta konstruktioner",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39572,6 +40796,10 @@
    "name": "Advanced Material and Computational Mechanics",
    "nameSv": "Avancerad material- och beräkningsmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -39673,6 +40901,10 @@
    "name": "Solid Mechanics",
    "nameSv": "Hållfasthetslära",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -39753,6 +40985,10 @@
    "name": "Solid Mechanics - Design Criteria",
    "nameSv": "Hållfasthetslära - Dimensioneringsmetoder",
    "credits": 6,
+   "hours": {
+    "scheduled": 66,
+    "self": 94
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -39827,6 +41063,10 @@
    "name": "Continuum Mechanics",
    "nameSv": "Kontinuumsmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -39946,6 +41186,10 @@
    "name": "Damage Mechanics and Life Analysis",
    "nameSv": "Skademekanik och livslängdsanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 66,
+    "self": 94
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40061,6 +41305,10 @@
    "name": "The Finite Element Method, Advanced Course",
    "nameSv": "Finita elementmetoden, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40169,6 +41417,10 @@
    "name": "Introduction to Computational Mechanics",
    "nameSv": "Introduktion till beräkningsmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 70,
+    "self": 90
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -40257,6 +41509,10 @@
    "name": "Fluid Power Systems",
    "nameSv": "Fluidmekanisk systemteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 62,
+    "self": 98
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -40358,6 +41614,10 @@
    "name": "Engineering Systems Design",
    "nameSv": "Tekniska system",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40505,6 +41765,10 @@
    "name": "Hydraulic Servo Systems",
    "nameSv": "Hydrauliska servosystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40608,6 +41872,10 @@
    "name": "Design Studio I",
    "nameSv": "Designstudio I",
    "credits": 12,
+   "hours": {
+    "scheduled": 102,
+    "self": 218
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40680,6 +41948,10 @@
    "name": "Industrial Design",
    "nameSv": "Industridesign",
    "credits": 6,
+   "hours": {
+    "scheduled": 28,
+    "self": 132
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -40745,6 +42017,10 @@
    "name": "Sustainable Strategies",
    "nameSv": "Hållbarhetsstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 20,
+    "self": 140
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40842,6 +42118,10 @@
    "name": "Studio 1",
    "nameSv": "Studio 1",
    "credits": 12,
+   "hours": {
+    "scheduled": 50,
+    "self": 270
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -40939,6 +42219,10 @@
    "name": "Disruptive Technologies",
    "nameSv": "Disruptive Technologies",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41048,6 +42332,10 @@
    "name": "Design for Sustainable Everyday Life",
    "nameSv": "Design för hållbart vardagsliv",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41153,6 +42441,10 @@
    "name": "Model-based System-of-Systems Engineering",
    "nameSv": "Modellbaserad utveckling av system-av-system",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41326,6 +42618,10 @@
    "name": "Wood - Innovation",
    "nameSv": "Träteknik - Innovation",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41413,6 +42709,10 @@
    "name": "Sustainable Material Selection",
    "nameSv": "Hållbara materialval",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41541,6 +42841,10 @@
    "name": "Engineering Materials - Deformation and Fracture",
    "nameSv": "Konstruktionsmaterial - deformationer och brott",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41652,6 +42956,10 @@
    "name": "Advanced Materials and the Environment",
    "nameSv": "Avancerade material och miljön",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41789,6 +43097,10 @@
    "name": "Engineering Materials and Manufacturing Technology",
    "nameSv": "Material och tillverkningsteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -41914,6 +43226,10 @@
    "name": "Metals for Lightweight Applications",
    "nameSv": "Metaller för lättviktsapplikationer",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42023,6 +43339,10 @@
    "name": "Composite Materials",
    "nameSv": "Kompositmaterial",
    "credits": 6,
+   "hours": {
+    "scheduled": 66,
+    "self": 94
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42137,6 +43457,10 @@
    "name": "Additive Manufacturing for Industrial Applications",
    "nameSv": "Additiv tillverkning för industriella tillämpningar",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -42293,6 +43617,10 @@
    "name": "Biopolymers and Biocomposites",
    "nameSv": "Biopolymerer och biokompositer",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42409,6 +43737,10 @@
    "name": "Design Optimization",
    "nameSv": "Konstruktionsoptimering",
    "credits": 6,
+   "hours": {
+    "scheduled": 72,
+    "self": 88
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42524,6 +43856,10 @@
    "name": "Product Modelling",
    "nameSv": "Produktmodellering",
    "credits": 6,
+   "hours": {
+    "scheduled": 86,
+    "self": 74
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42648,6 +43984,10 @@
    "name": "Affective Engineering",
    "nameSv": "Affektiv produktutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42761,6 +44101,10 @@
    "name": "Advanced CAD",
    "nameSv": "Avancerad CAD",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -42910,6 +44254,10 @@
    "name": "System Safety",
    "nameSv": "Systemsäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43012,6 +44360,10 @@
    "name": "Collaborative Multidisciplinary Design Optimization",
    "nameSv": "Kollaborativ multidisciplinär designoptimering",
    "credits": 6,
+   "hours": {
+    "scheduled": 86,
+    "self": 74
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -43120,6 +44472,10 @@
    "name": "Wood - Material",
    "nameSv": "Träteknik - Material",
    "credits": 6,
+   "hours": {
+    "scheduled": 66,
+    "self": 94
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -43214,6 +44570,10 @@
    "name": "Small Scale Renewable Energy Conversion",
    "nameSv": "Småskalig förnybar energiomvandling",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43333,6 +44693,10 @@
    "name": "Product Visualization",
    "nameSv": "Produktvisualisering",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43412,6 +44776,10 @@
    "name": "Design Automation of Customized Products",
    "nameSv": "Designautomatisering för kundunika produkter",
    "credits": 6,
+   "hours": {
+    "scheduled": 80,
+    "self": 80
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -43502,6 +44870,10 @@
    "name": "Road Vehicle Dynamics",
    "nameSv": "Markfordonsmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43625,6 +44997,10 @@
    "name": "Machine Elements, Second Course",
    "nameSv": "Maskinelement, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43752,6 +45128,10 @@
    "name": "Mechanics, Second Course",
    "nameSv": "Mekanik, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -43846,6 +45226,10 @@
    "name": "Engineering Mechanics - Dynamics",
    "nameSv": "Mekanik - dynamik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -43913,6 +45297,10 @@
    "name": "Vibration Analysis of Structures",
    "nameSv": "Strukturdynamik",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44031,6 +45419,10 @@
    "name": "Flight Mechanics",
    "nameSv": "Flygmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44165,6 +45557,10 @@
    "name": "Musculoskeletal Biomechanics and Human Movements",
    "nameSv": "Muskuloskelettär biomekanik och rörelseapparaten",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44297,6 +45693,10 @@
    "name": "Dynamics of Rotating Systems",
    "nameSv": "Rotordynamik",
    "credits": 6,
+   "hours": {
+    "scheduled": 80,
+    "self": 80
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44435,6 +45835,10 @@
    "name": "CAD and Drafting Techniques, Continued Course",
    "nameSv": "Cad och ritteknik, fortsättningskurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 78,
+    "self": 82
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -44527,6 +45931,10 @@
    "name": "Structural Optimization",
    "nameSv": "Strukturoptimering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44646,6 +46054,10 @@
    "name": "Mechatronics",
    "nameSv": "Mekatronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 62,
+    "self": 98
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -44763,6 +46175,10 @@
    "name": "Multi Body Dynamics and Robotics",
    "nameSv": "Flerkroppsmekanik och robotik",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44891,6 +46307,10 @@
    "name": "Modelling and Simulation of Mechatronic Systems",
    "nameSv": "Modellering och simulering av mekatroniska system",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -44979,6 +46399,10 @@
    "name": "Aerodynamics",
    "nameSv": "Aerodynamik",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -45113,6 +46537,10 @@
    "name": "Computational Fluid Dynamics, Advanced Course",
    "nameSv": "Beräkningsmetoder i strömningslära, fk",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -45243,6 +46671,10 @@
    "name": "Computational Fluid Dynamics",
    "nameSv": "Beräkningsmetoder i strömningslära",
    "credits": 6,
+   "hours": {
+    "scheduled": 90,
+    "self": 70
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -45367,6 +46799,10 @@
    "name": "Fluid Mechanics and Heat Transfer",
    "nameSv": "Strömningslära och värmeöverföring",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -45457,6 +46893,10 @@
    "name": "Gas Turbine Engines",
    "nameSv": "Gasturbinteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -45575,6 +47015,10 @@
    "name": "Fluid Mechanics",
    "nameSv": "Fluidmekanik",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -45710,6 +47154,10 @@
    "name": "Applied Computational Fluid Dynamics",
    "nameSv": "Tillämpning av beräkningsmetoder i strömningslära",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -45807,6 +47255,10 @@
    "name": "Computational Heat Transfer",
    "nameSv": "Modellering och simulering för värmeöverföring",
    "credits": 6,
+   "hours": {
+    "scheduled": 70,
+    "self": 90
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -45950,6 +47402,10 @@
    "name": "Machine Learning for Mechanical Engineering",
    "nameSv": "Maskininlärning för maskintekniska tillämpningar",
    "credits": 6,
+   "hours": {
+    "scheduled": 100,
+    "self": 60
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -46058,6 +47514,10 @@
    "name": "Project Course Advanced - System Tools for Sustainable Development",
    "nameSv": "Projektkurs avancerad - Systemverktyg för hållbar utveckling",
    "credits": 12,
+   "hours": {
+    "scheduled": 20,
+    "self": 300
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46130,6 +47590,10 @@
    "name": "Project Course Advanced - Sustainability Engineering and Management",
    "nameSv": "Projektkurs avancerad - systemanalys inom energi- och miljösystemområdet",
    "credits": 12,
+   "hours": {
+    "scheduled": 20,
+    "self": 300
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -46210,6 +47674,10 @@
    "name": "Project Course Advanced - Design and Manufacturing Engineering",
    "nameSv": "Projektkurs avancerad - Konstruktion och produktion",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46282,6 +47750,10 @@
    "name": "Project Course Advanced - Design Engineering and Product Development",
    "nameSv": "Projektkurs avancerad - Konstruktionsteknik och produktutveckling",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46362,6 +47834,10 @@
    "name": "Project Course Advanced - Mechatronics",
    "nameSv": "Projektkurs avancerad - Mekatronik",
    "credits": 12,
+   "hours": {
+    "scheduled": 10,
+    "self": 310
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46440,6 +47916,10 @@
    "name": "Project Course Advanced - Engineering Materials",
    "nameSv": "Projektkurs avancerad - Konstruktionsmaterial",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -46506,6 +47986,10 @@
    "name": "Project Course Advanced - Applied Mechanics",
    "nameSv": "Projektkurs avancerad - Tillämpad mekanik",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [],
@@ -46615,6 +48099,10 @@
    "name": "Project Course Advanced - Technology for Sustainable Development",
    "nameSv": "Projektkurs avancerad - Teknik för hållbar utveckling",
    "credits": 12,
+   "hours": {
+    "scheduled": 20,
+    "self": 300
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46687,6 +48175,10 @@
    "name": "Project Course - Race Vehicle Engineering",
    "nameSv": "Tävlingsfordonsprojekt",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [],
@@ -46774,6 +48266,10 @@
    "name": "Project Course Advanced - Design Engineering",
    "nameSv": "Projektkurs avancerad - Teknisk design",
    "credits": 12,
+   "hours": {
+    "scheduled": 12,
+    "self": 308
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -46846,6 +48342,10 @@
    "name": "Wood - Realisation",
    "nameSv": "Träteknik - Produktframtagning",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -46933,6 +48433,10 @@
    "name": "CAD-driven Product Development",
    "nameSv": "CAD-driven produktutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 86,
+    "self": 74
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -47048,6 +48552,10 @@
    "name": "Engineering Design and Product Development - Studio Course",
    "nameSv": "Konstruktionsteknik och produktutveckling - studiokurs",
    "credits": 12,
+   "hours": {
+    "scheduled": 0,
+    "self": 320
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -47148,6 +48656,10 @@
    "name": "Advanced production processes and systems",
    "nameSv": "Avancerade produktionsprocesser och -system",
    "credits": 6,
+   "hours": {
+    "scheduled": 122,
+    "self": 38
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -47278,6 +48790,10 @@
    "name": "Sustainable Manufacturing",
    "nameSv": "Hållbar produktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -47447,6 +48963,10 @@
    "name": "Machine Learning in Bioprocess Engineering",
    "nameSv": "Maskininlärning för bioprocessteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -47531,6 +49051,10 @@
    "name": "Quality Management and Engineering",
    "nameSv": "Offensiv kvalitetsutveckling, gk",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -47692,6 +49216,10 @@
    "name": "Six Sigma Quality",
    "nameSv": "Six Sigma Quality",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -47838,6 +49366,10 @@
    "name": "Quality and Business Development",
    "nameSv": "Kvalitets- och verksamhetsutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -47910,6 +49442,10 @@
    "name": "Lean Production",
    "nameSv": "Lean Production",
    "credits": 6,
+   "hours": {
+    "scheduled": 78,
+    "self": 82
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -48102,6 +49638,10 @@
    "name": "Quality Management - Project Course",
    "nameSv": "Kvalitetsutveckling - projektkurs",
    "credits": 12,
+   "hours": {
+    "scheduled": 40,
+    "self": 280
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -48191,6 +49731,10 @@
    "name": "Statistical Quality Control",
    "nameSv": "Statistisk kvalitetsstyrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -48381,6 +49925,10 @@
    "name": "Quality Management",
    "nameSv": "Kvalitetsledning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -48500,6 +50048,10 @@
    "name": "Quality Engineering and Design",
    "nameSv": "Kvalitetsutveckling och robust konstruktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -48618,6 +50170,10 @@
    "name": "Research Methods in Management and Engineering",
    "nameSv": "Forskningsmetoder i industriell utveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -48722,6 +50278,10 @@
    "name": "Matrix Methods for AI",
    "nameSv": "Matrismetoder för AI",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -48857,6 +50417,10 @@
    "name": "Advanced Global Illumination and Rendering",
    "nameSv": "Advanced Global Illumination and Rendering",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49009,6 +50573,10 @@
    "name": "Data Structures",
    "nameSv": "Datastrukturer",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -49088,6 +50656,10 @@
    "name": "Modern Physics",
    "nameSv": "Modern fysik",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -49161,6 +50733,10 @@
    "name": "RF System Design",
    "nameSv": "RF Systemutveckling",
    "credits": 12,
+   "hours": {
+    "scheduled": 70,
+    "self": 250
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49275,6 +50851,10 @@
    "name": "Digital Communication Electronics",
    "nameSv": "Digital kommunikationselektronik",
    "credits": 12,
+   "hours": {
+    "scheduled": 39,
+    "self": 281
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49395,6 +50975,10 @@
    "name": "Microwave Engineering",
    "nameSv": "Mikrovågsteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49526,6 +51110,10 @@
    "name": "Antenna Theory",
    "nameSv": "Antennteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -49646,6 +51234,10 @@
    "name": "Semiconductor Devices",
    "nameSv": "Halvledarteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49719,6 +51311,10 @@
    "name": "Applied Power Electronics",
    "nameSv": "Tillämpad effektelektronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -49794,6 +51390,10 @@
    "name": "Project Course in Electronic Design",
    "nameSv": "Projektkurs i elektronikkonstruktion",
    "credits": 12,
+   "hours": {
+    "scheduled": 38,
+    "self": 282
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -49876,6 +51476,10 @@
    "name": "Electromagnetic Compatibility (EMC)",
    "nameSv": "Elektromagnetisk kompatibilitet",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -49988,6 +51592,10 @@
    "name": "Urban Air Mobility and Unmanned Traffic Management",
    "nameSv": "Mobilitet i urbant luftrum och hantering av obemannad flygtrafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -50060,6 +51668,10 @@
    "name": "Engineering Applications Using Matlab",
    "nameSv": "Systemtekniska tillämpningar i Matlab",
    "credits": 6,
+   "hours": {
+    "scheduled": 20,
+    "self": 140
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50139,6 +51751,10 @@
    "name": "Planning of Air Traffic",
    "nameSv": "Planering av flygtrafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50220,6 +51836,10 @@
    "name": "Queueing Theory",
    "nameSv": "Köteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -50294,6 +51914,10 @@
    "name": "Traffic Safety Management",
    "nameSv": "Traffic Safety Management",
    "credits": 6,
+   "hours": {
+    "scheduled": 57,
+    "self": 103
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50379,6 +52003,10 @@
    "name": "Analysis of Communication and Transport Systems",
    "nameSv": "Analys av kommunikations- och transportsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 16,
+    "self": 144
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -50480,6 +52108,10 @@
    "name": "Applied Optimization I",
    "nameSv": "Tillämpad optimering I",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50554,6 +52186,10 @@
    "name": "Applied Optimization II",
    "nameSv": "Tillämpad optimering II",
    "credits": 6,
+   "hours": {
+    "scheduled": 20,
+    "self": 140
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -50636,6 +52272,10 @@
    "name": "Positioning Systems",
    "nameSv": "Positioneringssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50726,6 +52366,10 @@
    "name": "Computer Networking",
    "nameSv": "Datornät",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -50798,6 +52442,10 @@
    "name": "Mobile Communication and Networks",
    "nameSv": "Mobil kommunikation och nätverk",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50883,6 +52531,10 @@
    "name": "Transport and Logistics Systems",
    "nameSv": "Transport- och logistiksystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -50965,6 +52617,10 @@
    "name": "Logistics in Supply Chains",
    "nameSv": "Logistik i försörjningskedjor",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51057,6 +52713,10 @@
    "name": "Smart Cities",
    "nameSv": "Smarta städer",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51152,6 +52812,10 @@
    "name": "Internet of Things",
    "nameSv": "Sakernas internet",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51247,6 +52911,10 @@
    "name": "Transport Demand Forecasting",
    "nameSv": "Trafikmodellering",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51334,6 +53002,10 @@
    "name": "Traffic Theory and Simulation",
    "nameSv": "Trafikteori och trafiksimulering",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51421,6 +53093,10 @@
    "name": "Traffic State Estimation, Prediction and Control",
    "nameSv": "Trafikflödesestimering, prediktion och styrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51508,6 +53184,10 @@
    "name": "Advanced Supply Chain Planning",
    "nameSv": "Avancerad planering i försörjningskedjor",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51604,6 +53284,10 @@
    "name": "Logistics Networks and Transport Logistics",
    "nameSv": "Logistiknätverk och transportlogistik",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -51699,6 +53383,10 @@
    "name": "Public Transportation and Rail Traffic",
    "nameSv": "Kollektivtrafik och spårbunden trafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -51772,6 +53460,10 @@
    "name": "Optimization and Statistics in Transportation",
    "nameSv": "Optimization and Statistics in Transportation",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -51845,6 +53537,10 @@
    "name": "Fundamental Programming for Data Analytics",
    "nameSv": "Grundläggande programmering för dataanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -51926,6 +53622,10 @@
    "name": "Machine Learning for Smart Cities",
    "nameSv": "Maskininlärning för smarta städer",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52021,6 +53721,10 @@
    "name": "Data Analytics for Communications and Transport Systems",
    "nameSv": "Dataanalys inom kommunikations- och transportsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52108,6 +53812,10 @@
    "name": "Planning of Public Transportation and Railway Traffic",
    "nameSv": "Planering av kollektivtrafik och järnvägstrafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52195,6 +53903,10 @@
    "name": "Rethoric in Speech, Texts and Images",
    "nameSv": "Retorik i tal, text och bild",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -52289,6 +54001,10 @@
    "name": "Network Programming and Security",
    "nameSv": "Nätverksprogrammering och säkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52384,6 +54100,10 @@
    "name": "Advanced Image Processing",
    "nameSv": "Avancerad bildbehandling",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52457,6 +54177,10 @@
    "name": "3D Computer Graphics",
    "nameSv": "3D Datorgrafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -52549,6 +54273,10 @@
    "name": "Scientific Visualization",
    "nameSv": "Vetenskaplig visualisering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52745,6 +54473,10 @@
    "name": "Modelling and Animation",
    "nameSv": "Modellering och animering",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52881,6 +54613,10 @@
    "name": "Imaging Technology",
    "nameSv": "Bildteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 140,
+    "self": 20
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -52967,6 +54703,10 @@
    "name": "Media Production for Immersive Environments",
    "nameSv": "Medieproduktion för immersiva miljöer",
    "credits": 6,
+   "hours": {
+    "scheduled": 41,
+    "self": 119
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53106,6 +54846,10 @@
    "name": "Artificial Intelligence - Principles and Techniques",
    "nameSv": "Artificiell intelligens - principer och tekniker",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -53186,6 +54930,10 @@
    "name": "Image Reproduction and Image Quality",
    "nameSv": "Bildreproduktion och bildkvalitet",
    "credits": 6,
+   "hours": {
+    "scheduled": 94,
+    "self": 66
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53272,6 +55020,10 @@
    "name": "Advanced Visual Data Analysis",
    "nameSv": "Avancerad visuell dataanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53368,6 +55120,10 @@
    "name": "Advanced Visualization Design",
    "nameSv": "Avancerad visualiseringsdesign",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53471,6 +55227,10 @@
    "name": "Design Research Methodology",
    "nameSv": "Designforskningsmetodik",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53543,6 +55303,10 @@
    "name": "Augmented Information Spaces",
    "nameSv": "Förstärkta informationsrymder",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53640,6 +55404,10 @@
    "name": "Immersive Information Spaces",
    "nameSv": "Immersiva informationsrymder",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53738,6 +55506,10 @@
    "name": "Scientific Method",
    "nameSv": "Vetenskaplig metod",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -53838,6 +55610,10 @@
    "name": "Machine Learning for Social Media",
    "nameSv": "Maskininlärning för sociala medier",
    "credits": 6,
+   "hours": {
+    "scheduled": 20,
+    "self": 140
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -53921,6 +55697,10 @@
    "name": "Information Visualization",
    "nameSv": "Informationsvisualisering",
    "credits": 6,
+   "hours": {
+    "scheduled": 51,
+    "self": 109
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54061,6 +55841,10 @@
    "name": "Deep Learning for Media Technology",
    "nameSv": "Deep Learning för medieteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54152,6 +55936,10 @@
    "name": "Artificial Intelligence for Interactive Media, Project",
    "nameSv": "Artificiell intelligens för interaktiv media, projektkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 12,
+    "self": 148
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54259,6 +56047,10 @@
    "name": "eXtended Reality (XR) - Principles and Programming",
    "nameSv": "Utvidgad verklighet (XR) - principer och programmering",
    "credits": 6,
+   "hours": {
+    "scheduled": 29,
+    "self": 131
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54436,6 +56228,10 @@
    "name": "UX in Advanced Web Development",
    "nameSv": "UX i avancerad webbutveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54539,6 +56335,10 @@
    "name": "Sound Design for User Experience",
    "nameSv": "Ljuddesign för användarupplevelse",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54644,6 +56444,10 @@
    "name": "Programming in C++",
    "nameSv": "Programmering i C++",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -54716,6 +56520,10 @@
    "name": "Logistics and Sustainable Development",
    "nameSv": "Logistik och hållbar utveckling",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -54799,6 +56607,10 @@
    "name": "Physical Chemistry for Materials Science",
    "nameSv": "Fysikalisk kemi för materialvetenskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54864,6 +56676,10 @@
    "name": "Operations Strategy",
    "nameSv": "Produktionsstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -54967,6 +56783,10 @@
    "name": "Production and Operations Management",
    "nameSv": "Produktionsekonomi",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -55039,6 +56859,10 @@
    "name": "Manufacturing Strategies",
    "nameSv": "Produktionsstrategier",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -55157,6 +56981,10 @@
    "name": "Corporate Finance",
    "nameSv": "Corporate Finance",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -55267,6 +57095,10 @@
    "name": "Financial Markets and Instruments",
    "nameSv": "Finansiella marknader och instrument",
    "credits": 6,
+   "hours": {
+    "scheduled": 28,
+    "self": 132
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -55377,6 +57209,10 @@
    "name": "Financial Risk Management",
    "nameSv": "Finansiell riskhantering",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -55495,6 +57331,10 @@
    "name": "Portfolio Management",
    "nameSv": "Portföljförvaltning",
    "credits": 6,
+   "hours": {
+    "scheduled": 30,
+    "self": 130
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -55599,6 +57439,10 @@
    "name": "Financial Valuation Methodology",
    "nameSv": "Finansiell värderingsmetodik",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -55709,6 +57553,10 @@
    "name": "Financial Optimization",
    "nameSv": "Finansiell optimering",
    "credits": 6,
+   "hours": {
+    "scheduled": 22,
+    "self": 138
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -55833,6 +57681,10 @@
    "name": "Investment Valuation",
    "nameSv": "Företagsvärdering",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -55920,6 +57772,10 @@
    "name": "Operations Management - Project Course",
    "nameSv": "Produktionsledningsprojekt",
    "credits": 12,
+   "hours": {
+    "scheduled": 96,
+    "self": 224
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -56015,6 +57871,10 @@
    "name": "Design and Development of Manufacturing Operations",
    "nameSv": "Design och utveckling av produktionsverksamhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 24,
+    "self": 136
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -56138,6 +57998,10 @@
    "name": "Operations Planning and Control",
    "nameSv": "Flödesplanering och -styrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56254,6 +58118,10 @@
    "name": "Quantitative Models and Analysis in Operations Management",
    "nameSv": "Kvantitativa modeller och analys inom verksamhetsstyrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56371,6 +58239,10 @@
    "name": "Manufacturing Planning and Control",
    "nameSv": "Produktionsplanering- och styrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -56516,6 +58388,10 @@
    "name": "Applied Planning and Control in Operations Management",
    "nameSv": "Tillämpad planering och styrning av produktionsverksamhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56595,6 +58471,10 @@
    "name": "Simulation in Production and Logistics",
    "nameSv": "Simulering av produktion och logistik",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56711,6 +58591,10 @@
    "name": "The Biogas Process",
    "nameSv": "Biogasprocessen",
    "credits": 6,
+   "hours": {
+    "scheduled": 96,
+    "self": 64
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56842,6 +58726,10 @@
    "name": "Norm Creative Perspectives on Design, Power and Change",
    "nameSv": "Normkreativa perspektiv på design, makt och förändring",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -56920,6 +58808,10 @@
    "name": "Multidimensional Signal Analysis",
    "nameSv": "Multidimensionell signalanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 68,
+    "self": 92
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -57128,6 +59020,10 @@
    "name": "Digital Image Processing",
    "nameSv": "Digital bildbehandling grundkurs",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -57309,6 +59205,10 @@
    "name": "Embedded Perception Systems",
    "nameSv": "Inbyggda perceptionssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 10,
+    "self": 150
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -57374,6 +59274,10 @@
    "name": "Machine Learning for Computer Vision",
    "nameSv": "Maskininlärning för datorseende",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -57543,6 +59447,10 @@
    "name": "Computational Photography",
    "nameSv": "Beräkningsfotografi",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -57675,6 +59583,10 @@
    "name": "Project Course in Images and Graphics",
    "nameSv": "Projektkurs i bilder och grafik",
    "credits": 12,
+   "hours": {
+    "scheduled": 52,
+    "self": 268
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -57833,6 +59745,10 @@
    "name": "3D Computer Vision",
    "nameSv": "3D-datorseende",
    "credits": 6,
+   "hours": {
+    "scheduled": 101,
+    "self": 59
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -57981,6 +59897,10 @@
    "name": "Computer Vision for Video Analysis",
    "nameSv": "Datorseende för videoanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 100,
+    "self": 60
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -58121,6 +60041,10 @@
    "name": "Multidimensional Signal and Image Analysis",
    "nameSv": "Multidimensionell signal- och bildanalys",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -58196,6 +60120,10 @@
    "name": "Advanced Game Programming",
    "nameSv": "Teknik för avancerade datorspel",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -58338,6 +60266,10 @@
    "name": "Computer Graphics",
    "nameSv": "Datorgrafik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -58524,6 +60456,10 @@
    "name": "Image and Audio Compression",
    "nameSv": "Bild- och ljudkompression",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -58706,6 +60642,10 @@
    "name": "Signal Theory",
    "nameSv": "Signalteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -58902,6 +60842,10 @@
    "name": "Design of Embedded DSP Processor",
    "nameSv": "Konstruktion av inbyggda DSP-processorer",
    "credits": 6,
+   "hours": {
+    "scheduled": 66,
+    "self": 94
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -59057,6 +61001,10 @@
    "name": "Computer Engineering and Real-time Systems",
    "nameSv": "Datorteknik och realtidssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -59191,6 +61139,10 @@
    "name": "Digital Design Project",
    "nameSv": "Digitalt konstruktionsprojekt",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -59296,6 +61248,10 @@
    "name": "Hardware Design for Machine Learning Acceleration",
    "nameSv": "Hårdvarudesign för acceleration av maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 42,
+    "self": 118
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -59416,6 +61372,10 @@
    "name": "Linear Systems",
    "nameSv": "Linjära system",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -59488,6 +61448,10 @@
    "name": "Analog Filters",
    "nameSv": "Analoga filter",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -59589,6 +61553,10 @@
    "name": "Radio Electronics",
    "nameSv": "Radioelektronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -59694,6 +61662,10 @@
    "name": "Radio Frequency Integrated Circuits",
    "nameSv": "Integrerade radiofrekvenskretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -59794,6 +61766,10 @@
    "name": "Test and Measurement of Integrated Circuits",
    "nameSv": "Test och mätning av integrerade kretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 34,
+    "self": 126
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -59916,6 +61892,10 @@
    "name": "Project Course in VLSI Design",
    "nameSv": "Projektkurs i VLSI-konstruktion",
    "credits": 12,
+   "hours": {
+    "scheduled": 60,
+    "self": 260
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -60040,6 +62020,10 @@
    "name": "Advanced Integrated Circuits",
    "nameSv": "Avancerade integrerade kretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -60140,6 +62124,10 @@
    "name": "Analog CMOS Integrated Circuits",
    "nameSv": "Analoga CMOS integrerade kretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -60246,6 +62234,10 @@
    "name": "Vehicle Dynamics and Control",
    "nameSv": "Fordonsdynamik med reglering",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -60362,6 +62354,10 @@
    "name": "Vehicle Propulsion Systems",
    "nameSv": "Fordonsframdrivningssystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 46,
+    "self": 114
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -60495,6 +62491,10 @@
    "name": "Electrical Drives",
    "nameSv": "Elektriska drivsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -60597,6 +62597,10 @@
    "name": "Modelling and Control of Engines and Drivelines",
    "nameSv": "Modellering och reglering av motorer och drivlinor",
    "credits": 6,
+   "hours": {
+    "scheduled": 63,
+    "self": 97
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -60743,6 +62747,10 @@
    "name": "Autonomous Vehicles - Planning, Control, and Learning Systems",
    "nameSv": "Autonoma farkoster - planering, reglering och lärande system",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -60949,6 +62957,10 @@
    "name": "Electric Power Technology",
    "nameSv": "Elkraftteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -61024,6 +63036,10 @@
    "name": "Electric Power Systems",
    "nameSv": "Elkraftsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -61104,6 +63120,10 @@
    "name": "Battery Systems",
    "nameSv": "Batterisystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -61242,6 +63262,10 @@
    "name": "Project Course Advanced - Electrical Power for Sustainable Transition",
    "nameSv": "Projektkurs avancerad - Elkraft för hållbar omställning",
    "credits": 12,
+   "hours": {
+    "scheduled": 20,
+    "self": 300
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -61315,6 +63339,10 @@
    "name": "Information Networks",
    "nameSv": "Informationsnät",
    "credits": 6,
+   "hours": {
+    "scheduled": 36,
+    "self": 124
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -61432,6 +63460,10 @@
    "name": "Internetworking",
    "nameSv": "Internetteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 38,
+    "self": 122
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -61604,6 +63636,10 @@
    "name": "Computer Security",
    "nameSv": "Datasäkerhet",
    "credits": 6,
+   "hours": {
+    "scheduled": 28,
+    "self": 132
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -61817,6 +63853,10 @@
    "name": "Cryptology",
    "nameSv": "Kryptoteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -62037,6 +64077,10 @@
    "name": "Quantum Machine Learning",
    "nameSv": "Kvantmaskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -62125,6 +64169,10 @@
    "name": "Quantum Algorithms and Quantum Information",
    "nameSv": "Kvantalgoritmer och kvantinformation",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -62242,6 +64290,10 @@
    "name": "Quantum Communication",
    "nameSv": "Kvantkommunikation",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -62323,6 +64375,10 @@
    "name": "Digital Forensics and Incident Response",
    "nameSv": "Digital forensik och incidentrespons",
    "credits": 6,
+   "hours": {
+    "scheduled": 40,
+    "self": 120
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -62438,6 +64494,10 @@
    "name": "Computer Hardware and Architecture",
    "nameSv": "Datorteknik",
    "credits": 4,
+   "hours": {
+    "scheduled": 44,
+    "self": 63
+   },
    "level": "grundnivå",
    "levelCode": "G1N",
    "block": [
@@ -62523,6 +64583,10 @@
    "name": "Project with Microcontroller",
    "nameSv": "Mikrodatorprojekt",
    "credits": 8,
+   "hours": {
+    "scheduled": 24,
+    "self": 189
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -62606,6 +64670,10 @@
    "name": "Detection and Estimation of Signals",
    "nameSv": "Detektion och estimering av signaler",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -62758,6 +64826,10 @@
    "name": "Signal Processing for Communications",
    "nameSv": "Signalbehandling för kommunikation",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -62885,6 +64957,10 @@
    "name": "Generative AI for Data Compression and Transmission",
    "nameSv": "Generativ AI för datakompression och transmission",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -62972,6 +65048,10 @@
    "name": "Mathematical Methods of Machine Learning and Data Science",
    "nameSv": "Matematiska metoder för maskininlärning och datavetenskap",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -63044,6 +65124,10 @@
    "name": "Radar- and Sensor Systems",
    "nameSv": "Radar- och sensorsystem",
    "credits": 6,
+   "hours": {
+    "scheduled": 0,
+    "self": 160
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -63182,6 +65266,10 @@
    "name": "Project Course in Signal Processing, Communications and Networking",
    "nameSv": "Projektkurs i signalbehandling, kommunikation och nätverk",
    "credits": 12,
+   "hours": {
+    "scheduled": 16,
+    "self": 304
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -63297,6 +65385,10 @@
    "name": "Complex Networks and Big Data",
    "nameSv": "Komplexa nätverk och stora datamängder",
    "credits": 6,
+   "hours": {
+    "scheduled": 54,
+    "self": 106
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -63512,6 +65604,10 @@
    "name": "Information and Communications Engineering",
    "nameSv": "Informations- och kommunikationsteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 62,
+    "self": 98
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -63657,6 +65753,10 @@
    "name": "Digital and Wireless Communications",
    "nameSv": "Digital och trådlös kommunikation",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -63743,6 +65843,10 @@
    "name": "Engineering Computations in Python",
    "nameSv": "Tekniska beräkningar i Python",
    "credits": 2,
+   "hours": {
+    "scheduled": 14,
+    "self": 39
+   },
    "level": "grundnivå",
    "levelCode": "G1F",
    "block": [
@@ -63822,6 +65926,10 @@
    "name": "Distributed Information Processing and Machine Learning",
    "nameSv": "Distribuerad informationsbehandling och maskininlärning",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -63941,6 +66049,10 @@
    "name": "Automatic Control, Advanced Course",
    "nameSv": "Reglerteknik, fk",
    "credits": 6,
+   "hours": {
+    "scheduled": 64,
+    "self": 96
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -64046,6 +66158,10 @@
    "name": "Industrial Control Systems",
    "nameSv": "Industriell reglerteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 52,
+    "self": 108
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -64253,6 +66369,10 @@
    "name": "Optimal Control",
    "nameSv": "Optimal styrning",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -64415,6 +66535,10 @@
    "name": "Control Theory",
    "nameSv": "Reglerteori",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -64553,6 +66677,10 @@
    "name": "Sensor Fusion",
    "nameSv": "Sensorfusion",
    "credits": 6,
+   "hours": {
+    "scheduled": 41,
+    "self": 119
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -64737,6 +66865,10 @@
    "name": "Project Course in Automatic Control",
    "nameSv": "Projektkurs i reglerteknik",
    "credits": 12,
+   "hours": {
+    "scheduled": 26,
+    "self": 294
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -64907,6 +67039,10 @@
    "name": "Digital Signal Processing",
    "nameSv": "Digital signalbehandling",
    "credits": 6,
+   "hours": {
+    "scheduled": 57,
+    "self": 103
+   },
    "level": "avancerad nivå",
    "levelCode": "A1F",
    "block": [
@@ -65075,6 +67211,10 @@
    "name": "Modelling and Learning for Dynamical Systems",
    "nameSv": "Modellering och inlärning för dynamiska system",
    "credits": 6,
+   "hours": {
+    "scheduled": 58,
+    "self": 102
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65343,6 +67483,10 @@
    "name": "Digital Filters",
    "nameSv": "Digitala filter",
    "credits": 6,
+   "hours": {
+    "scheduled": 56,
+    "self": 104
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65496,6 +67640,10 @@
    "name": "Design of Digital Systems",
    "nameSv": "Konstruktion av digitala system",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65624,6 +67772,10 @@
    "name": "Powergrid and Technology for Renewable Production",
    "nameSv": "Elkraftnät och teknik för förnyelsebar elproduktion",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65731,6 +67883,10 @@
    "name": "Power Electronics",
    "nameSv": "Effektelektronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 50,
+    "self": 110
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65882,6 +68038,10 @@
    "name": "Low Power Electronics",
    "nameSv": "Lågeffektselektronik",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -65996,6 +68156,10 @@
    "name": "Digital Integrated Circuits",
    "nameSv": "Digitala integrerade kretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 60,
+    "self": 100
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -66117,6 +68281,10 @@
    "name": "Application-Specific Integrated Circuits",
    "nameSv": "Applikationsspecifika integrerade kretsar",
    "credits": 6,
+   "hours": {
+    "scheduled": 68,
+    "self": 92
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -66256,6 +68424,10 @@
    "name": "Stem Cell Engineering",
    "nameSv": "Stamcellsteknik",
    "credits": 6,
+   "hours": {
+    "scheduled": 32,
+    "self": 128
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [
@@ -66400,6 +68572,10 @@
    "name": "Immunobiology and Immunological Techniques",
    "nameSv": "Immunbiologi och immunologiska tekniker",
    "credits": 6,
+   "hours": {
+    "scheduled": 48,
+    "self": 112
+   },
    "level": "grundnivå",
    "levelCode": "G2F",
    "block": [
@@ -66507,6 +68683,10 @@
    "name": "Molecular Virology",
    "nameSv": "Molekylär virologi",
    "credits": 6,
+   "hours": {
+    "scheduled": 44,
+    "self": 116
+   },
    "level": "avancerad nivå",
    "levelCode": "A1N",
    "block": [

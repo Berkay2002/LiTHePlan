@@ -1,4 +1,4 @@
-import type { ExamModule } from "@/types/course";
+import type { ExamModule, Hours } from "@/types/course";
 import { cells, paragraphs, required, text } from "./html";
 
 /** One line of the course page's own "Course offered for" table. */
@@ -32,6 +32,8 @@ export interface CoursePage {
   /** What a student must have to take the course. `prerequisites` is only the knowledge it builds on. */
   entryRequirements: string;
   examiner: string;
+  /** Null where the page has the label and no number. */
+  hours: Hours;
   level: string;
   mainFields: string[];
   modules: ExamModule[];
@@ -43,6 +45,17 @@ export interface CoursePage {
 }
 
 const number = (value: string) => Number(value.replace(",", "."));
+
+/** "Preliminary scheduled hours: 48 h Recommended self-study hours: 112 h", in either language. */
+const HOURS =
+  /^(?:Preliminary scheduled hours|Preliminär schemalagd tid): ?(\d*) h (?:Recommended self-study hours|Rekommenderad självstudietid): ?(\d*) h$/;
+
+function readHours(line: string, code: string): Hours {
+  const [scheduled, self] = required(HOURS, line, `${code} hours`)
+    .slice(1)
+    .map((hours) => (hours ? Number(hours) : null));
+  return { scheduled, self };
+}
 
 function parseSections(html: string, heading: RegExp) {
   const parts = html.split(heading);
@@ -77,7 +90,7 @@ export function parseCourse(html: string): CoursePage {
     html.indexOf('id="commonRules"')
   );
   const facts = parseSections(
-    overview.slice(0, overview.indexOf("overview-deviation-link")),
+    overview.slice(0, overview.indexOf('<div class="overview-deviation-link')),
     /<h2 class="overview-label">([\s\S]*?)<\/h2>/
   );
   const raw = parseSections(syllabus, /<h2>([\s\S]*?)<\/h2>/);
@@ -151,6 +164,7 @@ export function parseCourse(html: string): CoursePage {
       ""
     ),
     examiner: fact("Examiner", "Examinator"),
+    hours: readHours(fact("Education components", "Undervisningstid"), code),
     level: section("Advancement level", "Fördjupningsnivå"),
     mainFields: section("Main field of study", "Huvudområde")
       .split(", ")

@@ -20,6 +20,14 @@ export interface ExamModule {
   name: string;
 }
 
+/** The university's own estimate for the whole course. Null when the page leaves a number out. */
+export interface Hours {
+  /** "Preliminary scheduled hours". Many pages say 0 although the course has lectures: then it isn't planned yet. */
+  scheduled: number | null;
+  /** "Recommended self-study hours": what is left of 26.7 hours per hp. */
+  self: number | null;
+}
+
 /**
  * Course interface representing a Swedish university course
  * Used for both mock data and final schema
@@ -102,6 +110,7 @@ export interface CatalogueCourse extends Course {
   /** What a student must have to take the course: binding, unlike `prerequisites`. */
   entryRequirements?: string;
   excludes: string[];
+  hours?: Hours;
   huvudomraden: string[];
   inProgrammes: {
     code: string;
