@@ -49,3 +49,7 @@ next-env.d.ts
 
 # downloaded course pages (scripts/catalogue)
 /.cache/
+
+# playwright
+/test-results/
+/playwright-report/

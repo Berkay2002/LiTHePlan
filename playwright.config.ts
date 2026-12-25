@@ -1,72 +1,37 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/**
- * Playwright configuration for LiTHePlan
- * @see https://playwright.dev/docs/test-configuration
- */
+const PORT = Number(process.env.PORT ?? 3174);
+const isCI = Boolean(process.env.CI);
+
 export default defineConfig({
-  testDir: "./tests",
-
-  // Run tests in files in parallel
+  forbidOnly: isCI,
   fullyParallel: true,
-
-  // Fail the build on CI if you accidentally left test.only in the source code
-  forbidOnly: !!process.env.CI,
-
-  // Retry on CI only
-  retries: process.env.CI ? 2 : 0,
-
-  // Opt out of parallel tests on CI
-  workers: process.env.CI ? 1 : undefined,
-
-  // Reporter to use
-  reporter: "html",
-
-  // Shared settings for all the projects below
-  use: {
-    // Base URL to use in actions like `await page.goto('/')`
-    baseURL: "http://localhost:3000",
-
-    // Collect trace when retrying the failed test
-    trace: "on-first-retry",
-
-    // Screenshot on failure
-    screenshot: "only-on-failure",
-  },
-
-  // Configure projects for major browsers
   projects: [
     {
-      name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      name: "computer",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { height: 900, width: 1440 },
+      },
     },
-
-    {
-      name: "firefox",
-      use: { ...devices["Desktop Firefox"] },
-    },
-
-    {
-      name: "webkit",
-      use: { ...devices["Desktop Safari"] },
-    },
-
-    // Test against mobile viewports
-    {
-      name: "Mobile Chrome",
-      use: { ...devices["Pixel 5"] },
-    },
-    {
-      name: "Mobile Safari",
-      use: { ...devices["iPhone 12"] },
-    },
+    // Safari's engine: what most students' phones run
+    { name: "phone", use: { ...devices["iPhone 14"] } },
   ],
-
-  // Run your local dev server before starting the tests
-  webServer: {
-    command: "bun run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+  reporter: isCI ? [["github"], ["list"]] : "list",
+  retries: isCI ? 1 : 0,
+  testDir: "./tests",
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
   },
+  webServer: {
+    command: `bun run build && bun run start -p ${PORT}`,
+    // A visitor's site without a database: no settings, so accounts are off.
+    env: { NEXT_PUBLIC_ACCOUNTS_ENABLED: "false" },
+    reuseExistingServer: !isCI,
+    timeout: 240_000,
+    url: `http://localhost:${PORT}`,
+  },
+  workers: isCI ? 2 : 3,
 });
