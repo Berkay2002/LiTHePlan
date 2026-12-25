@@ -1,0 +1,225 @@
+{
+  "programme": "6CTMA",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CTMA/5763",
+  "mainFields": ["Tillämpad matematik"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
+      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
+      "minCredits": 300
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … samtliga obligatoriska kurser på programmet",
+      "en": "You must pass all the programme's compulsory courses."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp)",
+      "en": "You must pass at least 90 hp at avancerad nivå, including the thesis (30 hp).",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "Of the 90 hp at avancerad nivå, 60 hp (courses and thesis together) must be in the huvudområde (main field) of the degree.",
+      "mainFields": ["Tillämpad matematik"],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … examensarbete omfattande 30 hp på avancerad nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet",
+      "en": "You must pass a thesis of 30 hp at avancerad nivå, or the equivalent, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … minst 45 hp sammantaget från kurser på grundläggande nivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "You must pass at least 45 hp of mathematics or applications of mathematics, at any level. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen i teknisk matematik är tillämpad matematik.",
+      "en": "The master's degree can only be taken in the main field Tillämpad matematik (Applied Mathematics).",
+      "mainFields": ["Tillämpad matematik"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "På programmet väljer studenten en masterprofil samt en teknisk inriktning. Masterprofilerna och de tekniska inriktningarna påbörjas termin 7.",
+      "en": "You choose both a master profile and a technical specialisation. Both start in term 7."
+    },
+    {
+      "kind": "profile",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … en masterprofil med tillhörande obligatoriska och valbara kurser omfattning enligt rubriken profiler, se ovan … en inriktning med tillhörande obligatoriska och valbara kurser omfattning enligt rubriken profiler, se ovan",
+      "en": "For the degree you must complete a master profile and a technical specialisation, each with its compulsory and elective courses and of the size given under \"Profiler\"."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": ["TMBA", "TMSO"],
+      "sv": "En masterprofil omfattar 30 hp och består av obligatoriska och valbara kurser.",
+      "en": "The master profile has 30 hp of compulsory and elective courses.",
+      "minCredits": 30
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": ["TMBA", "TMSO"],
+      "sv": "Minst 4 kurser på avancerad nivå ska väljas av de inom profilen föreslagna kurserna. Profilens kurser framgår av programplanen.",
+      "en": "At least 4 courses at avancerad nivå must be chosen from the ones suggested within the master profile, which are in the programme plan."
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["TMBA", "TMSO"],
+      "sv": "En masterprofil omfattar 30 hp och består av obligatoriska och valbara kurser. Huvudområde är tillämpad matematik.",
+      "en": "The master profile's main field is Tillämpad matematik (Applied Mathematics).",
+      "mainFields": ["Tillämpad matematik"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "specialisations": [
+        "TIAU",
+        "TIBM",
+        "TIKV",
+        "TIFM",
+        "TIFY",
+        "TIMI",
+        "TIMD",
+        "TITD"
+      ],
+      "sv": "En teknisk inriktning omfattar 36 hp och består av obligatoriska och valbara kurser. Inriktningens kurser framgår av programplanen.",
+      "en": "The technical specialisation has 36 hp of compulsory and elective courses, the ones in the programme plan.",
+      "minCredits": 36
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Innehåll",
+      "sv": "För utbildningen gäller att: … Kurser som är obligatoriska för masterprofilen anges i programplanen … Kurser som är obligatoriska för den tekniska inriktningen anges i programplanen.",
+      "en": "The courses that are compulsory for the master profile and for the technical specialisation are the ones in the programme plan."
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "Det finns möjlighet att läsa kurser efter en individuell teknisk inriktning. Individuell inriktning upprättas i samråd med studievägledningen och beslut fattas av programnämnden efter ansökan. Ansökan om att få följa individuell teknisk inriktning skall vara välmotiverad. Individuell teknisk inriktning i samband med utlandsstudier upprättas i samråd med utbildningsledaren.",
+      "en": "You can apply for an individual technical specialisation. It is drawn up with the study counsellors, or with the director of studies when it is tied to studies abroad, the application must be well motivated, and the programme board decides."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 9 HT 2028",
+      "specialisations": ["TIAU"],
+      "sv": "Termin 9 HT 2028 … Inriktning: Teknisk inriktning Autonoma system … TATA85 Projektkurs i tillämpad matematik … Välj en av projektkurserna i din inriktning … TSRT28 Projektkurs i reglerteknik … Välj en av projektkurserna i din inriktning",
+      "en": "Choose one of the project courses in your specialisation: TATA85 Project Course in Applied Mathematics or TSRT28 Project Course in Automatic Control.",
+      "courses": ["TATA85", "TSRT28"],
+      "choose": 1
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 9 HT 2028",
+      "specialisations": ["TIMI"],
+      "sv": "Termin 9 HT 2028 … Inriktning: Teknisk inriktning Maskininlärning och datadriven analys … TATA85 Projektkurs i tillämpad matematik … Välj en av projektkurserna i din inriktning … TBMT39 Projektkurs i medicinsk teknik … Välj en av projektkurserna i din inriktning … TSKS25 Projektkurs i signalbehandling, kommunikation och nätverk … Välj en av projektkurserna i din inriktning … TSRT28 Projektkurs i reglerteknik … Välj en av projektkurserna i din inriktning",
+      "en": "Choose one of the project courses in your specialisation: TATA85 Project Course in Applied Mathematics; TBMT39 Project Course in Biomedical Engineering; TSKS25 Project Course in Signal Processing, Communications and Networking; or TSRT28 Project Course in Automatic Control.",
+      "courses": ["TATA85", "TBMT39", "TSKS25", "TSRT28"],
+      "choose": 1
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Termin 7 HT 2027",
+      "specialisations": ["TIFM"],
+      "sv": "Termin 7 HT 2027 … TEAE01 Industriell ekonomi, grundkurs … Denna kurs är obligatorisk för inriktningen Finansiell Matematik, läses med fördel i 7HT1",
+      "en": "TEAE01 Industrial Economics, Basic Course is compulsory in this specialisation, and best taken in term 7, period 1.",
+      "courses": ["TEAE01"]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Även noteringen o/v kan förekomma och innebär att någon av ett antal kurser ska väljas.",
+      "en": "Where courses are marked O/V in the programme plan, one of a group of courses must be chosen."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivilliga kurser får läsas, men ej räknas med i de 300 hp som krävs för examen.",
+      "en": "Voluntary courses (marked F) may be taken, but don't count towards the 300 hp of the degree."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara.",
+      "en": "Other courses can count as electives after a decision by the programme board."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't be counted in the degree together."
+    },
+    {
+      "kind": "other",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Alla kurser i TMA-programmets programplan (utom frivilliga kurser) för termin 7-9 får läsas som valbara av samtliga studerande vid programmet oberoende av masterprofil och teknisk inriktning.",
+      "en": "All courses in the programme plan for terms 7 to 9, except voluntary ones, may be taken as electives by every student of the programme, whatever the master profile and technical specialisation."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla några av målen med utbildningen finns särskilda kurskrav (övriga mål uppfylls genom de obligatoriska kurserna) … Företags- och affärsmässiga villkor skall minst 6 hp vara godkända av följande kurser … TEAE01 Industriell ekonomi, grundkurs … TEAE05 Resursteori",
+      "en": "At least 6 hp must be passed from this list on business: TEAE01 Industrial Economics, Basic Course; TEAE05 Resource Theory.",
+      "minCredits": 6,
+      "courses": ["TEAE01", "TEAE05"]
+    },
+    {
+      "kind": "language",
+      "heading": "Särskilda kurskrav",
+      "sv": "För att uppfylla några av målen med utbildningen finns särskilda kurskrav (övriga mål uppfylls genom de obligatoriska kurserna) … Att kommunicera på främmande språk skall något av följande krav vara uppfyllt … Godkänt examensarbete skrivet på engelska … Godkänd kurs i engelska (eller annat främmande språk) om minst 6hp … Godkända utlandsstudier knutna till utbildningen under minst ett halvt år i icke-skandinaviskt land. Minst 30hp skall ha tillgodoräknats inom TMA-programmet",
+      "en": "To show that you can communicate in a foreign language, one of these must be met: a passed thesis written in English; a passed course of at least 6 hp in English or another foreign language; or studies abroad, tied to the programme, for at least half a year in a non-Scandinavian country, with at least 30 hp credited within the programme."
+    },
+    {
+      "kind": "limit",
+      "heading": "Särskilda kurskrav",
+      "sv": "Maximalt kan 18hp av kurser utanför programplanen, inom språk, ekonomi, ledarskap eller annat område relevant för utbildningen, räknas med i examen.",
+      "en": "At most 18 hp of courses from outside the programme plan can count towards the degree, in languages, economics, leadership or another field relevant to the programme.",
+      "maxCredits": 18
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you start the master's thesis is in the entry requirements of the thesis course's own syllabus."
+    }
+  ],
+  "remarks": [
+    "The master profile's \"Minst 4 kurser på avancerad nivå\" has no `choose`: the text gives no list, only \"de inom profilen föreslagna kurserna\", and only courses at avancerad nivå in the plan of the chosen master profile count.",
+    "Business list: the syllabus names TEAE01 and TEAE05. The note on TEAE01 in term 9 says instead \"Alternativobligatorisk med TEIO94 Entreprenörskap och idéutveckling (Gäller ej inriktningen Finansiell matematik. För den inriktningen är TEAE01 obligatorisk)\". TEIO94 isn't in the plan, while TEAE05 is marked O/V there and refers to the syllabus. The rule follows the syllabus.",
+    "The English page gives TMBA and TMSO the same name, \"Master Profile in Computational Mathematics and Analysis\". The syllabus calls TMSO \"Mathematical Statistics and Optimization\".",
+    "TIBM: TBMT09 is compulsory but struck through in the plan (term 8), with no other term.",
+    "The syllabus says that the master profile contains a course on sustainable development and the technical specialisation at least one project course. In the plan these are compulsory (TAMS48 in both master profiles) or O/V, so they have no rules of their own.",
+    "There is no list on society and sustainability (MTS) with a minimum in this syllabus, unlike 6CYYY and 6CMED.",
+    "Notes on which courses in the same timetable module are coordinated (TATA55/TATA74, TATA27/TATA66, TATA54/TATA64, TATA78/TATB10) are not requirements and are left out.",
+    "The text does not say whether a course that is in both the chosen master profile and the chosen technical specialisation counts for both.",
+    "\"varav 60 hp (kurser + examensarbete) inom huvudområdet\" has no \"minst\"; read as a minimum."
+  ]
+}

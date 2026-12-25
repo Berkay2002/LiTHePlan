@@ -1,0 +1,126 @@
+{
+  "programme": "6CIEN",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CIEN/5727",
+  "mainFields": ["Elektroteknik"],
+  "remarks": [
+    "No profile is required and the plan has no specialisations. The section \"Inriktningar\" only gives examples of directions (communication electronics; power electronics, electrification and alternative materials).",
+    "MTS courses: TRTE21 is on the syllabus list but not in the plan. TKMJ24 is in the plan in term 4 only (marked O/V), so a student may already have met this requirement before term 7.",
+    "TGTU49 Teknikhistoria in term 9 carries the note \"Ingår i ett alternativobligatorium för ED. Se utbildningsplan\", but the syllabus doesn't list it in either course requirement, and the plan marks it V, not O/V. It is left out of the rule. Worth asking the university.",
+    "Business courses: TEIE53 is compulsory in term 6 and also marked O/V in term 8, so everyone who has passed the compulsory courses already meets this requirement. TEIO94 and TEIO05 are not in the plan; the English for TEIO94 and TRTE21 is our translation, not an official name.",
+    "Row notes that only repeat a syllabus rule have no rule of their own: TGTU94, TFYA85 and TKMJ15 (\"del av ett alternativobligatorium för ED\").",
+    "The syllabus says \"varav 60 hp … inom huvudområdet\", without \"minst\".",
+    "TSTE06 carries the note \"Kursen är inställd 2020\" (cancelled 2020) in the plan for spring 2028: old text, not a rule.",
+    "Left out: PhD courses can be counted after an application to the programme board (no number in the text)."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i Elektronikdesign 300 hp, skall studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
+      "en": "The degree is 300 hp. Elective courses in the programme plan fill it up to 300 hp.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "samtliga obligatoriska kurser på programmet",
+      "en": "All the programme's compulsory courses must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "At least 90 hp must be at avancerad nivå, including the 30 hp thesis. Of them, 60 hp (courses and thesis together) must be in the huvudområde.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp på avancerad nivå, inklusive examensarbete (30 hp) varav 60 hp (kurser + examensarbete) inom huvudområdet",
+      "en": "Of the 90 hp at avancerad nivå, 60 hp must be in the huvudområde, courses and thesis counted together.",
+      "mainFields": ["Elektroteknik"],
+      "minAdvancedCredits": 60,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen i elektronikdesign är elektroteknik.",
+      "en": "The master's degree that goes with this civilingenjör degree can only be taken in the huvudområde Elektroteknik.",
+      "mainFields": ["Elektroteknik"]
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "ett examensarbete omfattande 30 hp på avancerad nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet",
+      "en": "The degree needs a thesis of 30 hp at avancerad nivå, or the equivalent, examined at the Institute of Technology at Linköping University.",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik, se fastställd förteckning över kurser med tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "At least 45 hp must be in mathematics or applications of mathematics (there is a fixed list of such courses), at grundnivå and avancerad nivå together. The programme's compulsory courses meet this requirement.",
+      "minCredits": 45
+    },
+    {
+      "kind": "one-of",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan): Samhälleliga villkor inklusive ekonomiskt, socialt och ekologiskt hållbar utveckling (MTS) skall minst 6 hp vara godkända av följande kurser; TKMJ24 Miljöteknik … TKMJ15 Miljömanagement … TGTU94 Teknik och etik … TFYA85 Alternativa energikällor och deras tillämpningar … TRTE21 Ingenjörens miljöpåverkan med fokus på rening och återvinning",
+      "en": "Society and sustainable development (MTS): at least 6 hp must be passed from TKMJ24 Environmental Engineering, TKMJ15 Environmental Management Strategies, TGTU94 Technology and Ethics, TFYA85 Alternative Energy Sources and their Applications and TRTE21 (the engineer's environmental impact, with a focus on purification and recycling).",
+      "courses": ["TKMJ24", "TKMJ15", "TGTU94", "TFYA85", "TRTE21"],
+      "minCredits": 6
+    },
+    {
+      "kind": "one-of",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla målen under rubriken (se ovan): … Företags- och affärsmässiga villkor skall minst 6 hp vara godkända av följande kurser; TEIE53 Industriell ekonomi … TEIO94 Entreprenörskap och idéutveckling",
+      "en": "Business: at least 6 hp must be passed from TEIE53 Industrial Economics and TEIO94 (entrepreneurship and idea development).",
+      "courses": ["TEIE53", "TEIO94"],
+      "minCredits": 6
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "TEIO94 och TEIO05 får ej samtidigt räknas med i examen.",
+      "en": "TEIO94 and TEIO05 can't both count towards the degree.",
+      "courses": ["TEIO94", "TEIO05"]
+    },
+    {
+      "kind": "limit",
+      "heading": "Examenskrav",
+      "sv": "Maximalt kan 18hp av kurser utanför programplanen, inom språk, ekonomi, ledarskap eller annat område relevant för utbildningen, räknas med i examen.",
+      "en": "At most 18 hp of courses from outside the programme plan, in languages, economics, leadership or another area relevant to the programme, can count towards the degree.",
+      "maxCredits": 18
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara. Frivilliga kurser får läsas, men ej räknas med i de 300 hp som krävs för examen.",
+      "en": "Other courses can be counted as electives after a decision by the programme board. Voluntary courses (F) may be taken, but don't count towards the 300 hp of the degree."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't both count towards the degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't have them must make an individual plan with the study counsellor, in which the unfinished courses from terms 1 to 6 come first; the planning must follow the programme board's guidelines.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is stated under the entry requirements in the thesis course's syllabus."
+    }
+  ]
+}

@@ -41,7 +41,7 @@ export interface ProgrammeRule {
   minElectiveCredits?: number;
   /** Specialisation codes, when the rule is for some profiles only. */
   specialisations?: string[];
-  /** The exact words. " … " stands where something in between is left out. */
+  /** The exact words, in English where the source has no Swedish. " … " stands where something in between is left out. */
   sv: string;
 }
 
@@ -54,7 +54,7 @@ export interface RuleSource {
   /** Things a reader must know that are not rules: contradictions in the source, doubts. Not for the app. */
   remarks?: string[];
   rules: ProgrammeRule[];
-  /** The Swedish programme page the words stand on. */
+  /** The page the words stand on: the Swedish one, except for 6MELE, whose rules are written in English only. */
   url: string;
 }
 

@@ -1,0 +1,172 @@
+{
+  "programme": "6METO",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6METO/6661",
+  "mainFields": [
+    "Biologi"
+  ],
+  "remarks": [
+    "O/V in general means ONE of a group (Undervisnings- och arbetsformer), but the notes in term 2, period 1 ask for TWO of NBID86, NBID60 and NBID78. The notes are the more exact words; all of it is in the file.",
+    "NBID86 stands in both periods of term 2, in a group of its own in each. The source doesn't say outright whether taking it once counts for both groups. The course can be counted once, so probably not.",
+    "The word \"Mer är en praktikkurs\" is the source's own mistake (\"Mer än\"). The rule means NBID86 and NBID72 can't both be in the degree; the plan's rows say the same (\"Notera att endast en praktikkurs kan ingå i examen\") and have no rule of their own.",
+    "NBID72 (15 hp) is the only elective in the plan. The compulsory and O/V courses besides the thesis (NBID84 in term 4 included) add up to 60 hp, so a 45 hp thesis leaves 15 hp and a 30 hp thesis 30 hp to fill. Someone who has chosen NBID86 can't fill them with NBID72, and needs courses from outside the plan.",
+    "\"NBID72 (15 hp) kan med fördel väljas i kombination med ett examensarbete som omfattar kortare tid än två hela terminer\" is advice and has no rule.",
+    "The English syllabus doesn't say that voluntary courses can't be counted, and adds that courses outside the plan need approval \"after consultation with the study counselor\". Its other rules are the same.",
+    "The three thesis courses all have the title Examensarbete. The codes come from their credits in the plan: TQXX30 is 30 hp, TQXX40 is 45 hp (in spite of its code) and TQXX60 is 60 hp. `choose` is left out, because the words don't say 1. The access rules have no codes for the same reason of shared titles.",
+    "Left out: students who present at the end of term 4 must attend all presentations in the huvudområde. It is about the presentation, not about courses or credits.",
+    "Neither the Swedish nor the English syllabus says whether courses from the bachelor's degree may be used again (6MAER, 6MCYS and 6MDES forbid it). Not made a rule.",
+    "Left out: the bachelor's degree that Examenskrav asks for. It is the admission requirement to the programme, not a rule about courses."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "godkänt resultat på valfria kurser så att kravet på 120 hp uppnås (inklusive examensarbete)",
+      "en": "The degree is 120 hp, the thesis included. Courses of your choice fill it up to 120 hp.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "godkänt resultat på alla obligatoriska kurser",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 2 VT 2028",
+      "sv": "Två av kurserna NBID86, NBID60 och NBID78 ska väljas.",
+      "en": "Two of these courses must be chosen in term 2: NBID86 Internship in Ethology, NBID60 Zoo Biology, NBID78 Case studies in conservation and sustainable development.",
+      "courses": [
+        "NBID86",
+        "NBID60",
+        "NBID78"
+      ],
+      "choose": 2
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 2 VT 2028",
+      "sv": "En av kurserna NBID86 eller NBID83 ska väljas.",
+      "en": "One of these courses must be chosen in term 2: NBID86 Internship in Ethology or NBID83 Primate Biology.",
+      "courses": [
+        "NBID86",
+        "NBID83"
+      ],
+      "choose": 1
+    },
+    {
+      "kind": "not-together",
+      "heading": "Innehåll",
+      "sv": "Två kurser i yrkespraktik ingår i programplanen. NBID86 (7,5 hp) … NBID72 (15 hp) … Mer är en praktikkurs får ej ingå i examen.",
+      "en": "The plan has two internship courses, NBID86 Internship in Ethology (7.5 hp) and NBID72 Internship in Ethology and animal biology (15 hp). No more than one internship course can be in the degree.",
+      "courses": [
+        "NBID86",
+        "NBID72"
+      ]
+    },
+    {
+      "kind": "one-of",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Även noteringen o/v kan förekomma och innebär att någon av ett antal kurser ska väljas.",
+      "en": "Where courses are marked O/V in the programme plan, one of a group of courses must be chosen."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp kurser på avancerad nivå, varav … minst 30 hp kurser inom huvudområdet biologi … minst 30 hp examensarbete inom huvudområdet biologi.",
+      "en": "At least 90 hp must be at avancerad nivå. They include at least 30 hp of courses in the huvudområde Biologi (Biology) and at least 30 hp of thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "minst 90 hp kurser på avancerad nivå, varav … minst 30 hp kurser inom huvudområdet biologi",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Biologi (Biology). The thesis comes on top of them.",
+      "mainFields": [
+        "Biologi"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "minst 30 hp examensarbete inom huvudområdet biologi. … examensarbete omfattande minst 30 hp på avancerad nivå eller motsvarande examinerat vid tekniska fakulteten vid Linköpings universitet.",
+      "en": "The degree needs a thesis of at least 30 hp at avancerad nivå, or the equivalent, in the huvudområde Biologi (Biology), examined at the Faculty of Science and Engineering at Linköping University.",
+      "mainFields": [
+        "Biologi"
+      ],
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "thesis",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Examensarbetet som huvudsakligen utförs under andra läsåret kan vara på 30, 45 eller 60 högskolepoäng.",
+      "en": "The thesis, done mainly in the second year, can be 30, 45 or 60 hp.",
+      "courses": [
+        "TQXX30",
+        "TQXX40",
+        "TQXX60"
+      ]
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet på 60 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 30 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the 60 hp thesis you must be admitted to the programme and have completed at least 30 hp of courses in it, of which 24 hp at avancerad nivå in the huvudområde Biologi (Biology).",
+      "mainFields": [
+        "Biologi"
+      ],
+      "minCredits": 30,
+      "minAdvancedCredits": 24
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet på 45 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 35 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the 45 hp thesis you must be admitted to the programme and have completed at least 35 hp of courses in it, of which 24 hp at avancerad nivå in the huvudområde Biologi (Biology).",
+      "mainFields": [
+        "Biologi"
+      ],
+      "minCredits": 35,
+      "minAdvancedCredits": 24
+    },
+    {
+      "kind": "access",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "För tillträde till examensarbetet på 30 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 60 hp från kurser inom programmet, varav 30 hp måste vara på avancerad nivå inom huvudområdet.",
+      "en": "To start the 30 hp thesis you must be admitted to the programme and have completed at least 60 hp of courses in it, of which 30 hp at avancerad nivå in the huvudområde Biologi (Biology).",
+      "mainFields": [
+        "Biologi"
+      ],
+      "minCredits": 60,
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "language",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Examensarbetet skall skrivas och presenteras på engelska.",
+      "en": "The thesis must be written and presented in English."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "En kurs som innehållsmässigt överlappar en annan kurs kan inte räknas med i examen. Om kurser delvis överlappar varandra kan del av kurs få räknas in. Beslut i dessa fall tas av programnämnden.",
+      "en": "A course whose content overlaps another course can't be counted in the degree. If courses overlap in part, part of a course may be counted. The programme board decides in these cases."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Andra kurser kan efter beslut av programnämnden räknas som valbara. Dessa valbara kurser ska vara relevanta för programmets inriktning.",
+      "en": "Other courses can count as electives after a decision by the programme board. They must be relevant to the programme."
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Frivilliga kurser får ej inräknas i examen.",
+      "en": "Voluntary courses (marked F) can't be counted in the degree."
+    }
+  ]
+}

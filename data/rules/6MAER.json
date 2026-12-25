@@ -1,0 +1,90 @@
+{
+  "programme": "6MAER",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MAER/6603",
+  "mainFields": [
+    "Flygteknik"
+  ],
+  "remarks": [
+    "O/V in term 3 (autumn 2028): the syllabus asks for ONE course marked O/V (\"en kurs markerad med O/V\"), the notes on the rows for TMPM10 (12 hp) or both TMAL07 and TMAL08 (6 hp each). Both sentences are in the file, neither with `choose`: with 1, TMAL07 alone would look enough.",
+    "The thesis must be \"inom området för den profil som studenterna valt\", but the programme has no profiles, neither in the syllabus nor in the plan. Left out.",
+    "Left out: \"Examensarbetet ska baseras på … vetenskapligt innehåll … och genomföras i nära kontakt med de forskningsgrupper …\". It is about how the thesis is done, not about courses or credits.",
+    "Left out: the bachelor's degree that Examenskrav asks for. It is the admission requirement to the programme, not a rule about courses.",
+    "Left out: some PhD courses can be taken after approval by the programme board's executive committee (no number in the text).",
+    "The English syllabus states the same rules. It calls the O/V mark \"M/E (Mandatory/Elective)\", while the English plan writes C/E."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "The degree is 120 hp of courses from the programme plan, the thesis included.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "Courses from outside the programme plan can be part of the 120 hp after a special decision by the programme board."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "godkänt på alla obligatoriska kurser samt en kurs markerad med O/V.",
+      "en": "All compulsory courses, and one course marked O/V (compulsory/elective), must be passed."
+    },
+    {
+      "kind": "one-of",
+      "heading": "Termin 3 HT 2028",
+      "sv": "TMPM10 alternativt TMAL07+TMAL08 måste ingå i examen.",
+      "en": "Either TMPM10 Project Course Advanced - Applied Mechanics, or both TMAL07 Prototype Realization - Project Course and TMAL08 Aircraft Systems Engineering - Project Course, must be in the degree.",
+      "courses": [
+        "TMPM10",
+        "TMAL07",
+        "TMAL08"
+      ]
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: … minst 30 hp kurser från huvudområdet (flygteknik) … 30 hp examensarbete inom huvudområdet (flygteknik)",
+      "en": "The degree needs 90 hp at avancerad nivå. They include at least 30 hp of courses in the huvudområde Flygteknik (Aeronautical Engineering) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: … minst 30 hp kurser från huvudområdet (flygteknik)",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Flygteknik (Aeronautical Engineering). The thesis comes on top of them.",
+      "mainFields": [
+        "Flygteknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "30 hp examensarbete inom huvudområdet (flygteknik) … ett examensarbete inom huvudområdet flygteknik presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
+      "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Flygteknik (Aeronautical Engineering), presented and passed under the rules of the Institute of Technology (LiTH).",
+      "mainFields": [
+        "Flygteknik"
+      ],
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra avseende innehåll får inte ingå i examen.",
+      "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
+      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    }
+  ]
+}

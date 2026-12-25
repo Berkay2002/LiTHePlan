@@ -1,0 +1,78 @@
+{
+  "programme": "6MSUS",
+  "admission": "HT 2027",
+  "url": "https://studieinfo.liu.se/program/6MSUS/6582",
+  "mainFields": [
+    "Energi- och miljöteknik"
+  ],
+  "remarks": [
+    "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
+    "Left out: PhD courses can be taken after approval by the executive committee of the programme board (no number in the text).",
+    "The plan has no specialisations and no row notes. Electives stand only in term 3, next to the 12 hp project course TMPE10.",
+    "Swedish and English syllabus state the same requirements.",
+    "Left out: the thesis must be based on scientific content of high quality and be done in close contact with the research groups. It limits no course and no credits."
+  ],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "The degree is 120 hp in total, thesis included.",
+      "minCredits": 120,
+      "includesThesis": true
+    },
+    {
+      "kind": "outside",
+      "heading": "Examenskrav",
+      "sv": "kurskrav på totalt 120 högskolepoäng från programplanen, eller efter särskilt beslut från programnämnden, inklusive examensarbete.",
+      "en": "The 120 hp come from the programme plan, or from other courses after a special decision by the programme board."
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "godkänt på alla obligatoriska kurser",
+      "en": "All compulsory courses must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (energi- och miljöteknik) 30 hp examensarbete inom huvudområdet (energi- och miljöteknik)",
+      "en": "90 hp must be at avancerad nivå. They must include at least 30 hp of courses in the huvudområde Energi- och miljöteknik (Energy and Environmental Engineering) and the 30 hp thesis in it.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (energi- och miljöteknik)",
+      "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Energi- och miljöteknik (Energy and Environmental Engineering). The thesis comes on top of them.",
+      "mainFields": [
+        "Energi- och miljöteknik"
+      ],
+      "minAdvancedCredits": 30
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "30 hp examensarbete inom huvudområdet (energi- och miljöteknik) ett examensarbete i huvudområdet energi- och miljöteknik och godkänt i enlighet med LiTH:s bestämmelser.",
+      "en": "The degree needs a 30 hp thesis in the huvudområde Energi- och miljöteknik (Energy and Environmental Engineering), passed according to the rules of the Institute of Technology.",
+      "mainFields": [
+        "Energi- och miljöteknik"
+      ],
+      "minCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "not-together",
+      "heading": "Examenskrav",
+      "sv": "Kurser som överlappar varandra avseende innehåll får inte ingå i examen.",
+      "en": "Courses whose content overlaps are not allowed in the degree."
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
+      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    }
+  ]
+}

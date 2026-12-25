@@ -157,7 +157,7 @@ if (import.meta.main) {
       url,
     } of catalogue.programmes) {
       const source = await readRules(code);
-      if (source.url !== url.replace("/en/", "/")) {
+      if (source.url.replace("/en/", "/") !== url.replace("/en/", "/")) {
         throw new Error(
           `${code}: rules from ${source.url}, courses from ${url}`
         );

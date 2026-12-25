@@ -1,0 +1,130 @@
+{
+  "programme": "6CKTS",
+  "admission": "HT 2024",
+  "url": "https://studieinfo.liu.se/program/6CKTS/5729",
+  "mainFields": ["Transportsystem", "Industriell ekonomi", "Elektroteknik"],
+  "rules": [
+    {
+      "kind": "total",
+      "heading": "Examenskrav",
+      "sv": "För att uppfylla krav för civilingenjörsexamen i Kommunikation, transport och samhälle, 300 hp, ska studenten, med godkänt resultat, ha fullgjort: … Valbara kurser från programplanen så att kravet på 300 hp uppnås.",
+      "en": "The degree needs 300 hp of passed courses. Elective courses from the programme plan fill what is left after the other requirements.",
+      "minCredits": 300,
+      "includesThesis": true
+    },
+    {
+      "kind": "compulsory",
+      "heading": "Examenskrav",
+      "sv": "ska studenten, med godkänt resultat, ha fullgjort: … Samtliga obligatoriska kurser från programplanen.",
+      "en": "All compulsory courses in the programme plan must be passed."
+    },
+    {
+      "kind": "advanced",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp på avancerad nivå (A). Däri ska ingå: … kurser om minst 30 hp på avancerad nivå inom det valda huvudområdet … examensarbete på 30 hp på avancerad nivå inom det valda huvudområdet",
+      "en": "At least 90 hp must be at avancerad nivå. The 30 hp thesis counts towards the 90.",
+      "minAdvancedCredits": 90,
+      "includesThesis": true
+    },
+    {
+      "kind": "main-field",
+      "heading": "Examenskrav",
+      "sv": "Minst 90 hp på avancerad nivå (A). Däri ska ingå: … kurser om minst 30 hp på avancerad nivå inom det valda huvudområdet",
+      "en": "The 90 hp at avancerad nivå must include courses of at least 30 hp at avancerad nivå in the huvudområde you choose. The thesis comes on top of these.",
+      "minAdvancedCredits": 30,
+      "mainFields": ["Transportsystem", "Industriell ekonomi", "Elektroteknik"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Självständigt arbete (examensarbete)",
+      "sv": "Tillåtna huvudområden för masterexamen i samband med civilingenjörsexamen från programmet Kommunikation, transport och samhälle är Transportsystem, Industriell ekonomi och Elektroteknik.",
+      "en": "The master's degree can be taken in one of these huvudområden: Transportsystem, Industriell ekonomi or Elektroteknik.",
+      "mainFields": ["Transportsystem", "Industriell ekonomi", "Elektroteknik"]
+    },
+    {
+      "kind": "profile",
+      "heading": "Profiler",
+      "sv": "En av dessa masterprofiler måste följas. Profilkurser motsvarande minst 24 hp på avancerad nivå krävs för examen. … val av masterprofil görs inför termin 8. … Kurser om minst 24 hp på avancerad nivå inom vald masterprofil.",
+      "en": "You must follow one of the three master profiles, chosen before term 8, with courses of at least 24 hp at avancerad nivå in it.",
+      "minAdvancedCredits": 24
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["KMPF"],
+      "sv": "Planering av försörjningskedjor /Supply Chain Planning/ - huvudområdet är Transportsystem eller Industriell ekonomi beroende på examensarbetets inriktning",
+      "en": "The huvudområde of the master profile Supply Chain Planning is Transportsystem or Industriell ekonomi, depending on what the thesis is about.",
+      "mainFields": ["Transportsystem", "Industriell ekonomi"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["KMTA"],
+      "sv": "Trafikanalys /Traffic Analysis/ - huvudområde Transportsystem",
+      "en": "The huvudområde of the master profile Traffic Analysis is Transportsystem.",
+      "mainFields": ["Transportsystem"]
+    },
+    {
+      "kind": "main-field",
+      "heading": "Profiler",
+      "specialisations": ["KMSS"],
+      "sv": "Smarta städer /Smart Cities/ - huvudområdet är Transportsystem eller Elektroteknik beroende på examensarbetets inriktning",
+      "en": "The huvudområde of the master profile Smart Cities is Transportsystem or Elektroteknik, depending on what the thesis is about.",
+      "mainFields": ["Transportsystem", "Elektroteknik"]
+    },
+    {
+      "kind": "thesis",
+      "heading": "Examenskrav",
+      "sv": "examensarbete på 30 hp på avancerad nivå inom det valda huvudområdet … Examensarbete omfattande 30 hp på avancerad nivå eller motsvarande examinerat vid Tekniska högskolan vid Linköpings universitet.",
+      "en": "A 30 hp thesis at avancerad nivå (or equivalent) in the huvudområde you choose, examined at the Institute of Technology at Linköping University (LiTH).",
+      "minAdvancedCredits": 30,
+      "includesThesis": true
+    },
+    {
+      "kind": "other",
+      "heading": "Examenskrav",
+      "sv": "Kandidatarbete om minst 15 hp med fördjupning på G2-nivå.",
+      "en": "A bachelor's project of at least 15 hp, with specialisation at G2 level. It is done in term 6.",
+      "minCredits": 15
+    },
+    {
+      "kind": "outside",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "De obligatoriska kurserna måste ingå i examen, de valbara får ingå i examen medan frivilliga inte kan räknas in i examen från KTS-programmet.",
+      "en": "Compulsory courses must be in the degree and elective courses may be. Voluntary courses (F) can't count towards it."
+    },
+    {
+      "kind": "not-together",
+      "heading": "Undervisnings- och arbetsformer",
+      "sv": "Kurser som överlappar varandra innehållsmässigt får ej ingå i examen samtidigt.",
+      "en": "Courses whose content overlaps can't both be in the degree."
+    },
+    {
+      "kind": "maths",
+      "heading": "Examenskrav",
+      "sv": "Minst 45 hp sammantaget från kurser på grundnivå (G1, G2) och avancerad nivå (A) i matematik/tillämpning inom matematik. Detta krav uppfylls med obligatoriska kurser på programmet.",
+      "en": "At least 45 hp in total from courses at grundnivå (G1, G2) and avancerad nivå (A) in mathematics or applications of mathematics. The programme's compulsory courses cover this.",
+      "minCredits": 45
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+      "minCredits": 150
+    },
+    {
+      "kind": "access",
+      "heading": "Tillträdeskrav till högre termin eller kurser",
+      "sv": "För tillträde till examensarbetet på masternivå, se förkunskapskrav i kursplanen.",
+      "en": "What you need before you can start the master's thesis is in the prerequisites of the thesis course's syllabus."
+    }
+  ],
+  "remarks": [
+    "Each profile has exactly 24 hp at avancerad nivå in the plan, all of it compulsory (TNK103 included), so taking all its courses meets the 24 hp. TNK103 is listed both as compulsory for everyone and in each profile.",
+    "The huvudområde of KMPF and KMSS depends on the thesis, so it can't be read from the courses alone.",
+    "The bachelor's project (kandidatarbete, term 6) has the kind \"other\", since \"thesis\" means the master's thesis here.",
+    "The row notes on TINT02 in term 8 are about campus and summer distance courses, not requirements.",
+    "PhD courses can count after an application to the programme board; no number, so not a rule."
+  ]
+}
