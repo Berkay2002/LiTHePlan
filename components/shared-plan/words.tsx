@@ -37,12 +37,12 @@ export const describeIssue = (issue: PlanIssue, name: NameTerm): ReactNode => {
     case "clash":
       return (
         <>
-          <span className="mark">{joinWords(issue.courseIds)}</span> are at the
-          same time, {describePlaces(issue.places)}.
+          <span className="mark">{joinWords(issue.courseIds)} clash</span>:{" "}
+          {describePlaces(issue.places)}.
         </>
       );
     case "excluded":
-      return `${joinWords(issue.courseIds)} can’t be in the same degree.`;
+      return `${joinWords(issue.courseIds)} can’t both count in one degree.`;
     case "not-given":
       return `${issue.courseId} is given in term ${joinWords(issue.givenIn.map(name))}, not in term ${name(issue.term)}.`;
     default:

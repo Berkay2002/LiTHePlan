@@ -8,7 +8,7 @@ import "./shared-plan.css";
 export function Ways() {
   return (
     <div className="shared-ways">
-      <ButtonLink href="/">Find courses</ButtonLink>
+      <ButtonLink href="/">All courses</ButtonLink>
       <ButtonLink href="/profile/edit" quiet>
         My plan
       </ButtonLink>
