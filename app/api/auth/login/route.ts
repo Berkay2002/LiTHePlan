@@ -1,4 +1,3 @@
-import { addBreadcrumb, captureException } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
@@ -83,12 +82,6 @@ export async function POST(request: NextRequest) {
     const { identifier, password } = validationResult.data;
     const normalizedIdentifier = normalizeIdentifier(identifier);
 
-    addBreadcrumb({
-      category: "auth",
-      message: "Resolving login identifier",
-      level: "info",
-    });
-
     const email = await resolveLoginEmail(normalizedIdentifier);
     if (!email) {
       logger.warn("Login failed due to invalid credentials", {
@@ -135,13 +128,6 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     logger.error("Unexpected error in login route", error, {
       requestId,
-    });
-
-    captureException(error, {
-      tags: { flow: "auth-login" },
-      contexts: {
-        request: { requestId },
-      },
     });
 
     return NextResponse.json(errorResponse(SIGN_IN_UNAVAILABLE, requestId), {

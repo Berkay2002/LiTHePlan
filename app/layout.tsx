@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { PlanToasts } from "@/components/a/plan-toasts";
 import { PlanProvider } from "@/components/plan/plan-provider";
-import StructuredData from "@/components/seo/StructuredData";
-import { ThemeProvider } from "@/components/theme-provider";
+import { PlanToasts } from "@/components/plan/plan-toasts";
+import StructuredData from "@/components/site/structured-data";
+import { ThemeProvider } from "@/components/site/theme-provider";
 import { catalogue } from "@/lib/catalogue";
 import { anek } from "./fonts";
 import "./globals.css";
@@ -12,7 +12,7 @@ const DESCRIPTION = `Unofficial course planner for engineering students at Link√
 export const viewport: Viewport = {
   themeColor: [
     { color: "#e0dedc", media: "(prefers-color-scheme: light)" },
-    { color: "#3a1322", media: "(prefers-color-scheme: dark)" },
+    { color: "#2b2a2f", media: "(prefers-color-scheme: dark)" },
   ],
   viewportFit: "cover",
 };

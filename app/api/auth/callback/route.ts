@@ -1,4 +1,3 @@
-import { addBreadcrumb, captureException } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
 import { authLimiter, getClientIP } from "@/lib/rate-limit";
@@ -28,12 +27,6 @@ export async function GET(request: NextRequest) {
   const next = getSafeRedirectPath(searchParams.get("next"), origin);
 
   if (code) {
-    addBreadcrumb({
-      category: "auth",
-      message: "Starting code exchange for session",
-      level: "info",
-    });
-
     const supabase = await createClient();
     const { error, data } = await supabase.auth.exchangeCodeForSession(code);
 
@@ -77,13 +70,6 @@ export async function GET(request: NextRequest) {
     logger.error("Auth code exchange failed", error, {
       requestId,
       errorCode: error.code,
-    });
-
-    captureException(error, {
-      tags: { flow: "auth-callback" },
-      contexts: {
-        request: { requestId },
-      },
     });
   } else {
     logger.warn("Auth callback called without code parameter", { requestId });
