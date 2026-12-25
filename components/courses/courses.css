@@ -29,6 +29,33 @@
     background: none;
   }
 
+  .search-field:has(.search-hint) {
+    container-type: inline-size;
+  }
+
+  .search-hint {
+    position: absolute;
+    left: 2.75rem;
+    display: none;
+    font-size: 1.0625rem;
+    color: var(--soft);
+    pointer-events: none;
+  }
+
+  input:placeholder-shown + .search-hint {
+    display: block;
+  }
+
+  .search-hint::before {
+    content: "Search";
+  }
+
+  @container (min-width: 14.5rem) {
+    .search-hint::before {
+      content: "Code, name or subject";
+    }
+  }
+
   .search-field input::placeholder {
     color: var(--soft);
     opacity: 1;
