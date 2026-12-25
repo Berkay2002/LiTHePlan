@@ -457,7 +457,7 @@
     }
 
     .landing-telling span {
-      animation: landing-say var(--story);
+      animation: landing-say var(--story) step-end;
     }
 
     .landing-telling span:nth-child(2) {
