@@ -274,11 +274,30 @@ describe("what the proof of December 2026 found missing", () => {
     expect(toExamination([oral])).toEqual(["MUN"]);
   });
 
+  it("counts an assignment as a written exam only when the university calls it one", () => {
+    const read = (name: string) =>
+      toExamination([{ code: "UPG1", credits: 3, grading: "U, G", name }]);
+    expect(read("Written examination during the course")).toEqual(["TEN"]);
+    expect(read("Oral and written examination")).toEqual(["TEN"]);
+    for (const name of [
+      "At-home examination",
+      "Hand-in examination",
+      "Individual examination",
+      "Written assignments",
+      "Optional written examination",
+    ]) {
+      expect(read(name)).not.toContain("TEN");
+    }
+  });
+
   it("holds the found courses right in the file itself", () => {
     const { courses, programmes }: Catalogue = JSON.parse(
       readFileSync("data/courses.json", "utf8")
     );
     const course = (id: string) => courses.find((one) => one.id === id);
+    for (const id of ["TFTB46", "TEIM10", "TEAE18", "TEIE42", "TNK114"]) {
+      expect(course(id)?.examination).toContain("TEN");
+    }
     expect(course("TFKE76")?.entryRequirements).toContain(
       "verified before the course starts"
     );

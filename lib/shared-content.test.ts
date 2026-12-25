@@ -21,6 +21,26 @@ describe("findSharedContent", () => {
     expect(shared.map(({ ids }) => ids)).toContainEqual(["TDDE01", "TBMI26"]);
   });
 
+  it("shows no word that is no subject when it stands alone", () => {
+    const shown = [
+      read("TDDC17", "TNM096"),
+      read("TDDD04", "TDTS08"),
+      read("TDDE01", "TNK130"),
+    ].flatMap(({ own, shared }) =>
+      [...own, ...shared].flatMap(({ words }) => words)
+    );
+    for (const word of [
+      "worlds",
+      "option",
+      "orientation",
+      "neighbors",
+      "branch",
+      "buses",
+    ]) {
+      expect(shown).not.toContain(word);
+    }
+  });
+
   it("finds nothing where there is nothing", () => {
     expect(read("TEAE01", "TMKT74").shared).toEqual([]);
   });

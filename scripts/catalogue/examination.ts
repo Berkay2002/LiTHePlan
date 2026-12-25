@@ -22,6 +22,10 @@ const VOLUNTARY = /^(?:voluntary|optional|frivillig)/i;
 
 /** An assignment (UPG) can be anything, so its name decides. */
 const byName = (name: string): Kind => {
+  // Only what the university itself calls a written exam: an "at-home examination" stays an assignment
+  if (/\bwritten exam/i.test(name)) {
+    return "TEN";
+  }
   if (/seminar/i.test(name)) {
     return "SEM";
   }

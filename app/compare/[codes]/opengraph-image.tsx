@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { describeVerdict, forStudent } from "@/components/compare/words";
 import { joinWords } from "@/components/plan/places";
 import { listedById } from "@/lib/catalogue";
-import { foldTerms, readCompared } from "@/lib/compare";
+import { drawTerms, readCompared } from "@/lib/compare";
 import {
   SHARE_COLOURS,
   SHARE_SIZE,
@@ -26,15 +26,17 @@ export default async function Image({
   params: Promise<{ codes: string }>;
 }) {
   const { codes } = readCompared(decodeURIComponent((await params).codes));
-  const { courses, nameTerm } = forStudent(
+  const student = forStudent(
     codes.flatMap((code) => listedById.get(code) ?? []),
     null
   );
+  const { courses, nameTerm } = student;
   if (courses.length === 0) {
     notFound();
   }
-  const { how, title } = describeVerdict(courses, nameTerm);
-  const terms = foldTerms(courses);
+  const { how, title } = describeVerdict(student);
+  // Only what the words say: where they fit, the clash of another choice stays on the page
+  const terms = drawTerms(courses).answer;
   const isPair = courses.length <= 2;
 
   return sharePicture(
@@ -57,8 +59,8 @@ export default async function Image({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: isPair ? 18 : 8,
-            marginTop: isPair ? 40 : 30,
+            gap: isPair ? 18 : 6,
+            marginTop: isPair ? 40 : 20,
           }}
         >
           {courses.map(({ id, name }) => (
@@ -96,10 +98,16 @@ export default async function Image({
             }}
           >
             <div style={{ fontSize: 40, fontWeight: 700 }}>{title}</div>
-            {/* Four names leave no room for the terms, and the drawing says them */}
-            {isPair ? (
-              <div style={{ fontSize: 28, fontWeight: 300 }}>{how}</div>
-            ) : null}
+            <div
+              style={{
+                display: "block",
+                fontSize: isPair ? 28 : 26,
+                fontWeight: 300,
+                lineClamp: 2,
+              }}
+            >
+              {how.replaceAll(/term (?=\d)/g, "term\u00a0")}
+            </div>
           </div>
         ) : null}
         <div

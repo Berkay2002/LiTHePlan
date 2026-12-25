@@ -8,6 +8,7 @@ import {
   compareHref,
   type ExamPart,
   groupExams,
+  hasWrittenExam,
   MOST_COMPARED,
   type Split,
   splitFacts,
@@ -21,25 +22,20 @@ import {
   splitText,
   sumUpProgrammes,
 } from "@/lib/course-page";
-import { describeCampus } from "@/lib/course-words";
+import { describeCampus, LANGUAGES } from "@/lib/course-words";
 import { findSharedContent } from "@/lib/shared-content";
 import type { CatalogueCourse } from "@/types/course";
 import { AddCourse } from "./add-course";
 import { CompareAnswer } from "./compare-answer";
 import { CompareForm } from "./compare-form";
 import { CopyLink } from "./copy-link";
+import { Examples } from "./examples";
 import { ExamLengths, HOURS_PER_HP, HourLengths, scheduledOf } from "./lengths";
 import { ProgrammeParts } from "./programme-parts";
 import { TakeOne } from "./take-one";
 import { guessProgramme, isPair } from "./words";
 import "@/components/shared-plan/shared-plan.css";
 import "./compare.css";
-
-const IN_LANGUAGE: Record<string, string> = {
-  English: "in English",
-  Swedish: "in Swedish",
-  "Swedish/English": "in Swedish, or English when somebody needs it",
-};
 
 const hoursOf = (course: CatalogueCourse) =>
   scheduledOf(course)
@@ -74,8 +70,9 @@ function headHours(courses: CatalogueCourse[]): [string, string] {
     return ["Hours", "in the timetable and on your own"];
   }
   if (courses.length === 2) {
+    const more = most.scheduled - least.scheduled;
     return [
-      `${most.scheduled - least.scheduled} more scheduled hours`,
+      `${more} more scheduled ${more === 1 ? "hour" : "hours"}`,
       `in ${most.id}`,
     ];
   }
@@ -86,9 +83,7 @@ function headHours(courses: CatalogueCourse[]): [string, string] {
 }
 
 function headExams(courses: CatalogueCourse[]): [string, string] {
-  const without = courses.filter(
-    ({ modules }) => !groupExams(modules).some(({ kind }) => kind === "TEN")
-  );
+  const without = courses.filter(({ modules }) => !hasWrittenExam(modules));
   return without.length > 0 && without.length < courses.length
     ? ["No written exam", `in ${joinWords(without.map(({ id }) => id))}`]
     : ["How they are examined", ""];
@@ -115,7 +110,9 @@ const FACTS: {
   { name: "Taught", valuesOf: (course) => [describeCampus(course)] },
   {
     name: "Language",
-    valuesOf: ({ language }) => [IN_LANGUAGE[language ?? ""] ?? "not stated"],
+    valuesOf: ({ language }) => [
+      LANGUAGES[language ?? ""] ?? "Language not stated",
+    ],
   },
 ];
 
@@ -131,11 +128,17 @@ const joinSame = (some: Split["some"]) => {
 
 /** What tells them apart in words, and one quiet line for all that doesn't. */
 function Facts({ courses }: { courses: CatalogueCourse[] }) {
+  const everyone = courses.length === 2 ? "both" : "all";
   const facts = FACTS.map(({ name, valuesOf }) => ({
     name,
     ...splitFacts(courses, valuesOf),
   }));
-  const common = facts.flatMap((fact) => fact.common);
+  const common = facts
+    .filter(({ some }) => some.length === 0)
+    .flatMap((fact) => fact.common)
+    .map((value) =>
+      value.replace(/^(?=Taught|Language)./, (letter) => letter.toLowerCase())
+    );
   if (isSame(courses, hoursOf)) {
     common.push(hoursOf(courses[0]));
   }
@@ -144,9 +147,14 @@ function Facts({ courses }: { courses: CatalogueCourse[] }) {
       <dl>
         {facts
           .filter(({ some }) => some.length > 0)
-          .map(({ name, some }) => (
+          .map(({ common: shared, name, some }) => (
             <div key={name}>
               <dt>{name}</dt>
+              {shared.length > 0 ? (
+                <dd>
+                  {shared.join(", ")} <b>{everyone}</b>
+                </dd>
+              ) : null}
               {joinSame(some).map(({ ids, values }) => (
                 <dd key={ids}>
                   {values.join(", ")} <b>{ids}</b>
@@ -157,8 +165,7 @@ function Facts({ courses }: { courses: CatalogueCourse[] }) {
       </dl>
       {common.length > 0 ? (
         <p className="compare-same">
-          The same for {courses.length === 2 ? "both" : "all"}:{" "}
-          {common.join(", ")}.
+          The same for {everyone}: {common.join(", ")}.
         </p>
       ) : null}
     </section>
@@ -247,56 +254,64 @@ function Before({ courses }: { courses: CatalogueCourse[] }) {
   );
 }
 
+/** "Both speak of", or by name when only some of them do. */
+const headShared = (ids: string[], count: number) => {
+  if (ids.length < count) {
+    return `${joinWords(ids)} share`;
+  }
+  return count === 2 ? "Both speak of" : "All of them speak of";
+};
+
 /** What they teach in common, large, and what else each of them speaks of. */
 function Content({ courses }: { courses: CatalogueCourse[] }) {
   // The words of a Swedish text are never those of an English one, so nothing can be said of what they share
   const inEnglish = courses.filter(
     ({ content }) => content && languageOf(content) === "en"
   );
-  const silent = courses.filter((one) => !inEnglish.includes(one));
   const { own, shared } = findSharedContent(inEnglish);
-  // One word alone says nothing about a course
-  const others = own.filter(({ words }) => words.length > 1);
-  if (inEnglish.length < 2 || shared.length + others.length === 0) {
+  if (own.every(({ words }) => words.length === 0) && shared.length === 0) {
     return null;
   }
+  const describeOwn = ({ content, id }: CatalogueCourse) => {
+    const words = own.find((one) => one.id === id)?.words ?? [];
+    if (words.length > 0) {
+      const isAlso = shared.some(({ ids }) => ids.includes(id));
+      return `${isAlso ? "Also " : ""}${words.join(", ")}`;
+    }
+    if (!content) {
+      return "Content not stated";
+    }
+    if (languageOf(content) !== "en") {
+      return "Described in Swedish only";
+    }
+    return shared.some(({ ids }) => ids.includes(id)) ? null : (
+      <Link className="text-link" href={`/course/${id}`}>
+        Read its content
+      </Link>
+    );
+  };
   return (
     <section className="compare-content">
       {shared.length > 0 ? (
-        <>
-          <h2>
-            {courses.length === 2 ? "Both speak of" : "They have in common"}
-          </h2>
-          <ul className="compare-shared">
-            {shared.map(({ ids, words }) => (
-              <li key={ids.join()}>
-                {words.join(", ")}{" "}
-                {courses.length === 2 ? null : <b>{ids.join(" ")}</b>}
-              </li>
-            ))}
-          </ul>
-        </>
+        shared.map(({ ids, words }) => (
+          <div className="compare-shared" key={ids.join()}>
+            <h2>{headShared(ids, courses.length)}</h2>
+            <p>{words.join(", ")}</p>
+          </div>
+        ))
       ) : (
-        <Head>{["No subject word in common", "on their pages"]}</Head>
+        <h2>What each speaks of</h2>
       )}
       <ul className="compare-columns" data-pair={isPair(courses)}>
-        {others.map(({ id, words }) => (
-          <li key={id}>
-            <b className="compare-code">{id}</b>
-            <p>
-              {shared.length > 0 ? "Also " : ""}
-              {words.join(", ")}
-            </p>
-          </li>
-        ))}
-        {silent.map(({ content, id }) => (
-          <li key={id}>
-            <b className="compare-code">{id}</b>
-            <p>
-              {content ? "Described in Swedish only" : "Content not stated"}
-            </p>
-          </li>
-        ))}
+        {courses
+          .map((course) => ({ id: course.id, words: describeOwn(course) }))
+          .filter(({ words }) => words !== null)
+          .map(({ id, words }) => (
+            <li key={id}>
+              <b className="compare-code">{id}</b>
+              <p>{words}</p>
+            </li>
+          ))}
       </ul>
     </section>
   );
@@ -381,6 +396,15 @@ function Differences({ courses }: { courses: CatalogueCourse[] }) {
           <section>
             <Head>{headExams(courses)}</Head>
             <ExamLengths courses={exams} most={most} />
+            {exams
+              .filter(
+                ({ course, parts }) =>
+                  hasWrittenExam(course.modules) &&
+                  !parts.some(({ kind }) => kind === "TEN")
+              )
+              .map(({ course: { id } }) => (
+                <p key={id}>{id} also has a written exam that gives 0 hp</p>
+              ))}
             {doubled.map(({ course: { credits, id } }) => (
               <p className="compare-same" key={id}>
                 Some parts of {id} replace each other: together they give{" "}
@@ -466,6 +490,7 @@ export function ComparePage({
           ) : null}
         </CompareAnswer>
         {courses.length > 1 ? <Differences courses={courses} /> : null}
+        {courses.length === 0 ? <Examples /> : null}
       </div>
       <LazyQuestions terms={catalogue.terms} />
     </article>
