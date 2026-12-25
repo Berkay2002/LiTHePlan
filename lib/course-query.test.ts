@@ -6,6 +6,8 @@ import {
   findCourses,
   forProgramme,
   readQuery,
+  readSort,
+  sortCourses,
   writeQuery,
 } from "./course-query";
 
@@ -136,5 +138,20 @@ describe("the query in the address", () => {
     expect(readQuery(new URLSearchParams("term=12&block=x&level=q"))).toEqual(
       EMPTY_QUERY
     );
+  });
+});
+
+describe("the student's own order", () => {
+  it("sorts by name, code and time, and leaves the found order alone", () => {
+    const some = findCourses(courses, { ...EMPTY_QUERY, programme: "6CDDD" });
+    expect(sortCourses(some, null, null)).toBe(some);
+    expect(sortCourses(some, "code", null).map(({ id }) => id)).toEqual(
+      some.map(({ id }) => id).sort()
+    );
+    const [first] = sortCourses(some, "time", 8);
+    const [place] = first.offerings.filter(({ term }) => term === 8);
+    expect(place?.periods[1]).toContain(1);
+    expect(readSort("time")).toBe("time");
+    expect(readSort("nonsense")).toBeNull();
   });
 });

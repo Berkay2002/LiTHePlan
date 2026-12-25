@@ -43,66 +43,6 @@ export interface StudentProfile {
 }
 
 /**
- * Profile state interface for managing current profile state
- */
-export interface ProfileState {
-  /** Currently active profile or null if none */
-  current_profile: StudentProfile | null;
-
-  /** Whether profile is in editing mode */
-  is_editing: boolean;
-
-  /** Whether there are unsaved changes */
-  unsaved_changes: boolean;
-}
-
-/**
- * Pinboard operation types for type safety
- */
-export type PinboardOperation =
-  | { type: "ADD_COURSE"; course: Course; term: MasterProgramTerm }
-  | { type: "REMOVE_COURSE"; courseId: string; term: MasterProgramTerm }
-  | { type: "CLEAR_TERM"; term: MasterProgramTerm }
-  | { type: "CLEAR_PROFILE" }
-  | { type: "LOAD_PROFILE"; profile: StudentProfile }
-  | { type: "SAVE_PROFILE" };
-
-/**
- * Profile validation result interface
- */
-export interface ProfileValidationResult {
-  advanced_credits: number;
-  errors: string[];
-  is_valid: boolean;
-  total_credits: number;
-  warnings: string[];
-}
-
-/**
- * Type guard to validate if an object conforms to the StudentProfile interface
- */
-export function isValidStudentProfile(
-  profile: unknown
-): profile is StudentProfile {
-  if (!profile || typeof profile !== "object") {
-    return false;
-  }
-
-  const profileObj = profile as Record<string, unknown>;
-
-  return (
-    typeof profileObj.id === "string" &&
-    typeof profileObj.name === "string" &&
-    profileObj.created_at instanceof Date &&
-    profileObj.updated_at instanceof Date &&
-    typeof profileObj.terms === "object" &&
-    profileObj.terms !== null &&
-    typeof profileObj.metadata === "object" &&
-    profileObj.metadata !== null
-  );
-}
-
-/**
  * Create a new empty student profile
  */
 export function createEmptyProfile(name = "My Master's Plan"): StudentProfile {

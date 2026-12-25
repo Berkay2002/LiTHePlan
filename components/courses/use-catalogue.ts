@@ -12,13 +12,16 @@ import { usePlan } from "@/components/plan/plan-provider";
 import { showList } from "@/components/plan/plan-strip";
 import {
   type CourseQuery,
+  type CourseSort,
   countFilters,
   EMPTY_QUERY,
   findCourses,
   readQuery,
+  readSort,
+  sortCourses,
   writeQuery,
 } from "@/lib/course-query";
-import type { ListedCourse } from "@/types/course";
+import type { ListedCourse, Programme } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
 const ADDRESS_WAITS_MS = 300;
@@ -27,8 +30,11 @@ const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** What the student is looking for, what that finds, and the address that says it. */
-export function useCatalogue() {
-  const { courses, plan, programme, setProgramme } = usePlan();
+export function useCatalogue(programmes: Pick<Programme, "code">[]) {
+  const { courses, plan, programme: chosen, setProgramme } = usePlan();
+  // An old link, or a programme that is no longer in the data.
+  const isKnown = programmes.some(({ code }) => code === chosen);
+  const programme = isKnown ? chosen : null;
   const [filters, setFilters] = useState<CourseQuery>(EMPTY_QUERY);
   /** The plan as it was when "fits my plan" was turned on, so that adding a course doesn't empty the list. */
   const [fitsWith, setFitsWith] = useState<StudentProfile | "latest" | null>(
@@ -36,6 +42,7 @@ export function useCatalogue() {
   );
   /** The student has said that they want to see everything, whatever programme. */
   const [wantsAll, setWantsAll] = useState(false);
+  const [sort, setSort] = useState<CourseSort | null>(null);
   const [isAddressRead, setIsAddressRead] = useState(false);
 
   const query = useMemo(
@@ -53,11 +60,18 @@ export function useCatalogue() {
     setFilters(wanted);
     setFitsWith(params.has("fits") ? "latest" : null);
     setWantsAll(params.has("all"));
+    setSort(readSort(params.get("sort")));
     if (wanted.programme) {
       setProgramme(wanted.programme);
     }
     setIsAddressRead(true);
   }, [setProgramme]);
+
+  useEffect(() => {
+    if (chosen && !isKnown) {
+      setProgramme(null);
+    }
+  }, [chosen, isKnown, setProgramme]);
 
   useEffect(() => {
     if (!isAddressRead) {
@@ -76,6 +90,9 @@ export function useCatalogue() {
       if (wantsAll && !query.programme) {
         params.set("all", "1");
       }
+      if (sort) {
+        params.set("sort", sort);
+      }
       if (demo) {
         params.set("demo", demo);
       }
@@ -90,7 +107,7 @@ export function useCatalogue() {
       clearTimeout(timer);
       window.removeEventListener("click", write, true);
     };
-  }, [query, fits, wantsAll, isAddressRead]);
+  }, [query, fits, sort, wantsAll, isAddressRead]);
 
   // "latest" becomes the plan itself as soon as there is one.
   if (fitsWith === "latest" && plan && courses) {
@@ -121,21 +138,32 @@ export function useCatalogue() {
       });
   }, [courses, fitsWith]);
 
-  const found = useMemo(() => search?.(sought) ?? null, [search, sought]);
+  const found = useMemo(
+    () => search && sortCourses(search(sought), sort, sought.term),
+    [search, sort, sought]
+  );
   /** What the words find outside the student's programme: often what somebody looks for by its code. */
   const elsewhere = useMemo(() => {
     if (!(search && found && sought.programme && sought.text.trim())) {
       return [];
     }
     const own = new Set(found.map(({ id }) => id));
-    return search({ ...sought, programme: null, specialisation: null }).filter(
-      ({ id }) => !own.has(id)
+    const all = search({ ...sought, programme: null, specialisation: null });
+    return sortCourses(
+      all.filter(({ id }) => !own.has(id)),
+      sort,
+      sought.term
     );
-  }, [search, found, sought]);
+  }, [search, found, sort, sought]);
 
   const change = useCallback((next: Partial<CourseQuery>) => {
     setFilters((before) => ({ ...before, ...next }));
     setFitsWith((before) => before && "latest");
+    // The lists beside the search field can be used from far down in the page: the answer starts from its first row.
+    const head = document.querySelector(".list-head")?.getBoundingClientRect();
+    if (head && head.bottom < 0) {
+      requestAnimationFrame(() => showList(true));
+    }
   }, []);
 
   const isDecided = programme !== null || wantsAll || isNarrowed;
@@ -186,5 +214,7 @@ export function useCatalogue() {
       (on: boolean) => setFitsWith(on ? "latest" : null),
       []
     ),
+    setSort,
+    sort,
   };
 }
