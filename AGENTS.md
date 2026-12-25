@@ -45,7 +45,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 - Read them through `offeringsFor(course, programme)`: some courses have a term that only master's students have.
 - Terms are 7, 8 and 9 in the data, also for the two-year master's programmes. Those students read 1, 2 and 3: `termNumber(term, kind)`.
 - An exclusion ("can't count together") often stands on only one of the two courses. `lib/course-conflict-utils.ts` looks both ways.
-- Credits count once per course, in the term it is placed in.
+- Credits count once per course, in the term it is placed in. The university states them for the whole course only: a piece that is one of two says “6 hp in all”, never a share.
+- `periods: { 1: [3], 2: [] }` means that the course runs in period 2 too, without a set block. It is drawn there, under the four blocks.
 
 ## Plans and accounts
 
