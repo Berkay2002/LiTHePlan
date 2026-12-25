@@ -5,18 +5,27 @@ import type {
   Offering,
   StudyTerm,
 } from "@/types/course";
+import { toExamination } from "./examination";
 import { fetchedOn, getPage, SOURCE } from "./fetch";
 import { required } from "./html";
+import { type CoursePage, parseCourse } from "./parse-course";
 import {
   type PlanRow,
   parseAdmissions,
   parseProgramme,
 } from "./parse-programme";
+import { readRestrictions } from "./restrictions";
 
 const ADMISSION = "HT 2024";
 const TERMS = [7, 8, 9] as const;
+const NO_MAIN_FIELD = "Inget huvudområde";
 
-type Row = PlanRow & { campus: string; programme: string; term: StudyTerm };
+type PlannedRow = PlanRow & { programme: string; term: StudyTerm };
+type Row = PlannedRow & { campus: string };
+interface Pages {
+  en: CoursePage;
+  sv: CoursePage;
+}
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 const sorted = <T>(values: Iterable<T>) => [...values].sort();
@@ -43,8 +52,7 @@ async function readProgrammes() {
     unique([...search.matchAll(/\/program\/(6C[A-Z]{3})\//g)].map((m) => m[1]))
   );
   const programmes: Catalogue["programmes"] = [];
-  const rows: Row[] = [];
-  const names = new Map<string, string>();
+  const rows: PlannedRow[] = [];
   const terms = {} as Catalogue["terms"];
 
   for (const code of codes) {
@@ -79,9 +87,6 @@ async function readProgrammes() {
       }
       terms[term] = plan.terms[term];
     }
-    for (const row of swedish.rows) {
-      names.set(row.code, row.name);
-    }
     programmes.push({
       code,
       name: plan.name,
@@ -91,21 +96,72 @@ async function readProgrammes() {
     });
     for (const row of plan.rows) {
       if (TERMS.includes(row.term as StudyTerm)) {
-        rows.push({
-          ...row,
-          // shortcut: the plan only names the programme's campus, replaced by the course page's own table next
-          campus: row.code.startsWith("TN")
-            ? "Norrköping"
-            : row.code === "TSBK38"
-              ? plan.campus
-              : "Linköping",
-          programme: code,
-          term: row.term as StudyTerm,
-        });
+        rows.push({ ...row, programme: code, term: row.term as StudyTerm });
       }
     }
   }
-  return { names, programmes, rows, terms };
+  return { programmes, rows, terms };
+}
+
+/** "Linköping, Valla" is Linköping. A course without a place is "Distans", as in saved plans. */
+const cityOf = (campus: string) =>
+  /^(?:Distance|Ortsoberoende)$/.test(campus)
+    ? "Distans"
+    : campus.split(",")[0];
+
+/** Both languages of a course page. They must agree on everything that isn't language. */
+async function readCourse(code: string): Promise<Pages> {
+  const en = parseCourse(await mustGet(`/en/kurs/${code}`));
+  const sv = parseCourse(await mustGet(`/kurs/${code}`));
+  const facts = ({
+    credits,
+    edition,
+    level,
+    mainFields,
+    modules,
+    offered,
+  }: CoursePage) =>
+    JSON.stringify([
+      credits,
+      edition,
+      level,
+      mainFields.length,
+      modules.map((module) => [module.code, module.credits, module.grading]),
+      sorted(
+        offered.map((row) =>
+          [
+            row.plan,
+            row.term.slice(0, 2),
+            row.period,
+            row.block,
+            cityOf(row.campus),
+          ].join()
+        )
+      ),
+    ]);
+  if (en.code !== code || facts(en) !== facts(sv)) {
+    throw new Error(`${code}: the English and Swedish pages differ`);
+  }
+  return { en, sv };
+}
+
+/** The plans don't say where a course is given, the course page does: per programme and period when it varies. */
+function campusOf(row: PlannedRow, page: CoursePage): string {
+  const cities = (rows: CoursePage["offered"]) =>
+    unique(rows.map(({ campus }) => cityOf(campus)).filter(Boolean));
+  const all = cities(page.offered);
+  const own = page.offered.filter(
+    ({ period, programme }) =>
+      programme === row.programme &&
+      period.split(", ").includes(String(row.period))
+  );
+  const [city, ...others] = all.length > 1 ? cities(own) : all;
+  if (!city || others.length > 0) {
+    throw new Error(
+      `${row.code} in ${row.programme}: campus is ${all.join(" or ") || "missing"}`
+    );
+  }
+  return city;
 }
 
 /** One offering per occasion: rows with "*" are one course over both periods, rows without are one occasion each. */
@@ -180,7 +236,7 @@ function flatten(offerings: Offering[], split: boolean) {
 
 function toCourse(
   rows: Row[],
-  names: Map<string, string>,
+  { en, sv }: Pages,
   programmes: Catalogue["programmes"]
 ): CatalogueCourse {
   const [{ code, credits, level, name, split }] = rows;
@@ -189,6 +245,34 @@ function toCourse(
       throw new Error(`${code}: programmes disagree on credits, level or pace`);
     }
   }
+  if (en.credits !== credits || en.level !== level) {
+    throw new Error(`${code}: the page and the plans disagree`);
+  }
+  // Exclusions are often written on only one of the two pages, so both count
+  const restrictions = [en, sv].map(readRestrictions);
+  const unknown = restrictions.flatMap((one) => one.unknown);
+  if (unknown.length > 0) {
+    throw new Error(`${code}: what does this mean? ${unknown.join(" | ")}`);
+  }
+  const enNotice = en.sections["Specific information"] ?? "";
+  const svNotice = sv.sections["Särskild information"] ?? "";
+  // TRTE18 says only in Swedish that it can't be chosen freely from semester 7
+  const onlyInSwedish =
+    svNotice.includes("Ej generellt valbar") &&
+    !enNotice.includes("Not generically selectable");
+  const specificInformation = onlyInSwedish
+    ? [enNotice, svNotice].filter(Boolean).join("\n")
+    : enNotice || svNotice;
+  const excludes = sorted(unique(restrictions.flatMap((one) => one.excludes)));
+  // TATA55 and TATA74 are coordinated by a note in the plans only
+  const planText = rows.flatMap((row) => row.notes).join("\n");
+  const fromPlans = readRestrictions({
+    code,
+    sections: { "Specific information": planText },
+  });
+  const coordinatedWith = sorted(
+    unique([...restrictions, fromPlans].flatMap((one) => one.coordinatedWith))
+  );
   const offerings = toOfferings(rows);
   const inProgrammes = [
     ...new Map(
@@ -211,7 +295,7 @@ function toCourse(
   return {
     id: code,
     name,
-    nameSv: required(/.+/, names.get(code) ?? "", `${code} in Swedish`)[0],
+    nameSv: required(/.+/, sv.name, `${code} in Swedish`)[0],
     credits,
     level: level.startsWith("A") ? "avancerad nivå" : "grundnivå",
     levelCode: level,
@@ -238,23 +322,43 @@ function toCourse(
         text,
       })),
     }),
-    excludes: [],
-    examination: [],
-    huvudomraden: [],
-    modules: [],
+    excludes,
+    ...(coordinatedWith.length > 0 && { coordinatedWith }),
+    // The old wording: saved plans and older code read the codes out of it
+    notes:
+      excludes.length > 0
+        ? `The course may not be included in a degree together with: ${excludes.join(", ")}`
+        : null,
+    huvudomraden: sv.mainFields.filter((field) => field !== NO_MAIN_FIELD),
+    huvudomrade: sv.mainFields.join(", "),
+    examinator: en.examiner || null,
+    studierektor: en.director || null,
+    examination: toExamination(en.modules),
+    modules: en.modules,
+    // Where the English page leaves the text out, the Swedish one is better than nothing
+    prerequisites: en.prerequisites || sv.prerequisites,
+    content: en.content || sv.content,
+    ...(specificInformation && { specificInformation }),
     url: `${SOURCE}/en/kurs/${code}`,
   };
 }
 
-const { names, programmes, rows, terms } = await readProgrammes();
-const courses = [
-  ...group(
-    rows.filter((row) => !row.cancelled),
-    (row) => row.code
-  ).values(),
-]
-  .map((own) => toCourse(own, names, programmes))
-  .sort((a, b) => (a.id < b.id ? -1 : 1));
+const { programmes, rows, terms } = await readProgrammes();
+const courses: CatalogueCourse[] = [];
+for (const [code, own] of group(
+  rows.filter((row) => !row.cancelled),
+  (row) => row.code
+)) {
+  const pages = await readCourse(code);
+  courses.push(
+    toCourse(
+      own.map((row) => ({ ...row, campus: campusOf(row, pages.en) })),
+      pages,
+      programmes
+    )
+  );
+}
+courses.sort((a, b) => (a.id < b.id ? -1 : 1));
 
 const catalogue: Catalogue = {
   source: SOURCE,

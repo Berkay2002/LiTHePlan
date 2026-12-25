@@ -25,6 +25,7 @@ export default defineConfig({
       "hooks/**/*.test.tsx",
       "lib/**/*.test.ts",
       "lib/**/*.test.tsx",
+      "scripts/**/*.test.ts",
       "utils/**/*.test.ts",
       "utils/**/*.test.tsx",
     ],

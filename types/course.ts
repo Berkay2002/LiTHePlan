@@ -38,6 +38,9 @@ export interface Course {
   /** Course examiner/instructor */
   examinator?: string | null;
 
+  /** Course codes that can't be in the same degree, checked when the data is built. Missing in plans saved before 2027. */
+  excludes?: string[];
+
   /** Huvudområde (main subject area) - comma-separated string from database */
   huvudomrade?: string | null;
   /** Unique course identifier (e.g., 'TQXX33') */
@@ -49,14 +52,11 @@ export interface Course {
   /** Course name in English */
   name: string;
 
-  /** Course codes that can't be in the same degree, checked when the data is built. Missing in plans saved before 2027. */
-  excludes?: string[];
+  /** Optional notes about course restrictions or warnings */
+  notes?: string | null;
 
   /** When the course is given; the truth that term, period, block and pace are derived from. Missing in old saved plans. */
   offerings?: Offering[];
-
-  /** Optional notes about course restrictions or warnings */
-  notes?: string | null;
 
   /** Orientations (specializations within programs) this course belongs to */
   orientations?: string[];
@@ -143,6 +143,8 @@ export interface CatalogueCourse extends Course {
   /** What a programme plan says about the course, in the university's words. */
   planNotes?: { programmes: string[]; text: string }[];
   prerequisites?: string;
+  /** The course page's "Specific information" as it stands: exclusions, but also "not generally selectable from term 7". */
+  specificInformation?: string;
   url: string;
 }
 
@@ -164,6 +166,12 @@ export interface Catalogue {
   source: string;
   terms: Record<StudyTerm, string>;
 }
+
+/** What a page says about where the course data comes from. */
+export type CatalogueAbout = Pick<
+  Catalogue,
+  "admission" | "builtAt" | "source" | "terms"
+>;
 
 /** What the list, the filters and the plan need. Sent to the browser once, as /courses.json. */
 export type ListedCourse = Omit<
