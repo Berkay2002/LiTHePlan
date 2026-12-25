@@ -113,7 +113,7 @@
 
   .rule {
     display: grid;
-    grid-template-columns: var(--figure) minmax(0, 1fr);
+    grid-template-columns: min(var(--figure), 35%) minmax(0, 1fr);
     gap: 0.25rem 0.75rem;
     padding-block: 0.625rem;
   }
@@ -124,6 +124,7 @@
     font-weight: 400;
     font-stretch: 112%;
     line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .rule-label:not([data-amount]) {
