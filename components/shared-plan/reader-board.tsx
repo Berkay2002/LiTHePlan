@@ -27,6 +27,7 @@ function PieceLink({
   aside,
   course,
   isHalf = false,
+  isMarked,
   note,
   term,
 }: {
@@ -37,6 +38,8 @@ function PieceLink({
   course: Course;
   /** Only this period's half of the credits. */
   isHalf?: boolean;
+  /** Says so when the reader has the course too. */
+  isMarked: boolean;
   note?: string;
   term: MasterProgramTerm;
 }) {
@@ -58,7 +61,7 @@ function PieceLink({
       </span>
       <span className="reader-foot">
         <b>{course.id}</b>
-        <YoursToo id={course.id} />
+        {isMarked ? <YoursToo id={course.id} /> : null}
         {again && !isHalf ? null : (
           <span className="reader-credits">
             {describeCredits(course, isHalf)}
@@ -83,11 +86,14 @@ const noteFor = (course: Course, term: MasterProgramTerm) => {
 export function ReaderBoard({
   before = [],
   courses,
+  isMarked = true,
   term,
 }: {
   /** The courses of the term before, for the one that goes on into this. */
   before?: Course[];
   courses: Course[];
+  /** Whether courses the reader has too say so. */
+  isMarked?: boolean;
   term: MasterProgramTerm;
 }) {
   const { clashes, gaps, pieces, steps, unplaced } = layoutTerm(courses, term);
@@ -195,6 +201,7 @@ export function ReaderBoard({
                   }
                   course={one}
                   isHalf={span === 1 && isHalfHere(one, term)}
+                  isMarked={isMarked}
                   key={one.id}
                   term={term}
                 />
@@ -212,6 +219,7 @@ export function ReaderBoard({
           >
             <PieceLink
               course={course}
+              isMarked={isMarked}
               note="Goes on from the term before"
               term={(term - 1) as MasterProgramTerm}
             />
@@ -231,6 +239,7 @@ export function ReaderBoard({
             >
               <PieceLink
                 course={course}
+                isMarked={isMarked}
                 note={noteFor(course, term)}
                 term={term}
               />

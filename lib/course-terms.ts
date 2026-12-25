@@ -19,8 +19,8 @@ const words = (text: string) => new Set(text.trim().split(/\s+/));
 
 /** Between two topics, never in one: grammar, and the words every syllabus uses. */
 const BETWEEN = words(`
-a about above according account achieve achieved across act actively ad add addition additional address addressed addresses adjacent affect affected affects after again against aim aimed aims all allow along already also although always am among amount amounts an analyse analysed analyses-of analyze analyzed and another any appear applied-to apply applying approach approaches appropriate are arise around article articles as ask aspect aspects assess assessed at attend available aware
-be become been before begin being below besides best better between beyond both bring brings brief broad build building-on builds built but by
+a about above according account achieve achieved across act actively ad add addition additional address addressed addresses adjacent affect affected affects after again against aim aimed aims all allow along already also although always am among amount amounts an analyse analysed analyses-of analyze analyzed and another any appear applied-to apply applying approach approaches appropriate are area areas arise around article articles as ask aspect aspects assess assessed at attend available aware
+be become based been before begin being below besides best better between beyond both bring brings brief broad build building-on builds built but by
 calculate can carried carry case-by-case cases certain change changing choose choosing chosen clear clearly close closely comes common commonly compare completed completing completion comprehensive concept concepts concern concerning concerns conduct conducted conducting connect connected connection connections consequence consequences consider considerations considered considering considers consist consists construct contain containing contains content contents context contexts contribute could course courses cover covered covering covers create created creating current currently
 deal dealing deals deep deepen deepened deeper define defined definition definitions demonstrate depending derive describe described describes describing description descriptions detail detailed determine develop developed develops differ difference differences different difficulties directly discuss discussed discusses discussion discussions divided do document does done down draw due during
 each e.g eg easily either emphasis emphasize employ enable end enough especially essential establish etc evaluate even every examine examined example examples except exercise exercises exist existing expected experience explain explore extended extent extensive
@@ -30,7 +30,7 @@ had has have having he help her here high higher highly his hold holds home how 
 i idea ideas identify ie i.e if ii iii illustrate illustrated implement implemented important importance improve in in-depth include included includes including increase increased independent independently individual influence inner insight insights instance instead intended interest into introduce introduced introduces introducing introduction introductory investigate involved involving is issue issues it its iv
 judge justify just
 keep key kind kinds know knowledge known
-lab laboration laborations labs laboratory large largely last later latter lead learn lecture lecturer lecturers lectures less let level levels like limitations limited link list literature long look low
+lab laboration laborations labs laboratory largely last later latter lead learn lecture lecturer lecturers lectures less let level levels like limitations limited link list literature long look low
 made main mainly major make makes making manage manner many master may mean means meet mention method methodologies methodology methods might mixed mode-of modern more most motivate much multiple must my
 name namely natural-to necessary need needed needs new next no non nor normal not note number
 objective objectives obtain obtained occur of often on once one ones only open or oral orally order ordinary-to other others our out outline over overall overview own
@@ -55,8 +55,8 @@ och att av för i med på samt som till en ett den det de är om vid från eller
 
 /** Fine inside a topic ("linear algebra", "supply chain management"), but not a topic alone. */
 const NOT_ALONE = words(`
-ability abstract acceptance accuracy action actions active activities activity actual adaptive advanced advantages algorithm algorithms alternative alternatives analog analyses analysis analytic analytical application applications applied area areas artificial assembly assessment assumptions automatic automated average
-background balance base based basic basics basis behavior behaviour binary block body boundary building business
+ability abstract acceptance accuracy action actions active activities activity actual adaptive advanced advantages algorithm algorithms alternative alternatives analog analyses analysis analytic analytical application applications applied artificial assembly assessment assumptions automatic automated average
+background balance base basic basics basis behavior behaviour binary block body boundary building business
 calculation calculations capacity case central chain chains challenge challenges change changes characteristic characteristics characterization choice choices circular class classes classic classical classification closed code collection combined commercial companies company comparison complete complex complexity component components computational computer concrete condition conditions conservation constraints construction continuous control conversion core corporate cost costs creation critical customer cycle
 data day decision decisions degree demand density dependent design designs developing development developments device devices diagrams differential digital dimension dimensions direct discrete distributed distribution distributions domain dynamic dynamical dynamics
 early economic economical economically effect effective effects efficiency efficient electric electrical electronic element elementary elements embedded empirical engineer engineering engineers enterprise environment environments equation equations error errors estimation evaluation exact experiment experimental experiments external
@@ -88,12 +88,29 @@ attention care integer learning least net secure squares
 unit units upper usage user users
 validation value values variable variables variation variations vector verification version virtual visual visualization-of volume
 water-related
+large host portfolio reflecting reflection incident incidents entire degree revolution competition norm norms memory
+reproduction culture cultures direction directions details file files deliver expansion weight charge circle civil
+identification movement movements stream indexing trade extraction complement acquisition controlling integrating
+enhance monitoring execution operating excellence teams consumption applicable searching reasoning studio internship
+honours survey surveys map maps mapping communication communications recognition addressing approximation interface
+interfaces template templates exception exceptions replication buildings air city cities first-order convergence
+economy sweden agents protection gate grid capital acceleration collaboration cooperation institutions improvements
+uniqueness completeness decomposition decompositions projection projections driver drivers damage prediction
+predictions abstraction abstractions artifacts correspondence thread threads images filters channel channels
+architecture architectures programming testing conditioning platform platforms activation commons conventions domains
+aggregate bases reality events exploring pass portrait portraits coli
 `);
 
 /** "supervised", "clinical", "robustly": words that wait for the next one. */
-const ADJECTIVE = /(?:al|ic|ive|ous|ed|ly|able|ible|ar|ary|less|ful|based)$/i;
+const ADJECTIVE =
+  /(?:^computer|^monte|^cross|al|ic|ive|ous|ed|ly|able|ible|ar|ary|less|ful|based)$/i;
 const NOUN =
   /(?:signal|material|metal|capital|polynomial|crystal|traffic|logic|ceramic|plastic|fabric|derivative|radar|scalar|grammar|mineral|interval|potential|integral|retrieval|renewal|speed|seed|arithmetic|^metric|statistic|heuristic|characteristic|assembly|anomaly|supply|family|variable|table|cable|library|boundary)$/i;
+
+/** The end of "Markov chain Monte Carlo" and "life cycle assessment", not the start of a topic. */
+const NOT_FIRST = /^(?:chain|cycle)$/i;
+/** Names that the syllabuses only write where every word has a capital, or without one. */
+const PEOPLE = words("gauss hilbert lorentz maxwell poincaré");
 
 /** A topic is at most this many words. */
 const LONGEST = 3;
@@ -159,7 +176,8 @@ function findTerms(text: string): { key: string; spelled: string[] }[] {
             spelled.length === more + 1 &&
             (more > 0 || standsAlone(spelled[0])) &&
             !isAdjective(spelled[more]) &&
-            !/^\d+$/.test(spelled[0])
+            !/^\d+$/.test(spelled[0]) &&
+            !NOT_FIRST.test(spelled[0])
         )
         .map((spelled) => ({ key: spelled.map(toKey).join(" "), spelled }))
     )
@@ -197,6 +215,9 @@ export function countTerms(courses: CourseText[]): TermCounts {
         return [lower, own.get(lower) === times ? lower : most];
       })
   );
+  for (const name of PEOPLE) {
+    spelling.set(name, name[0].toUpperCase() + name.slice(1));
+  }
   return { courses: courses.length, inCourses, spelling };
 }
 

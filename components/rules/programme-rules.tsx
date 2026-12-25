@@ -8,8 +8,9 @@ const TITLES: Record<RuleGroup["key"], string> = {
   choose: "Choose from a list",
   common: "The same in every programme",
   degree: "The degree",
+  language: "Language",
   limits: "What counts",
-  other: "Also on the page",
+  other: "Other rules",
   profile: "A profile",
   start: "Before you start",
 };
@@ -96,12 +97,17 @@ function Fold({
   );
 }
 
+const CAPITAL = /^[A-Z](?=[a-z])/;
+
 /** "30 hp at most, overlapping courses, other courses" */
 const describeLabels = (rules: RuleText[]) => {
   const [first = "", ...rest] = [
     ...new Set(rules.flatMap(({ label }) => label ?? [])),
   ].slice(0, 3);
-  return [first, ...rest.map((label) => label.toLowerCase())].join(", ");
+  return [
+    first,
+    ...rest.map((label) => label.replace(CAPITAL, (one) => one.toLowerCase())),
+  ].join(", ");
 };
 
 function Profiles({

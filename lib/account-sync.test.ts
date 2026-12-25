@@ -6,13 +6,18 @@ import {
   type AccountRow,
   comparePlans,
   createAccountSync,
+  dropPlanAside,
   LINK_KEY,
   PLANS_ASIDE_KEY,
   planKey,
   readPlansAside,
 } from "./account-sync";
 import { REPLACED_PLAN_KEY } from "./plan-backup";
-import { createPlanStore, PLAN_STORAGE_KEY } from "./plan-store";
+import {
+  createPlanStore,
+  PLAN_BACKUP_KEY,
+  PLAN_STORAGE_KEY,
+} from "./plan-store";
 import { addCourseToProfile, removeCourseFromProfile } from "./profile-utils";
 
 // The worst this code can do is lose a student's plan. Each test is one way that could happen.
@@ -924,7 +929,7 @@ describe("signing out and switching account", () => {
     await second.signIn();
 
     session = null;
-    first.sync.leave({ forget: false });
+    first.sync.leave();
     await second.sync.check();
     first.add("FRIEND");
     session = ANNA.id;
@@ -949,7 +954,7 @@ describe("signing out and switching account", () => {
     server.put(BO.id, planOf("BOBO01"));
     const tab = openTab(server);
     await tab.signIn(ANNA);
-    tab.sync.leave({ forget: false });
+    tab.sync.leave();
     await tab.signIn(BO);
 
     expect(tab.state.status).toBe("ask");
@@ -974,7 +979,7 @@ describe("signing out and switching account", () => {
     server.put(ANNA.id, planOf("AAAA01"));
     const tab = openTab(server);
     await tab.signIn();
-    tab.sync.leave({ forget: false });
+    tab.sync.leave();
     tab.add("FRIEND");
     await tab.signIn();
     expect(tab.state.status).toBe("ask");
@@ -997,13 +1002,151 @@ describe("signing out and switching account", () => {
     const tab = openTab(server);
     await tab.signIn();
     tab.storage.setItem(REPLACED_PLAN_KEY, "{}");
-    tab.sync.leave({ forget: true });
+    tab.sync.forget();
 
     expect(tab.ids).toEqual([]);
     expect(tab.storage.items.size).toBe(0);
     expect(server.plansOf(ANNA.id)).toEqual([["AAAA01"]]);
     await tab.signIn();
     expect(tab.ids).toEqual(["AAAA01"]);
+  });
+});
+
+describe("a removal the student takes back", () => {
+  /** A browser with room for so many signs, as a full one has. */
+  const limit = (storage: Tab["storage"], room: () => number) => {
+    const { setItem } = storage;
+    storage.setItem = (key, value) => {
+      const others = [...storage.items].filter(([name]) => name !== key);
+      const used = others.reduce((sum, [, text]) => sum + text.length, 0);
+      if (used + value.length > room()) {
+        throw new Error("quota");
+      }
+      setItem(key, value);
+    };
+    return () =>
+      [...storage.items.values()].reduce((sum, text) => sum + text.length, 0);
+  };
+  const asides = (...ids: string[]) =>
+    JSON.stringify(
+      ids.map((id, index) => ({
+        at: `2026-12-0${9 - index}T10:00:00.000Z`,
+        from: "account",
+        text: JSON.stringify(planOf(id)),
+      }))
+    );
+
+  it("puts a removed plan back in its place, also beside one that another tab has put aside since", () => {
+    const { storage } = openTab(server);
+    storage.setItem(PLANS_ASIDE_KEY, asides("A1", "B2", "C3", "D4", "E5"));
+    const all = () =>
+      readPlansAside(storage).map(({ plan }) => idsOf(plan)?.[0]);
+    const putBack = dropPlanAside(storage, "2026-12-08T10:00:00.000Z");
+    expect(all()).toEqual(["A1", "C3", "D4", "E5"]);
+
+    const others = JSON.parse(storage.getItem(PLANS_ASIDE_KEY) ?? "");
+    const newer = { ...others[0], at: "2026-12-10T10:00:00.000Z" };
+    storage.setItem(PLANS_ASIDE_KEY, JSON.stringify([newer, ...others]));
+    expect(putBack()).toBe(true);
+    expect(all()).toEqual(["A1", "A1", "B2", "C3", "D4", "E5"]);
+    // A second press changes nothing
+    expect(putBack()).toBe(true);
+    expect(all()).toHaveLength(6);
+  });
+
+  it("puts a removed plan back in a full browser, and says so when something else has taken the room", () => {
+    const { storage } = openTab(server);
+    storage.setItem(PLANS_ASIDE_KEY, asides("A1", "B2"));
+    let room = Number.POSITIVE_INFINITY;
+    const used = limit(storage, () => room);
+    room = used();
+    const at = "2026-12-08T10:00:00.000Z";
+    expect(dropPlanAside(storage, at)()).toBe(true);
+    expect(readPlansAside(storage)).toHaveLength(2);
+
+    const putBack = dropPlanAside(storage, at);
+    storage.setItem("other", "x".repeat(room - used()));
+    expect(putBack()).toBe(false);
+    expect(readPlansAside(storage)).toHaveLength(1);
+    storage.removeItem("other");
+    expect(putBack()).toBe(true);
+    expect(readPlansAside(storage)).toHaveLength(2);
+  });
+
+  it("puts everything back that was cleared, in the other tab too", () => {
+    const tab = openTab(server);
+    const other = openTab(server, tab.storage);
+    tab.add("AAAA01");
+    tab.storage.setItem(PLANS_ASIDE_KEY, asides("BBBB02"));
+    tab.storage.setItem(REPLACED_PLAN_KEY, "{}");
+    tab.storage.setItem(PLAN_BACKUP_KEY, "{broken");
+    const before = new Map(tab.storage.items);
+
+    const putBack = tab.sync.forget();
+    other.store.reload();
+    expect(tab.storage.items.size).toBe(0);
+    expect(other.ids).toEqual([]);
+
+    expect(putBack()).toBe("back");
+    other.store.reload();
+    expect(tab.storage.items).toEqual(before);
+    expect(tab.ids).toEqual(["AAAA01"]);
+    expect(other.ids).toEqual(["AAAA01"]);
+    tab.add("CCCC03");
+    expect(
+      idsOf(createPlanStore(() => tab.storage).getSnapshot().plan)
+    ).toEqual(["AAAA01", "CCCC03"]);
+  });
+
+  it("never puts a cleared plan over a newer one from another tab", () => {
+    const tab = openTab(server);
+    const other = openTab(server, tab.storage);
+    tab.add("AAAA01");
+    const putBack = tab.sync.forget();
+    other.store.reload();
+    other.add("NEWW01");
+
+    expect(putBack()).toBe("aside");
+    expect(tab.ids).toEqual(["NEWW01"]);
+    expect(tab.aside()).toEqual([["AAAA01"]]);
+  });
+
+  it("puts back a plan the full browser had refused, beside the older one that is stored", () => {
+    const tab = openTab(server);
+    tab.add("AAAA01");
+    let room = Number.POSITIVE_INFINITY;
+    const used = limit(tab.storage, () => room);
+    room = used();
+    tab.add("BBBB02");
+    expect(tab.store.getSnapshot().saved).toBe(false);
+    const stored = tab.storage.getItem(PLAN_STORAGE_KEY);
+
+    expect(tab.sync.forget()()).toBe("back");
+    expect(tab.ids).toEqual(["AAAA01", "BBBB02"]);
+    expect(tab.store.getSnapshot().saved).toBe(false);
+    expect(tab.storage.getItem(PLAN_STORAGE_KEY)).toBe(stored);
+    // With room again the next change is saved
+    room = Number.POSITIVE_INFINITY;
+    tab.add("CCCC03");
+    expect(tab.store.getSnapshot().saved).toBe(true);
+  });
+
+  it("keeps a cleared plan on the page when there is no room for it any more, and stores it at the next try", () => {
+    const tab = openTab(server);
+    tab.add("AAAA01");
+    let room = Number.POSITIVE_INFINITY;
+    limit(tab.storage, () => room);
+    const putBack = tab.sync.forget();
+    room = 10;
+    expect(putBack()).toBe("no room");
+    expect(tab.ids).toEqual(["AAAA01"]);
+    expect(tab.store.getSnapshot().saved).toBe(false);
+    room = Number.POSITIVE_INFINITY;
+    expect(putBack()).toBe("back");
+    expect(tab.store.getSnapshot().saved).toBe(true);
+    expect(
+      idsOf(createPlanStore(() => tab.storage).getSnapshot().plan)
+    ).toEqual(["AAAA01"]);
   });
 });
 

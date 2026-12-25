@@ -29,8 +29,8 @@ export default function Page() {
       </LegalPart>
       <LegalPart light="one each" title="Your account">
         <p>
-          Use an e-mail address of your own and a password you don’t use
-          anywhere else. You can{" "}
+          Use an email address of your own and a password you don’t use anywhere
+          else. You can{" "}
           <Link className="underline" href="/account">
             delete the account
           </Link>{" "}

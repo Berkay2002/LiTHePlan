@@ -65,11 +65,13 @@
       inset 0 -0.625rem var(--ink);
   }
 
-  .menu-links a {
+  .menu-links :is(a, button) {
     display: block;
+    width: 100%;
     padding-block: 0.625rem;
     font-size: 1.625rem;
     font-weight: 600;
+    text-align: start;
   }
 
   .menu-links [aria-current] {
@@ -77,6 +79,11 @@
     text-decoration-thickness: 3px;
     text-underline-offset: 0.2em;
   }
+
+  .menu-courses {
+    display: none;
+  }
+
   .site-footer {
     padding-block: 2.5rem max(1.5rem, env(safe-area-inset-bottom));
     border-top: 1px solid var(--rule);
@@ -130,6 +137,10 @@
   @media (max-width: 15rem) {
     .site-header .nav-link:first-child {
       display: none;
+    }
+
+    .menu-courses {
+      display: block;
     }
   }
 

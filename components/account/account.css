@@ -63,6 +63,12 @@
     justify-content: space-between;
   }
 
+  /* The keyboard goes on from here, but there is nothing to press: a frame would look like a button's */
+  .entrance [tabindex="-1"]:focus-visible,
+  .account-page [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+
   .account-fault {
     font-weight: 600;
   }
@@ -210,6 +216,10 @@
     padding-block: 0.5rem;
   }
 
+  .which-long {
+    display: none;
+  }
+
   /* ---------- The account ---------- */
   .account-page {
     display: grid;
@@ -324,13 +334,26 @@
       column-gap: 2rem;
     }
 
+    .which-long {
+      display: inline;
+    }
+
+    .which-short {
+      display: none;
+    }
+
     .entrance {
-      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      /* One column when the text is large */
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
       gap: 2rem 4rem;
     }
 
     .entrance-about {
       grid-column: 1 / -1;
+    }
+
+    .entrance-form {
+      max-width: 26rem;
     }
   }
 

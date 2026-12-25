@@ -8,6 +8,8 @@ const PAGES = [
   "/courses?programme=6CDDD",
   "/courses/all",
   "/course/TSBK07",
+  "/compare",
+  "/compare/TDDE01-TBMI26",
   "/programme/6CDDD",
   "/profile/edit",
   "/profile/6CDDD_7-TDDE01_8-TSBK07",
@@ -108,4 +110,52 @@ test("the start page opens the planner with a programme", async ({ page }) => {
   await page.goto("/");
   await student(page).chooseProgramme("Computer Science and Engineering");
   await expect(page).toHaveURL(/\/courses\?programme=6CDDD$/);
+});
+
+test("the programme is chosen from a sheet that never lies half over the plan", async ({
+  page,
+}) => {
+  await page.goto("/profile/edit?demo=half");
+  const field = page.getByRole("combobox", { name: "Your programme" });
+  const list = page.getByRole("listbox");
+  await field.click();
+  await expect(list).toBeVisible();
+  await page.getByRole("button", { exact: true, name: "Close" }).click();
+  await expect(list).toBeHidden();
+  await field.click();
+  await page
+    .getByRole("option", {
+      exact: true,
+      name: "Industrial Engineering and Management",
+    })
+    .click();
+  await expect(list).toBeHidden();
+  await expect(field).toHaveText("Industrial Engineering and Management");
+});
+
+test("a phone's menu finds a course", async ({ page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/about");
+  await page.getByRole("button", { exact: true, name: "Menu" }).click();
+  await page.getByRole("button", { name: "Find a course" }).click();
+  const field = page.getByRole("searchbox", { name: "Search courses" });
+  await expect(field).toBeFocused();
+  await field.fill("tsbk07");
+  await page.getByRole("link", { name: "Computer Graphics" }).click();
+  await expect(page).toHaveURL(/\/course\/TSBK07$/);
+});
+
+test("the theme button leads back to the device's own", async ({ page }) => {
+  await page.setViewportSize({ height: 768, width: 1024 });
+  await page.goto("/about");
+  const button = page.getByRole("button", {
+    name: "Switch between light and dark",
+  });
+  const html = page.locator("html");
+  await button.click();
+  await expect(html).toHaveClass(/dark/);
+  await button.click();
+  await expect(html).not.toHaveClass(/dark/);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(html).toHaveClass(/dark/);
 });

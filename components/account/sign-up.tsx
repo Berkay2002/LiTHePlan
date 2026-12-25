@@ -14,6 +14,7 @@ import {
   Fault,
   type Faults,
   GoogleButton,
+  Mailed,
   PasswordField,
 } from "./form";
 import { SignedIn } from "./sign-in";
@@ -74,7 +75,8 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
   const { user } = useAccount();
   const [faults, setFaults] = useState<Faults>({});
   const [isBusy, setIsBusy] = useState(false);
-  const [mailedTo, setMailedTo] = useState<string | null>(null);
+  const [address, setAddress] = useState("");
+  const [isMailed, setIsMailed] = useState(false);
 
   const send = async ({
     email,
@@ -96,7 +98,8 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
     if (fault) {
       setFaults({ form: fault });
     } else if (mailed) {
-      setMailedTo(email);
+      setAddress(email);
+      setIsMailed(true);
     } else {
       router.push("/profile/edit");
       return;
@@ -104,28 +107,28 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
     setIsBusy(false);
   };
 
-  if (user && !isBusy) {
-    return <SignedIn />;
-  }
   if (tokenHash) {
     return <Confirm tokenHash={tokenHash} />;
   }
-  if (mailedTo) {
+  if (user && !isBusy) {
+    return <SignedIn />;
+  }
+  if (isMailed) {
     return (
-      <div className="account-form" role="status">
+      <Mailed onAgain={() => setIsMailed(false)}>
         <p>
-          We have sent an e-mail to <b>{mailedTo}</b>. Open the link in it, and
+          We have sent an email to <b>{address}</b>. Open the link in it, and
           your account is ready.
         </p>
         <p>
           Nothing after a few minutes? Check your junk mail. If the address
-          already has an account, no e-mail is sent:{" "}
+          already has an account, no email is sent:{" "}
           <Link className="underline" href="/login">
             sign in
           </Link>{" "}
           instead.
         </p>
-      </div>
+      </Mailed>
     );
   }
   return (
@@ -142,7 +145,7 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
             label="Create an account"
             onSend={send}
           >
-            <EmailField error={faults.email} />
+            <EmailField defaultValue={address} error={faults.email} />
             <PasswordField error={faults.password} isNew />
           </AccountForm>
         </>
