@@ -300,7 +300,7 @@ export function groupProgrammes(
   );
 }
 
-type JoinedRow = Omit<ProgrammeRow, "code" | "name"> & {
+export type JoinedRow = Omit<ProgrammeRow, "code" | "name"> & {
   programmes: { code: string; name: string }[];
 };
 
@@ -446,3 +446,99 @@ export function findNeighbours(
 
 export const gradingInWords = (grading: string) =>
   grading.includes("3") ? "Graded 3, 4 or 5" : "Pass or fail";
+
+/** Where a course's scheduled hours stand among the courses with as many hours in all. */
+export interface HoursRank {
+  fewer: number;
+  more: number;
+  others: number;
+}
+
+/** Fewer than this and "of the 8 others" says nothing. */
+const LEAST_OTHERS = 20;
+
+export function rankHours(
+  { hours, id }: Pick<CatalogueCourse, "hours" | "id">,
+  courses: Pick<CatalogueCourse, "hours" | "id">[]
+): HoursRank | null {
+  if (!hours?.scheduled || hours.self === null) {
+    return null;
+  }
+  const { scheduled, self } = hours;
+  // 0 is often a field nobody filled in, so those aren't compared
+  const others = courses.flatMap((other) =>
+    other.id !== id &&
+    other.hours?.scheduled &&
+    other.hours.self !== null &&
+    other.hours.scheduled + other.hours.self === scheduled + self
+      ? [other.hours.scheduled]
+      : []
+  );
+  return others.length < LEAST_OTHERS
+    ? null
+    : {
+        fewer: others.filter((one) => one < scheduled).length,
+        more: others.filter((one) => one > scheduled).length,
+        others: others.length,
+      };
+}
+
+/** Cuts a text where it names one of these courses, by code or name: words, and the course those words mean. */
+export function splitNamed(
+  text: string,
+  named: { id: string; name: string }[]
+): { id: string | null; words: string }[] {
+  const byWord = new Map(
+    named.flatMap(({ id, name }): [string, string][] => [
+      [id.toLowerCase(), id],
+      [name.toLowerCase(), id],
+    ])
+  );
+  if (byWord.size === 0) {
+    return [{ id: null, words: text }];
+  }
+  const words = [...byWord.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return text
+    .split(
+      new RegExp(`(?<![\\p{L}\\d])(${words.join("|")})(?![\\p{L}\\d])`, "giu")
+    )
+    .filter(Boolean)
+    .map((part) => ({
+      id: byWord.get(part.toLowerCase()) ?? null,
+      words: part,
+    }));
+}
+
+/** "Compulsory in a specialisation in 4 programmes, elective in 2": what the course is, in one line. */
+export function sumUpProgrammes(rows: ProgrammeRow[]): string {
+  const kinds = rows.map(({ parts }) => {
+    const [{ ecv, specialisations }] = parts;
+    if (ecv === "C") {
+      return specialisations.length > 0
+        ? "compulsory in a specialisation"
+        : "compulsory";
+    }
+    return (
+      {
+        "C/E": "one of a group you choose from",
+        E: "elective",
+        V: "voluntary",
+      }[ecv] ?? "not stated whether it is compulsory"
+    );
+  });
+  // `rows` has the weightiest first, and a Map keeps that order
+  const counts = new Map<string, number>();
+  for (const kind of kinds) {
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+  const text = [...counts]
+    .map(([kind, count], index) =>
+      index === 0
+        ? `${kind} in ${count} ${count === 1 ? "programme" : "programmes"}`
+        : `${kind} in ${count}`
+    )
+    .join(", ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
