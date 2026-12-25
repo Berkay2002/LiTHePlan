@@ -128,6 +128,10 @@
     }
   }
 
+  .maybe[data-decided] {
+    visibility: hidden;
+  }
+
   .maybe:active {
     transform: scale(0.97);
   }

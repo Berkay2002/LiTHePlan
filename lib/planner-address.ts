@@ -18,5 +18,6 @@ export const PLANNER_PARAMS = [
   "all",
   "demo",
   "fits",
+  "maybe",
   "sort",
 ];

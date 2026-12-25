@@ -11,15 +11,6 @@ export interface CourseWalk {
   label: string;
 }
 
-/** For the page with the list, as a course on it is opened. */
-export function saveWalk(from: CourseWalk) {
-  try {
-    window.sessionStorage.setItem(WALK_STORAGE_KEY, JSON.stringify(from));
-  } catch {
-    // The course opens all the same, without the way on to the next one
-  }
-}
-
 /** Null for anything that isn't a walk: the browser's storage can hold what an earlier version left there. */
 export function readWalk(text: string | null): CourseWalk | null {
   try {
@@ -35,6 +26,21 @@ export function readWalk(text: string | null): CourseWalk | null {
       : null;
   } catch {
     return null;
+  }
+}
+
+/** Called by the page with the list, just before one of its courses opens. */
+export function startWalk(ids: string[], label: string) {
+  const { pathname, search } = window.location;
+  const started: CourseWalk = {
+    from: pathname + search,
+    ids: [...new Set(ids)],
+    label,
+  };
+  try {
+    window.sessionStorage.setItem(WALK_STORAGE_KEY, JSON.stringify(started));
+  } catch {
+    // The course opens all the same, without its neighbours
   }
 }
 

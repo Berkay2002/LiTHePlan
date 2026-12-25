@@ -420,6 +420,7 @@
     inset: 0 0 auto;
     z-index: 50;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-height: 3.5rem;
     font-size: 0.9375rem;

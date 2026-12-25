@@ -218,10 +218,18 @@
   }
 
   .close-list a {
+    position: relative;
     width: fit-content;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
+  }
+
+  /* Room for a finger */
+  .close-list a::after {
+    position: absolute;
+    inset: -0.5rem -0.75rem;
+    content: "";
   }
 
   .close-list small {

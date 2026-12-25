@@ -3,6 +3,7 @@ import { catalogue, listedCourses } from "@/lib/catalogue";
 import { nameSpecialisations } from "@/lib/course-page";
 import { listPlanned } from "@/lib/programme-page";
 import { getProgrammeRules } from "@/lib/programme-rules";
+import { shortenProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
 import type { Programme } from "@/types/course";
 import { ProgrammePlan } from "./programme-plan";
@@ -21,7 +22,7 @@ export function ProgrammePage({ programme }: { programme: Programme }) {
       <ProgrammePlan
         code={code}
         courses={courses}
-        name={name}
+        name={shortenProgramme(name)}
         specialisations={nameSpecialisations(programme)}
         terms={terms.map((term) => ({
           number: termNumber(term, kind),

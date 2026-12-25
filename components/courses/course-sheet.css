@@ -66,10 +66,48 @@
     line-height: 1.3;
   }
 
+  /* What one can do without deciding. */
+  .sheet-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .sheet-way {
+    display: flex;
+    flex: 1 1 9rem;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .sheet-way:active {
+    transform: scale(0.98);
+  }
+
+  .sheet-way[aria-pressed="true"] {
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--chosen);
+  }
+
   .facts {
     display: grid;
     gap: 1rem;
     padding-top: 0.5rem;
+  }
+
+  .facts-short {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+
+  .facts-wide {
+    grid-column: 1 / -1;
   }
 
   .facts dt {
@@ -89,6 +127,10 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .sheet-way:hover {
+      background: var(--hover);
+    }
+
     button.term-option:hover {
       /* A line and not --hover: the clash words need the contrast. */
       box-shadow: inset 0 0 0 1px var(--ink);

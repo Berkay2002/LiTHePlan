@@ -106,6 +106,7 @@ export function SortSelect({
         { label: "By name", value: "name" },
         { label: "By code", value: "code" },
         { label: "By time", value: "time" },
+        { label: "Fewest scheduled hours", value: "hours" },
       ]}
       value={sort}
     />
