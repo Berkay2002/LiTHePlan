@@ -148,6 +148,49 @@ export function splitText(text: string, wanted = 600): [string, string] {
     : [text, ""];
 }
 
+const POINT = /^[•·*-]\s+/;
+
+/** The university's lines, with the points of a list together and without the marks they were typed with. */
+export function readLines(text: string): (string | string[])[] {
+  const parts: (string | string[])[] = [];
+  for (const line of text.replaceAll("\u200b", "").split("\n")) {
+    const words = line.trim().replace(POINT, "");
+    const last = parts.at(-1);
+    if (!words) {
+      continue;
+    }
+    if (!POINT.test(line.trim())) {
+      parts.push(words);
+    } else if (Array.isArray(last)) {
+      last.push(words);
+    } else {
+      parts.push([words]);
+    }
+  }
+  return parts;
+}
+
+/** Letters in large type: shorter looks lost, longer is tiring to read. */
+const LEAD = { least: 40, most: 320, wanted: 140 };
+const SENTENCE_END =
+  /(?<!\b(?:e\.g|i\.e|bl\.a|t\.ex|etc|incl|inkl|vs))[.!?](?=\s+[\p{Lu}\d]|$)/gu;
+
+/** What a text may say in large type: whole sentences from its first line, or all of it. "" when it has none. */
+export function leadOf(text: string): string {
+  const [line] = text.split("\n");
+  if (POINT.test(line)) {
+    return "";
+  }
+  const ends = [...line.matchAll(SENTENCE_END)].map(({ index }) => index + 1);
+  if (line === text) {
+    // Nothing comes after it, so there is no sentence to break off
+    ends.push(line.length);
+  }
+  const fitting = ends.filter((end) => end >= LEAD.least && end <= LEAD.most);
+  const end = fitting.find((one) => one >= LEAD.wanted) ?? fitting.at(-1) ?? 0;
+  return line.slice(0, end);
+}
+
 /** Some of the university's texts exist in Swedish only. */
 export const languageOf = (text: string): "en" | "sv" =>
   /\b(och|att|för|med|som|är|kursen|eller)\b/i.test(text) ? "sv" : "en";

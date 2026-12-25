@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
+import { keepQuiet } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
 import {
@@ -203,13 +204,21 @@ function WayToTake({
           isOnly={isOnly}
         />
         {isHere ? (
-          <Button onClick={() => remove(course.id)} quiet>
+          <Button
+            onClick={() => {
+              keepQuiet();
+              remove(course.id);
+            }}
+            quiet
+          >
             Remove from term {number}
           </Button>
         ) : (
           <Button
             onClick={() => {
               setIsPressed(true);
+              // The button and the drawing say it; a message would only lie over the page
+              keepQuiet();
               if (inTerm) {
                 move(course.id, term, course);
               } else {

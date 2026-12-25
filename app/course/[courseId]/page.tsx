@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourse(code);
   if (!course) {
     const gone = removed.find((one) => one.code === code);
-    return { title: gone ? `${code} ${gone.name}` : "Page not found" };
+    return { title: gone ? `${code} ${gone.name}` : "Course not found" };
   }
   const title = `${course.id} ${course.name}`;
   const seasons = [...new Set(course.offerings.map(({ term }) => term))].map(

@@ -33,9 +33,12 @@ export function CourseRules({ courseId }: { courseId: string }) {
           <p>
             <RuleWords courses={courses} text={en} />
           </p>
-          <p className="rule-source" lang="sv">
-            {sv}
-          </p>
+          <details>
+            <summary>Show the Swedish text</summary>
+            <p className="rule-source" lang="sv">
+              {sv}
+            </p>
+          </details>
           <p className="rule-source">
             On Studieinfo:{" "}
             {programmes.map(({ code, url }, index) => (
