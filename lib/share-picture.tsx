@@ -1,0 +1,227 @@
+import "server-only";
+
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ImageResponse } from "next/og";
+import type { ReactNode } from "react";
+import { layoutTerm } from "@/components/plan/places";
+import type { MasterProgramTerm } from "@/lib/profile-constants";
+import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import type { Course } from "@/types/course";
+
+/** The pictures that chats show for a shared link: always the light theme, no text under 26 px. */
+export const SHARE_SIZE = { height: 630, width: 1200 };
+
+/** The light theme of app/globals.css. `next/og` can't read CSS variables. */
+export const SHARE_COLOURS = {
+  clash: "#b8143f",
+  gap: "#cac7c6",
+  ground: "#e0dedc",
+  ink: "#3e0a1c",
+  onClash: "#ffffff",
+  onInk: "#f8f5f3",
+  sheet: "#f8f7f6",
+  soft: "#69434f",
+};
+
+const MARGIN = 52;
+
+/** 700 and 300 are the slightly wide cut for codes, headings and numbers; 400 is the text. */
+const FONTS = [
+  { file: "AnekLatin-SemiExpanded-Bold.ttf", weight: 700 },
+  { file: "AnekLatin-Regular.ttf", weight: 400 },
+  { file: "AnekLatin-SemiExpanded-Light.ttf", weight: 300 },
+] as const;
+
+export async function sharePicture(children: ReactNode) {
+  const fonts = await Promise.all(
+    FONTS.map(async ({ file, weight }) => ({
+      data: await readFile(join(process.cwd(), "assets/fonts", file)),
+      name: "Anek",
+      weight,
+    }))
+  );
+  return new ImageResponse(
+    <div
+      style={{
+        background: SHARE_COLOURS.ground,
+        color: SHARE_COLOURS.ink,
+        display: "flex",
+        fontFamily: "Anek",
+        height: "100%",
+        padding: MARGIN,
+        position: "relative",
+        width: "100%",
+      }}
+    >
+      {children}
+    </div>,
+    { ...SHARE_SIZE, fonts }
+  );
+}
+
+export function ShareLogo() {
+  return (
+    <div
+      style={{
+        alignSelf: "flex-start",
+        borderBottom: `4px solid ${SHARE_COLOURS.ink}`,
+        display: "flex",
+        fontSize: 46,
+        letterSpacing: -0.5,
+        lineHeight: 1.1,
+      }}
+    >
+      <span style={{ fontWeight: 700 }}>LiTH</span>
+      <span style={{ color: SHARE_COLOURS.clash, fontWeight: 700 }}>e</span>
+      <span style={{ fontWeight: 300 }}>Plan</span>
+    </div>
+  );
+}
+
+const SEAM = 16;
+const ROW_SEAM = 7;
+const LINE = 4;
+
+/** One term as on the site: two periods wide, four blocks high, each course in its places. */
+export function ShareTerm({
+  codes = true,
+  courses,
+  label,
+  place,
+  term,
+  width,
+}: {
+  /** Whether the pieces carry their course's code. */
+  codes?: boolean;
+  courses: Course[];
+  label: string;
+  /** Height of one place in px. */
+  place: number;
+  term: MasterProgramTerm;
+  width: number;
+}) {
+  const { clashes, pieces, steps } = layoutTerm(courses, term);
+  const column = (width - SEAM) / 2;
+  const left = (period: number) => (period - 1) * (column + SEAM);
+  const top = (block: number) => (block - 1) * (place + ROW_SEAM);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", width }}>
+      <div
+        style={{
+          fontSize: 32,
+          fontWeight: 700,
+          lineHeight: 1,
+          marginBottom: 12,
+        }}
+      >
+        {label}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          height: place * 4 + ROW_SEAM * 3,
+          position: "relative",
+          width,
+        }}
+      >
+        {STUDY_PERIODS.flatMap((period) =>
+          STUDY_BLOCKS.map((block) => (
+            <div
+              key={`${period}-${block}`}
+              style={{
+                background: SHARE_COLOURS.gap,
+                borderRadius: 3,
+                height: place,
+                left: left(period),
+                position: "absolute",
+                top: top(block),
+                width: column,
+              }}
+            />
+          ))
+        )}
+        {steps.map(({ course, from, to }) => (
+          <div
+            key={course.id}
+            style={{
+              background: SHARE_COLOURS.ink,
+              height: Math.abs(top(to) - top(from)) + LINE,
+              left: column + (SEAM - LINE) / 2,
+              position: "absolute",
+              top: Math.min(top(from), top(to)) + (place - LINE) / 2,
+              width: LINE,
+            }}
+          />
+        ))}
+        {steps.flatMap(({ course, from, to }) =>
+          [from, to].map((block, index) => (
+            <div
+              key={`${course.id}-${block}`}
+              style={{
+                background: SHARE_COLOURS.ink,
+                height: LINE,
+                left: column + index * (SEAM / 2),
+                position: "absolute",
+                top: top(block) + (place - LINE) / 2,
+                width: SEAM / 2,
+              }}
+            />
+          ))
+        )}
+        {pieces.map(({ block, course, span, startsIn }) => {
+          const isOpen = course.level === "grundnivå";
+          return (
+            <div
+              key={`${course.id}-${startsIn}-${block}`}
+              style={{
+                alignItems: "center",
+                background: isOpen ? SHARE_COLOURS.sheet : SHARE_COLOURS.ink,
+                border: `3px solid ${SHARE_COLOURS.ink}`,
+                borderRadius: 3,
+                color: isOpen ? SHARE_COLOURS.ink : SHARE_COLOURS.onInk,
+                display: "flex",
+                fontSize: Math.min(32, place * 0.62),
+                fontWeight: 700,
+                height: place,
+                justifyContent: "center",
+                left: left(startsIn),
+                position: "absolute",
+                top: top(block),
+                width: span === 2 ? width : column,
+              }}
+            >
+              {codes ? course.id : ""}
+            </div>
+          );
+        })}
+        {clashes.flatMap(({ block, courses: rivals, period }) =>
+          rivals.map((course, index) => (
+            <div
+              key={`${course.id}-${period}-${block}`}
+              style={{
+                alignItems: "center",
+                background: SHARE_COLOURS.clash,
+                borderRadius: 3,
+                color: SHARE_COLOURS.onClash,
+                display: "flex",
+                fontSize: Math.min(26, (place / rivals.length) * 0.9),
+                fontWeight: 700,
+                height: (place - 3 * (rivals.length - 1)) / rivals.length,
+                justifyContent: "center",
+                left: left(period) + (index % 2 ? column * 0.14 : 0),
+                lineHeight: 1,
+                position: "absolute",
+                top: top(block) + index * ((place + 3) / rivals.length),
+                width: column * 0.86,
+              }}
+            >
+              {codes ? course.id : ""}
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}

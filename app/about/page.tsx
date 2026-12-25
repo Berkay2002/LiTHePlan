@@ -1,0 +1,191 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { inEnglish } from "@/components/about/admission";
+import { Degree } from "@/components/about/degree";
+import { ReadACourse } from "@/components/about/read-a-course";
+import { SitePage } from "@/components/site/site-page";
+import { catalogue, getCourse } from "@/lib/catalogue";
+import {
+  MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
+  MASTER_PROGRAM_MIN_AREA_CREDITS,
+  MASTER_PROGRAM_TARGET_CREDITS,
+} from "@/lib/profile-constants";
+import { REPOSITORY_URL } from "@/lib/site";
+import "@/components/about/about.css";
+
+export const metadata: Metadata = {
+  description:
+    "How LiTHePlan draws a course, what it checks in your plan and what it doesn’t, and where the course data comes from.",
+  title: "How it works",
+};
+
+const readOn = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(catalogue.builtAt));
+
+const mastersAdmission = catalogue.programmes.find(
+  ({ kind }) => kind === "master"
+)?.admission;
+
+const CHECKED = [
+  `${MASTER_PROGRAM_TARGET_CREDITS} hp in all`,
+  `${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå`,
+  `${MASTER_PROGRAM_MIN_AREA_CREDITS} hp of them in one huvudområde`,
+  "Courses that can’t both count in one degree",
+  "Courses in the same block",
+];
+
+const NOT_CHECKED = [
+  "Your programme’s own rules",
+  "A course’s entry requirements",
+  "If a course from outside your programme can count",
+  "Your courses from years 1 to 3",
+];
+
+export default function About() {
+  const example = getCourse("TSBK07");
+  if (!example) {
+    notFound();
+  }
+  const leftOut = catalogue.leftOut ?? [];
+
+  return (
+    <SitePage>
+      <div className="wrap about">
+        <h1>How it works</h1>
+
+        <section className="about-read">
+          <div className="about-words">
+            <h2>A course is drawn as the time it takes</h2>
+            <p>
+              A term has two periods, and a period has four timetable blocks.{" "}
+              {example.name} takes block 4 in period 1 and block 1 in period 2,
+              so it stands in two places. It is still one course of{" "}
+              {example.credits} hp.
+            </p>
+            <dl className="about-key">
+              <dt>
+                <span className="key-piece" />
+              </dt>
+              <dd>avancerad nivå</dd>
+              <dt>
+                <span className="key-piece" data-open="" />
+              </dt>
+              <dd>grundnivå</dd>
+              <dt>
+                <span className="key-count">23</span>
+              </dt>
+              <dd>how many courses fit an open place</dd>
+              <dt>
+                <span className="key-clash" />
+              </dt>
+              <dd>a clash: two courses in the same block</dd>
+            </dl>
+          </div>
+          <ReadACourse course={example} />
+        </section>
+
+        <section>
+          <h2>Why 90 hp, and why 60</h2>
+          <Degree />
+          <div className="degree-words">
+            <p>
+              A five-year engineering degree is 300 hp, and you plan 90 of them
+              here. At least 90 hp of the degree has to be avancerad nivå, the
+              filled pieces. The thesis gives 30, so your courses must give the
+              other 60.
+            </p>
+            <p>
+              In a two-year master’s programme you plan terms 1, 2 and 3. Other
+              rules hold there: read your programme’s own.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div className="checks">
+            <div className="checks-done">
+              <h2>What it checks</h2>
+              <ul>
+                {CHECKED.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="checks-open">
+              <h2>What it doesn’t check</h2>
+              <ul>
+                {NOT_CHECKED.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
+              <p className="checks-after">
+                Read your programme’s syllabus or ask your study counsellor
+                before you apply.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-data">
+          <h2 className="sr-only">Where the courses come from</h2>
+          <p className="about-count">
+            <b>{catalogue.courses.length}</b> courses in{" "}
+            {catalogue.programmes.length} programmes
+          </p>
+          <p>
+            Read on {readOn} from{" "}
+            <a className="text-link" href={catalogue.source}>
+              Studieinfo
+            </a>
+            , the university’s own pages. The plans are for students admitted in{" "}
+            {inEnglish(catalogue.admission)}
+            {mastersAdmission
+              ? `, and in ${inEnglish(mastersAdmission)} for master’s programmes`
+              : null}
+            . They are preliminary and can change.
+          </p>
+          {leftOut.length > 0 ? (
+            <details className="left-out">
+              <summary>{leftOut.length} programmes are missing</summary>
+              <ul>
+                {leftOut.map(({ code, insteadOf, name, reason }) => (
+                  <li key={code}>
+                    <b>{code}</b>
+                    <span>{name}</span>
+                    <span>
+                      {inEnglish(reason)}
+                      {insteadOf ? ` ${insteadOf} is nearly the same.` : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </section>
+
+        <div className="about-rest">
+          <section>
+            <h2>Your plan</h2>
+            <p>
+              It is saved in this browser, and in your account if you have one.
+              A link you share holds the whole plan, so everyone who has the
+              link can see it.
+            </p>
+          </section>
+          <section>
+            <h2>Unofficial</h2>
+            <p>
+              LiTHePlan is not affiliated with Linköping University. It is free,
+              and its code is open.{" "}
+              <a className="text-link" href={`${REPOSITORY_URL}/issues`}>
+                Report a fault on GitHub
+              </a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </SitePage>
+  );
+}

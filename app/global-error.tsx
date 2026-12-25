@@ -1,19 +1,42 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { PLAN_STORAGE_KEY } from "@/lib/plan-store";
 import { anek } from "./fonts";
 import "./globals.css";
 
-/** Stands in for the whole page, layout included, so it has nothing but its own words. */
+/** Stands in for the whole page, layout included, so it reads the theme and the plan by itself. */
 export default function GlobalError() {
+  const [hasPlan, setHasPlan] = useState(false);
+
+  useEffect(() => {
+    try {
+      const theme = localStorage.getItem("theme");
+      const isDark =
+        theme === "dark" ||
+        (theme !== "light" &&
+          matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", isDark);
+      setHasPlan(localStorage.getItem(PLAN_STORAGE_KEY) !== null);
+    } catch {
+      // Without storage there is no theme to read and no plan to promise.
+    }
+  }, []);
+
   return (
     <html className={anek.variable} lang="en">
       <body>
+        <title>LiTHePlan stopped working</title>
         <main className="wrap page-text">
           <h1>LiTHePlan stopped working</h1>
-          <p>Your plan is still saved in this browser.</p>
-          <a className="button" href="/">
+          {hasPlan ? <p>Your plan is still saved in this browser.</p> : null}
+          <button
+            className="button"
+            onClick={() => window.location.reload()}
+            type="button"
+          >
             Load the page again
-          </a>
+          </button>
         </main>
       </body>
     </html>
