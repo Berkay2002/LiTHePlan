@@ -475,8 +475,7 @@
     color: var(--ink);
   }
 
-  .programmes q {
-    display: block;
+  .programmes .programmes-note {
     max-width: 65ch;
     margin-top: 0.25rem;
     font-size: 0.9375rem;

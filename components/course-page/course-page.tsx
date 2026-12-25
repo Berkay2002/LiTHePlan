@@ -281,10 +281,11 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
                     )}
                   </span>
                 ))}
-                {notes.map((note) => (
-                  <q key={note} lang={languageOf(note)}>
-                    {note}
-                  </q>
+                {notes.map(({ text, where }) => (
+                  <span className="programmes-note" key={text}>
+                    <q lang={languageOf(text)}>{text}</q>
+                    {where ? ` (${where})` : null}
+                  </span>
                 ))}
               </span>
             </li>

@@ -1,5 +1,6 @@
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
+import { termNumber } from "@/lib/term-names";
 import {
   STUDY_BLOCKS,
   STUDY_PERIODS,
@@ -103,7 +104,7 @@ export function teachingInWords(
     English: ", in English",
     Swedish: ", in Swedish",
     "Swedish/English":
-      ", in Swedish, or in English when someone in the group needs it",
+      ", in Swedish, or in English when someone in the group doesn’t know Swedish",
   };
   return place + (languages[course.language ?? ""] ?? "");
 }
@@ -153,7 +154,7 @@ export const languageOf = (text: string): "en" | "sv" =>
 
 const PARTS = {
   C: "Compulsory",
-  "C/E": "One of a group to choose from",
+  "C/E": "One of a group you choose from",
   E: "Elective",
   V: "Voluntary, doesn’t count in the degree",
 } as const;
@@ -172,10 +173,25 @@ export interface ProgrammeRow {
   code: string;
   isMaster: boolean;
   name: string;
-  /** What this programme's plan says about the course, in the university's words. */
-  notes: string[];
+  /** What this programme's plan says about the course, in the university's words, and where in the plan it says so. */
+  notes: { text: string; where: string }[];
   parts: ProgrammePart[];
   terms: StudyTerm[];
+}
+
+/** "Bioengineering, term 9", or nothing for a note that stands wherever the course does. */
+function whereInPlan(
+  rows: { specialisation: string | null; term: StudyTerm }[],
+  { kind, specialisations }: Programme
+): string {
+  if (rows.length === 0) {
+    return "";
+  }
+  const names = specialisations
+    .filter(({ code }) => rows.some((row) => row.specialisation === code))
+    .map(({ name }) => name);
+  const terms = [...new Set(rows.map(({ term }) => termNumber(term, kind)))];
+  return [...names, `term ${terms.sort().join(" and ")}`].join(", ");
 }
 
 /** One row per programme: what the course is there, and for which specialisations it is something else. */
@@ -217,7 +233,13 @@ export function groupProgrammes(
         name: programme.name,
         notes: (course.planNotes ?? [])
           .filter((note) => note.programmes.includes(code))
-          .map(({ text }) => text),
+          .map(({ standsOn, text }) => ({
+            text,
+            where: whereInPlan(
+              standsOn?.filter((row) => row.programme === code) ?? [],
+              programme
+            ),
+          })),
         parts,
         terms: [...new Set(places.map(({ term }) => term))].sort(),
       },

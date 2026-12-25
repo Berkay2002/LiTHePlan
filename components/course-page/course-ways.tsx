@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
 import { doubtAbout, listWays, partInWords, type Way } from "@/lib/course-page";
-import { findOccasions } from "@/lib/plan-checks";
+import { findClashesWith } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -145,12 +145,7 @@ function WayToTake({
   const isHere =
     planned !== undefined && timeKey(planned, term) === timeKey(course, term);
   const doubt = doubtAbout(course.id, term);
-  const clashes =
-    (plan &&
-      findOccasions(plan, course, term).find(
-        (one) => timeKey(one.course, term) === timeKey(course, term)
-      )?.clashesWith) ||
-    [];
+  const clashes = plan ? findClashesWith(plan, course, term) : [];
   const others = plan?.terms[term].filter(({ id }) => id !== course.id) ?? [];
 
   return (
