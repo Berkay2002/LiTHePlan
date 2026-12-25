@@ -1,11 +1,25 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { catalogue } from "@/lib/catalogue";
+import type { Programme } from "@/types/course";
+
+const LINKS = [
+  { href: "/", label: "Courses" },
+  { href: "/profile/edit", label: "My plan" },
+  { href: "/about", label: "How it works" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+] as const;
 
 const readOn = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(new Date(catalogue.builtAt));
+
+const admitted = (kind: Programme["kind"]) =>
+  catalogue.programmes
+    .find((programme) => programme.kind === kind)
+    ?.admission?.replace("HT", "autumn");
 
 export function SiteFooter() {
   return (
@@ -13,51 +27,29 @@ export function SiteFooter() {
       <div className="wrap site-footer-inner">
         <div>
           <Logo />
-          <p className="mt-4 max-w-[34ch]">
-            Unofficial, and not affiliated with Linköping University.
-          </p>
-          <ul className="footer-links">
-            <li>
-              <Link href="/">Courses</Link>
-            </li>
-            <li>
-              <Link href="/profile/edit">My plan</Link>
-            </li>
-            <li>
-              <Link href="/login">Sign in</Link>
-            </li>
-            <li>
-              <Link href="/privacy">Privacy</Link>
-            </li>
-            <li>
-              <Link href="/terms">Terms</Link>
-            </li>
-          </ul>
+          <p>Unofficial, and not affiliated with Linköping University.</p>
         </div>
-        <div>
-          <h2>The course data</h2>
-          <p>
-            Read on {readOn} from{" "}
-            <a href={catalogue.source}>
-              Studieinfo, the university’s own pages
-            </a>
-            , for students admitted in{" "}
-            {catalogue.admission.replace("HT", "autumn")}. Course plans for
-            coming terms are preliminary and can change.
-          </p>
-        </div>
-        <div>
-          <h2>What the plan checks</h2>
-          <p>
-            90 hp in all, 60 hp of them avancerad nivå, courses that can’t be
-            counted together, and courses that share a timetable block.
-          </p>
-          <p>
-            It doesn’t check your programme’s own rules, or whether you meet a
-            course’s entry requirements. Read your programme’s syllabus or ask
-            your study counsellor before you apply.
-          </p>
-        </div>
+        <p>
+          The courses were read on {readOn} from{" "}
+          <a href={catalogue.source}>Studieinfo</a>, the university’s own pages:
+          for engineers admitted in {admitted("civilingenjör")} and master’s
+          students admitted in {admitted("master")}. Plans for coming terms can
+          still change.
+        </p>
+        <p>
+          The plan counts credits and finds courses that clash. It doesn’t know
+          whether you meet a course’s entry requirements. Ask your study
+          counsellor before you apply.
+        </p>
+        <ul className="footer-links">
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link href={href} prefetch={false}>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   );
