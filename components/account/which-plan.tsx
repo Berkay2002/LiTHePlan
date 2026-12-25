@@ -118,7 +118,7 @@ function firstPlan({ mine }: Question, noRoom: boolean) {
 }
 
 const ASIDE =
-  "The plan you don’t choose is put aside in this browser. You will find it on your account page.";
+  "With an empty plan, this one is put aside in this browser. You will find it on your account page.";
 const NO_ROOM =
   "This browser has no room to put the other plan aside. Choose again, and it is gone for good.";
 

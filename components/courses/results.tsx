@@ -182,7 +182,8 @@ function Named({
               type="button"
             >
               {shortenProgramme(name)}
-              {kind === "master" ? " (master’s)" : ""}, {courses} courses
+              {kind === "master" ? " (master’s)" : ""}, {courses}
+              {"\u00a0courses"}
             </button>
           ))}
           {isLong ? (

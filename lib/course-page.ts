@@ -593,7 +593,7 @@ export function sayRank(
     : `About as much scheduled as in most courses with ${total} hours: ${fewer} have less, ${more} have more.`;
 }
 
-/** Cuts a text where it names one of these courses, by code or name: words, and the course those words mean. */
+/** Cuts a text where it first names each of these courses, by code or name: words, and the course those words mean. */
 export function splitNamed(
   text: string,
   named: { id: string; name: string }[]
@@ -610,15 +610,18 @@ export function splitNamed(
   const words = [...byWord.keys()]
     .sort((a, b) => b.length - a.length)
     .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const seen = new Set<string>();
   return text
     .split(
       new RegExp(`(?<![\\p{L}\\d])(${words.join("|")})(?![\\p{L}\\d])`, "giu")
     )
     .filter(Boolean)
-    .map((part) => ({
-      id: byWord.get(part.toLowerCase()) ?? null,
-      words: part,
-    }));
+    .map((part) => {
+      const id = byWord.get(part.toLowerCase()) ?? null;
+      const isFirst = id !== null && !seen.has(id);
+      seen.add(id ?? "");
+      return { id: isFirst ? id : null, words: part };
+    });
 }
 
 /** Said after the programmes: "one of a group you choose from in 2" takes two readings. */

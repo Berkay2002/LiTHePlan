@@ -142,7 +142,14 @@ export function TimeBoard({
             }}
           >
             <b>{code}</b>
-            {slab.credits ? <span>{slab.credits} hp</span> : null}
+            {slab.credits ? (
+              <span>
+                {slab.credits < credits
+                  ? `${slab.credits} of ${credits}`
+                  : credits}{" "}
+                hp
+              </span>
+            ) : null}
           </span>
         );
         return isFlying && index === 0 ? (
