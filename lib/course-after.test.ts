@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
 import type { Catalogue } from "@/types/course";
-import { countAfter, endOf, listLater, sayAfter, termAt } from "./course-after";
+import {
+  countAfter,
+  endOf,
+  idsAfter,
+  listLater,
+  sayAfter,
+  sayGiven,
+  termAt,
+} from "./course-after";
 
 const { courses } = data as unknown as Catalogue;
 const get = (...ids: string[]) =>
@@ -12,6 +20,13 @@ const get = (...ids: string[]) =>
     }
     return course;
   });
+
+describe("idsAfter", () => {
+  it("has each course once, those the page itself names first", () => {
+    const details = { continues: { ids: ["B", "A"] }, opens: ["A", "C", "X"] };
+    expect(idsAfter("X", details)).toEqual(["B", "A", "C"]);
+  });
+});
 
 describe("what comes after a course", () => {
   const [learning] = get("TDDE01");
@@ -49,6 +64,8 @@ describe("what comes after a course", () => {
     expect(sayAfter(14, 14)).toBe("all 14 come after it");
     expect(sayAfter(1, 3)).toBe("1 of the 3 comes after it");
     expect(sayAfter(0, 14)).toBe("none of the 14 comes after it");
+    expect(sayGiven(7, 10)).toBe("7 are given after it");
+    expect(sayGiven(0, 1)).toBe("but not after it");
     expect(sayAfter(0, 1)).toBe("it doesn’t come after");
   });
 });

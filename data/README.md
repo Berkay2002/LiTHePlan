@@ -41,6 +41,9 @@ What only a course's own page and the comparison need, by course code. Read it t
   disused" and names the replacement, or the plans strike it through. A test stops you if a course there is back.
 
 ## Oddities in the source
+- "Autonomus systems" (6CDDD) is misspelt on the page. The file keeps it, and `lib/catalogue.ts` corrects it when it is read.
+- Two programmes (6CIII, 6CTMA) have two kinds of specialisation, and a student chooses one of each: names begin with "Specialization" or "Master Profile".
+  6CIII has "Computer Science and Engineering" as both.
 - `6*` is the credits of the whole course, printed once per period. Count it once.
 - A master's programme's terms 1, 2, 3 are stored as 7, 8, 9: the same calendar terms.
 - An exclusion often stands on only one of the two courses, or in one language. Look at the pair from both sides.

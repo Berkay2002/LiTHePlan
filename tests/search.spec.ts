@@ -140,11 +140,19 @@ test.describe("being found", () => {
 test.describe("a programme's page", () => {
   test("picks out one specialisation, and hands it to the planner", async ({
     page,
-  }) => {
+  }, { project }) => {
     await page.goto("/programme/6CDDD");
     const planner = page.getByRole("link", { name: "Plan with these courses" });
     await expect(planner).toHaveAttribute("href", "/courses?programme=6CDDD");
-    await page.getByText("Secure Systems", { exact: true }).first().click();
+    if (project.name === "phone") {
+      await page.getByRole("combobox", { name: /specialisations/ }).click();
+      await page.getByRole("option", { name: "Secure Systems" }).click();
+    } else {
+      await page
+        .getByRole("group", { name: /specialisations/ })
+        .getByText("Secure Systems", { exact: true })
+        .click();
+    }
     await expect(planner).toHaveAttribute(
       "href",
       "/courses?programme=6CDDD&spec=DSEC"
@@ -154,6 +162,35 @@ test.describe("a programme's page", () => {
     );
     await planner.click();
     await expect(page).toHaveURL(/programme=6CDDD&spec=DSEC/);
+  });
+
+  test("lets a student choose one of each kind", async ({ page }, {
+    project,
+  }) => {
+    await page.goto("/programme/6CIII");
+    const choose = async (group: string, name: string) => {
+      if (project.name === "phone") {
+        await page.getByRole("combobox", { name: group }).click();
+        await page.getByRole("option", { exact: true, name }).click();
+      } else {
+        await page
+          .getByRole("group", { name: group })
+          .getByText(name, { exact: true })
+          .click();
+      }
+    };
+    // The same name stands in both kinds: one choice must leave the other alone
+    await choose(
+      "Technical specialisation",
+      "Computer Science and Engineering"
+    );
+    await expect(
+      page.getByRole("link", { name: "Plan with these courses" })
+    ).toHaveAttribute("href", /spec=/);
+    await choose("Master profile", "Finance");
+    await expect(
+      page.getByRole("link", { name: "Plan with this programme" })
+    ).toHaveAttribute("href", "/courses?programme=6CIII");
   });
 
   test("an unknown programme is a 404", async ({ request }) => {

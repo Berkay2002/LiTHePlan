@@ -16,7 +16,10 @@ import { Sheet } from "@/components/ui/sheet";
 import { keepQuiet } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
-import type { LeftOutProgramme } from "@/lib/programme-search";
+import {
+  type LeftOutProgramme,
+  shortenProgramme,
+} from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
 import { listFilters } from "./active-filters";
@@ -69,6 +72,7 @@ export function Catalogue({
     fits,
     found,
     isDecided,
+    isMaybe,
     query,
     setFits,
   } = catalogue;
@@ -84,7 +88,8 @@ export function Catalogue({
   const filterCount =
     listFilters(query, programme, nameTerm).length + (fits ? 1 : 0);
   const isEverything =
-    !(programme || query.text.trim() || catalogue.sort) && filterCount === 0;
+    !(programme || query.text.trim() || catalogue.sort || isMaybe) &&
+    filterCount === 0;
   const hasPlan =
     plan !== null && Object.values(plan.terms).some((term) => term.length > 0);
 
@@ -144,10 +149,40 @@ export function Catalogue({
     }
   };
 
+  /** The list a course stands in, to walk through on the courses' own pages. */
+  const findList = (id: string) => {
+    const lists = [
+      {
+        courses: isDecided ? found : null,
+        label:
+          [
+            query.text.trim() && `“${query.text.trim()}”`,
+            isMaybe && "Maybe",
+            ...listFilters(query, programme, nameTerm).map(
+              ({ label }) => label
+            ),
+            fits && "Fits my plan",
+          ]
+            .filter(Boolean)
+            .join(", ") ||
+          (programme ? shortenProgramme(programme.name) : "All courses"),
+      },
+      { courses: catalogue.elsewhere, label: "Outside your programme" },
+      {
+        courses: isDecided ? null : firstCourses,
+        label: "Courses that many programmes share",
+      },
+    ];
+    return lists.find(({ courses }) =>
+      courses?.some((course) => course.id === id)
+    );
+  };
+
   const list = {
     onOpen: setOpenCourse,
     onToggle: toggle,
     programme,
+    showsHours: catalogue.sort === "hours",
     specialisation: query.specialisation,
     term,
   };
@@ -196,7 +231,11 @@ export function Catalogue({
         </div>
       </PlanStrip>
 
-      <div className="wrap browse" id="courses">
+      <div
+        className="wrap browse"
+        data-back={catalogue.isBack ? "" : undefined}
+        id="courses"
+      >
         {coursesFailed ? (
           <p className="notice">
             The course list didn’t load. Your plan is safe.{" "}
@@ -320,6 +359,7 @@ export function Catalogue({
       </Sheet>
       <CourseSheet
         course={openCourse}
+        findList={findList}
         onClose={() => setOpenCourse(null)}
         programmes={programmes}
         terms={terms}

@@ -3,7 +3,10 @@
 import type { ReactNode } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 
-/** The visitor's own programme stands open. The others are one press away, and all of them for somebody who chose none. */
+/**
+ * The visitor's own programme stands open. The others are one press away, and all of them for
+ * somebody who chose none, unless there is one line only.
+ */
 export function OwnFirst({
   children,
   rows,
@@ -13,7 +16,10 @@ export function OwnFirst({
   rows: { codes: string[]; row: ReactNode }[];
 }) {
   const { programme } = usePlan();
-  const own = rows.find(({ codes }) => programme && codes.includes(programme));
+  const own =
+    rows.length === 1
+      ? rows[0]
+      : rows.find(({ codes }) => programme && codes.includes(programme));
   const others = rows.filter((one) => one !== own);
   return (
     <div className="programmes">

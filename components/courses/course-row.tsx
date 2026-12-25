@@ -1,4 +1,4 @@
-import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
+import { BookmarkSimpleIcon, CheckIcon, PlusIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { memo } from "react";
 import { CourseFigure } from "@/components/ui/figure";
@@ -12,13 +12,16 @@ const USUAL_CREDITS = 6;
 
 interface CourseRowProps extends RowState {
   course: ListedCourse;
+  isMaybe: boolean;
   kind: Programme["kind"];
+  onMaybe: (id: string) => void;
   onOpen: (course: ListedCourse) => void;
-  /** Without it the row has no button. */
+  /** Without it the row has no buttons. */
   onToggle?: (course: ListedCourse, row: HTMLElement | null) => void;
   /** "Compulsory" or "Voluntary, …" in the student's programme. */
   part?: string;
   programme: string | null;
+  showsHours: boolean;
   /** The plan's own places in `term`, as "period-block". */
   taken: string;
 }
@@ -28,11 +31,14 @@ export const CourseRow = memo(function Row({
   course,
   excludedBy,
   inTerm,
+  isMaybe,
   kind,
+  onMaybe,
   onOpen,
   onToggle,
   part,
   programme,
+  showsHours,
   taken,
   term,
 }: CourseRowProps) {
@@ -70,7 +76,20 @@ export const CourseRow = memo(function Row({
           {describeWhen(course, term, nameTerm, programme)}
           {describeElsewhere(course, campus)}
         </span>
+        {showsHours ? (
+          <span className="row-part">
+            {course.hours?.scheduled
+              ? `${course.hours.scheduled} hours scheduled`
+              : "Hours not planned yet"}
+          </span>
+        ) : null}
         {part ? <span className="row-part">{part}</span> : null}
+        {isMaybe && !inTerm ? (
+          <span className="row-mark">
+            <BookmarkSimpleIcon aria-hidden="true" size={14} weight="fill" />
+            Maybe
+          </span>
+        ) : null}
         {inTerm ? (
           <span className="row-planned">
             In your plan, term {nameTerm(inTerm)}
@@ -84,26 +103,60 @@ export const CourseRow = memo(function Row({
         ) : null}
       </span>
       {onToggle ? (
-        <button
-          aria-label={
-            inTerm
-              ? `Remove ${course.id} from term ${nameTerm(inTerm)}`
-              : `Add ${course.id} to your plan`
-          }
-          aria-pressed={inTerm !== null}
-          className="row-add"
-          onClick={(event) =>
-            onToggle(course, event.currentTarget.closest("li"))
-          }
-          type="button"
-        >
-          {inTerm ? (
-            <CheckIcon size={20} weight="bold" />
-          ) : (
-            <PlusIcon size={22} weight="bold" />
-          )}
-        </button>
+        <RowPresses
+          course={course}
+          inTerm={inTerm && nameTerm(inTerm)}
+          isMaybe={isMaybe}
+          onMaybe={onMaybe}
+          onToggle={onToggle}
+        />
       ) : null}
     </li>
   );
 });
+
+/** On a phone a course is marked by a swipe or in its sheet: two buttons in every row were too much there. */
+function RowPresses({
+  course,
+  inTerm,
+  isMaybe,
+  onMaybe,
+  onToggle,
+}: Pick<CourseRowProps, "course" | "isMaybe" | "onMaybe"> & {
+  /** The student's own number of the term it is planned in. */
+  inTerm: number | null;
+  onToggle: NonNullable<CourseRowProps["onToggle"]>;
+}) {
+  return (
+    <span className="row-presses">
+      <button
+        aria-label={
+          inTerm
+            ? `Remove ${course.id} from term ${inTerm}`
+            : `Add ${course.id} to your plan`
+        }
+        aria-pressed={inTerm !== null}
+        className="row-add"
+        onClick={(event) => onToggle(course, event.currentTarget.closest("li"))}
+        type="button"
+      >
+        {inTerm ? (
+          <CheckIcon size={20} weight="bold" />
+        ) : (
+          <PlusIcon size={22} weight="bold" />
+        )}
+      </button>
+      {inTerm ? null : (
+        <button
+          aria-label={`Maybe ${course.id}`}
+          aria-pressed={isMaybe}
+          className="row-maybe"
+          onClick={() => onMaybe(course.id)}
+          type="button"
+        >
+          <BookmarkSimpleIcon size={20} weight={isMaybe ? "fill" : "regular"} />
+        </button>
+      )}
+    </span>
+  );
+}

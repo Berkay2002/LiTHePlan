@@ -295,9 +295,9 @@ export function findCourses(
     .map(({ course }) => course);
 }
 
-export type CourseSort = "code" | "name" | "time";
+export type CourseSort = "code" | "hours" | "name" | "time";
 
-const SORTS: readonly CourseSort[] = ["code", "name", "time"];
+const SORTS: readonly CourseSort[] = ["code", "hours", "name", "time"];
 
 export const readSort = (text: string | null) =>
   SORTS.find((sort) => sort === text) ?? null;
@@ -333,6 +333,12 @@ export function sortCourses(
     return [...courses].sort(
       (a, b) => (start.get(a) ?? 0) - (start.get(b) ?? 0) || byName(a, b)
     );
+  }
+  if (sort === "hours") {
+    // Nought in the source means that nothing is planned yet
+    const hours = (course: ListedCourse) =>
+      course.hours?.scheduled || Number.MAX_SAFE_INTEGER;
+    return [...courses].sort((a, b) => hours(a) - hours(b) || byName(a, b));
   }
   return [...courses].sort(
     sort === "name" ? byName : (a, b) => a.id.localeCompare(b.id)

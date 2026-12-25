@@ -11,8 +11,10 @@ import {
   joinAlike,
   leadOf,
   listWays,
+  nameSpecialisations,
   noticeOf,
   readLines,
+  sayName,
   splitText,
 } from "./course-page";
 
@@ -234,5 +236,33 @@ describe("findNeighbours", () => {
         }
       }
     }
+  });
+});
+
+describe("nameSpecialisations", () => {
+  const namesOf = (code: string) => {
+    const programme = programmes.find((one) => one.code === code);
+    return programme ? nameSpecialisations(programme) : [];
+  };
+
+  it("tells the two kinds apart where a student chooses one of each", () => {
+    for (const code of ["6CIII", "6CTMA"]) {
+      const said = namesOf(code).map(sayName);
+      expect(new Set(said).size, code).toBe(said.length);
+      expect(new Set(namesOf(code).map(({ kind }) => kind))).toEqual(
+        new Set(["technical specialisation", "master profile"])
+      );
+    }
+    expect(namesOf("6CIII").map(sayName)).toContain(
+      "the master profile Computer Science and Engineering"
+    );
+  });
+
+  it("says no kind where there is only one", () => {
+    expect(namesOf("6CKTS").map(sayName)).toEqual([
+      "Smart Cities",
+      "Supply Chain Planning",
+      "Traffic Analysis",
+    ]);
   });
 });

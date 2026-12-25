@@ -42,8 +42,9 @@ export function Finder() {
         step(event, target);
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Before anything else hears it: an open sheet keeps the arrow keys to itself
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, []);
 
   return isOpen ? <FinderSheet onClose={() => setIsOpen(false)} /> : null;
