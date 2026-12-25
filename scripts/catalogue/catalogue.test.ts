@@ -223,8 +223,10 @@ describe("a course page", () => {
       course.offered
         .filter((row) => row.programme === programme)
         .map((row) => [row.period, row.block, row.campus].join(" | "));
-    expect(given("6CDDD")).toEqual(Array(2).fill("2 | 4 | Linköping, Valla"));
-    expect(given("6CMEN")).toEqual(Array(3).fill("1 | 4 | Norrköping"));
+    expect(given("6CDDD")).toEqual(
+      new Array(2).fill("2 | 4 | Linköping, Valla")
+    );
+    expect(given("6CMEN")).toEqual(new Array(3).fill("1 | 4 | Norrköping"));
     expect(readRestrictions(course).excludes).toEqual(["TSBK02", "TSBK35"]);
   });
 });
