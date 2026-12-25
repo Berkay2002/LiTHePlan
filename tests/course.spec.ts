@@ -125,6 +125,62 @@ test.describe("a course page", () => {
     ).toBeVisible();
   });
 
+  for (const id of ["TDDE01", "TDTS08", "TDDD04", "TEAE01", "TSBK07"]) {
+    test(`opens as many programmes of ${id} as it says`, async ({ page }) => {
+      await page.addInitScript(() =>
+        localStorage.setItem("litheplan-programme", "6CMJU")
+      );
+      await page.goto(`/course/${id}`);
+      const more = page.getByText(/^In \d+ more$/);
+      const count = Number((await more.innerText()).match(/\d+/)?.[0]);
+      await more.click();
+      await expect(
+        page.locator(".programmes details .course-programmes-names > li")
+      ).toHaveCount(count);
+    });
+  }
+
+  test("calls a group of elective courses by its own name", async ({
+    page,
+  }) => {
+    await page.goto("/course/TDDE01");
+    await page.getByText("Show each programme").click();
+    await expect(
+      page.getByText(/^Elective courses for students with replaced/)
+    ).toBeVisible();
+    await expect(page.getByText(/Elective in Elective/)).toHaveCount(0);
+  });
+
+  // Nobody, an engineer and a master's student have the courses at different times
+  for (const programme of [null, "6CMJU", "6MICS"]) {
+    test(`leads to as many courses at that time as it says, with ${programme ?? "no programme"}`, async ({
+      page,
+    }) => {
+      await page.addInitScript((code) => {
+        if (code) {
+          localStorage.setItem("litheplan-programme", code);
+        }
+      }, programme);
+      await page.goto("/course/TDDE01");
+      await page.getByText("What fits beside it").click();
+      const more = page.getByRole("link", { name: /^and \d+ more$/ }).first();
+      const count = Number((await more.innerText()).match(/\d+/)?.[0]);
+      await more.click();
+      await expect(
+        page.getByText(`${count + 1} courses`, { exact: true })
+      ).toBeVisible();
+    });
+  }
+
+  test("tells two times in one term apart by their headings", async ({
+    page,
+  }) => {
+    await page.goto("/course/TEAE01");
+    const heads = await page.locator(".way-head").allInnerTexts();
+    expect(new Set(heads).size).toBe(heads.length);
+    expect(heads[0]).toContain("period 1");
+  });
+
   test("hides each programme again", async ({ page }) => {
     await page.goto("/course/TDDE01");
     await page.getByText("Show each programme").click();

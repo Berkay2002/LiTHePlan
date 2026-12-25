@@ -182,7 +182,12 @@ const POINT = /^[•·*-]\s+/;
 /** The university's lines, with the points of a list together and without the marks they were typed with. */
 export function readLines(text: string): (string | string[])[] {
   const parts: (string | string[])[] = [];
-  for (const line of text.replaceAll("\u200b", "").split("\n")) {
+  // Some have the points of a list in the middle of a line
+  const lines = text
+    .replaceAll("\u200b", "")
+    .replaceAll("•", "\n•")
+    .split("\n");
+  for (const line of lines) {
     const words = line.trim().replace(POINT, "");
     const last = parts.at(-1);
     if (!words) {
@@ -231,6 +236,19 @@ const PARTS = {
   V: "Voluntary, doesn’t count in the degree",
 } as const;
 export const PART_ORDER = ["C", "C/E", "E", "V", ""];
+
+/** The visitor's own programme first, with those where the course is the same, and how many the rest are. */
+export function putOwnFirst<R extends { codes: string[] }>(
+  rows: R[],
+  programme: string | null
+): { more: number; others: R[]; own: R | undefined } {
+  const own =
+    rows.length === 1
+      ? rows[0]
+      : rows.find(({ codes }) => programme && codes.includes(programme));
+  const others = rows.filter((one) => one !== own);
+  return { more: others.flatMap(({ codes }) => codes).length, others, own };
+}
 
 export const partInWords = (ecv: string) =>
   PARTS[ecv as keyof typeof PARTS] ?? "Compulsory or elective: not stated";
@@ -593,7 +611,10 @@ export function splitNamed(
     }));
 }
 
-/** "Compulsory in a specialisation in 4 programmes, elective in 2": what the course is, in one line. */
+/** Said after the programmes: "one of a group you choose from in 2" takes two readings. */
+const FROM_A_GROUP = "you choose it from a group";
+
+/** "Compulsory in a specialisation in 4 programmes, in 2 you choose it from a group, elective in 2": what the course is, in one line. */
 export function sumUpProgrammes(rows: ProgrammeRow[]): string {
   const kinds = rows.map(({ parts }) => {
     const [{ ecv, specialisations }] = parts;
@@ -604,7 +625,7 @@ export function sumUpProgrammes(rows: ProgrammeRow[]): string {
     }
     return (
       {
-        "C/E": "one of a group you choose from",
+        "C/E": FROM_A_GROUP,
         E: "elective",
         V: "voluntary",
       }[ecv] ?? "not stated whether it is compulsory"
@@ -616,11 +637,12 @@ export function sumUpProgrammes(rows: ProgrammeRow[]): string {
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
   }
   const text = [...counts]
-    .map(([kind, count], index) =>
-      index === 0
-        ? `${kind} in ${count === 1 ? "one programme" : `${count} programmes`}`
-        : `${kind} in ${count === 1 ? "one" : count}`
-    )
+    .map(([kind, count], index) => {
+      const number = count === 1 ? "one" : `${count}`;
+      const noun = count === 1 ? " programme" : " programmes";
+      const where = `in ${number}${index === 0 ? noun : ""}`;
+      return kind === FROM_A_GROUP ? `${where} ${kind}` : `${kind} ${where}`;
+    })
     .join(", ");
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

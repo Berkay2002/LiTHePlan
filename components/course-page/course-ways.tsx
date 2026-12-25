@@ -138,10 +138,18 @@ export function CourseWays({
     offeringsFor(course, programme).map(({ term }) => term)
   );
   // The place only where the course isn't always given in the same one
-  const whenAndWhere = ({ offering: { campus }, term }: Way) =>
-    course.offerings.some((one) => one.campus !== campus)
-      ? `${terms[term]}, ${campus}`
-      : terms[term];
+  const isTwice = ({ term }: Way) =>
+    ways.filter((way) => way.term === term).length > 1;
+  const whenAndWhere = (way: Way) => {
+    const { campus, periods } = way.offering;
+    return [
+      terms[way.term],
+      isTwice(way) ? `period ${periods[1] ? 1 : 2}` : "",
+      course.offerings.some((one) => one.campus !== campus) ? campus : "",
+    ]
+      .filter(Boolean)
+      .join(", ");
+  };
   const isForYou = ({ offering, term }: Way) =>
     ownTerms.has(term) &&
     (!(programme && offering.programmes) ||
@@ -166,7 +174,7 @@ export function CourseWays({
             isMasterOnly={masterTerms.length === course.term.length}
             isOnly={ways.length === 1}
             isSuited={suited.length === 1 && suited[0] === way}
-            isTwice={ways.filter(({ term }) => term === way.term).length > 1}
+            isTwice={isTwice(way)}
             key={`${way.term}-${JSON.stringify(way.offering)}`}
             note={noteOn(way)}
             season={whenAndWhere(way)}

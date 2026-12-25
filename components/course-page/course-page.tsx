@@ -11,6 +11,7 @@ import {
   NAMED_IN_SWEDISH,
   sayNaming,
 } from "@/lib/course-after";
+import { createCounter } from "@/lib/course-beside";
 import { type CourseDetails, courseDetails } from "@/lib/course-details";
 import {
   cutSlabs,
@@ -38,19 +39,26 @@ import {
   sumUpProgrammes,
   teachingInWords,
 } from "@/lib/course-page";
-import { EMPTY_QUERY, findCourses, writeQuery } from "@/lib/course-query";
+import { EMPTY_QUERY, writeQuery } from "@/lib/course-query";
 import { readGoals } from "@/lib/plan-goals";
 import { listCompulsory } from "@/lib/plan-with";
 import { offeringsFor } from "@/lib/programme-offerings";
 import { type CourseRule, getRulesNaming } from "@/lib/programme-rules";
 import { removedCourses } from "@/lib/removed-courses";
-import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import {
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+  type StudyBlock,
+  type StudyPeriod,
+} from "@/lib/term-plan-schedule";
 import type { CatalogueCourse, ListedCourse, Offering } from "@/types/course";
 import type { ProgrammeRules } from "@/types/programme-rules";
+import { AtThisTime } from "./at-this-time";
 import { CourseAfter } from "./course-after";
 import { CourseHours } from "./course-hours";
 import { CourseWays } from "./course-ways";
 import { FitNote } from "./fit-note";
+import { Lines } from "./lines";
 import { MaybeButton } from "./maybe-button";
 import { OrderNote } from "./order-note";
 import { OwnFirst } from "./own-first";
@@ -284,10 +292,9 @@ function Known({
       <div className="course-text">
         {prerequisites ? (
           <div lang={languageOf(prerequisites)}>
-            {/* Some have the points of a list in the middle of a line */}
             <Lines
               say={(line) => <Named named={named} text={line} />}
-              text={prerequisites.replaceAll("•", "\n•")}
+              text={prerequisites}
             />
           </div>
         ) : (
@@ -380,27 +387,6 @@ const Named = ({ named, text }: { named: ListedCourse[]; text: string }) =>
       words
     )
   );
-
-/* biome-ignore-start lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
-const Lines = ({
-  say = (line) => line,
-  text,
-}: {
-  say?: (line: string) => ReactNode;
-  text: string;
-}) =>
-  readLines(text).map((part, index) =>
-    typeof part === "string" ? (
-      <p key={index}>{say(part)}</p>
-    ) : (
-      <ul key={index}>
-        {part.map((point, at) => (
-          <li key={at}>{say(point)}</li>
-        ))}
-      </ul>
-    )
-  );
-/* biome-ignore-end lint/suspicious/noArrayIndexKey: a fixed text can say the same line twice */
 
 function LongText({ lead, text }: { lead?: boolean; text: string }) {
   const first = lead ? leadOf(text) : "";
@@ -583,7 +569,12 @@ const partText = (
   { ecv, specialisations }: ProgrammePart,
   isAfterSpecial: boolean
 ) => {
-  if (specialisations.length > 0) {
+  const [first, ...rest] = specialisations;
+  // "Elective courses for students with …" is a group's own name
+  if (rest.length === 0 && first?.startsWith(partInWords(ecv))) {
+    return first;
+  }
+  if (first) {
     return `${partInWords(ecv)} in ${joinWords(specialisations)}`;
   }
   return isAfterSpecial && ecv === "E"
@@ -714,7 +705,12 @@ function ProgrammeLine({
   );
 }
 
-/** The gaps a course leaves in its term, filled with the names of what could stand there. */
+const countCourses = createCounter(
+  listedCourses,
+  catalogue.programmes.map(({ code }) => code)
+);
+
+/** The gaps a course leaves in its term, each with one of the courses that could stand there and the way to the others. */
 function Beside({
   course,
   neighbours,
@@ -729,7 +725,22 @@ function Beside({
   if (neighbours.length === 0) {
     return null;
   }
-  // Where no course for the same students fits, the way to all the others
+  /** All the courses that are given then, for the same place. */
+  const allAt = (block: StudyBlock, period: StudyPeriod, named?: string) => {
+    const query = {
+      ...EMPTY_QUERY,
+      block,
+      campus: offering.campus,
+      period,
+      term: offering.term,
+    };
+    return {
+      counts: countCourses(query, named),
+      // Of every programme, whichever the visitor has chosen: as many as this says
+      href: `/courses?${writeQuery(query)}&all=1`,
+    };
+  };
+  // Where no course for the same students fits, the way to all of them
   const open = STUDY_PERIODS.flatMap((period) =>
     STUDY_BLOCKS.filter(
       (block) =>
@@ -740,21 +751,7 @@ function Beside({
               one.block === block && (one.span === 2 || one.period === period)
           )
         )
-    ).map((block) => {
-      const query = {
-        ...EMPTY_QUERY,
-        block,
-        campus: offering.campus,
-        period,
-        term: offering.term,
-      };
-      return {
-        block,
-        count: findCourses(listedCourses, query).length,
-        href: `/courses?${writeQuery(query)}`,
-        period,
-      };
-    })
+    ).map((block) => ({ ...allAt(block, period), block, period }))
   );
   return (
     <details className="course-part course-fold beside-part">
@@ -811,14 +808,12 @@ function Beside({
               {course.id}
             </li>
           ))}
-          {open.map(({ block, count, href, period }) => (
+          {open.map(({ block, counts, href, period }) => (
             <li
               key={`${period}-${block}-others`}
               style={{ gridColumn: period, gridRow: block }}
             >
-              <Link href={href} prefetch={false}>
-                <b>{count}</b> courses at this time
-              </Link>
+              <AtThisTime counts={counts} href={href} />
             </li>
           ))}
           {neighbours.map(({ block, id, name, period, span }) => (
@@ -831,6 +826,16 @@ function Beside({
                 <b>{id}</b> {name}
                 {span === 2 ? ", both periods" : null}
               </Link>
+              {STUDY_PERIODS.filter((one) => span === 2 || one === period).map(
+                (one) => (
+                  <AtThisTime
+                    {...allAt(block, one, id)}
+                    isMore
+                    key={one}
+                    period={span === 2 ? one : undefined}
+                  />
+                )
+              )}
             </li>
           ))}
         </ul>

@@ -105,6 +105,15 @@
     margin-block: 0.25rem;
   }
 
+  /* The names it stands between keep the distance that the rows have */
+  .after-name + .after-place {
+    margin-top: 0.875rem;
+  }
+
+  .after-place:has(+ .after-name) {
+    margin-bottom: 0.875rem;
+  }
+
   .after-place > * {
     grid-row: 1;
   }

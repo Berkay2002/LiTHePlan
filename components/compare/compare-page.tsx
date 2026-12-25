@@ -1,6 +1,7 @@
 import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { Lines } from "@/components/course-page/lines";
 import { LazyQuestions } from "@/components/plan/lazy-questions";
 import { joinWords } from "@/components/plan/places";
 import { catalogue, listedById } from "@/lib/catalogue";
@@ -185,14 +186,12 @@ function LongText({
   const [start, rest] = splitText(text, wanted);
   return (
     <div lang={languageOf(text)}>
-      <p>
-        {children}
-        {start}
-      </p>
+      {children ? <p>{children}</p> : null}
+      <Lines text={start} />
       {rest ? (
         <details>
           <summary lang="en">Read the rest</summary>
-          <p>{rest}</p>
+          <Lines text={rest} />
         </details>
       ) : null}
     </div>
@@ -239,7 +238,7 @@ function Before({ courses }: { courses: CatalogueCourse[] }) {
               <b className="compare-code">{id}</b>
               {entryRequirements ? (
                 <LongText text={entryRequirements} wanted={wanted}>
-                  <strong lang="en">Entry requirements:</strong>{" "}
+                  <strong lang="en">Entry requirements</strong>
                 </LongText>
               ) : null}
               {prerequisites ? (
