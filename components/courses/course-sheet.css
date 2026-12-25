@@ -78,6 +78,7 @@
 
   .facts dd {
     max-width: 65ch;
+    text-wrap: pretty;
     overflow-wrap: anywhere;
   }
 

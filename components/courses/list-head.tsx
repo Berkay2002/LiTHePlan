@@ -3,7 +3,7 @@
 import { XIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
-import { type Place, placeKey } from "@/components/plan/places";
+import { joinWords, type Place, placeKey } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { useIsWide } from "@/components/plan/use-wide";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -32,8 +32,20 @@ const PLACES: Place[] = MASTER_PROGRAM_TERMS.flatMap((term) =>
   )
 );
 
-const SortSelect = dynamic(() =>
-  import("./filter-selects").then((module) => module.SortSelect)
+const SortSelect = dynamic(
+  () =>
+    import("./filter-selects").then(
+      (module) => module.SortSelect,
+      () => () => null
+    ),
+  {
+    // As wide as the list that comes, so that a long name breaks where it will stay.
+    loading: () => (
+      <span aria-hidden="true" className="sort min-h-11 w-52 items-center">
+        <span className="field-label">Sort</span>
+      </span>
+    ),
+  }
 );
 
 /** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */
@@ -190,8 +202,8 @@ export function ListHead({
       {filledBy.length > 0 && selected ? (
         <p className="list-filled">
           <b>
-            {filledBy.join(" and ")} {filledBy.length > 1 ? "are" : "is"} in
-            this place now.
+            {joinWords(filledBy)} {filledBy.length > 1 ? "are" : "is"} in this
+            place now.
           </b>
           {next ? (
             <button

@@ -127,7 +127,7 @@ export function Filters({
         </div>
         <p className="field-help">
           A week’s hours are divided into four timetable blocks. Two courses in
-          the same block and period clash.
+          the same block and period usually clash.
         </p>
       </fieldset>
       {fits === null ? null : (

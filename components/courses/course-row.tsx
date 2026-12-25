@@ -6,7 +6,7 @@ import { describeWhen } from "@/lib/course-words";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { termNumber } from "@/lib/term-names";
 import type { ListedCourse, Programme } from "@/types/course";
-import type { RowState } from "./row-state";
+import { describeElsewhere, type RowState } from "./row-state";
 
 const USUAL_CREDITS = 6;
 
@@ -68,7 +68,7 @@ export const CourseRow = memo(function Row({
       <span className="row-when">
         <span className="row-time">
           {describeWhen(course, term, nameTerm, programme)}
-          {campus === "Norrköping" ? ", Norrköping" : ""}
+          {describeElsewhere(course, campus)}
         </span>
         {part ? <span className="row-part">{part}</span> : null}
         {inTerm ? (

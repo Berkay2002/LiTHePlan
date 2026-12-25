@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
+import { EARLY_COURSES } from "@/lib/plan-goals";
 import {
   MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
   MASTER_PROGRAM_TARGET_CREDITS,
@@ -55,23 +56,27 @@ export function showList(atOnce = false) {
 export function PlanStrip({
   children,
   counts,
-  kind,
   onCourse,
   onPlace,
+  programme,
   selected,
   terms,
 }: {
   /** The search field (`id="search"`) and what stands beside it. */
   children: ReactNode;
   counts: ReadonlyMap<string, number> | null;
-  /** Of the student's programme: a master's programme has its own term numbers, and no known sums to reach. */
-  kind?: Programme["kind"];
   onCourse: (course: Course) => void;
   onPlace: (place: Place) => void;
+  /** The student's own: a master's programme has its own term numbers, and no known sums to reach. */
+  programme: Pick<Programme, "code" | "kind"> | undefined;
   selected: Place | null;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { evaluation, plan, termOf } = usePlan();
+  const kind = programme?.kind;
+  const neededAdvanced =
+    MASTER_PROGRAM_MIN_ADVANCED_CREDITS -
+    (EARLY_COURSES[programme?.code ?? ""]?.credits ?? 0);
   const [isShut, setIsShut] = useState(false);
   const [isTight, setIsTight] = useState(false);
   const track = useRef<HTMLDivElement>(null);
@@ -207,9 +212,15 @@ export function PlanStrip({
               <p className="strip-sum">
                 <b>{advancedCredits}</b>{" "}
                 <span>
-                  {isMaster
-                    ? "hp avancerad nivå"
-                    : `hp avancerad nivå, ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed`}
+                  hp <span className="whitespace-nowrap">avancerad nivå</span>
+                  {isMaster ? null : (
+                    <>
+                      ,{" "}
+                      <span className="whitespace-nowrap">
+                        {neededAdvanced} needed
+                      </span>
+                    </>
+                  )}
                 </span>
               </p>
             </div>
@@ -292,7 +303,14 @@ export function PlanStrip({
                     of {MASTER_PROGRAM_TARGET_CREDITS}
                   </span>
                 )}
-                <span className={isMaster ? "" : "max-lg:sr-only"}> hp</span>
+                <span
+                  className={
+                    isMaster ? "" : "max-lg:sr-only @max-[44rem]/page:sr-only"
+                  }
+                >
+                  {" "}
+                  hp
+                </span>
                 <span className="sr-only">, open your plan</span>
               </span>
             </Link>

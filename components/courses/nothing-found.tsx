@@ -17,7 +17,7 @@ export function NothingFound({
   countWith: (change: Partial<CourseQuery>) => number | null;
   filters: ActiveFilter[];
   fits: boolean;
-  /** The list is about one open place in the plan. */
+  /** The list is about one open place in the plan, and nothing else narrows it. */
   isPlace: boolean;
   onChange: (change: Partial<CourseQuery>) => void;
   onFits: (fits: boolean) => void;
@@ -40,7 +40,7 @@ export function NothingFound({
       <div className="nothing-ways">
         <p>
           {isPlace
-            ? "Nothing fits this place without a clash."
+            ? `No course ${fits ? "fits this place without a clash" : "is given at this time"}.`
             : describeMiss(text, filters.length)}
         </p>
         {ways.map(({ count, label, without }) => (

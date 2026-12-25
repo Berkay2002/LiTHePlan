@@ -2,6 +2,7 @@
 
 import { FadersHorizontalIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { setLaunch } from "@/components/plan/flight";
@@ -21,6 +22,7 @@ import type { Course, ListedCourse } from "@/types/course";
 import { listFilters } from "./active-filters";
 import { CourseList, WaitingRows } from "./course-list";
 import { CourseSheet } from "./course-sheet";
+import { EarlyHead } from "./early-choice";
 import { type FilterOptions, Filters } from "./filters";
 import { ProgrammeChoice, type ProgrammeOption } from "./programme-choice";
 import { Results } from "./results";
@@ -28,8 +30,15 @@ import { SearchField } from "./search-field";
 import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
 
-const FilterSelects = dynamic(() =>
-  import("./filter-selects").then((module) => module.FilterSelects)
+// `loading` gives a boundary: without it React can finish nothing on the page until the script is here, and every
+// letter typed meanwhile is lost. If the script never comes, the page goes on without these.
+const FilterSelects = dynamic(
+  () =>
+    import("./filter-selects").then(
+      (module) => module.FilterSelects,
+      () => () => null
+    ),
+  { loading: () => null }
 );
 
 export function Catalogue({
@@ -147,9 +156,9 @@ export function Catalogue({
     <>
       <PlanStrip
         counts={counts}
-        kind={programme?.kind}
         onCourse={setOpenCourse}
         onPlace={choosePlace}
+        programme={programme}
         selected={selected}
         terms={terms}
       >
@@ -197,6 +206,11 @@ export function Catalogue({
           </p>
         ) : null}
 
+        <noscript>
+          <Link className="text-link" href="/courses">
+            All {total} courses by name
+          </Link>
+        </noscript>
         {isDecided ? (
           <Results
             catalogue={catalogue}
@@ -211,38 +225,41 @@ export function Catalogue({
             waiting={isEverything ? firstCourses : null}
           />
         ) : (
-          <section aria-labelledby="which" className="undecided">
-            <div className="list-title">
-              <h2 id="which">Which programme are you in?</h2>
-              <button
-                className="text-link"
-                onClick={() => choose(null)}
-                type="button"
-              >
-                All {total} courses
-              </button>
-            </div>
-            <ProgrammeChoice
-              chosen={null}
-              leftOut={leftOut}
-              onChoose={choose}
-              programmes={programmes}
-            />
-            <section className="elsewhere">
-              <h3>Courses that most programmes share</h3>
-              <CourseList {...list} courses={firstCourses} />
-              <a
-                className="text-link"
-                href="/?all=1"
-                onClick={(event) => {
-                  event.preventDefault();
-                  choose(null);
-                }}
-              >
-                Show all {total} courses
-              </a>
+          <>
+            <EarlyHead programmes={programmes} />
+            <section aria-labelledby="which" className="undecided">
+              <div className="list-title">
+                <h2 id="which">Which programme are you in?</h2>
+                <button
+                  className="text-link"
+                  onClick={() => choose(null)}
+                  type="button"
+                >
+                  All {total} courses
+                </button>
+              </div>
+              <ProgrammeChoice
+                chosen={null}
+                leftOut={leftOut}
+                onChoose={choose}
+                programmes={programmes}
+              />
+              <section className="elsewhere">
+                <h3>Courses that many programmes share</h3>
+                <CourseList {...list} courses={firstCourses} />
+                <a
+                  className="text-link"
+                  href="/?all=1"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    choose(null);
+                  }}
+                >
+                  Show all {total} courses
+                </a>
+              </section>
             </section>
-          </section>
+          </>
         )}
         <div className="early-rows">
           <WaitingRows />
