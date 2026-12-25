@@ -254,7 +254,8 @@ function Content({ courses }: { courses: CatalogueCourse[] }) {
   );
   const silent = courses.filter((one) => !inEnglish.includes(one));
   const { own, shared } = findSharedContent(inEnglish);
-  const others = own.filter(({ words }) => words.length > 0);
+  // One word alone says nothing about a course
+  const others = own.filter(({ words }) => words.length > 1);
   if (inEnglish.length < 2 || shared.length + others.length === 0) {
     return null;
   }

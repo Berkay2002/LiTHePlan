@@ -236,11 +236,11 @@
     line-height: 1.2;
     color: var(--on-piece);
     overflow-wrap: anywhere;
-    background: var(--piece);
-    border-radius: var(--corner);
     /* Seen only where the system sets the colours */
     outline: 1px solid transparent;
     outline-offset: -1px;
+    background: var(--piece);
+    border-radius: var(--corner);
   }
 
   .length[data-level="first"] .length-part {
@@ -257,9 +257,9 @@
   /* ---------- In words ---------- */
   .compare-facts {
     display: grid;
-    align-content: start;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
+    align-content: start;
   }
 
   .compare-facts dl {
