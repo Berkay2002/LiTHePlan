@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { openMailLink, signUp } from "@/lib/account-auth";
-import { mailEnabled } from "@/lib/accounts";
+import { ADDRESS_TAKEN, mailEnabled } from "@/lib/accounts";
 import {
   AccountForm,
   checkEmail,
@@ -36,7 +36,7 @@ function Confirm({ tokenHash }: { tokenHash: string }) {
   };
   return (
     <div className="account-form">
-      <p>One press left, and your account is ready.</p>
+      <p>Confirm your address, and your account is ready.</p>
       <Fault>{fault}</Fault>
       <Button aria-busy={isBusy} onClick={isBusy ? undefined : confirm}>
         {isBusy ? "Confirming" : "Confirm my address"}
@@ -44,6 +44,21 @@ function Confirm({ tokenHash }: { tokenHash: string }) {
     </div>
   );
 }
+
+/** ADDRESS_TAKEN, with the ways on in it. */
+const Taken = () => (
+  <>
+    You may already have an account.{" "}
+    <Link className="underline" href="/login">
+      Sign in
+    </Link>
+    , or{" "}
+    <Link className="underline" href="/forgot-password">
+      choose a new password
+    </Link>
+    .
+  </>
+);
 
 export function SignUp({ tokenHash }: { tokenHash?: string }) {
   const router = useRouter();
@@ -90,12 +105,12 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
     return (
       <div className="account-form" role="status">
         <p>
-          Open the link in the mail to <b>{mailedTo}</b>. Your account is ready
-          when you have.
+          We have sent an e-mail to <b>{mailedTo}</b>. Open the link in it, and
+          your account is ready.
         </p>
         <p>
-          No mail after a few minutes? Look among the junk mail. If the address
-          has an account already, no mail comes:{" "}
+          Nothing after a few minutes? Check your junk mail. If the address
+          already has an account, no e-mail is sent:{" "}
           <Link className="underline" href="/login">
             sign in
           </Link>{" "}
@@ -111,10 +126,10 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
       </div>
       {mailEnabled ? (
         <>
-          <hr className="account-or" />
+          <p className="account-or">or</p>
           <AccountForm
             busy={isBusy ? "Creating the account" : null}
-            fault={faults.form}
+            fault={faults.form === ADDRESS_TAKEN ? <Taken /> : faults.form}
             label="Create an account"
             onSend={send}
           >
@@ -124,22 +139,22 @@ export function SignUp({ tokenHash }: { tokenHash?: string }) {
         </>
       ) : (
         <p className="account-note">
-          New accounts are made with a Google account for now.
+          For now, you create an account with Google.
         </p>
       )}
       <p className="account-links">
         <Link className="text-link" href="/login">
-          I have an account
+          I already have an account
         </Link>
       </p>
       <p className="account-note">
-        Making an account means that you accept the{" "}
+        By creating an account you accept the{" "}
         <Link className="underline" href="/terms">
           terms
         </Link>
-        . What is saved about you stands under{" "}
+        . Read what the site saves about you under{" "}
         <Link className="underline" href="/privacy">
-          privacy
+          Privacy
         </Link>
         .
       </p>

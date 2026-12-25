@@ -32,8 +32,8 @@ export function ForgottenPassword() {
     return (
       <div className="account-form">
         <p>
-          The site can’t send mail yet, so there is no link to get. If your
-          address belongs to a Google account, continue with Google: you come to
+          The site can’t send e-mail yet, so it can’t send you a link. If your
+          address belongs to a Google account, continue with Google: it opens
           the same account and the same plan.
         </p>
         <GoogleButton filled />
@@ -44,10 +44,10 @@ export function ForgottenPassword() {
     return (
       <div className="account-form" role="status">
         <p>
-          If <b>{mailedTo}</b> has an account, a mail is on its way. The link in
-          it leads to a page where you choose a new password.
+          If <b>{mailedTo}</b> has an account, an e-mail is on its way. Open the
+          link in it to choose a new password.
         </p>
-        <p>No mail after a few minutes? Look among the junk mail.</p>
+        <p>Nothing after a few minutes? Check your junk mail.</p>
       </div>
     );
   }
@@ -99,8 +99,8 @@ export function NewPassword({ tokenHash }: { tokenHash?: string }) {
     return (
       <div className="account-form">
         <p>
-          This link has been used, is too old, or was opened in another browser
-          than the one that asked for it.
+          This link has been used, is too old, or was opened in a different
+          browser from the one that asked for it.
         </p>
         <ButtonLink href="/forgot-password">Ask for a new link</ButtonLink>
         <p>
@@ -137,7 +137,9 @@ export function NewPassword({ tokenHash }: { tokenHash?: string }) {
           setIsBusy(false);
           return;
         }
-        showToast("New password saved. Other devices are signed out.");
+        showToast(
+          "New password saved. Other devices are signed out within an hour."
+        );
         router.replace("/account");
       }}
     >

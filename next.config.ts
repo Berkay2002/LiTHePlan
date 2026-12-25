@@ -26,6 +26,13 @@ const nextConfig: NextConfig = {
   headers: () =>
     Promise.resolve([
       {
+        // No other site shows this one in a frame, where a press could be meant for something else
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+        source: "/:path*",
+      },
+      {
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
         source: "/profile/:id",
       },

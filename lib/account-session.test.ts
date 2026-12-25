@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { readSessionUser } from "./account-session";
-import { describeAuthError, SIGN_IN_UNAVAILABLE } from "./accounts";
+import {
+  ADDRESS_TAKEN,
+  describeAuthError,
+  SIGN_IN_UNAVAILABLE,
+} from "./accounts";
 
 const session = {
   access_token: "x",
@@ -47,5 +51,14 @@ describe("describeAuthError", () => {
       describeAuthError({ code: "invalid_credentials", status: 400 })
     ).toContain("wrong");
     expect(describeAuthError({ status: 429 })).toContain("Too many");
+  });
+
+  it("says what to do about a taken address and a session that ran out", () => {
+    for (const code of ["user_already_exists", "email_exists"]) {
+      expect(describeAuthError({ code, status: 422 })).toBe(ADDRESS_TAKEN);
+    }
+    expect(
+      describeAuthError({ name: "AuthSessionMissingError", status: 400 })
+    ).toContain("Sign in again");
   });
 });

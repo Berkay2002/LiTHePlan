@@ -87,7 +87,7 @@ function Side({
           </li>
         ))}
         {only.length === 0 ? (
-          <li className="which-nothing">Nothing more</li>
+          <li className="which-nothing">No other courses</li>
         ) : null}
       </ul>
     </section>
@@ -118,9 +118,9 @@ function firstPlan({ mine }: Question, noRoom: boolean) {
 }
 
 const ASIDE =
-  "The plan you don’t choose is put aside in this browser. You find it on your account page.";
+  "The plan you don’t choose is put aside in this browser. You will find it on your account page.";
 const NO_ROOM =
-  "This browser has no room to put the other plan aside. Choose once more, and it will be gone.";
+  "This browser has no room to put the other plan aside. Choose again, and it is gone for good.";
 
 /** The one question about saving: this browser and the account have different plans, and only the student knows which counts. */
 export function WhichPlan() {

@@ -13,11 +13,7 @@ import {
 } from "@/lib/profile-constants";
 import type { SavedPlanRow } from "@/lib/saved-plan";
 import type { Programme, RemovedCourse } from "@/types/course";
-import {
-  createEmptyTerms,
-  type StudentProfile,
-  type StudentProfileTerms,
-} from "@/types/profile";
+import { createEmptyTerms, type StudentProfileTerms } from "@/types/profile";
 
 /** A course in the plan that the list doesn't have today. */
 export interface GoneCourse {
@@ -110,17 +106,21 @@ const DEFAULT_NAME = /^my (master.s plan|course (profile|plan))$/i;
 
 /** A plan saved in the database by any earlier version, with today's facts about its courses. Null when it can't be read. */
 export function planFromRow(row: SavedPlanRow): SharedPlan | null {
-  let saved: StudentProfile;
   try {
-    saved = parseSavedPlan(JSON.stringify(row.profile_data));
+    return readRow(row);
   } catch {
+    // Anyone with an account can write anything in their own row
     return null;
   }
+}
+
+function readRow(row: SavedPlanRow): SharedPlan {
+  const saved = parseSavedPlan(JSON.stringify(row.profile_data));
   const terms = createEmptyTerms();
   const gone: GoneCourse[] = [];
   const seen = new Set<string>();
   for (const term of MASTER_PROGRAM_TERMS) {
-    // Anyone with an account can write anything in their own row, so it is cut to what a plan can hold.
+    // Cut to what a plan can hold.
     for (const course of saved.terms[term].slice(0, 30)) {
       const id = course.id.slice(0, 12);
       if (seen.has(id)) {

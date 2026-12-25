@@ -9,7 +9,12 @@ const answer = (status: number) => new NextResponse(null, { status });
 export async function DELETE(request: NextRequest) {
   // The session cookie isn't sent along from other sites; this says no before anything is looked up
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== request.headers.get("host")) {
+  if (
+    origin &&
+    // "null" from a page in a sandbox is no address at all
+    (!URL.canParse(origin) ||
+      new URL(origin).host !== request.headers.get("host"))
+  ) {
     return answer(403);
   }
   if (!accountsEnabled) {
