@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { Catalogue, CatalogueCourse } from "@/types/course";
+import type { Catalogue, CatalogueCourse, RemovedCourse } from "@/types/course";
 
 // Read straight from the file and counted here, so that a fault in the site's own search isn't repeated in its test.
 const catalogue: Catalogue = JSON.parse(
@@ -7,6 +7,10 @@ const catalogue: Catalogue = JSON.parse(
 );
 
 export const allCourses = catalogue.courses;
+
+export const removedCourses: RemovedCourse[] = JSON.parse(
+  readFileSync("data/removed-courses.json", "utf8")
+);
 
 export const programmeName = (code: string) =>
   catalogue.programmes.find((programme) => programme.code === code)?.name ?? "";

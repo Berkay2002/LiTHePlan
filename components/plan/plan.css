@@ -674,8 +674,8 @@
   .plan-foot {
     display: grid;
     gap: 1rem;
-    justify-items: start;
     align-items: start;
+    justify-items: start;
     padding-block: 1.5rem 4rem;
   }
 

@@ -61,8 +61,7 @@ export function PlanPage({
   removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { evaluation, plan, programme, setProgramme, termOf } =
-    usePlan();
+  const { evaluation, plan, programme, setProgramme, termOf } = usePlan();
   const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
