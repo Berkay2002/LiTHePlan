@@ -279,6 +279,7 @@ describe("what the proof of December 2026 found missing", () => {
       toExamination([{ code: "UPG1", credits: 3, grading: "U, G", name }]);
     expect(read("Written examination during the course")).toEqual(["TEN"]);
     expect(read("Oral and written examination")).toEqual(["TEN"]);
+    expect(read("Oral examination")).toEqual(["MUN"]);
     for (const name of [
       "At-home examination",
       "Hand-in examination",

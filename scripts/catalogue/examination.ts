@@ -26,6 +26,9 @@ const byName = (name: string): Kind => {
   if (/\bwritten exam/i.test(name)) {
     return "TEN";
   }
+  if (/\boral exam/i.test(name)) {
+    return "MUN";
+  }
   if (/seminar/i.test(name)) {
     return "SEM";
   }
