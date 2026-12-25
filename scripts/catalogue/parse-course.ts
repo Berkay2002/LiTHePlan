@@ -27,6 +27,10 @@ export interface CoursePage {
   disused: string;
   /** Which edition of the syllabus the page shows, "HT 2027". */
   edition: string;
+  /** The page's address for every edition, newest first: "/en/kurs/TGTU94/vt-2027". */
+  editions: string[];
+  /** What a student must have to take the course. `prerequisites` is only the knowledge it builds on. */
+  entryRequirements: string;
   examiner: string;
   level: string;
   mainFields: string[];
@@ -135,6 +139,13 @@ export function parseCourse(html: string): CoursePage {
       html.match(
         /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/
       )?.[1] ?? ""
+    ),
+    editions: [
+      ...html.matchAll(/<option value="((?:\/en)?\/kurs\/[^"]+)"/g),
+    ].map(([, url]) => url),
+    entryRequirements: section("Entry requirements", "Förkunskapskrav").replace(
+      /^-$/,
+      ""
     ),
     examiner: fact("Examiner", "Examinator"),
     level: section("Advancement level", "Fördjupningsnivå"),

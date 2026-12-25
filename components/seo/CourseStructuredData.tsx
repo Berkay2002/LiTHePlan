@@ -93,6 +93,7 @@ export default function CourseStructuredData({
     PROJ: "Project work",
     SEM: "Seminar",
     UPG: "Assignment",
+    MUN: "Oral examination",
   };
 
   const assessmentMethods = Array.isArray(course.examination)
