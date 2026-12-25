@@ -121,7 +121,9 @@ async function readProgrammes() {
     }
     if (TERMS.some((term) => !plan.terms[term])) {
       await leaveOut(
-        `Only a part of the plan for ${wanted} is published: ${Object.values(plan.terms).join(", ")}.`
+        `The plan for ${wanted} has only ${Object.values(plan.terms)
+          .map((term) => term.toLowerCase())
+          .join(" and ")} so far.`
       );
       continue;
     }
