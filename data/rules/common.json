@@ -27,7 +27,16 @@
       "kind": "outside",
       "heading": "Tillgodoräknande av kurser utanför programplanen",
       "sv": "För att tillgodoräkna kurser utanför programplanen (t.ex. fristående kurser eller kurser på annat program) i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
-      "en": "To count a course from outside your programme plan (for example a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+      "en": "To count a course from outside your programme plan (for example a freestanding course or a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX33",
+      "sv": "För tillträde till examensarbetet krävs minst 240 högskolepoäng inom programmet. Dessutom krävs att samtliga obligatoriska kurser från termin 1 till och med 6 är avslutade samt att studenten har 30 hp på avancerad nivå inom huvudområdet för examensarbetet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you need at least 240 hp within the programme, all compulsory courses from terms 1 to 6 passed, and 30 hp at avancerad nivå in the main field of the thesis. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 240,
+      "minAdvancedCredits": 30
     },
     {
       "kind": "access",

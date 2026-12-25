@@ -94,6 +94,21 @@ function parseRow(
   };
 }
 
+const CODE = /\b[A-ZÅÄÖ0-9]{4}\d{2}\b/g;
+/**
+ * The English notes on a row, but the Swedish ones where English has none, names other courses (TMAI02) or calls a
+ * choice between compulsory courses "optional" (TBMI26).
+ */
+export function notesOf(en: string[], sv: string[]) {
+  const [english, swedish] = [en.join("\n"), sv.join("\n")];
+  const codes = (words: string) => [...(words.match(CODE) ?? [])].sort().join();
+  const wrong =
+    codes(english) !== codes(swedish) ||
+    (english.includes("optional together") &&
+      swedish.includes("alternativobligatorisk"));
+  return sv.length > 0 && (en.length === 0 || wrong) ? sv : en;
+}
+
 /** Everything a programme page says about its terms, rows in page order. */
 export function parseProgramme(html: string): ProgrammePlan {
   const code = required(
@@ -118,7 +133,7 @@ export function parseProgramme(html: string): ProgrammePlan {
   const swedish = html.includes('<html lang="sv"');
   // "HT 2024, Linköping, Computer Science and Engineering, Master of Science in Engineering"
   const [admission, campus, ...label] = text(selected[1]).split(", ");
-  const specialisations = new Map<string, string>();
+  const specialisations = new Map<string, string[]>();
   const terms: Record<number, string> = {};
   const rows: PlanRow[] = [];
 
@@ -145,7 +160,7 @@ export function parseProgramme(html: string): ProgrammePlan {
           caption,
           code
         )[1];
-        specialisations.set(code, name);
+        specialisations.set(code, [name, ...(specialisations.get(code) ?? [])]);
       }
       for (const body of table.split(/<tbody class="period">/).slice(1)) {
         const period = Number(
@@ -184,9 +199,15 @@ export function parseProgramme(html: string): ProgrammePlan {
       ? text(title)
       : label.join(", ").replace(/, Master of Science in Engineering$/, ""),
     rows,
-    specialisations: [...specialisations].map(([code, name]) => ({
+    // The English page gives TMSO in 6CTMA its own name in one term and TMBA's in the others
+    specialisations: [...specialisations].map(([code, names]) => ({
       code,
-      name,
+      name:
+        names.find((name) =>
+          [...specialisations].every(
+            ([other, theirs]) => other === code || !theirs.includes(name)
+          )
+        ) ?? names[0],
     })),
     terms,
   };

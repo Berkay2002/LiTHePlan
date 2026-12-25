@@ -35,4 +35,5 @@ export const EXAMINATION_MAPPING: Record<string, string> = {
   PROJ: "project work",
   SEM: "seminars",
   UPG: "assignments",
+  MUN: "oral examination",
 };

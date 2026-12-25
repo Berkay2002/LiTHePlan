@@ -9,7 +9,8 @@
       "heading": "Examenskrav",
       "sv": "För att uppfylla krav för civilingenjörsexamen i kemisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser kompletterat med valbara kurser ur programplanen (inklusive kandidatprojekt och examensarbete) så att 300 hp uppnås.",
       "en": "For the degree you must pass all compulsory courses and elective courses from the programme plan, bachelor project and thesis included, so that 300 hp is reached.",
-      "minCredits": 300
+      "minCredits": 300,
+      "includesThesis": true
     },
     {
       "kind": "compulsory",
@@ -186,8 +187,8 @@
     {
       "kind": "access",
       "heading": "Tillträdeskrav till högre termin eller kurser",
-      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
       "minCredits": 150
     },
     {
@@ -199,8 +200,8 @@
     {
       "kind": "access",
       "heading": "Termin 7 HT 2027",
-      "sv": "Termin 7 HT 2027 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i databasteknik (motsvarande TDDE49) behövs.",
-      "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49).",
+      "sv": "Termin 7 HT 2027 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i databasteknik (motsvarande TDDE49) behövs. … Termin 9 HT 2028 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i programmering och databaser krävs.",
+      "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49). In term 9 the plan says that prior knowledge of programming and databases is required.",
       "courses": ["TDDD43"]
     }
   ],
@@ -211,7 +212,7 @@
     "\"Minst en kurs som ger affärsmässiga och industriella perspektiv ska väljas\" under \"Innehåll\", and the bullet on business courses under \"Examenskrav\", say the same as the rules from \"Profiler\" and have no rules of their own. So do the notes on rows about the mathematics and business courses.",
     "The text on the thesis (\"bör en processanalys inkluderas\") is about the thesis itself, not the choice of courses, and is left out.",
     "Individual profile: TFKE66 and TFTB52 aren't in the plan. The profiles' project courses there are TFKE76 (KBPS) and TFTB60 (KBIB).",
-    "The note on TDDD43 in term 9 for KBPS says it in other words: \"Förkunskaper i programmering och databaser krävs.\"",
+    "The note on TDDD43 in term 9 for KBPS asks for programming too (\"Förkunskaper i programmering och databaser krävs.\"); the rule quotes both.",
     "TBMI04 stands once more in term 9 outside the profiles with an empty O/V column; in both profiles it is elective.",
     "The section \"Examensbenämning\" also describes a three-year exit (bachelor's degree). Not for terms 7 to 9, left out.",
     "The syllabus has no language requirement and no limit of 18 hp outside the plan."

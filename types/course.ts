@@ -34,8 +34,8 @@ export interface Course {
   /** Number of credits (typically 30 for master's courses) */
   credits: number;
 
-  /** Array of examination types: TEN (written exam), LAB (lab work), PROJ (project), SEM (seminar), UPG (assignment) */
-  examination: ("TEN" | "LAB" | "PROJ" | "SEM" | "UPG")[];
+  /** Array of examination types: TEN (written exam), LAB (lab work), PROJ (project), SEM (seminar), UPG (assignment), MUN (oral exam) */
+  examination: ("TEN" | "LAB" | "PROJ" | "SEM" | "UPG" | "MUN")[];
 
   /** Course examiner/instructor */
   examinator?: string | null;
@@ -111,7 +111,7 @@ export function isValidCourse(course: unknown): course is Course {
     courseObj.examination.every(
       (e) =>
         typeof e === "string" &&
-        ["TEN", "LAB", "PROJ", "SEM", "UPG"].includes(e)
+        ["TEN", "LAB", "PROJ", "SEM", "UPG", "MUN"].includes(e)
     ) &&
     ["Linköping", "Norrköping", "Distans"].includes(
       courseObj.campus as string
@@ -130,6 +130,8 @@ export interface CatalogueCourse extends Course {
   content?: string;
   /** Courses the university says can be read at the same time although their timetable modules overlap. */
   coordinatedWith?: string[];
+  /** What a student must have to take the course: binding, unlike `prerequisites`. */
+  entryRequirements?: string;
   excludes: string[];
   huvudomraden: string[];
   inProgrammes: {
@@ -145,7 +147,16 @@ export interface CatalogueCourse extends Course {
   nameSv: string;
   offerings: Offering[];
   /** What a programme plan says about the course, in the university's words. */
-  planNotes?: { programmes: string[]; text: string }[];
+  planNotes?: {
+    programmes: string[];
+    /** Missing when the note stands on every row the course has in those programmes. */
+    standsOn?: {
+      programme: string;
+      specialisation: string | null;
+      term: StudyTerm;
+    }[];
+    text: string;
+  }[];
   prerequisites?: string;
   /** The course page's "Specific information" as it stands: exclusions, but also "not generally selectable from term 7". */
   specificInformation?: string;

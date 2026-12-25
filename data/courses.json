@@ -511,7 +511,7 @@
     },
     {
      "code": "TMSO",
-     "name": "Master Profile in Computational Mathematics and Analysis",
+     "name": "Master Profile in Mathematical Statistics and Optimization",
      "nameSv": "Masterprofil Matematisk statistik och optimeringslära"
     },
     {
@@ -889,7 +889,7 @@
    "code": "6CEDS",
    "name": "Master of Science in Electronics and Systems Design",
    "nameSv": "Civilingenjörsprogram i elektronik och systemdesign",
-   "reason": "The first students were admitted HT 2025, and terms 7 to 9 are not published yet."
+   "reason": "The first students were admitted HT 2025 and reach term 7 in HT 2028."
   },
   {
    "code": "6CIEI",
@@ -902,13 +902,13 @@
    "code": "6CMEA",
    "name": "Master of Science in Media Technology, AI and Engineering",
    "nameSv": "Civilingenjörsprogram i medieteknik och AI",
-   "reason": "The first students were admitted HT 2025, and terms 7 to 9 are not published yet."
+   "reason": "The first students were admitted HT 2025 and reach term 7 in HT 2028."
   },
   {
    "code": "6CSOL",
    "name": "Master of Science in Urban Systems Engineering and Logistics",
    "nameSv": "Civilingenjör i samhällsbyggnad och logistik",
-   "reason": "The first students were admitted HT 2026, and terms 7 to 9 are not published yet."
+   "reason": "The first students were admitted HT 2026 and reach term 7 in HT 2029."
   },
   {
    "code": "6CYYI",
@@ -1341,8 +1341,10 @@
      "text": "Please note that only one internship course can be included in the degree."
     }
    ],
-   "excludes": [],
-   "notes": null,
+   "excludes": [
+    "NBID86"
+   ],
+   "notes": "The course may not be included in a degree together with: NBID86",
    "huvudomraden": [
     "Biologi"
    ],
@@ -2032,8 +2034,10 @@
      "text": "One of the courses NBID86 or NBID83 should be chosen. Please note that only one internship course can be included in the degree."
     }
    ],
-   "excludes": [],
-   "notes": null,
+   "excludes": [
+    "NBID72"
+   ],
+   "notes": "The course may not be included in a degree together with: NBID72",
    "huvudomraden": [
     "Biologi"
    ],
@@ -2306,6 +2310,7 @@
    "studierektor": "Jordi Altimiras",
    "language": "English",
    "examination": [
+    "MUN",
     "SEM"
    ],
    "modules": [
@@ -3397,13 +3402,27 @@
      "programmes": [
       "6MICS"
      ],
-     "text": "The course can also be taken in semester 2. 6MICS students with course/s corresponding to ”TAMS11 Probability and Statistics” in BSc Degree can apply to remove mandatory requirement for the course in MSc programme degree. Contact Study Counselor."
+     "text": "The course can also be taken in semester 2. 6MICS students with course/s corresponding to ”TAMS11 Probability and Statistics” in BSc Degree can apply to remove mandatory requirement for the course in MSc programme degree. Contact Study Counselor.",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": null,
+       "term": 7
+      }
+     ]
     },
     {
      "programmes": [
       "6MICS"
      ],
-     "text": "The course also can be taken in semester 1"
+     "text": "The course also can be taken in semester 1",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": null,
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [
@@ -3525,7 +3544,7 @@
     "Master's Programme in Mathematics"
    ],
    "orientations": [
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics",
     "Mathematical Statistics for Machine Learning",
     "Mathematics"
@@ -3753,6 +3772,7 @@
    ],
    "orientations": [
     "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics",
     "Financial Mathematics"
    ],
@@ -3890,7 +3910,7 @@
    "orientations": [
     "Biomedical Image Analysis and Visualization",
     "Models in Biomedical Engineering",
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Biomedical Engineering",
     "Data Science and Machine Intelligence",
     "Mathematical Statistics for Machine Learning"
@@ -3906,6 +3926,7 @@
    "studierektor": "Roghayeh Hajizadeh",
    "language": "English",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -4009,7 +4030,7 @@
     "Industrial Bioprocesses",
     "Protein Science and Technology",
     "Bioengineering",
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics"
    ],
    "excludes": [],
@@ -4143,7 +4164,7 @@
     "Master's Programme in Mathematics"
    ],
    "orientations": [
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Mathematical Statistics for Machine Learning"
    ],
    "excludes": [],
@@ -4287,6 +4308,7 @@
    ],
    "orientations": [
     "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics",
     "Financial Mathematics",
     "Modelling and Optimization in Economics",
@@ -4372,7 +4394,16 @@
     "Master's Programme in Mathematics"
    ],
    "orientations": [
-    "Master Profile in Computational Mathematics and Analysis"
+    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6MMAT"
+     ],
+     "text": "Ingår i ett alternativobligatorium för MMAT. Se utbildningsplan."
+    }
    ],
    "excludes": [],
    "notes": null,
@@ -4490,13 +4521,50 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6MMAT"
+     ],
+     "text": "Gäller endast TB och KB, profilerna Sensorer och material i biomedicin (TB) och Protein science and Technology (KB) fr.o.m. kull 2016: Inom examen ska en extra kurs i matematik/tillämpning av matematik väljas. TANA21, TAOP88, TSRT62, TATM38 samt TAMS81 är förslag på lämpliga kurser.",
+     "standsOn": [
+      {
+       "programme": "6MMAT",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [
@@ -4638,6 +4706,7 @@
    ],
    "orientations": [
     "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Data Science and Machine Intelligence",
     "Engineering Mathematics",
     "Financial Mathematics"
@@ -4816,16 +4885,67 @@
    "planNotes": [
     {
      "programmes": [
+      "6CDDD",
+      "6CMJU"
+     ],
+     "text": "För Civlingenjör D eller IT gäller att en av TANA09 eller TANA21 ska läsas."
+    },
+    {
+     "programmes": [
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [
@@ -4927,6 +5047,34 @@
     "Computer Science and Software Engineering"
    ],
    "orientations": [],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CDDD"
+     ],
+     "text": "För Civilingenjör Datateknik gäller att en av TANA21 eller TANA24 ska läsas.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": null,
+       "term": 7
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CDDD"
+     ],
+     "text": "För Civilingenjör Datateknik gäller att en av TANA09, TANA21 eller TANA24 ska läsas.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
+    }
+   ],
    "excludes": [
     "TANA09",
     "TANA21"
@@ -5137,7 +5285,7 @@
     "Master's Programme in Mathematics"
    ],
    "orientations": [
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics",
     "Financial Mathematics",
     "Modelling and Optimization in Economics"
@@ -5240,6 +5388,14 @@
    "orientations": [
     "Biomedical Image Analysis and Visualization",
     "Models in Biomedical Engineering"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMJU"
+     ],
+     "text": "För Civilingenjör mjukvaruteknik gäller att en av de grundläggande optimeringskurserna ska ingå i examen. Se utbildningsplan."
+    }
    ],
    "excludes": [
     "TAOP33"
@@ -5366,7 +5522,7 @@
     "Master Profile Logistics and Supply Chain Management",
     "Logistics and Supply Chain Management",
     "Operations Management",
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Modelling and Optimization in Economics"
    ],
    "excludes": [],
@@ -5538,6 +5694,14 @@
     "Computer Science and Software Engineering"
    ],
    "orientations": [],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMJU"
+     ],
+     "text": "För Civilingenjör mjukvaruteknik gäller att en av de grundläggande optimeringskurserna ska ingå i examen. Se utbildningsplan."
+    }
+   ],
    "excludes": [
     "TAOP07"
    ],
@@ -5665,7 +5829,7 @@
    ],
    "orientations": [
     "Operations Management",
-    "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Engineering Mathematics"
    ],
    "excludes": [],
@@ -5679,6 +5843,7 @@
    "studierektor": "Roghayeh Hajizadeh",
    "language": "Swedish/English",
    "examination": [
+    "MUN",
     "UPG"
    ],
    "modules": [
@@ -5826,6 +5991,7 @@
    "studierektor": "Roghayeh Hajizadeh",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -6052,13 +6218,63 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CMJU"
+     ],
+     "text": "För Civilingenjör mjukvaruteknik gäller att en av de grundläggande optimeringskurserna ska ingå i examen. Se utbildningsplan."
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -6824,9 +7040,35 @@
     "Programming and Algorithms",
     "Programming and Algorithms Specialization",
     "Master Profile in Computational Mathematics and Analysis",
+    "Master Profile in Mathematical Statistics and Optimization",
     "Mathematics"
    ],
    "planNotes": [
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE",
+      "6CMJU"
+     ],
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DPAL",
+       "term": 8
+      }
+     ]
+    },
     {
      "programmes": [
       "6CTMA",
@@ -7540,13 +7782,37 @@
      "programmes": [
       "6CTMA"
      ],
-     "text": "Choose one of the project courses in your specialisation"
+     "text": "Choose one of the project courses in your specialisation",
+     "standsOn": [
+      {
+       "programme": "6CTMA",
+       "specialisation": "TIAU",
+       "term": 9
+      },
+      {
+       "programme": "6CTMA",
+       "specialisation": "TIMI",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CYYY"
      ],
-     "text": "One of the project courses must be chosen within the profile"
+     "text": "One of the project courses must be chosen within the profile",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YSIS",
+       "term": 9
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": "YTMA",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -7969,13 +8235,57 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [
@@ -8858,6 +9168,21 @@
     "eHealth",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CTBI"
+     ],
+     "text": "För de som läser strimman om eHälsa inom profilen Sensorer och material i biomedicin (TB) är kursen TBMI04 obligatorisk, för övriga på profilen är kursen TFYA30 obligatorisk. Kursen TBMI04 är dock allmänt valbar även för dem som inte läser hela strimman med eHälsa.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 7
+      }
+     ]
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -9372,9 +9697,29 @@
    "planNotes": [
     {
      "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling.",
+     "standsOn": [
+      {
+       "programme": "6CIII",
+       "specialisation": "IMDA",
+       "term": 8
+      }
+     ]
+    },
+    {
+     "programmes": [
       "6CYYY"
      ],
-     "text": "The course is optional together with TDDE01"
+     "text": "Kursen är alternativobligatorisk tillsammans med TDDE01",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -9540,6 +9885,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course concludes a specialization in E-health and requires that the student has already passed preparatory profile courses or equivalent.\nThe examiner / director of studies checks before the course starts that course participants have sufficient prior knowledge, see under the heading Recommended previous knowledge.",
    "prerequisites": "Knowledge from “eHealth: Aims and Applications” and “eHealth: from Idea to Impact”",
    "content": "The overall purpose of the course is to apply the student's ability to work in projects and thereby deepen their knowledge within eHealth based on its interdisciplinary nature. Because the course is largely interrelated between faculties (medical faculty and technical faculty), it provides the opportunities for interprofessional learning. The projects involve the development of technical products or services and are linked to research or companies active in eHealth. The course content includes e.g. the following:\n• Project models\n• Universal design (design for everyone)\n• Benefits of eHealth in healthcare and care\n• User involvement\n• Sustainable development\n• Ethical perspectives\n• Targeted communication\n• Innovation, business and entrepreneurship",
    "specificInformation": "Gäller endast TB, profilen Sensorer och material i biomedicin: För de som läser strimman om e-Hälsa är kursen TBMI28 obligatorisk, för övriga på profilen är kursen TFTB43 obligatorisk.",
@@ -9646,6 +9992,12 @@
     "Bioengineering"
    ],
    "planNotes": [
+    {
+     "programmes": [
+      "6CMED"
+     ],
+     "text": "Ingår i alternativobligatorium för 6CMED. Se utbildningsplan."
+    },
     {
      "programmes": [
       "6CTBI"
@@ -10204,13 +10556,27 @@
      "programmes": [
       "6CMED"
      ],
-     "text": "Within the Medical Materials profile, one of the courses TFYB13 and TBMT39 must be chosen."
+     "text": "Within the Medical Materials profile, one of the courses TFYB13 and TBMT39 must be chosen.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": "MEMA",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTMA"
      ],
-     "text": "Choose one of the project courses in your specialisation"
+     "text": "Choose one of the project courses in your specialisation",
+     "standsOn": [
+      {
+       "programme": "6CTMA",
+       "specialisation": "TIMI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -10370,13 +10736,57 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -11264,7 +11674,14 @@
      "programmes": [
       "6MICS"
      ],
-     "text": "For students who must take other compulsory courses in the scheduled block, this course can be taken in semester 3."
+     "text": "For students who must take other compulsory courses in the scheduled block, this course can be taken in semester 3.",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": "CPSM",
+       "term": 7
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -11393,6 +11810,21 @@
     "Computer Games Programming",
     "eHealth",
     "Computer Graphics and Game Programming"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMED"
+     ],
+     "text": "Inom profilen e-hälsa ska en av kurserna TDDD38, TDDD97 och TDDC73 väljas.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": "MEEH",
+       "term": 9
+      }
+     ]
+    }
    ],
    "excludes": [
     "TDDE43"
@@ -11862,6 +12294,14 @@
     "Master Profile in Computer Science and Engineering",
     "Programming and Software Methods"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Mjukvaruutveckling. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -12194,6 +12634,33 @@
     "Engineering Mathematics",
     "Programming and Software Methods"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE",
+      "6CMJU"
+     ],
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 7
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 7
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DPAL",
+       "term": 7
+      }
+     ]
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -12415,6 +12882,21 @@
     "Financial Mathematics",
     "Elective courses for students with replaced compulsory courses"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CYYY"
+     ],
+     "text": "En av kurserna Databasteknik och Datorteknik och realtidssystem ska väljas inom profilen.",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YSIS",
+       "term": 8
+      }
+     ]
+    }
+   ],
    "excludes": [
     "TDDD37",
     "TDDD46",
@@ -12585,6 +13067,37 @@
     "Programming and Algorithms",
     "Programming and Algorithms Specialization",
     "Elective courses for students with replaced compulsory courses"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE"
+     ],
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 7
+      },
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 9
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 7
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 9
+      }
+     ]
+    }
    ],
    "excludes": [
     "TDDD85"
@@ -12781,7 +13294,72 @@
       "6MICS",
       "6MMAT"
      ],
-     "text": "Note that the course is given in Swedish. English-speaking students, please contact the examiner of the course three months before course start for guidance."
+     "text": "Note that the course is given in Swedish. English-speaking students, please contact the examiner of the course three months before course start for guidance.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6MICS",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6MMAT",
+       "specialisation": null,
+       "term": 8
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE",
+      "6CMJU"
+     ],
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DPAL",
+       "term": 8
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CYYY"
+     ],
+     "text": "Kursen är alternativobligatorisk tillsammans med TDDD95",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -13545,6 +14123,19 @@
    "planNotes": [
     {
      "programmes": [
+      "6CMED"
+     ],
+     "text": "Inom profilen e-hälsa ska en av kurserna TDDD38, TDDD97 och TDDC73 väljas.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": "MEEH",
+       "term": 8
+      }
+     ]
+    },
+    {
+     "programmes": [
       "6MCYS"
      ],
      "text": "For the Master's Programme in Cybersecurity one of TDDE18, TDDD38 or TDDE79 shall be completed or have been included in a previous bachelor's degree.."
@@ -13553,7 +14144,14 @@
      "programmes": [
       "6MICS"
      ],
-     "text": "For the Master's Programme in Computer Science one of TDDE18, TDDD38 or TDDE79 shall be completed or have been included in a previous bachelor's degree. TDDD38 can be studied in semester 1,2 or 3."
+     "text": "For the Master's Programme in Computer Science one of TDDE18, TDDD38 or TDDE79 shall be completed or have been included in a previous bachelor's degree. TDDD38 can be studied in semester 1,2 or 3.",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": null,
+       "term": 7
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -13777,6 +14375,14 @@
     "Data Science and Machine Intelligence",
     "Mathematical Statistics for Machine Learning"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -13995,7 +14601,37 @@
      "programmes": [
       "6CKEB"
      ],
-     "text": "Förkunskaper i databasteknik (motsvarande TDDE49) behövs."
+     "text": "Förkunskaper i databasteknik (motsvarande TDDE49) behövs.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 7
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CKEB"
+     ],
+     "text": "Förkunskaper i programmering och databaser krävs.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -14523,7 +15159,7 @@
      "code": "UPG2",
      "credits": 3,
      "grading": "U, 3, 4, 5",
-     "name": "Translation is not available"
+     "name": "Individuell uppgift"
     },
     {
      "code": "UPG1",
@@ -15257,6 +15893,12 @@
    "planNotes": [
     {
      "programmes": [
+      "6CMEN"
+     ],
+     "text": "Civilingenjör medieteknik som läser Spelprogrammeringsinriktning kan ersätta TNM107 med denna kurs."
+    },
+    {
+     "programmes": [
       "6MICS"
      ],
      "text": "For the Master's programme in Computer Science, either TDDD89 or TNM107 must be included in the degree. Select TNM107 for the “Visualization and Computer Graphics” specialization. The course is replaced by an optional course for students with TDIU14 or TDP026 in Bachelor's degree."
@@ -15544,6 +16186,21 @@
     "Specialization Theoretical Computer Science",
     "Data Science and Machine Intelligence"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CYYY"
+     ],
+     "text": "Kursen är alternativobligatorisk tillsammans med TDDD20",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 8
+      }
+     ]
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -15692,6 +16349,14 @@
     "Secure Systems",
     "eHealth",
     "Programming and Software Methods"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMED"
+     ],
+     "text": "Inom profilen e-hälsa ska en av kurserna TDDD38, TDDD97 och TDDC73 väljas."
+    }
    ],
    "excludes": [
     "TDDD83"
@@ -15952,9 +16617,42 @@
    "planNotes": [
     {
      "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling.",
+     "standsOn": [
+      {
+       "programme": "6CIII",
+       "specialisation": "IMDA",
+       "term": 7
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CYYY"
+     ],
+     "text": "Kursen är alternativobligatorisk tillsammans med TBMI26",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 7
+      }
+     ]
+    },
+    {
+     "programmes": [
       "6MICS"
      ],
-     "text": "For students who must take other compulsory courses in the scheduled block, this course is taken instead in semester 3."
+     "text": "For students who must take other compulsory courses in the scheduled block, this course is taken instead in semester 3.",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": "CAIM",
+       "term": 7
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -16509,6 +17207,21 @@
     "Data Science and Machine Intelligence",
     "Mathematical Statistics for Machine Learning"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling.",
+     "standsOn": [
+      {
+       "programme": "6CIII",
+       "specialisation": "IMDA",
+       "term": 8
+      }
+     ]
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -16830,7 +17543,7 @@
    ],
    "prerequisites": "Basic course in programming.",
    "content": "Java and object oriented programming:\n• Basic Java syntax, coming from a background in Ada\n• Classes, encapsulation, constructors, inheritence, polymorphism, interfaces\n• Object oriented design and analysis\n• Simple graphical interfaces (GUIs)\n• Built in types and modules (e.g. using the file system) in Java\n• Exception handling\nProgramming project:\n• Writing technical documents (such as a requirements specification, a simple design document, and a essay focused on learning experiences)\n• Implementation (pair-programming) of a simple graphical game.\n• Using a tool for version control.",
-   "specificInformation": "May not be included in the same degree as TDDC30, TDDB32 or TDDB58.",
+   "specificInformation": "May not be included in the same degree as TDDC30, TDDB32 or TDDB58.\nFår ej ingå i examen samtidigt som TDDE11, TDDC30, TDDB32 eller TDDB58.",
    "url": "https://studieinfo.liu.se/en/kurs/TDDE10"
   },
   {
@@ -17098,6 +17811,21 @@
     "Specialization Machine Learning and Data Science",
     "Data Science and Machine Intelligence",
     "Mathematical Statistics for Machine Learning"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling.",
+     "standsOn": [
+      {
+       "programme": "6CIII",
+       "specialisation": "IMDA",
+       "term": 9
+      }
+     ]
+    }
    ],
    "excludes": [],
    "notes": null,
@@ -17821,7 +18549,19 @@
       "6CDDD",
       "6CITE"
      ],
-     "text": "Mandatory in Computer Systems specialisation from students admitted 2020."
+     "text": "Mandatory in Computer Systems specialisation from students admitted 2020.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DDAS",
+       "term": 9
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DDAS",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
@@ -17829,7 +18569,24 @@
       "6CITE",
       "6CMJU"
      ],
-     "text": "One of TDDE63 or TDDE21 must be completed in the Secure Systems profile"
+     "text": "One of TDDE63 or TDDE21 must be completed in the Secure Systems profile",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DSEC",
+       "term": 9
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DSEC",
+       "term": 9
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DSEC",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -18290,6 +19047,14 @@
     "Data Science and Machine Intelligence",
     "Mathematical Statistics for Machine Learning"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Maskininlärning. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -18458,6 +19223,33 @@
     "Programming and Algorithms",
     "Programming and Algorithms Specialization",
     "Programming and Software Methods"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE",
+      "6CMJU"
+     ],
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DPAL",
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DPAL",
+       "term": 8
+      }
+     ]
+    }
    ],
    "excludes": [],
    "notes": null,
@@ -18874,6 +19666,14 @@
     "Master Profile in Computer Science and Engineering",
     "Programming and Software Methods"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Mjukvaruutveckling. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling."
+    }
+   ],
    "excludes": [
     "TDDD05"
    ],
@@ -19036,6 +19836,14 @@
     "Master Profile in Computer Science and Engineering",
     "Computer Graphics and Game Programming",
     "Programming and Software Methods"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Spår: Mjukvaruutveckling. I profilen ska ingå minst 18hp antingen inom spår Maskininlärning eller spår Mjukvaruutveckling."
+    }
    ],
    "excludes": [
     "TDDB84"
@@ -20015,7 +20823,24 @@
       "6CITE",
       "6CMJU"
      ],
-     "text": "One of TDDE63 or TDDE21 must be completed in the Secure Systems profile"
+     "text": "One of TDDE63 or TDDE21 must be completed in the Secure Systems profile",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DSEC",
+       "term": 9
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DSEC",
+       "term": 9
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DSEC",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -20143,6 +20968,7 @@
    "studierektor": "Martin Sjölund",
    "language": "English",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -22234,7 +23060,37 @@
       "6CITE",
       "6CMJU"
      ],
-     "text": "Either TDEI74 or TEIO13 must be included in the profile."
+     "text": "Either TDEI74 or TEIO13 must be included in the profile.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DIND",
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DIND",
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DIND",
+       "term": 8
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Kursen flyttar till termin 7 (åk 4, HT) och utgår ur termin 8 (åk 4, VT) från och med kull 2024. Från och med 2028 ges alltså inget VT-tillfälle av kursen.",
+     "standsOn": [
+      {
+       "programme": "6CIII",
+       "specialisation": "IMDB",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -22343,6 +23199,7 @@
      "name": "Seminars and assignments"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Digital Business Development for the I/Ii program and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Digital Business Models, Business Analytics, Enterprise Systems, fundamental courses in Industrial Engineering and Marketing.",
    "content": "Kursen fokuserar på ett antal teman. Dessa inbegriper bland annat:\n• Digital affärsutveckling och värdeskapande\n• Digital innovation\n• Dataanvändning för affärsbeslut\n• Marknadsskapande för digitala erbjudanden\n• AI i organisationer\n• Digital transformation\n• Business analytics\n• Visualisering av stora datamängder/Business intelligence",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -22630,7 +23487,14 @@
      "programmes": [
       "6MICS"
      ],
-     "text": "Students with TDTS04 or TDTS11 in their bachelor's degree choose another course from the specialization to meet the requirements."
+     "text": "Students with TDTS04 or TDTS11 in their bachelor's degree choose another course from the specialization to meet the requirements.",
+     "standsOn": [
+      {
+       "programme": "6MICS",
+       "specialisation": "CCND",
+       "term": 7
+      }
+     ]
     }
    ],
    "excludes": [
@@ -23392,9 +24256,36 @@
     },
     {
      "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    },
+    {
+     "programmes": [
       "6CTMA"
      ],
-     "text": "Alternativobligatorisk med TEIO94 Entreprenörskap och idéutveckling (Gäller ej inriktningen Finansiell matematik. För den inriktningen är TEAE01 obligatorisk)"
+     "text": "Denna kurs är obligatorisk för inriktningen Finansiell Matematik, läses med fördel i 7HT1",
+     "standsOn": [
+      {
+       "programme": "6CTMA",
+       "specialisation": "TIFM",
+       "term": 7
+      }
+     ]
+    },
+    {
+     "programmes": [
+      "6CTMA"
+     ],
+     "text": "Alternativobligatorisk med TEIO94 Entreprenörskap och idéutveckling (Gäller ej inriktningen Finansiell matematik. För den inriktningen är TEAE01 obligatorisk)",
+     "standsOn": [
+      {
+       "programme": "6CTMA",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [
@@ -23526,11 +24417,51 @@
    "planNotes": [
     {
      "programmes": [
+      "6CMED"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": null,
+       "term": 7
+      }
+     ]
+    },
+    {
+     "programmes": [
       "6CMED",
       "6CTMA",
       "6CYYY"
      ],
-     "text": "Included in a elective requirement; see the programme syllabus."
+     "text": "Included in a elective requirement; see the programme syllabus.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": null,
+       "term": 9
+      },
+      {
+       "programme": "6CTMA",
+       "specialisation": null,
+       "term": 7
+      },
+      {
+       "programme": "6CTMA",
+       "specialisation": null,
+       "term": 9
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": null,
+       "term": 7
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -24522,6 +25453,14 @@
     "Computer Science and Software Engineering"
    ],
    "orientations": [],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Kursen ingår i summan om max 12 hp språk/kultur/breddning."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [],
@@ -24731,6 +25670,7 @@
    "studierektor": "Dzamila Bienkowska",
    "language": "English",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -24747,6 +25687,7 @@
      "name": "Oral examination"
     }
    ],
+   "entryRequirements": "To be eligible for the concluding project course in management and innovation, students should have successfully completed relevant core courses in their respective program profile. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Industrial organization, Industrial Project Management, Innovation Management, Project-Based Organization, and Innovative Entrepreneurship.",
    "content": "• Develop, plan, and carry out a comprehensive project, guiding all stages from initiation to closure.\n• Introduction and application of research methodologies and tools relevant to innovation management and management theory.\n• Gain hands-on experience in group-based project work, emphasizing collaboration, independent organization, and engagement with external partners.\n• The course includes opposition sessions, where students critically evaluate each other’s projects.\n• Application of critical thinking and theoretical frameworks to evaluate innovation and management practices.\n• Students will produce a written report and present their findings orally at the university.",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -24881,6 +25822,7 @@
    "studierektor": "Dzamila Bienkowska",
    "language": "English",
    "examination": [
+    "MUN",
     "SEM",
     "UPG"
    ],
@@ -24974,6 +25916,7 @@
    "studierektor": "Daniel Ellström",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -24990,6 +25933,7 @@
      "name": "Project"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Industrial Marketing for the I/Ii program and the master profile Product Development - Management for the DPU program, and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "For I/Ii: Industrial Market Research and at least 2 of the following 3 courses: International Business, Industrial Service Development and Industrial Sales Management or equivalent.\nFor DPU: At least 2 of the following 7 courses: Industrial Market Research, International Business, Industrial Service Development, Industrial Sales Management, Corporate Strategies, Management Control and Sustainable Value Chain Strategies or equivalent.",
    "content": "Course content\n• Market strategies\n• Market innovation\n• Niche marketing\n• Value creation\n• Value proposition development,\n• Sustainable business development and business models\n• Digital market strategies\n• Technology and market development\n• B2B methodology\n• Teaching and working methods",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -25687,6 +26631,7 @@
    "examinator": "Johan Holtström",
    "studierektor": "Daniel Ellström",
    "examination": [
+    "MUN",
     "PROJ",
     "SEM"
    ],
@@ -25710,6 +26655,7 @@
      "name": "Oral Examination"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Strategic Management and Control for the I/Ii program, and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Corporate Strategies, Management Control and one more elective course from the master profile Strategic Management and Control.",
    "content": "Strategic analysis and methods for strategic change, which is part of the subject industrial management, is about solving problems from an industrial perspective, where the student integrated uses both technical, economic and societal knowledge. The course takes a starting point in industrial companies' strategy work to capture current and relevant strategic challenges facing the company. The content of the course focuses on strategic development and strategic change in these types of companies, where corporate strategy is integrated with deep technical knowledge in order to find improvement potentials and propose solutions to identified problems. Changes in focus can be about creating more efficient industrial activity systems, developing technical abilities or driving innovation and growth, implementing data-driven or digitized business models, developing a business model with a more sustainable and circular approach in the company's value creation network.\nThe course content also includes how the company relates to changes in the outside world (technical, economical as well as societal), how to analyze and develop an industrial company's business model (for example, through increased use of big-data, or through an increased focus on reduced environmental impact in the value chain) and its value-creating processes (e.g. together with other actors). Some concepts discussed are strategic analysis, strategic development, strategic change and adaptation, business model innovation, dynamic capabilities, value creation and strategic congruence.\nFor more details, see course web page.",
    "specificInformation": "May not be included in the same degree as TEAE12.\nNot generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -25966,7 +26912,7 @@
    ],
    "prerequisites": "Basic course in project management, industrial engineering, industrial management, or equivalent.",
    "content": "The course focuses technology-based entrepreneurship, with a particular focus on ventures based on new products and services. It is divided into two themes, where the latter is the main one:\n• Innovative entrepreneurship . What is entrepreneurship? What are the specific conditions of new, innovative ventures and how can such ventures be organised?\n• Business planning for innovative ventures . To do a feasibility analysis: information requirements and analyses. To write and present a business plan. Within this themes, students work in groups to do a feasibility analysis and write a limited business plan for an innovative venture.",
-   "specificInformation": "May not be included in the same degree as TEIO20, TKMJ49 or TMPI04.",
+   "specificInformation": "May not be included in the same degree as TEIO20, TKMJ49 or TMPI04.\nFår ej ingå i examen samtidigt som TEIO20, TEIO94, TKMJ49 eller TMPI04.",
    "url": "https://studieinfo.liu.se/en/kurs/TEIO06"
   },
   {
@@ -26249,7 +27195,24 @@
       "6CITE",
       "6CMJU"
      ],
-     "text": "Either TDEI74 or TEIO13 must be included in the profile."
+     "text": "Either TDEI74 or TEIO13 must be included in the profile.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": "DIND",
+       "term": 8
+      },
+      {
+       "programme": "6CITE",
+       "specialisation": "DIND",
+       "term": 8
+      },
+      {
+       "programme": "6CMJU",
+       "specialisation": "DIND",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [
@@ -26265,6 +27228,7 @@
    "studierektor": "Dzamila Bienkowska",
    "language": "Swedish/English",
    "examination": [
+    "MUN",
     "PROJ",
     "UPG"
    ],
@@ -26556,6 +27520,7 @@
    "studierektor": "Dzamila Bienkowska",
    "language": "English",
    "examination": [
+    "MUN",
     "SEM",
     "UPG"
    ],
@@ -27157,7 +28122,19 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -27392,6 +28369,7 @@
    "studierektor": "Mårten Fristedt",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "UPG"
    ],
    "modules": [
@@ -27716,6 +28694,7 @@
      "name": "Assignments, individually and in groups"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Logistics Management for the I/Ii and M programs, and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Basic logistics, and at least two of the following courses: Sustainable Logistics Systems, Supply Chain Logistics and Logistics Analysis",
    "content": "• Research and investigation methodology, which for example includes: research design, literature review, methods for collection and analysis of data, research quality criterion, and research ethics.\n• Systems thinking applied on logistics systems. Examples of aspects in focus are: choice of system borders, and the interplay between the studied system and its environment.\n• Theoretical specialization within different parts of logistics depending on the direction of the specific project.\n• Academic writing and presentation techniques.\n• Opposition and critical review.",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -29414,6 +30393,7 @@
      "name": "Oral and Written Presentation of Project Results"
     }
    ],
+   "entryRequirements": "This course requires a completed bachelor’s project or equivalent, which is verified before the course starts.",
    "prerequisites": "Theoretical and metrological knowledge in protein chemistry with a focus on protein engineering and structural analysis. Knowledge of bioinformatics methods and basic use of molecular graphics software. Some experience from scientific writing and oral presentations. Experience from project work in a team.",
    "content": "The lecture section provides an in-depth insight into biophysical molecular measurement methods as well as methodology and approaches in structural studies of proteins, other biological macromolecules and small molecules. Presented applications are a fusion of selected examples from active research by the course leaders and previous student work in courses in the field. Knowledge acquisition during the lectures and applications of modern software is reported in an individual assignment (UPG1). The remaining part of the course is conducted in project form. The project goal is to develop a project idea into a product concept such as a drug candidate, a tailored protein or an assay. The work is carried out in larger groups, so-called teams. Initially, key articles from the course leader are proposed for the project. A project plan is presented orally in seminar form (UPG2). After passing UPG2, the project is carried out by the team with literature studies, experiments in silico and at a research laboratory. The results of the project are presented using modern software for the generation of protein illustrations. Evaluated experimental results are presented both in a written report and in an oral presentation at a seminar (UPG3).",
    "specificInformation": "This course cannot be included in the same degree as TFKE58 och TFKE66.",
@@ -30126,6 +31106,14 @@
    "orientations": [
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CTBI"
+     ],
+     "text": "För de som läser strimman om e-Hälsa är kursen TBMI28 obligatorisk, för övriga på profilen är kursen TFTB56 obligatorisk."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -30146,6 +31134,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course requires a completed bachelor’s project or equivalent, which is verified before the course starts.",
    "prerequisites": "General chemistry, organic chemistry, fundamental materials and surface science and experience from project work in a team.",
    "content": "The focus of the projects is nanotechnology relevant for bioengineering. The project group is commissioned to design a solution to a given problem, and deliver a product based on that design. An important part of the project work is to organize and conduct an appropriate work process within a given time frame. Both theoretical and laboratory work is required.",
    "specificInformation": "Applies only to TB, the Bioengineering profile: For those following the e-Health track, the course TBMI28 is compulsory; for others within the profile, the course TFTB56 is compulsory.",
@@ -30484,6 +31473,7 @@
      "name": "Project"
     }
    ],
+   "entryRequirements": "This course requires a completed bachelor’s project or equivalent, which is verified before the course starts.",
    "prerequisites": "Courses in Industrial Enzyme Technology, Microbial Cell Factories, Biotechnology Manufacturing and Quality Management (the two latter is read in parallel to this course) or equivalent are recommended. In addition, experience from project work in a team is recommended.",
    "content": "The project group will at course start receive a description of the assignment and the project assignment shall deliver detailed results regarding:\n• Implementation of the project work\n• The needs of the client company\n• Overall development plan for the design work (UPG1)\n• Design of operational solution (PRA1)\n• Quality assurance\n• Intermediate (UPG1) and final (PRA1) reporting to the client via a written report and an oral presentation followed by a discussion with the client.",
    "specificInformation": "The course cannot be included in the same degree as TFTB32 and TFTB52.",
@@ -31600,6 +32590,21 @@
     "Protein Science and Technology",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIEN"
+     ],
+     "text": "Ingår i alternativobligatorium för ED. Se utbildningsplan."
+    },
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -32540,7 +33545,14 @@
      "programmes": [
       "6CMED"
      ],
-     "text": "Within the Medical Materials profile, one of the courses TFYB13 and TBMT39 must be chosen."
+     "text": "Within the Medical Materials profile, one of the courses TFYB13 and TBMT39 must be chosen.",
+     "standsOn": [
+      {
+       "programme": "6CMED",
+       "specialisation": "MEMA",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -32970,6 +33982,15 @@
     "Protein Science and Technology",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [],
@@ -33186,6 +34207,14 @@
     "Protein Science and Technology",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIEN"
+     ],
+     "text": "Ingår i ett alternativobligatorium för ED. Se utbildningsplan. Kursen ges i Linköping."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [],
@@ -33343,6 +34372,13 @@
     "Bioengineering"
    ],
    "planNotes": [
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    },
     {
      "programmes": [
       "6MBME"
@@ -33588,6 +34624,14 @@
     "Protein Science and Technology",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Kursen ingår i summan om max 12 hp språk/kultur/breddning."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [],
@@ -33647,7 +34691,7 @@
      "term": 7
     },
     {
-     "campus": "Norrköping",
+     "campus": "Linköping",
      "periods": {
       "1": [
        1
@@ -33774,6 +34818,27 @@
     "Industrial Bioprocesses",
     "Protein Science and Technology",
     "Bioengineering"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIEN"
+     ],
+     "text": "Kursen är en del av ett alternativobligatorium för ED, se utbildningsplan."
+    },
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Kursen ingår i summan om max 12 hp språk/kultur/breddning."
+    },
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    }
    ],
    "excludes": [
     "TGTU01"
@@ -34126,6 +35191,7 @@
    "studierektor": "Elin Käck",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "TEN"
    ],
    "modules": [
@@ -34568,6 +35634,29 @@
     "Protein Science and Technology",
     "Bioengineering"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CDDD",
+      "6CITE",
+      "6CMJU"
+     ],
+     "text": "Se förkunskapskrav i kursplan kring utlandsstudier eller motsvarande."
+    },
+    {
+     "programmes": [
+      "6CIEN",
+      "6CKTS"
+     ],
+     "text": "Kursen ges på campus Valla. Det är även möjligt att läsa kursen på distans under sommaren. Kontakta din studievägledare om du önskar bli anmäld till det tillfället."
+    },
+    {
+     "programmes": [
+      "6CMEN"
+     ],
+     "text": "Kursen ges på campus Valla. Det är även möjligt att läsa kursen på distans under sommaren. Kontakta din studievägledare om du önskar bli anmäld till det tillfället. Se förkunskapskrav i kursplan kring utlandsstudier eller motsvarande."
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [],
@@ -34600,6 +35689,7 @@
      "name": "Project with oral presentation and opposition"
     }
    ],
+   "entryRequirements": "För tillträde till kursen krävs vid anmälan genomförda eller pågående utlandsstudier. Även annan typ av utlandsvistelse om minst åtta veckor med tydlig koppling till din utbildning kan uppfylla förkunskapskravet. Ytterligare förkunskapskrav är godkänt resultat i introduktionskurs i interkulturell kompetens och kommunikation eller motsvarande. Förkunskapskraven ska vara uppfyllda vid anmälan till kursen, annars plockas anmälan bort.",
    "prerequisites": "",
    "content": "• Teorier och begrepp inom olika kulturella och kommunikativa teorier och modeller\n• Enkla och multidimensionella modeller för kulturell analys\n• Fördjupning och reflektion över olika språk- och kulturområden runtom i världen\n• Analys av de egna erfarenheterna från utlandsåret\n• Kulturens struktur och effekt på kommunikation\n• Kulturens inverkan inom olika affärsområden samt t ex på organisationer och marknadsföring, m.m.\n• Olika exempel och belysning av olika kulturella mönster inom olika regioner i världen ur ett kulturkontrastivt perspektiv",
    "specificInformation": "The course is part of Certificate of International Merits.",
@@ -34724,6 +35814,21 @@
     "Industrial Bioprocesses",
     "Protein Science and Technology",
     "Bioengineering"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIEN"
+     ],
+     "text": "Kursen är en del av ett alternativobligatorium för ED, se utbildningsplan. Kursen ges i Linköping."
+    },
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    }
    ],
    "excludes": [
     "TKMJ28",
@@ -34894,6 +35999,15 @@
     "Industrial Bioprocesses",
     "Protein Science and Technology",
     "Bioengineering"
+   ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CMED",
+      "6CYYY"
+     ],
+     "text": "Ingår i alternativobligatorium, se utbildningsplan."
+    }
    ],
    "excludes": [],
    "notes": null,
@@ -36664,7 +37778,7 @@
      "programmes": [
       "6CIII"
      ],
-     "text": "The specialization Mechanical Engineering is divided into two tracks: Construction and Production. For track Construction, courses TMKT39 Machine Elements + TMME14 Machine Elements Second Course are mandatory. For track Production, course TMAI01 Automated Design and Production"
+     "text": "I maskinteknisk inriktning väljs antingen spår Konstruktion eller Produktion. För spår Konstruktion är TMKT39 Maskinelement + TMME14 Maskinelement fk obligatoriska kurser. För spår Produktion är TMAI02 Automatiserad konstruktion och produktion"
     }
    ],
    "excludes": [],
@@ -37128,6 +38242,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course concludes a master profile for the M and AER program and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Aircraft and Vehicle Design, Prototype Realization, Aircraft conceptual design, Engineering Systems Design.",
    "content": "The course builds on experiences and results from TMAL07 “Prototype Realization” and intends to refine / analyze the design at a deeper level from a systems perspective. Focus lies in special areas such as:\n• Flight testing\n• Simulation\n• Optimization and sensitivity analysis\n• Flight mechanics and control systems\n• Detailed design and CAD modeling",
    "url": "https://studieinfo.liu.se/en/kurs/TMAL08"
@@ -41620,6 +42735,7 @@
    "studierektor": "Victor Engmark",
    "language": "English",
    "examination": [
+    "MUN",
     "UPG"
    ],
    "modules": [
@@ -43596,6 +44712,14 @@
     "Specialization Mechanical Engineering",
     "Mechatronics"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "Ges i termin 8 för kull HT23 och tidigare. För kull HT24 och senare ligger kursen i termin 6"
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -45228,6 +46352,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course concludes a master profile for the M and MEC programs and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "The project requires in-depth knowledge within the area of engineering design and product development, and also basic knowledge in other mechanical engineering areas such as mechanics, fluid mechanics, heat transfer, solid mechanics, engineering materials, manufacturing engineering, machine elements and CAD.",
    "content": "The course consists of a product development project of a suitable scope, which is obtained from the industry. The project is conducted then by the students in collaboration with a client and includes different phases of product development, from problem definition, requirements specification, functional analysis and idea generation to a final design. The project is presented with written report and oral presentations, both at the university and possibly with the client.",
    "url": "https://studieinfo.liu.se/en/kurs/TMPM05"
@@ -45305,6 +46430,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course concludes a master profile for the M and MEC program and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "The project requires knowledge from the first four years in a Mechanical Engineering programs.",
    "content": "The course consists of a current project of an appropriate scale that is taken from the industry or the academy. The project is conducted then by the students in collaboration with the client and includes different phases of product development, from problem definition, requirements specification, modeling and also end of construction. The project concludes with a written report and oral presentations at the University.",
    "url": "https://studieinfo.liu.se/en/kurs/TMPM06"
@@ -45370,6 +46496,7 @@
      "name": "Project Work"
     }
    ],
+   "entryRequirements": "This course concludes a master profile for the M and MEC program and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "The project course assumes a deeper knowledge within the area of engineering materials but also basic knowledge within areas such as solid mechanics, mechanics, fluid mechanics, heat transfer, manufacturing engineering and machine design. Depending on which project to perform, a deeper knowledge in any of the above mentioned areas may be required.",
    "content": "• The course is primarily composed of an industry or research related project.\n• Investigation methodology, for example to formulate an approach to a problem and to analyze and draw conclusions.\n• Deep studies within the areas of engineering materials which are relevant for the specific project.\n• Report writing, oral presentation and opposition.",
    "url": "https://studieinfo.liu.se/en/kurs/TMPM09"
@@ -45443,7 +46570,19 @@
       "6CMMM",
       "6MAER"
      ],
-     "text": "Either TMPM10 or TMAL07+TMAL08 must be included in the degree."
+     "text": "Either TMPM10 or TMAL07+TMAL08 must be included in the degree.",
+     "standsOn": [
+      {
+       "programme": "6CMMM",
+       "specialisation": "FLYG",
+       "term": 9
+      },
+      {
+       "programme": "6MAER",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -45466,6 +46605,7 @@
      "name": "Project work"
     }
    ],
+   "entryRequirements": "This course concludes a specialisation profile for the M, MEC and AER program and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "The project requires knowledge in applied thermodynamics, fluid dynamics and solid mechanics from the two previous semesters.",
    "content": "The course is based on a project that could be from industry or a relevant in-house project. The project contains concept generation and concept selection, modelling of product/system properties in the concept phase and project planning. The project includes writing of a report and presentations of the project.",
    "url": "https://studieinfo.liu.se/en/kurs/TMPM10"
@@ -46652,7 +47792,14 @@
      "programmes": [
       "6CMMM"
      ],
-     "text": "One of the courses marked C/E is compulsory in the master profile Quality Management."
+     "text": "One of the courses marked C/E is compulsory in the master profile Quality Management.",
+     "standsOn": [
+      {
+       "programme": "6CMMM",
+       "specialisation": "KVAL",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -46737,6 +47884,7 @@
    "studierektor": "Mårten Fristedt",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "UPG"
    ],
    "modules": [
@@ -46903,7 +48051,19 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -47020,6 +48180,7 @@
      "name": "Project Work"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Quality Technology and Management for the I/Ii and M programs and the master profile Operations Management with focus on quality for the IND program, and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "At least two of the following courses: Lean production, Customer Focused Product and Service Development, Statistical Quality Control, Six Sigma Quality.\nFor Six Sigma projects, having passed the course Six Sigma Quality is a definite requirement.",
    "content": "In this course it is possible to conduct different types of Quality Management projects, e.g. Six Sigma projects. To conduct a Six Sigma project at a company it is required that the student has completed the course TMQU04 Six Sigma Quality. To conduct another project the student has to fulfill the prerequisites stated.",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -47166,7 +48327,19 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 8
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [
@@ -47273,7 +48446,19 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 8
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [
@@ -48290,7 +49475,19 @@
       "6CIEN",
       "6CYYY"
      ],
-     "text": "The course is given partially as distance learning studies."
+     "text": "The course is given partially as distance learning studies.",
+     "standsOn": [
+      {
+       "programme": "6CIEN",
+       "specialisation": null,
+       "term": 9
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -48398,7 +49595,19 @@
       "6CIEN",
       "6CYYY"
      ],
-     "text": "The course is given partially as distance learning studies."
+     "text": "The course is given partially as distance learning studies.",
+     "standsOn": [
+      {
+       "programme": "6CIEN",
+       "specialisation": null,
+       "term": 9
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": null,
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -51509,7 +52718,8 @@
    "studierektor": "Camilla Forsell",
    "language": "English",
    "examination": [
-    "LAB"
+    "LAB",
+    "MUN"
    ],
    "modules": [
     {
@@ -52518,6 +53728,7 @@
      "name": "Graded design assignment"
     }
    ],
+   "entryRequirements": "An understanding of spatiality and spatial expression",
    "prerequisites": "",
    "content": "Indicative topics include virtual reality, enclosing visual environments, immersion, embodiment, presence.",
    "url": "https://studieinfo.liu.se/en/kurs/TNM106"
@@ -52823,6 +54034,7 @@
    "studierektor": "Camilla Forsell",
    "language": "English",
    "examination": [
+    "MUN",
     "UPG"
    ],
    "modules": [
@@ -53197,7 +54409,8 @@
    "studierektor": "Daniel Nyström",
    "language": "Swedish/English",
    "examination": [
-    "LAB"
+    "LAB",
+    "MUN"
    ],
    "modules": [
     {
@@ -53708,7 +54921,14 @@
      "programmes": [
       "6MIND"
      ],
-     "text": "One of the courses marked M/E is mandatory in the master profile Operations Management."
+     "text": "One of the courses marked M/E is mandatory in the master profile Operations Management.",
+     "standsOn": [
+      {
+       "programme": "6MIND",
+       "specialisation": "INOM",
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -54231,6 +55451,14 @@
     "Financial Mathematics",
     "Modelling and Optimization in Economics"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "För kull 19 ingår TAMS29 och TAMS32 som valbara kurser i Finansprofilen istället"
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -54327,6 +55555,14 @@
     "Specialization Financial Mathematics",
     "Financial Mathematics"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CIII"
+     ],
+     "text": "För kull 19 ingår TAMS29 och TAMS32 som valbara kurser i Finansprofilen istället"
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -54337,6 +55573,7 @@
    "studierektor": "Martin Kylinger",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -54570,6 +55807,7 @@
    "studierektor": "Martin Kylinger",
    "language": "Swedish",
    "examination": [
+    "MUN",
     "PROJ"
    ],
    "modules": [
@@ -54766,6 +56004,7 @@
      "name": "Project work including halftime examination"
     }
    ],
+   "entryRequirements": "This course concludes the master profile Operations Management for the I/Ii and M programs and the master profile Operations Management for the IND program, and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Pass in at least one of the following courses; Production and Operations Management, Production System Planning and Management, Manufacturing Planning and Control, Operations (Manufacturing) Strategy, or Quantitative Models and Analysis in Operations Management.",
    "content": "• Research methods in Operations Management, such as in a structured way break down and clarify a problem, to analyze and draw conclusions on a substantiated way.\n• Data collection, interviews, surveys, and data capture.\n• Report-writing methodology, presentation and opposition.",
    "specificInformation": "Not generically selectable for students in semester 7 and above, see Entry requirements.",
@@ -56553,7 +57792,14 @@
      "programmes": [
       "6CYYY"
      ],
-     "text": "Within the profile Data-driven Analysis and Machine Intelligence, one of the courses TSBB22 and TSKS25 must be chosen."
+     "text": "Within the profile Data-driven Analysis and Machine Intelligence, one of the courses TSBB22 and TSKS25 must be chosen.",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -57893,6 +59139,21 @@
     "Control and Information Systems",
     "Embedded digital systems"
    ],
+   "planNotes": [
+    {
+     "programmes": [
+      "6CYYY"
+     ],
+     "text": "En av kurserna Databasteknik och Datorteknik och realtidssystem ska väljas inom profilen.",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YSIS",
+       "term": 7
+      }
+     ]
+    }
+   ],
    "excludes": [],
    "notes": null,
    "huvudomraden": [
@@ -57912,7 +59173,7 @@
      "code": "LAB1",
      "credits": 4,
      "grading": "U, G",
-     "name": "Translation is not available"
+     "name": "Inlämningsuppgifter och laborationer"
     },
     {
      "code": "TEN1",
@@ -59811,6 +61072,7 @@
    "language": "Swedish",
    "examination": [
     "LAB",
+    "MUN",
     "TEN"
    ],
    "modules": [
@@ -60043,6 +61305,7 @@
      "name": "Project assignment"
     }
    ],
+   "entryRequirements": "This course concludes a master profile for the EMM programme and it is required that the student has already passed the preparatory profile courses. Prior to the start of the course, the examiner/director of studies will verify that participating students have sufficient knowledge, see information under Prerequisites.",
    "prerequisites": "Tre av följande fyra kurser: Effektelektronik, Elektriska drivsystem, Batterisystem, Fordonsframdrivningsystem",
    "content": "The focus of the project within this course is on the technology that shall contribute to sustainable transition. The project work can contain a combination of problem analyses and more advanced calculations within the area of electrical power. The project can be performed in close collaboration with industry, other local actor or be a part of an ongoing research project within the divisions of Vehicular Systems. The work is presented in a written report and orally on a seminar. Part of the course is also to perform a written and oral opposition on another project group.",
    "url": "https://studieinfo.liu.se/en/kurs/TSFS23"
@@ -61994,7 +63257,14 @@
      "programmes": [
       "6CYYY"
      ],
-     "text": "Within the profile Data-driven Analysis and Machine Intelligence, one of the courses TSBB22 and TSKS25 must be chosen."
+     "text": "Within the profile Data-driven Analysis and Machine Intelligence, one of the courses TSBB22 and TSKS25 must be chosen.",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YDAM",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -63585,13 +64855,27 @@
      "programmes": [
       "6CYYY"
      ],
-     "text": "Select one of the project courses in the profile"
+     "text": "Select one of the project courses in the profile",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YSIS",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CYYY"
      ],
-     "text": "Choose one of the project courses in the profile"
+     "text": "Choose one of the project courses in the profile",
+     "standsOn": [
+      {
+       "programme": "6CYYY",
+       "specialisation": "YTMA",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -63990,13 +65274,37 @@
       "6CKEB",
       "6CTBI"
      ],
-     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses."
+     "text": "Within the degree, an extra course in mathematics/applied mathematics must be chosen. TANA21, TAOP88, TSRT92, TATM38, TAMS81 or TBMT42 are suggestions of suitable courses.",
+     "standsOn": [
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBIB",
+       "term": 9
+      },
+      {
+       "programme": "6CKEB",
+       "specialisation": "KBPS",
+       "term": 9
+      },
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBIB",
+       "term": 9
+      }
+     ]
     },
     {
      "programmes": [
       "6CTBI"
      ],
-     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår."
+     "text": "Ingår i alternativobligatorium i profilen. Se profilregler i utbildningsplanen för ditt antagningsår.",
+     "standsOn": [
+      {
+       "programme": "6CTBI",
+       "specialisation": "TBBI",
+       "term": 9
+      }
+     ]
     }
    ],
    "excludes": [],
@@ -64132,7 +65440,24 @@
       "6CIEN",
       "6CYYY"
      ],
-     "text": "The course is not offered 2020."
+     "text": "The course is not offered 2020.",
+     "standsOn": [
+      {
+       "programme": "6CDDD",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6CIEN",
+       "specialisation": null,
+       "term": 8
+      },
+      {
+       "programme": "6CYYY",
+       "specialisation": null,
+       "term": 8
+      }
+     ]
     }
    ],
    "excludes": [],
