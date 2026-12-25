@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { PlanProvider } from "@/components/plan/plan-provider";
-import { ProfileProvider } from "@/components/profile/ProfileContext";
-import StructuredData from "@/components/seo/StructuredData";
-import { CommandPaletteProvider } from "@/components/shared/CommandPaletteContext";
-import { GlobalCommandPalette } from "@/components/shared/GlobalCommandPalette";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { geistMono, geistSans } from "./fonts";
+import { PlanToasts } from "@/components/plan/plan-toasts";
+import StructuredData from "@/components/site/structured-data";
+import { ThemeProvider } from "@/components/site/theme-provider";
+import { catalogue } from "@/lib/catalogue";
+import { anek } from "./fonts";
 import "./globals.css";
-import { JetBrains_Mono } from "next/font/google";
-import { cn } from "@/lib/utils";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
+const DESCRIPTION = `Unofficial course planner for engineering students at Linköping University: ${catalogue.courses.length} courses for terms 7, 8 and 9, with credits, levels and timetable blocks. Not affiliated with LiU.`;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { color: "#e0dedc", media: "(prefers-color-scheme: light)" },
+    { color: "#2b2a2f", media: "(prefers-color-scheme: dark)" },
+  ],
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -25,8 +25,7 @@ export const metadata: Metadata = {
     template: "%s | LiTHePlan",
     default: "LiTHePlan - Plan Your Master's Courses at Linköping University",
   },
-  description:
-    "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
+  description: DESCRIPTION,
   keywords: [
     "Linköping University",
     "LiU",
@@ -53,13 +52,12 @@ export const metadata: Metadata = {
       { url: "/icon1.png", sizes: "32x32", type: "image/png" },
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
-    other: [{ rel: "mask-icon", url: "/icon0.svg", color: "#60b2e5" }],
+    other: [{ rel: "mask-icon", url: "/icon0.svg", color: "#3e0a1c" }],
   },
   manifest: "/manifest.json",
   openGraph: {
     title: "LiTHePlan - Unofficial Course Planner for Linköping University",
-    description:
-      "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
+    description: DESCRIPTION,
     images: ["/web-app-manifest-512x512.png"],
     type: "website",
     locale: "en_US",
@@ -69,14 +67,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "LiTHePlan - Unofficial Course Planner for Linköping University",
-    description:
-      "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile. Not affiliated with LiU.",
+    description: DESCRIPTION,
     images: ["/web-app-manifest-512x512.png"],
   },
   other: {
-    "msapplication-TileColor": "#60b2e5",
+    "msapplication-TileColor": "#3e0a1c",
     "msapplication-TileImage": "/web-app-manifest-192x192.png",
-    "theme-color": "#60b2e5",
   },
 };
 
@@ -86,34 +82,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      className={cn("font-mono", jetbrainsMono.variable)}
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html className={anek.variable} lang="en" suppressHydrationWarning>
       <head>
         <StructuredData />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           disableTransitionOnChange
           enableSystem
         >
-          <TooltipProvider>
-            <CommandPaletteProvider>
-              <ProfileProvider>
-                <PlanProvider>
-                  {children}
-                  <GlobalCommandPalette />
-                  <Toaster />
-                </PlanProvider>
-              </ProfileProvider>
-            </CommandPaletteProvider>
-          </TooltipProvider>
+          <PlanProvider>
+            {children}
+            <PlanToasts />
+          </PlanProvider>
         </ThemeProvider>
       </body>
     </html>

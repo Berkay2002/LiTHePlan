@@ -1,8 +1,9 @@
-import type { NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { accountsEnabled } from "@/lib/accounts";
 import { updateSession } from "@/utils/supabase/session";
 
 export function proxy(request: NextRequest) {
-  return updateSession(request);
+  return accountsEnabled ? updateSession(request) : NextResponse.next();
 }
 
 export const config = {

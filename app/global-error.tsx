@@ -1,26 +1,20 @@
 "use client";
 
-import { captureException } from "@sentry/nextjs";
-import NextError from "next/error";
-import { useEffect } from "react";
+import { anek } from "./fonts";
+import "./globals.css";
 
-export default function GlobalError({
-  error,
-}: {
-  error: Error & { digest?: string };
-}) {
-  useEffect(() => {
-    captureException(error);
-  }, [error]);
-
+/** Stands in for the whole page, layout included, so it has nothing but its own words. */
+export default function GlobalError() {
   return (
-    <html lang="en">
+    <html className={anek.variable} lang="en">
       <body>
-        {/* `NextError` is the default Next.js error page component. Its type
-        definition requires a `statusCode` prop. However, since the App Router
-        does not expose status codes for errors, we simply pass 0 to render a
-        generic error message. */}
-        <NextError statusCode={0} />
+        <main className="wrap page-text">
+          <h1>LiTHePlan stopped working</h1>
+          <p>Your plan is still saved in this browser.</p>
+          <a className="button" href="/">
+            Load the page again
+          </a>
+        </main>
       </body>
     </html>
   );
