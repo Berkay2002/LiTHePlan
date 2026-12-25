@@ -7,6 +7,7 @@ import {
   asProfile,
   countCourses,
   describeSum,
+  nameInText,
 } from "@/components/shared-plan/words";
 import { SitePage } from "@/components/site/site-page";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
@@ -40,7 +41,7 @@ const describePlan = (
     description: `${describeSum(totalCredits, advancedCredits)}. ${names.join(" ")}`,
     title:
       plan.name ??
-      `${countCourses(totalCourses)}${plan.programme ? ` in ${plan.programme.name}` : ""}`,
+      `${countCourses(totalCourses)}${plan.programme ? ` in ${nameInText(plan.programme)}` : ""}`,
   };
 };
 
@@ -92,7 +93,8 @@ async function SavedPlan({ id }: { id: string }) {
         }
       >
         <p>
-          The plan isn’t lost. {/* A full reload, also without JavaScript. */}
+          So we can’t tell whether this one is still there.{" "}
+          {/* A full reload, also without JavaScript. */}
           <a href={`/profile/${id}`}>Try again</a>, or plan your own meanwhile.
         </p>
         <Ways />

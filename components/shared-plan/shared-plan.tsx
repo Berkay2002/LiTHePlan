@@ -1,4 +1,4 @@
-import { catalogue, listedById } from "@/lib/catalogue";
+import { catalogue } from "@/lib/catalogue";
 import { findPlanIssues } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
@@ -16,11 +16,13 @@ import { ReaderBoard } from "./reader-board";
 import {
   asProfile,
   countCourses,
+  coursesIn,
   describeIssue,
   describeLevel,
   describeNotices,
   formatDate,
   type NameTerm,
+  nameInText,
   unitOf,
 } from "./words";
 import "./shared-plan.css";
@@ -45,15 +47,14 @@ export function SharedPlanView({
 }) {
   const profile = asProfile(plan.terms);
   const evaluation = evaluateProfile(profile);
-  const issues = findPlanIssues(profile, listedById);
+  const inPlan = coursesIn(plan.terms);
+  const issues = findPlanIssues(profile, inPlan);
   const name: NameTerm = (term) =>
     termNumber(term, plan.programme?.kind ?? "civilingenjör");
   const count = evaluation.totalCourses;
 
   const notices =
-    count > 0
-      ? describeNotices(plan, issues, evaluation.uncountedCourses, name)
-      : [];
+    count > 0 ? describeNotices(plan, issues, evaluation.uncountedCourses) : [];
 
   return (
     <>
@@ -69,7 +70,8 @@ export function SharedPlanView({
               )}
             </h1>
             <p className="shared-from">
-              Someone {plan.programme ? `in ${plan.programme.name} ` : ""}
+              Someone{" "}
+              {plan.programme ? `in ${nameInText(plan.programme)} ` : ""}
               shared this plan with you.
               {plan.savedOn
                 ? ` It was saved on ${formatDate(plan.savedOn)}.`
@@ -137,7 +139,10 @@ export function SharedPlanView({
                       <ul className="shared-notes">
                         {notes.map((issue) => (
                           <li key={JSON.stringify(issue)}>
-                            {describeIssue(issue, name)}
+                            {describeIssue(issue, name, {
+                              inPlan,
+                              programme: plan.programme,
+                            })}
                           </li>
                         ))}
                       </ul>

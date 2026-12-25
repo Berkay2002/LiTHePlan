@@ -52,7 +52,18 @@ export default async function Image({
             {isOpen ? unitOf(totalCredits) : ""}
           </span>
         </div>
-        <ShareLogo />
+        <div
+          style={{
+            alignItems: "flex-end",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <ShareLogo />
+          <span style={{ color: SHARE_COLOURS.soft, fontSize: 28 }}>
+            Unofficial
+          </span>
+        </div>
       </div>
       <div
         style={{

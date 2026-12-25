@@ -18,6 +18,7 @@ import type { StudentProfileTerms } from "@/types/profile";
 import {
   asProfile,
   countCourses,
+  coursesIn,
   describeIssue,
   describeSum,
   formatDate,
@@ -107,7 +108,7 @@ export function PlanPaper({
 }: {
   /** Where the plan can be opened again, without https://. */
   address: string;
-  programme: Pick<Programme, "kind" | "name"> | null;
+  programme: Pick<Programme, "code" | "kind" | "name"> | null;
   /** The day the course data was read, YYYY-MM-DD. */
   readOn: string;
   terms: StudentProfileTerms;
@@ -117,7 +118,8 @@ export function PlanPaper({
     evaluateProfile(profile);
   const name: NameTerm = (term) =>
     termNumber(term, programme?.kind ?? "civilingenjör");
-  const issues = findPlanIssues(profile, null);
+  const inPlan = coursesIn(terms);
+  const issues = findPlanIssues(profile, inPlan);
 
   return (
     <div className="plan-paper">
@@ -150,7 +152,7 @@ export function PlanPaper({
           {issues.map((issue) => (
             <li key={JSON.stringify(issue)}>
               {"term" in issue ? `Term ${name(issue.term)}: ` : null}
-              {describeIssue(issue, name)}
+              {describeIssue(issue, name, { inPlan, programme })}
             </li>
           ))}
         </ul>
