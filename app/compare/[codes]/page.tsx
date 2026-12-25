@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     student.nameTerm
   );
   const words = {
-    description: `${joinWords(courses.map(({ name }) => name))}. ${courses.length > 1 ? `${answer} ${how}. ` : ""}Hours, examination and content side by side.`,
+    description: `${courses.map(({ id, name }) => `${id} ${name}`).join(", ")}. ${courses.length > 1 ? `${answer}: ${how}. ` : ""}Hours, examination and content side by side.`,
     title: `${joinWords(courses.map(({ id }) => id))} compared`,
   };
   return {

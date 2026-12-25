@@ -13,11 +13,13 @@
 
   .compare-answer {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
 
   .compare-answer h1 {
-    font-size: 2.75rem;
+    /* The second only counts with large text on a phone: one long word has to fit */
+    font-size: min(2.75rem, 17cqi);
     line-height: 0.95;
     letter-spacing: -0.025em;
   }
@@ -248,11 +250,13 @@
   /* ---------- In words ---------- */
   .compare-facts {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
 
   .compare-facts dl {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     align-content: start;
   }
