@@ -127,9 +127,7 @@ export function CourseWays({
     ({ code, ecv }) => code === programme && !ecv
   );
   let yours =
-    ways.length > 1 && isEmpty
-      ? "Adding it to a term starts your plan, no account needed"
-      : "";
+    ways.length > 1 && isEmpty ? "No account needed to start your plan" : "";
   if (programme && plan) {
     yours =
       own.length > 0

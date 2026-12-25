@@ -8,7 +8,7 @@ import { PLAN_STORAGE_KEY } from "@/lib/plan-store";
  * With the course already in the saved plan they would offer to add it again, so there they wait out of sight.
  */
 const script = (id: string) =>
-  `var w=document.currentScript.previousElementSibling;w.onclick=function(e){var b=e.target.closest("button");if(b){this.querySelectorAll("[aria-busy]").forEach(function(o){o.removeAttribute("aria-busy")});b.setAttribute("aria-busy","true")}};try{if((localStorage.getItem("${PLAN_STORAGE_KEY}")||"").includes('"id":"${id}"'))w.dataset.waiting=""}catch(e){}`;
+  `{const w=document.currentScript.previousElementSibling;w.onclick=function(e){var b=e.target.closest("button");if(b){this.querySelectorAll("[aria-busy]").forEach(function(o){o.removeAttribute("aria-busy")});b.setAttribute("aria-busy","true")}};try{if((localStorage.getItem("${PLAN_STORAGE_KEY}")||"").includes('"id":"${id}"'))w.dataset.waiting=""}catch(e){}}`;
 
 export function EarlyPress({ id }: { id: string }) {
   return (

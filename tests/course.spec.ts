@@ -174,6 +174,8 @@ test.describe("a course page", () => {
         }
       }, programme);
       await page.goto("/course/TDDE01");
+      // The course's place in the programme can take a second line once it is known
+      await page.waitForLoadState("networkidle");
       await page.getByText("What fits beside it").click();
       const more = page.getByRole("link", { name: /^and \d+ more$/ }).first();
       const count = Number((await more.innerText()).match(/\d+/)?.[0]);
@@ -191,6 +193,27 @@ test.describe("a course page", () => {
     const heads = await page.locator(".way-head").allInnerTexts();
     expect(new Set(heads).size).toBe(heads.length);
     expect(heads[0]).toContain("period 1");
+  });
+
+  test("doesn't move under the finger of a new visitor", async ({ page }) => {
+    await page.addInitScript(() => {
+      const look = () => {
+        const top = document.querySelector<HTMLElement>(".ways")?.offsetTop;
+        if (top) {
+          const seen = document.documentElement.dataset;
+          seen.tops = [...new Set([...(seen.tops ?? "").split(" "), `${top}`])]
+            .filter(Boolean)
+            .join(" ");
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.goto("/course/TDDE01");
+    await expect(page.locator(".ways-yours")).toHaveText(/./);
+    expect(
+      await page.evaluate(() => document.documentElement.dataset.tops)
+    ).toMatch(/^\d+$/);
   });
 
   test("hides each programme again", async ({ page }) => {
