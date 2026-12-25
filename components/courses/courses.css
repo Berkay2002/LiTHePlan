@@ -30,6 +30,7 @@
   }
 
   .search-field:has(.search-hint) {
+    position: relative;
     container-type: inline-size;
   }
 
@@ -966,6 +967,10 @@
     .search-field {
       gap: 0.375rem;
       padding-left: 0.625rem;
+    }
+
+    .search-hint {
+      left: 2.25rem;
     }
 
     .filter-button {

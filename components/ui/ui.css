@@ -421,6 +421,7 @@
   @media (min-width: 48rem) {
     .toast {
       min-height: 4rem;
+      font-size: 1.125rem;
     }
 
     .sheet-viewport {
