@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Finder } from "@/components/courses/finder";
 import { PlanProvider } from "@/components/plan/plan-provider";
 import { PlanToasts } from "@/components/plan/plan-toasts";
 import StructuredData from "@/components/site/structured-data";
@@ -97,6 +98,7 @@ export default function RootLayout({
           <PlanProvider>
             {children}
             <PlanToasts />
+            <Finder />
           </PlanProvider>
           <Toaster />
         </ThemeProvider>
