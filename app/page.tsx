@@ -11,6 +11,7 @@ import {
 } from "react";
 import { TopControlsSkeleton } from "@/components/course/ControlsSkeleton";
 import { CourseGridSkeleton } from "@/components/course/CourseCardSkeleton";
+import { CourseDataNote } from "@/components/course/CourseDataNote";
 import { CourseGrid } from "@/components/course/CourseGrid";
 import { CourseList } from "@/components/course/CourseList";
 import { CourseListSkeleton } from "@/components/course/CourseListSkeleton";
@@ -81,7 +82,7 @@ const mobileBarRightSlot = (
 
 function HomeContent() {
   const searchParams = useSearchParams();
-  const { courses, loading, error } = useCourses({
+  const { about, courses, loading, error } = useCourses({
     loadAll: true,
     enableCache: true,
   });
@@ -346,6 +347,7 @@ function HomeContent() {
             <div className="flex w-full flex-col gap-4">
               <div>
                 <InfoBanner />
+                {about ? <CourseDataNote about={about} /> : null}
               </div>
 
               <div className="flex justify-end">

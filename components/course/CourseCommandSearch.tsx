@@ -73,7 +73,7 @@ export function CourseCommandSearch() {
 
   return (
     <CommandDialog
-      description="Search through 339 curated courses"
+      description="Search all courses"
       onOpenChange={setOpen}
       open={open}
       title="Search Courses"

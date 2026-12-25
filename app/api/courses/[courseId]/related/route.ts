@@ -1,54 +1,22 @@
-import { captureException } from "@sentry/nextjs";
-import { type NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { NextResponse } from "next/server";
 import { errorResponse, successResponse } from "@/lib/api-response";
+import { getCourse, listedCourses } from "@/lib/catalogue";
+import { getRelatedCourses } from "@/lib/course-utils";
 import { logger } from "@/lib/logger";
 import { coursesLimiter, getClientIP } from "@/lib/rate-limit";
-import { createClient } from "@/utils/supabase/server";
-
-interface RelatedCourse {
-  pace?: number | string | null;
-  relevance_score?: number;
-  [key: string]: unknown;
-}
-
-const normalizePace = (pace: RelatedCourse["pace"]) => {
-  if (typeof pace !== "number") {
-    return pace;
-  }
-
-  return pace === 1 ? "100%" : "50%";
-};
-
-const transformRelatedCourse = (course: RelatedCourse) => {
-  const { relevance_score, ...courseData } = course;
-
-  return {
-    ...courseData,
-    pace: normalizePace(courseData.pace),
-  };
-};
-
-const CourseIdSchema = z.object({
-  courseId: z.string().min(1).max(20),
-});
 
 export async function GET(
-  request: NextRequest,
-  context: { params: Promise<{ courseId: string }> }
+  request: Request,
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
-  const startTime = Date.now();
   const requestId = logger.generateRequestId();
   const clientIP = getClientIP(request.headers);
 
-  // Rate limiting check
   const rateLimitResult = coursesLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded for related courses", {
       requestId,
       clientIP,
-      limit: rateLimitResult.limit,
-      remaining: rateLimitResult.remaining,
     });
 
     return NextResponse.json(errorResponse("Too many requests", requestId), {
@@ -61,94 +29,23 @@ export async function GET(
     });
   }
 
-  try {
-    const params = await context.params;
-
-    // Validate course ID
-    const validationResult = CourseIdSchema.safeParse(params);
-    if (!validationResult.success) {
-      logger.warn("Invalid course ID for related courses", {
-        requestId,
-        courseId: params.courseId,
-        errors: validationResult.error.issues,
-      });
-
-      return NextResponse.json(errorResponse("Invalid course ID", requestId), {
-        status: 400,
-      });
-    }
-
-    const { courseId } = validationResult.data;
-    const supabase = await createClient();
-
-    // Call PostgreSQL function with optimized composite index usage
-    // Uses idx_courses_programs (GIN) and idx_courses_related_composite (btree)
-    const { data: relatedCourses, error: relatedError } = await supabase.rpc(
-      "get_related_courses",
-      {
-        p_course_id: courseId,
-        p_limit: 6,
-      }
-    );
-
-    if (relatedError) {
-      logger.error("Failed to fetch related courses", relatedError, {
-        requestId,
-        courseId,
-      });
-
-      return NextResponse.json(
-        errorResponse("Failed to fetch related courses", requestId),
-        { status: 500 }
-      );
-    }
-
-    const transformedCourses = (relatedCourses || []).map(
-      transformRelatedCourse
-    );
-
-    const duration = Date.now() - startTime;
-
-    logger.info("Related courses API completed", {
-      requestId,
-      duration,
-      courseId,
-      relatedCount: transformedCourses.length,
+  const course = getCourse((await params).courseId);
+  if (!course) {
+    return NextResponse.json(errorResponse("Unknown course", requestId), {
+      status: 404,
     });
-
-    return NextResponse.json(
-      successResponse(
-        {
-          courses: transformedCourses,
-          algorithm: "database-function-composite-index",
-        },
-        requestId
-      ),
-      {
-        headers: {
-          "Cache-Control":
-            "public, max-age=3600, s-maxage=7200, stale-while-revalidate=86400",
-          "X-Request-ID": requestId,
-        },
-      }
-    );
-  } catch (error) {
-    const duration = Date.now() - startTime;
-
-    logger.error("Unexpected error in related courses API", error, {
-      requestId,
-      duration,
-    });
-
-    captureException(error, {
-      contexts: {
-        request: { requestId, duration },
-      },
-    });
-
-    return NextResponse.json(
-      errorResponse("Internal server error", requestId),
-      { status: 500 }
-    );
   }
+
+  return NextResponse.json(
+    successResponse(
+      { courses: getRelatedCourses(course, listedCourses) },
+      requestId
+    ),
+    {
+      headers: {
+        "Cache-Control":
+          "public, max-age=3600, s-maxage=7200, stale-while-revalidate=86400",
+      },
+    }
+  );
 }

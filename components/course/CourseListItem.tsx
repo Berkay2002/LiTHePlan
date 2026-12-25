@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProfilePlanningCommand } from "@/hooks/useProfilePlanningCommand";
-import { formatBlocks, formatPace } from "@/lib/course-utils";
+import { formatPace, formatSchedule } from "@/lib/course-utils";
 import type { Course } from "@/types/course";
 import { ConflictResolutionModal } from "./ConflictResolutionModal";
 import type { FilterState } from "./FilterPanel";
@@ -93,7 +93,11 @@ const shouldHideField = (
   fieldName: HideableFilterField
 ): boolean => activeFilters[fieldName].length === 1;
 
-const shouldShowPeriod = (course: Course): boolean => course.pace === "100%";
+const shouldShowSchedule = (activeFilters: FilterState): boolean =>
+  !(
+    shouldHideField(activeFilters, "period") &&
+    shouldHideField(activeFilters, "block")
+  );
 
 const getVisibleExaminations = (
   examinations: string[],
@@ -401,14 +405,9 @@ function MobileCourseListLayout({
             </span>
           )}
 
-          {shouldShowPeriod(course) &&
-            !shouldHideField(activeFilters, "period") && (
-              <span className="font-medium text-primary">P{course.period}</span>
-            )}
-
-          {!shouldHideField(activeFilters, "block") && (
+          {shouldShowSchedule(activeFilters) && (
             <span className="font-medium text-primary">
-              B{formatBlocks(course.block)}
+              {formatSchedule(course)}
             </span>
           )}
 
@@ -495,23 +494,13 @@ function DesktopCourseListLayout({
             </div>
           )}
 
-          {shouldShowPeriod(course) &&
-            !shouldHideField(activeFilters, "period") && (
-              <div className="flex items-center gap-1.5">
-                <span className="font-medium text-muted-foreground">
-                  Period:
-                </span>
-                <span className="font-bold text-primary">{course.period}</span>
-              </div>
-            )}
-
-          {!shouldHideField(activeFilters, "block") && (
+          {shouldShowSchedule(activeFilters) && (
             <div className="flex items-center gap-1.5">
               <span className="font-medium text-muted-foreground">
-                {Array.isArray(course.block) ? "Blocks:" : "Block:"}
+                Schedule:
               </span>
               <span className="font-bold text-primary">
-                {formatBlocks(course.block)}
+                {formatSchedule(course)}
               </span>
             </div>
           )}

@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useProfilePlanningCommand } from "@/hooks/useProfilePlanningCommand";
-import { formatBlocks, formatPace } from "@/lib/course-utils";
+import { formatPace, formatSchedule } from "@/lib/course-utils";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 import { ConflictResolutionModal } from "./ConflictResolutionModal";
@@ -80,13 +80,6 @@ const formatCourseTerms = (
   isMultiTerm
     ? `T${availableTerms.join(", ")}`
     : `T${getPrimaryCourseTerm(course)}`;
-
-const formatCourseSchedule = (course: Course): string => {
-  const periodLabel = `P${course.period.join(", ")}`;
-  const blockLabel = `B${formatBlocks(course.block)}`;
-
-  return `${periodLabel} • ${blockLabel}`;
-};
 
 const getCourseCardActionButtonClassName = ({
   isHovered,
@@ -236,7 +229,7 @@ export function CourseCard({ course }: CourseCardProps) {
     availableTerms,
     course
   );
-  const courseScheduleLabel = formatCourseSchedule(course);
+  const courseScheduleLabel = formatSchedule(course);
   const coursePaceLabel = formatPace(course.pace);
 
   const handlePrimaryAction = async () => {

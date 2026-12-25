@@ -8,26 +8,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { formatSchedule } from "@/lib/course-utils";
 import { EXAMINATION_MAPPING } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 
 interface CourseOverviewProps {
   course: Course;
+  prerequisites?: string;
 }
 
 /**
  * SEO-optimized course overview component
  * Generates 150-200 word description from course metadata for better search indexing
  */
-export function CourseOverview({ course }: CourseOverviewProps) {
-  // Extract prerequisite information from notes if available
-  const prerequisiteMatch = course.notes?.match(
-    /(?:prerequisite|förutsättning|required?(?:ments)?)[s]?:?\s*([^.]+)/i
-  );
-  const prerequisiteText = prerequisiteMatch
-    ? `Prerequisites: ${prerequisiteMatch[1].trim()}.`
-    : "No specific prerequisites stated.";
-
+export function CourseOverview({ course, prerequisites }: CourseOverviewProps) {
   // Build program context
   const programCount = course.programs.length;
   const topProgramsArray = course.programs.slice(0, 3);
@@ -45,20 +39,16 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           .join(", ")
       : "various assessment methods";
 
-  // Format term and block information (defensive checks for runtime safety)
+  // Format term information (defensive checks for runtime safety)
   const termsText =
     Array.isArray(course.term) && course.term.length > 0
       ? `term ${course.term.join(", ")}`
       : "term N/A";
-  const blocksText =
-    Array.isArray(course.block) && course.block.length > 0
-      ? `block ${course.block.join(", ")}`
-      : "block N/A";
-
   // Build subject area context
-  const subjectText = course.huvudomrade
-    ? `The course covers ${course.huvudomrade.toLowerCase()} and provides essential knowledge in this field.`
-    : "";
+  const subjectText =
+    course.huvudomrade && course.huvudomrade !== "Inget huvudområde"
+      ? `The course covers ${course.huvudomrade.toLowerCase()} and provides essential knowledge in this field.`
+      : "";
 
   // Build examiner context
   const examinerText = course.examinator
@@ -93,19 +83,33 @@ export function CourseOverview({ course }: CourseOverviewProps) {
           <strong>
             {course.name} ({course.id})
           </strong>{" "}
-          is a {course.credits}hp {course.level} course offered at Linköping
-          University's {course.campus} campus. {levelContext} {programText}
+          is a {course.credits}hp {course.level} course offered{" "}
+          {course.campus === "Distans"
+            ? "by Linköping University as distance teaching"
+            : `at Linköping University's ${course.campus} campus`}
+          . {levelContext} {programText}
         </p>
 
         <p className="text-foreground leading-relaxed">
           {subjectText} The course is assessed through {examinationMethods}.
-          Students can take this course during {termsText}, typically in{" "}
-          {blocksText}, at a study pace of {course.pace}.
+          Students can take this course during {termsText}, at a study pace of{" "}
+          {course.pace}: {formatSchedule(course)}.
         </p>
 
         <p className="text-foreground leading-relaxed">
-          {prerequisiteText} {orientationText} {examinerText}
+          {orientationText} {examinerText}
         </p>
+
+        {prerequisites ? (
+          <>
+            <p className="font-semibold text-foreground">
+              Recommended prerequisites
+            </p>
+            <p className="whitespace-pre-line text-foreground leading-relaxed">
+              {prerequisites}
+            </p>
+          </>
+        ) : null}
       </CardContent>
     </Card>
   );

@@ -1,19 +1,14 @@
 // app/course/[courseId]/page.tsx
 
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { catalogue, getCourse, listedCourses } from "@/lib/catalogue";
 import type { Course } from "@/types/course";
-import { getSupabasePublicEnv } from "@/utils/supabase/config";
 import CoursePageClient from "./CoursePageClient";
-
-// ISR: Revalidate every hour for fresh course data
-export const revalidate = 3600;
 
 const COURSE_NOT_FOUND_METADATA: Metadata = {
   title: "Course Not Found",
-  description: "This course does not exist in our database.",
+  description: "This course does not exist in our course list.",
   robots: {
     index: false,
     follow: false,
@@ -92,51 +87,10 @@ function buildCourseKeywords(course: Course, courseId: string) {
   ].join(", ");
 }
 
-// No cookies here: reading them makes every page that wasn't built in advance answer 500
-const readCourse = cache(async (courseId: string): Promise<Course | null> => {
-  const { key, url } = getSupabasePublicEnv();
-  const { data, error } = await createSupabaseClient(url, key)
-    .from("courses")
-    .select("*")
-    .eq("id", courseId)
-    .maybeSingle();
+// Every course page is built from the course file; no database is asked
+export const generateStaticParams = () =>
+  listedCourses.map((course) => ({ courseId: course.id }));
 
-  if (error) {
-    // Not a 404: that would be kept for an hour after the database is back
-    throw new Error(`Could not read course ${courseId}: ${error.message}`);
-  }
-
-  return data;
-});
-
-// Generate static params for all 339 courses at build time
-export async function generateStaticParams() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!(supabaseUrl && supabaseServiceKey)) {
-    console.warn("Supabase credentials not found for generateStaticParams");
-    return [];
-  }
-
-  const { createClient: createServiceClient } = await import(
-    "@supabase/supabase-js"
-  );
-  const supabase = createServiceClient(supabaseUrl, supabaseServiceKey);
-
-  const { data: courses } = await supabase
-    .from("courses")
-    .select("id")
-    .order("id");
-
-  return (
-    courses?.map((course) => ({
-      courseId: course.id,
-    })) || []
-  );
-}
-
-// Generate dynamic metadata for each course page
 export async function generateMetadata({
   params,
 }: {
@@ -144,17 +98,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const baseUrl =
     process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
-
   const { courseId } = await params;
-  const courseData = await readCourse(courseId);
+  const course = getCourse(courseId);
 
-  if (!courseData) {
+  if (!course) {
     return COURSE_NOT_FOUND_METADATA;
   }
 
-  const description = buildCourseDescription(courseData, courseId);
-  const title = `${courseId} ${courseData.name} - LiTHePlan`;
-  const keywords = buildCourseKeywords(courseData, courseId);
+  const description = buildCourseDescription(course, courseId);
+  const title = `${courseId} ${course.name} - LiTHePlan`;
+  const keywords = buildCourseKeywords(course, courseId);
 
   return {
     title,
@@ -187,15 +140,24 @@ export default async function CoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const course = await readCourse(courseId);
+  // The listed course goes into a guest's saved plan, so the long texts stay out of it
+  const course = listedCourses.find((one) => one.id === courseId);
 
   if (!course) {
     notFound();
   }
 
-  // ISR: Static course shell prerendered, revalidated every hour
-  // Course data is fetched server-side, so no Suspense needed
-  // ProfileProvider handles user-specific data client-side
-  // Related courses fetched client-side via API (/api/courses/[courseId]/related)
-  return <CoursePageClient course={course} />;
+  return (
+    <CoursePageClient
+      about={{
+        admission: catalogue.admission,
+        builtAt: catalogue.builtAt,
+        source: catalogue.source,
+        terms: catalogue.terms,
+      }}
+      course={course}
+      notice={getCourse(courseId)?.specificInformation}
+      prerequisites={getCourse(courseId)?.prerequisites}
+    />
+  );
 }

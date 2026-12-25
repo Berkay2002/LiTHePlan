@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { ConflictResolutionModal } from "@/components/course/ConflictResolutionModal";
 import { CourseCard } from "@/components/course/CourseCard";
 import { CourseCardSkeleton } from "@/components/course/CourseCardSkeleton";
+import { CourseDataNote } from "@/components/course/CourseDataNote";
 import { CourseHero } from "@/components/course/CourseHero";
 import { CourseMetadataRow } from "@/components/course/CourseMetadataRow";
 import { CourseOverview } from "@/components/course/CourseOverview";
@@ -41,12 +42,15 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useProfilePlanningCommand } from "@/hooks/useProfilePlanningCommand";
 import { useResponsiveSidebar } from "@/hooks/useResponsiveSidebar";
-import { fetchRelatedCourses, formatBlocks } from "@/lib/course-utils";
+import { fetchRelatedCourses, formatOffering } from "@/lib/course-utils";
 import type { CourseProfileConflict } from "@/lib/profile-planning-command";
-import type { Course } from "@/types/course";
+import type { CatalogueAbout, Course } from "@/types/course";
 
 interface CoursePageClientProps {
+  about: CatalogueAbout;
   course: Course;
+  notice?: string;
+  prerequisites?: string;
 }
 
 const RELATED_COURSE_SKELETON_KEYS = [
@@ -182,7 +186,12 @@ function RelatedCoursesSection({
   );
 }
 
-function CoursePageContent({ course }: CoursePageClientProps) {
+function CoursePageContent({
+  about,
+  course,
+  notice,
+  prerequisites,
+}: CoursePageClientProps) {
   const { isOpen: sidebarOpen, setIsOpen: setSidebarOpen } =
     useResponsiveSidebar();
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -301,7 +310,7 @@ function CoursePageContent({ course }: CoursePageClientProps) {
           {/* Course Content - Vertical Card Layout */}
           <div className="space-y-6">
             {/* Course Overview - SEO-optimized rich text content */}
-            <CourseOverview course={course} />
+            <CourseOverview course={course} prerequisites={prerequisites} />
 
             {/* Academic Information */}
             <Card className="bg-background border-border">
@@ -377,20 +386,25 @@ function CoursePageContent({ course }: CoursePageClientProps) {
                         : course.term
                     }
                   />
-                  <CourseMetadataRow
-                    label="Period"
-                    value={
-                      Array.isArray(course.period)
-                        ? course.period.join(", ")
-                        : course.period
-                    }
-                  />
-                  <CourseMetadataRow
-                    label="Block"
-                    value={formatBlocks(course.block)}
-                  />
-                  <CourseMetadataRow label="Campus" value={course.campus} />
+                  {course.offerings?.map((offering) => (
+                    <CourseMetadataRow
+                      key={JSON.stringify(offering)}
+                      label={`Term ${offering.term} (${about.terms[offering.term]})`}
+                      value={[
+                        formatOffering(offering),
+                        offering.campus,
+                        offering.programmes &&
+                          `for ${offering.programmes.join(", ")}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    />
+                  ))}
                 </div>
+                <p className="mt-4 text-sm text-muted-foreground">
+                  P is the period and B the timetable block. A period without a
+                  block has no fixed place in the timetable.
+                </p>
               </CardContent>
             </Card>
 
@@ -417,7 +431,7 @@ function CoursePageContent({ course }: CoursePageClientProps) {
             )}
 
             {/* Notes/Restrictions */}
-            {course.notes && (
+            {(course.notes || notice) && (
               <Card className="bg-background border-border border-l-4 border-l-destructive">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-foreground">
@@ -425,14 +439,23 @@ function CoursePageContent({ course }: CoursePageClientProps) {
                     Important Notes
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-sm whitespace-pre-wrap text-foreground leading-relaxed">
-                    {course.notes}
-                  </p>
+                <CardContent className="space-y-3">
+                  {course.notes && (
+                    <p className="text-sm whitespace-pre-wrap text-foreground leading-relaxed">
+                      {course.notes}
+                    </p>
+                  )}
+                  {notice && (
+                    <p className="text-sm whitespace-pre-wrap text-foreground leading-relaxed">
+                      The university writes: {notice}
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             )}
           </div>
+
+          <CourseDataNote about={about} className="mt-6" />
 
           <Separator className="my-8" />
 

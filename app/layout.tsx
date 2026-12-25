@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "LiTHePlan - Plan Your Master's Courses at Linköping University",
   },
   description:
-    "Unofficial student-created course planning tool for Linköping University students. Explore 339 curated master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
+    "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
   keywords: [
     "Linköping University",
     "LiU",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "LiTHePlan - Unofficial Course Planner for Linköping University",
     description:
-      "Unofficial student-created course planning tool for Linköping University students. Explore 339 curated master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
+      "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile, and validate degree requirements. Not affiliated with LiU.",
     images: ["/web-app-manifest-512x512.png"],
     type: "website",
     locale: "en_US",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "LiTHePlan - Unofficial Course Planner for Linköping University",
     description:
-      "Unofficial student-created course planning tool for Linköping University students. Explore 339 curated courses, build your 90hp profile. Not affiliated with LiU.",
+      "Unofficial student-created course planning tool for Linköping University students. Explore master's courses, build your 90hp profile. Not affiliated with LiU.",
     images: ["/web-app-manifest-512x512.png"],
   },
   other: {
