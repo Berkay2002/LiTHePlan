@@ -39,6 +39,7 @@ function followHistory() {
       isReturning = true;
       lost = setTimeout(() => {
         isReturning = false;
+        isOvertaken = false;
         settle();
       }, LOST_AFTER);
       history.go(sheets.length - depth);
@@ -68,12 +69,15 @@ function followHistory() {
 
   addEventListener("popstate", (event) => {
     clearTimeout(lost);
+    const isOwn = isReturning;
     isReturning = false;
     const mark = markOf(event.state);
     if (isOvertaken) {
       // The next page came before the way back from the sheet was done.
       isOvertaken = false;
       push(shown.state, "", shown.href);
+      // The browser gives the old page's place back after the next page is there.
+      requestAnimationFrame(() => scrollTo(0, 0));
       event.stopImmediatePropagation();
       return;
     }
@@ -83,8 +87,11 @@ function followHistory() {
       event.stopImmediatePropagation();
     }
     shown = { href: location.href, state: history.state };
-    for (const close of sheets.splice(mark.depth)) {
-      close();
+    // After the code's own way back every sheet that is still open has just been opened.
+    if (!isOwn) {
+      for (const close of sheets.splice(mark.depth)) {
+        close();
+      }
     }
     settle();
   });

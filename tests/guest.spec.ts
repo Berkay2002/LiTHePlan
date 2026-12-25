@@ -79,6 +79,25 @@ test("two courses in the same block clash: said in the list and in the plan", as
   );
 });
 
+test("what the student aims at stays where it is after a solved clash", async ({
+  page,
+}) => {
+  await page.goto("/profile/edit?demo=half");
+  const visible = { visible: true };
+  await page
+    .getByRole("button", { name: "Move TDDD04 to term 9" })
+    .filter(visible)
+    .first()
+    .click();
+  await expect(page.getByText("TDDD04 moved to term 9")).toBeVisible();
+  const course = page.locator("[data-piece=TDDE01]").filter(visible).first();
+  await course.hover();
+  await page.waitForTimeout(400);
+  // As long as a hand holds a button: the plan must not slide away under it.
+  await course.click({ delay: 150 });
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 test("the second half of a double click presses nothing else", async ({
   page,
 }) => {

@@ -10,7 +10,7 @@ const CLOSES = { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" };
 
 /**
  * A change of the plan can take away the words that offered it, and everything under them would jump. Their room stays
- * as long as the mouse is in it, and then closes with a slide.
+ * until the next press is done, and then closes with a slide: sooner, and what the student aims at would move away.
  */
 export function KeptRoom({
   children,
@@ -61,14 +61,14 @@ export function KeptRoom({
       return;
     }
     element.style.minHeight = `${before}px`;
-    const onMove = ({ target }: PointerEvent) => {
-      if (!(target instanceof Node && element.contains(target))) {
-        window.removeEventListener("pointermove", onMove);
-        close();
-      }
+    // The press that made the change is still on its way up through the page.
+    const timer = setTimeout(() =>
+      window.addEventListener("click", close, { once: true })
+    );
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("click", close);
     };
-    window.addEventListener("pointermove", onMove);
-    return () => window.removeEventListener("pointermove", onMove);
   }, [plan]);
 
   return (
