@@ -25,9 +25,9 @@ export function TermSelectionModal({
   onTermSelected,
 }: TermSelectionModalProps) {
   const termDescriptions: Record<MasterProgramTerm, string> = {
-    7: "First Year",
-    8: "Second Year",
-    9: "Third Year",
+    7: "Autumn, year 4",
+    8: "Spring, year 4",
+    9: "Autumn, year 5",
   };
 
   const handleTermSelect = (term: MasterProgramTerm) => {

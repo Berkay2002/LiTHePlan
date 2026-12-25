@@ -60,14 +60,8 @@ const normalizeScheduleValues = (value: RuntimeScheduleValue): string[] => {
   return [String(value)];
 };
 
-const parseStudyBlock = (
-  value: string | number | undefined
-): StudyBlock | null => {
-  if (value === undefined) {
-    return null;
-  }
-
-  const parsed = Number.parseInt(String(value), 10);
+const parseStudyBlock = (value: string): StudyBlock | null => {
+  const parsed = Number.parseInt(value, 10);
   return isStudyBlock(parsed) ? parsed : null;
 };
 
@@ -82,11 +76,11 @@ export const getCourseBlocksForPeriod = (
   course: SchedulableCourse,
   period: StudyPeriod
 ): StudyBlock[] => {
-  const blockValues = normalizeScheduleValues(course.block);
+  let blockValues = normalizeScheduleValues(course.block);
 
   if (course.pace === "50%" && blockValues.length > 1) {
-    const periodBlock = parseStudyBlock(blockValues[period - 1]);
-    return periodBlock === null ? [] : [periodBlock];
+    // One value per period; "2/4" ("2+4" in old saved plans) takes both modules
+    blockValues = blockValues[period - 1]?.split(/[/+]/) ?? [];
   }
 
   return blockValues

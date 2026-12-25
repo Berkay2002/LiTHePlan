@@ -2,7 +2,7 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import type { Course } from "@/types/course";
+import type { Course, Offering } from "@/types/course";
 
 /**
  * Utility functions for course-related styling and formatting
@@ -93,10 +93,41 @@ export function formatBlocks(blocks: string[]): string {
   return blocks.join(", ");
 }
 
-/**
- * Fetch related courses from API (database-optimized)
- * Uses huvudomrade, program overlap, level, and campus for intelligent recommendations
- */
+/** "P1 B4 + P2 B1" for one occasion; a period without a timetable module is just "P1". */
+export function formatOffering({ periods }: Offering): string {
+  return Object.entries(periods)
+    .map(([period, blocks]) =>
+      blocks.length > 0 ? `P${period} B${blocks.join("/")}` : `P${period}`
+    )
+    .join(" + ");
+}
+
+/** When a course is given, and per term only when the terms differ. Old saved plans have no offerings. */
+export function formatSchedule(course: Course): string {
+  if (!course.offerings?.length) {
+    return `P${course.period.join(", ")} • B${formatBlocks(course.block)}`;
+  }
+
+  const termsBySchedule = new Map<string, Set<number>>();
+  for (const offering of course.offerings) {
+    const schedule = formatOffering(offering);
+    termsBySchedule.set(
+      schedule,
+      (termsBySchedule.get(schedule) ?? new Set()).add(offering.term)
+    );
+  }
+
+  const schedules = [...termsBySchedule];
+  const sameInEveryTerm = schedules.every(
+    ([, terms]) => terms.size === course.term.length
+  );
+  return schedules
+    .map(([schedule, terms]) =>
+      sameInEveryTerm ? schedule : `T${[...terms].join(", ")}: ${schedule}`
+    )
+    .join(sameInEveryTerm ? " or " : " / ");
+}
+
 export async function fetchRelatedCourses(
   courseId: string,
   limit = 6
@@ -118,43 +149,34 @@ export async function fetchRelatedCourses(
   }
 }
 
-/**
- * Get related courses based on program overlap (DEPRECATED - use fetchRelatedCourses)
- * Kept for backward compatibility only
- * @deprecated Use fetchRelatedCourses() instead for database-optimized recommendations
- */
+/** Courses in the same programmes or subject. Same scoring as the database function it replaces. */
 export function getRelatedCourses(
   course: Course,
   allCourses: Course[],
   limit = 6
 ): Course[] {
-  if (!allCourses || allCourses.length === 0) {
-    return [];
-  }
+  const score = (other: Course) => {
+    const sharedPrograms = other.programs.filter((program) =>
+      course.programs.includes(program)
+    ).length;
+    const sameSubject =
+      Boolean(course.huvudomrade) && other.huvudomrade === course.huvudomrade;
+    if (sharedPrograms === 0 && !sameSubject) {
+      return 0;
+    }
+    return (
+      sharedPrograms * 10 +
+      (sameSubject ? 15 : 0) +
+      (other.level === course.level ? 5 : 2) +
+      (other.campus === course.campus ? 1 : 0)
+    );
+  };
 
-  const currentPrograms = new Set(course.programs || []);
-
-  // Calculate overlap score for each course
-  const coursesWithScores = allCourses
-    .filter((c) => c.id !== course.id) // Exclude current course
-    .map((c) => {
-      const coursePrograms = new Set(c.programs || []);
-
-      // Calculate intersection size (program overlap)
-      const overlap = [...currentPrograms].filter((p) =>
-        coursePrograms.has(p)
-      ).length;
-
-      // Bonus points for same level
-      const levelBonus = c.level === course.level ? 1 : 0;
-
-      return {
-        course: c,
-        score: overlap * 10 + levelBonus, // Program overlap weighted higher
-      };
-    })
-    .filter((item) => item.score > 0) // Only keep courses with some overlap
-    .sort((a, b) => b.score - a.score); // Sort by score descending
-
-  return coursesWithScores.slice(0, limit).map((item) => item.course);
+  return allCourses
+    .filter((other) => other.id !== course.id)
+    .map((other) => ({ course: other, score: score(other) }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || a.course.id.localeCompare(b.course.id))
+    .slice(0, limit)
+    .map((item) => item.course);
 }

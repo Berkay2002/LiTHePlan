@@ -39,6 +39,11 @@ export function extractConflictingCourses(
   return courseIds;
 }
 
+/** Codes that can't be in the same degree as this course: checked data when we have it, otherwise the free text. */
+export function getExcludedCourses(course: Course): string[] {
+  return course.excludes ?? extractConflictingCourses(course.notes);
+}
+
 /**
  * Checks if a course conflicts with any courses already in the profile
  */
@@ -46,7 +51,7 @@ export function findCourseConflicts(
   newCourse: Course,
   currentProfile: StudentProfile
 ): { conflictingCourse: Course; conflictingCourseId: string }[] {
-  const newCourseConflicts = extractConflictingCourses(newCourse.notes);
+  const newCourseConflicts = getExcludedCourses(newCourse);
   const conflicts: {
     conflictingCourse: Course;
     conflictingCourseId: string;
@@ -65,9 +70,7 @@ export function findCourseConflicts(
       }
 
       // Also check if existing course conflicts with new course
-      const existingCourseConflicts = extractConflictingCourses(
-        existingCourse.notes
-      );
+      const existingCourseConflicts = getExcludedCourses(existingCourse);
       if (existingCourseConflicts.includes(newCourse.id)) {
         conflicts.push({
           conflictingCourse: existingCourse,
@@ -90,8 +93,8 @@ export function findCourseConflicts(
  * Checks if two specific courses conflict with each other
  */
 export function doCoursesConflict(courseA: Course, courseB: Course): boolean {
-  const courseAConflicts = extractConflictingCourses(courseA.notes);
-  const courseBConflicts = extractConflictingCourses(courseB.notes);
+  const courseAConflicts = getExcludedCourses(courseA);
+  const courseBConflicts = getExcludedCourses(courseB);
 
   return (
     courseAConflicts.includes(courseB.id) ||
@@ -106,7 +109,7 @@ export function getAllConflictingCourses(
   targetCourse: Course,
   allCourses: Course[]
 ): Course[] {
-  const targetConflicts = extractConflictingCourses(targetCourse.notes);
+  const targetConflicts = getExcludedCourses(targetCourse);
 
   return allCourses.filter((course) => {
     if (course.id === targetCourse.id) {
@@ -119,7 +122,7 @@ export function getAllConflictingCourses(
     }
 
     // Check if this course conflicts with target course
-    const courseConflicts = extractConflictingCourses(course.notes);
+    const courseConflicts = getExcludedCourses(course);
     return courseConflicts.includes(targetCourse.id);
   });
 }
