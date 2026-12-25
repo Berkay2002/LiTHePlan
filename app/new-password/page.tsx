@@ -16,7 +16,7 @@ export default async function Page({
   const { token_hash: tokenHash } = await searchParams;
   return (
     <Entrance
-      intro="You are signed in with it from now on, and other devices are signed out."
+      intro="When you save it, your other devices are signed out."
       title="New password"
     >
       {accountsEnabled ? (
