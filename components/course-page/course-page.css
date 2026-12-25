@@ -107,6 +107,13 @@
     overflow-wrap: anywhere;
   }
 
+  /* Pressed before the page could answer: it stays down until the course is added. */
+  .way-text .button[aria-busy] {
+    cursor: progress;
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+
   /* At the foot, so that the buttons of terms side by side stand in one line. */
   .way-text .button {
     margin-top: auto;
