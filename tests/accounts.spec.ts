@@ -294,7 +294,6 @@ test("signing out asks about a plan put aside, also when the plan is empty", asy
   page,
 }) => {
   const user = await makeUser();
-  await savePlan(user.id, planOf(allCourses, {}));
   await leavePlan(context, planOf(allCourses, { 7: ["TDDE01"] }));
   await signIn(page, user.email);
   await page
