@@ -651,6 +651,13 @@
     }
   }
 
+  @media (max-width: 11rem) {
+    .parts li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+
   .course-source {
     display: flex;
     flex-wrap: wrap;

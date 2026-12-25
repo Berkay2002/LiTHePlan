@@ -138,6 +138,7 @@
 
   .list-title h2 {
     flex: 1 1 12rem;
+    font-size: min(1.375rem, 12vw);
     text-wrap: balance;
     overflow-wrap: anywhere;
     view-transition-name: programme;

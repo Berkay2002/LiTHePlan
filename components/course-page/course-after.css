@@ -21,7 +21,7 @@
 
   .after-terms-choice button {
     position: relative;
-    padding: 0.125rem 0.625rem;
+    padding: 0.125rem min(0.625rem, 3vw);
     font-weight: 400;
     background: var(--sheet);
     border-radius: var(--corner);

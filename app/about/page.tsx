@@ -52,7 +52,7 @@ const CHECKED = [
 ];
 
 const NOT_CHECKED = [
-  "Your programme’s own rules",
+  "The other rules of your programme",
   "A course’s entry requirements",
   "If a course from outside your programme can count",
   "Your courses from years 1 to 3",
