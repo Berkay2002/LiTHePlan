@@ -40,15 +40,11 @@ export function useExample() {
   return value;
 }
 
-/** "Abstract Algebra and 2 more": the shortest name, since a place is small. The end stays together, so that a line breaks before it. */
-const nameSome = (courses: Candidate[]) => {
-  const [first] = courses
+/** The shortest name, since a place is small. */
+const shortestName = (courses: Candidate[]) =>
+  courses
     .map(({ name }) => name)
-    .sort((a, b) => a.length - b.length || a.localeCompare(b));
-  return courses.length > 1
-    ? `${first} and\u00a0${courses.length - 1}\u00a0more`
-    : first;
-};
+    .sort((a, b) => a.length - b.length || a.localeCompare(b))[0];
 
 export const ONE_PLACE = "one-place";
 
@@ -142,7 +138,10 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
         {courses.length} <small>fit</small>
       </b>{" "}
       <span className="sr-only">in {where}: </span>
-      <span>{nameSome(courses)}</span>
+      <span>
+        {shortestName(courses)}{" "}
+        {courses.length > 1 ? <i>and {courses.length - 1} more</i> : null}
+      </span>
     </a>
   );
 }

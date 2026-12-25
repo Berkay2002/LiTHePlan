@@ -272,6 +272,12 @@
     text-wrap: balance;
   }
 
+  /* On a line of its own, so that it never parts a name */
+  .landing-open i {
+    display: block;
+    font-style: normal;
+  }
+
   .landing-open small {
     font-size: calc(1rem / var(--fine));
     font-weight: 500;

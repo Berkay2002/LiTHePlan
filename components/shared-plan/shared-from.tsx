@@ -19,7 +19,9 @@ export function usePutAside(): string | null {
       const aside = readPlansAside(window.localStorage).find(
         ({ plan }) => encodePlan(codesOf(plan.terms)) === codes
       );
-      setOn(aside ? day.format(new Date(aside.at)) : null);
+      setOn(
+        aside ? day.format(new Date(aside.at)).replaceAll(" ", "\u00a0") : null
+      );
     } catch {
       // A browser that stores nothing has put nothing aside
     }
