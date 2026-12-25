@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteFooter } from "@/components/a/site-footer";
-import { SiteHeader } from "@/components/a/site-header";
+import { SitePage } from "@/components/site/site-page";
+import { ButtonLink } from "@/components/ui/button";
+import "./not-found.css";
 
 export const metadata: Metadata = { title: "Nothing here" };
 
 export default function NotFound() {
   return (
-    <>
-      <SiteHeader />
-      <main className="wrap lost" id="content">
+    <SitePage>
+      <div className="wrap lost">
         <div aria-hidden="true" className="lost-board">
           <span />
           <span />
@@ -25,17 +24,14 @@ export default function NotFound() {
           <p>
             The address may be mistyped, or the course may no longer be given.
           </p>
-          <div className="plan-actions">
-            <Link className="button" href="/">
-              All courses
-            </Link>
-            <Link className="button button-quiet" href="/profile/edit">
+          <div className="lost-actions">
+            <ButtonLink href="/">All courses</ButtonLink>
+            <ButtonLink href="/profile/edit" quiet>
               My plan
-            </Link>
+            </ButtonLink>
           </div>
         </div>
-      </main>
-      <SiteFooter />
-    </>
+      </div>
+    </SitePage>
   );
 }

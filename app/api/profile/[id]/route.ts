@@ -1,4 +1,3 @@
-import { captureException, setContext } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, successResponse } from "@/lib/api-response";
 import { UUIDSchema } from "@/lib/api-validation";
@@ -48,8 +47,6 @@ export async function GET(
         { status: 400 }
       );
     }
-
-    setContext("profile", { profileId });
 
     // First, try to find by profile ID
     const { data, error } = await supabase
@@ -120,12 +117,6 @@ export async function GET(
     });
   } catch (error) {
     logger.error("Unexpected error in profile by ID", error, { requestId });
-
-    captureException(error, {
-      contexts: {
-        request: { requestId },
-      },
-    });
 
     return NextResponse.json(
       errorResponse("Internal server error", requestId),

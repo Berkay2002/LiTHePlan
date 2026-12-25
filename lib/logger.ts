@@ -1,8 +1,7 @@
-import * as Sentry from "@sentry/nextjs";
 import { randomUUID } from "crypto";
 
 /**
- * Structured logger with Sentry integration
+ * Structured logger
  * Provides consistent logging format across all API routes
  */
 
@@ -52,7 +51,7 @@ class Logger {
   }
 
   /**
-   * Log errors with Sentry integration
+   * Log errors
    */
   error(message: string, error: Error | unknown, meta: LogMetadata = {}): void {
     const logData = {
@@ -69,27 +68,6 @@ class Logger {
       console.error(JSON.stringify(logData));
     } else {
       console.error(`[ERROR] ${message}`, error, meta);
-    }
-
-    // Send to Sentry
-    if (error instanceof Error) {
-      Sentry.captureException(error, {
-        contexts: {
-          metadata: meta,
-        },
-        tags: {
-          requestId: meta.requestId,
-          path: meta.path,
-        },
-      });
-    } else {
-      Sentry.captureMessage(message, {
-        level: "error",
-        contexts: {
-          metadata: meta,
-          error: { value: String(error) },
-        },
-      });
     }
   }
 

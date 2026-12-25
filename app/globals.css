@@ -1,76 +1,42 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "../components/a/gap.css";
+@import "../components/ui/ui.css";
+@import "../components/site/site.css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --font-sans: var(--font-anek), sans-serif;
-  --font-mono: var(--font-anek), sans-serif;
-  --font-serif: var(--font-anek), sans-serif;
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-    --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
-
 /*
- * A, the gap. Roles:
- *   ground  the page           gap   an open place, and everything that can be filled
- *   ink     text, avancerad nivå      sheet  fields, sheets, grundnivå (always with an ink outline)
- *   soft    second text        mark  the place in question: chosen, clashing or just touched. Only as a surface with --on-mark on it.
+ * Every colour on the site, by role. Components use these names and never a colour of their own.
+ *
+ *   ground     the page                          ink, on-ink      text and filled buttons, and the text on those
+ *   sheet      fields, buttons to press,         soft             quiet text
+ *              a course on grundnivå             rule             thin lines: an open place, between rows
+ *   gap        an open place in a small figure   hover            under the pointer, and the row in an open list
+ *   taken      a place the plan already uses,    chosen, focus    an outline, never a patch
+ *              seen from another course
+ *   piece      a course on avancerad nivå, with --on-piece on it and --piece-edge round it where it has no text
+ *   clash      two courses at the same time: the pieces themselves, and the words that say so. Nothing else.
+ *   logo-e     the e in the logo
  */
 :root {
   --ground: #e0dedc;
+  --sheet: #f8f7f6;
   --gap: #cac7c6;
-  --gap-hover: #bdb8b8;
+  --hover: #d3d0ce;
   --taken: #a3999b;
   --ink: #3e0a1c;
   --on-ink: #f8f5f3;
   --soft: #69434f;
-  --sheet: #f8f7f6;
-  --mark: #ffd21f;
-  --on-mark: #3e0a1c;
   --rule: #b5aeae;
+  --piece: #3e0a1c;
+  --on-piece: #f8f5f3;
+  --piece-edge: transparent;
+  --clash: #b8143f;
+  --on-clash: #fff;
+  --logo-e: #b8143f;
+  --chosen: var(--ink);
+  --focus: var(--ink);
+  --backdrop: rgb(28 7 14 / 0.55);
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --corner: 3px;
@@ -78,62 +44,45 @@
 }
 
 .dark {
-  --ground: #3a1322;
-  --gap: #4f2434;
-  --gap-hover: #45202b;
-  --taken: #8b6470;
-  --ink: #f5eeea;
-  --on-ink: #3a0f1e;
-  --soft: #d8c2c7;
-  --sheet: #522637;
-  --on-mark: #3a0f1e;
-  --rule: #74485a;
+  --ground: #2b2a2f;
+  --sheet: #38363d;
+  --gap: #38363d;
+  --hover: #45424b;
+  --taken: #8b8791;
+  --ink: #f3f0f2;
+  --on-ink: #2b2a2f;
+  --soft: #c3bec6;
+  --rule: #57535d;
+  --piece: #96254e;
+  --on-piece: #fff;
+  --piece-edge: #c65c84;
+  --clash: #ff8f6b;
+  --on-clash: #2b1410;
+  --logo-e: #ff8f6b;
+  --backdrop: rgb(10 9 12 / 0.6);
   color-scheme: dark;
 }
 
-/* The names the other pages' components use, in this palette. */
-:root,
-.dark {
-  --background: var(--ground);
-  --foreground: var(--ink);
-  --card: var(--sheet);
-  --card-foreground: var(--ink);
-  --popover: var(--sheet);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--on-ink);
-  --secondary: var(--gap);
-  --secondary-foreground: var(--ink);
-  --muted: var(--gap);
-  --muted-foreground: var(--soft);
-  --accent: var(--gap);
-  --accent-foreground: var(--ink);
-  --destructive: var(--ink);
-  --destructive-foreground: var(--on-ink);
-  --border: var(--rule);
-  --input: var(--rule);
-  --ring: var(--ink);
-  --chart-1: var(--ink);
-  --chart-2: var(--soft);
-  --chart-3: var(--taken);
-  --chart-4: var(--gap-hover);
-  --chart-5: var(--gap);
-  --sidebar: var(--ground);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--on-ink);
-  --sidebar-accent: var(--gap);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--rule);
-  --sidebar-ring: var(--ink);
-  --radius: 0.25rem;
+/* The same names for Tailwind: bg-ground, text-soft, border-rule. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-sheet: var(--sheet);
+  --color-gap: var(--gap);
+  --color-hover: var(--hover);
+  --color-taken: var(--taken);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-piece: var(--piece);
+  --color-on-piece: var(--on-piece);
+  --color-clash: var(--clash);
+  --color-on-clash: var(--on-clash);
+  --font-sans: var(--font-anek), sans-serif;
+  --color-*: initial;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   html {
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
@@ -141,29 +90,105 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    line-height: 1.4;
     overflow-x: clip;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--ground);
   }
 
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 
   button,
   a,
-  select,
   label {
     touch-action: manipulation;
   }
 
   button {
-    user-select: none;
     -webkit-user-select: none;
+    user-select: none;
   }
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 100rem;
+    padding-inline: max(1rem, env(safe-area-inset-left));
+    margin-inline: auto;
+  }
+
+  h1,
+  h2 {
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .notice {
+    padding-block: 1rem;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* A page of words: the login pages, the legal text. */
+  .page-text {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .page-text > * {
+    max-width: 70ch;
+  }
+
+  h1 .light {
+    display: block;
+    font-weight: 300;
+  }
+
+  @media (max-width: 22.5rem) {
+    h1 {
+      font-size: min(1.625rem, 8vw);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    main {
+      --columns: 2.5rem;
+    }
+
+    .wrap {
+      padding-inline: 2.5rem;
+    }
   }
 }
