@@ -1,5 +1,10 @@
 import { REPLACED_PLAN_KEY } from "@/lib/plan-backup";
-import { type PlanStore, parseSavedPlan, readsWhole } from "@/lib/plan-store";
+import {
+  PLAN_BACKUP_KEY,
+  type PlanStore,
+  parseSavedPlan,
+  readsWhole,
+} from "@/lib/plan-store";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -167,10 +172,39 @@ export function comparePlans(
   };
 }
 
-/** Takes one of them away for good. */
-export const dropPlanAside = (storage: LinkStorage, at: string) => {
-  const left = readStoredAside(storage).filter((aside) => aside.at !== at);
-  storage.setItem(PLANS_ASIDE_KEY, JSON.stringify(left));
+/** Also a sixth one: what the student wants back must not push another one out. False when there is no room. */
+const putBackAside = (storage: LinkStorage, asides: StoredAside[]): boolean => {
+  if (asides.length === 0) {
+    return true;
+  }
+  const others = readStoredAside(storage).filter(
+    ({ at }) => !asides.some((aside) => aside.at === at)
+  );
+  try {
+    storage.setItem(
+      PLANS_ASIDE_KEY,
+      JSON.stringify(
+        [...asides, ...others].sort((a, b) => b.at.localeCompare(a.at))
+      )
+    );
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Takes one of them away. Returns the way back, which is false when the browser has no room for it any more. */
+export const dropPlanAside = (
+  storage: LinkStorage,
+  at: string
+): (() => boolean) => {
+  const stored = readStoredAside(storage);
+  storage.setItem(
+    PLANS_ASIDE_KEY,
+    JSON.stringify(stored.filter((aside) => aside.at !== at))
+  );
+  const dropped = stored.filter((aside) => aside.at === at);
+  return () => putBackAside(storage, dropped);
 };
 
 /** The plans the student turned down, newest first. */
@@ -607,19 +641,63 @@ export function createAccountSync({
 
     getState: () => state,
 
-    /** At sign-out. `forget` also takes the plan, and every copy of an earlier one, out of this browser. */
-    leave({ forget }: { forget: boolean }) {
+    /** At sign-out: from now on nothing here belongs to an account. */
+    leave() {
       this.setUser(null);
       writeLink(null);
-      if (forget) {
-        store.forget();
-        try {
-          getStorage().removeItem(PLANS_ASIDE_KEY);
-          getStorage().removeItem(REPLACED_PLAN_KEY);
-        } catch {
-          // Nothing could have been stored either
+    },
+
+    /**
+     * Takes the plan, and every copy of an earlier one, out of this browser. Returns the way back: "aside" when there
+     * is another plan here by then, and "no room" when the browser can't hold all of it any more.
+     */
+    forget(): () => "aside" | "back" | "no room" {
+      this.leave();
+      store.refresh();
+      const { plan } = store.getSnapshot();
+      const key = planKey(plan);
+      let asides: StoredAside[] = [];
+      const copies: [string, string][] = [];
+      try {
+        const storage = getStorage();
+        asides = readStoredAside(storage);
+        for (const name of [REPLACED_PLAN_KEY, PLAN_BACKUP_KEY]) {
+          const text = storage.getItem(name);
+          if (text) {
+            copies.push([name, text]);
+          }
         }
+        storage.removeItem(PLANS_ASIDE_KEY);
+        storage.removeItem(REPLACED_PLAN_KEY);
+      } catch {
+        // Nothing could have been stored either
       }
+      const putBackPlan = store.forget();
+      const at = new Date().toISOString();
+      const old: StoredAside[] =
+        key === EMPTY
+          ? []
+          : [{ at, from: "browser", text: JSON.stringify(plan) }];
+      return () => {
+        store.refresh();
+        const now = planKey(store.getSnapshot().plan);
+        const isOther = now !== EMPTY && now !== key;
+        let isBack = isOther || putBackPlan();
+        try {
+          const storage = getStorage();
+          const back = isOther ? [...old, ...asides] : asides;
+          isBack = putBackAside(storage, back) && isBack;
+          for (const [name, text] of copies) {
+            storage.setItem(name, text);
+          }
+        } catch {
+          isBack = false;
+        }
+        if (!isBack) {
+          return "no room";
+        }
+        return isOther ? "aside" : "back";
+      };
     },
 
     /** "Decide later", and the way back to the question. */

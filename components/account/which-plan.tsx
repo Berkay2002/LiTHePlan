@@ -144,20 +144,22 @@ export function WhichPlan() {
         }
         footer={
           <div className="which-answers">
-            {/* Each stands under its own plan, so it can be short */}
+            {/* Each stands under its own plan, so it can be short on a phone */}
             <Button
               aria-label="Keep this browser’s plan"
               onClick={answer("mine")}
               quiet
             >
-              This browser’s
+              <span className="which-short">This browser’s</span>
+              <span className="which-long">Keep this browser’s plan</span>
             </Button>
             <Button
               aria-label="Use my account’s plan"
               onClick={answer("theirs")}
               quiet
             >
-              My account’s
+              <span className="which-short">My account’s</span>
+              <span className="which-long">Use my account’s plan</span>
             </Button>
             <button className="text-link" onClick={decideLater} type="button">
               Decide later
