@@ -12,6 +12,8 @@ A free, unofficial planner for the last terms of an engineering degree at Linkö
 - **Shows the plan as a timetable.** Each open place says how many courses fit there.
 - **Checks the plan:** 90 hp in total, 60 hp of it avancerad nivå, 30 hp of that in one huvudområde, courses at the same time, and courses that can't count in the same degree.
 - **Shows your programme's own rules** for the degree, in the university's words, beside what your plan holds.
+- **Tells you about a course:** what it asks for, which courses build on it, its scheduled hours, and what it would do to your plan. You can walk from one course to the next without going back to the list.
+- **Compares two courses** side by side, and keeps a "Maybe" list of those you haven't decided on.
 - **Shares a plan with a link.** The link itself holds the plan.
 - **Keeps the plan in your browser.** An account is optional: it is a backup, and a way to reach the plan from another device.
 
