@@ -77,7 +77,11 @@ function courseProblems(
 /** Everything that would make the file wrong to publish; an empty list means it can be used. */
 export function findProblems({ courses, programmes }: Catalogue): string[] {
   const codes = new Set(programmes.map(({ code }) => code));
+  // Two programmes with one name would be one line in a filter
   return [
+    ...repeated(programmes.map(({ name }) => name)).map(
+      (name) => `${name}: two programmes with this name`
+    ),
     ...repeated(courses.map(({ id }) => id)).map((id) => `${id}: twice`),
     ...courses.flatMap((course) => courseProblems(course, codes)),
     ...programmes

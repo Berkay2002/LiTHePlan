@@ -96,7 +96,20 @@ function parseRow(
 
 /** Everything a programme page says about its terms, rows in page order. */
 export function parseProgramme(html: string): ProgrammePlan {
-  required(/<h1>[\s\S]*?,\s*300\s*(?:credits|hp)/, html, "300 credits");
+  const code = required(
+    /<p class="subtitle">(6[CM][A-Z]{3})<\/p>/,
+    html,
+    "code"
+  )[1];
+  // A two-year master's programme's terms 1, 2, 3 are the same autumn, spring, autumn as terms 7, 8, 9.
+  const master = code[1] === "M";
+  const title = required(
+    master
+      ? /<h1>([\s\S]*?),\s*120\s*(?:credits|hp)/
+      : /<h1>([\s\S]*?),\s*300\s*(?:credits|hp)/,
+    html,
+    `${code}: name and length`
+  )[1];
   const selected = required(
     /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/,
     html,
@@ -116,7 +129,7 @@ export function parseProgramme(html: string): ProgrammePlan {
       section,
       "semester heading"
     );
-    const term = Number(number);
+    const term = Number(number) + (master ? 6 : 0);
     terms[term] = label.trim();
 
     for (const table of section
@@ -165,8 +178,11 @@ export function parseProgramme(html: string): ProgrammePlan {
   return {
     admission,
     campus,
-    code: required(/<p class="subtitle">(6C[A-Z]{3})<\/p>/, html, "code")[1],
-    name: label.join(", ").replace(/, Master of Science in Engineering$/, ""),
+    code,
+    // "Master's Programme in Mechanical Engineering": without the prefix it would have the five-year programme's name.
+    name: master
+      ? text(title)
+      : label.join(", ").replace(/, Master of Science in Engineering$/, ""),
     rows,
     specialisations: [...specialisations].map(([code, name]) => ({
       code,

@@ -7,7 +7,8 @@ const SECTIONS = ["Specific information", "Särskild information"];
 /** Every way the university says that two courses can't both count in a degree. */
 const EXCLUDES = [
   /\bmay not be part of the same degree\b/i,
-  /\b(?:can ?not|may not|is not allowed|not be)\b.*\b(?:degree|diploma)\b.*\b(?:as|with)\b/i,
+  // "can no be included": TDDE80 and TDDE81
+  /\b(?:can ?not?|may not|is not allowed|not be)\b.*\b(?:degree|diploma)\b.*\b(?:as|with)\b/i,
   /\bf[åö]r? (?:ej|inte) ingår? i (?:samma examen som|examen (?:tillsammans med|samtidigt som))/i,
   /\bkan (?:ej|inte) ingår? i (?:samma examen som|examen (?:tillsammans med|samtidigt som))/i,
 ];

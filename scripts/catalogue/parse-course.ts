@@ -7,13 +7,15 @@ export interface OfferedRow {
   block: string;
   campus: string;
   ecv: string;
+  /** Of teaching. "Swedish/English": in English when someone in the group doesn't know Swedish. */
+  language: string;
+  period: string;
   /** "/program/6cddd/5723": which plan the line belongs to. */
   plan: string | null;
-  period: string;
   programme: string;
+  term: string;
   /** The specialisation's name, or null for the programme as a whole. */
   title: string;
-  term: string;
 }
 
 export interface CoursePage {
@@ -100,11 +102,14 @@ export function parseCourse(html: string): CoursePage {
       /<tr>\s*(<td class="match-content-width">[\s\S]*?)<\/tr>/g
     ),
   ].map((row) => {
-    const [programme, name, term, period, block, , campus, ecv] = cells(row[1]);
+    const [programme, name, term, period, block, language, campus, ecv] = cells(
+      row[1]
+    );
     return {
       block,
       campus,
       ecv,
+      language,
       period,
       plan: row[1].match(/href="(?:\/en)?(\/program\/[^"]+)"/)?.[1] ?? null,
       programme,

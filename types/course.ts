@@ -5,6 +5,8 @@ export type StudyTerm = 7 | 8 | 9;
 /** When a course is given: the timetable blocks it takes in each period. An empty list means "not timetabled". */
 export interface Offering {
   campus: string;
+  /** A course that starts in `term` and goes on in the next one. Its credits count once, in `term`. */
+  continues?: Pick<Offering, "periods" | "term">;
   periods: { 1?: number[]; 2?: number[] };
   /** Only when a course is given more than once in a term: the programmes whose plan holds this occasion. */
   programmes?: string[];
@@ -151,6 +153,8 @@ export interface CatalogueCourse extends Course {
     specialisation: string | null;
     term: StudyTerm;
   }[];
+  /** Of teaching: "Swedish", "English", or "Swedish/English" (English when someone doesn't know Swedish). */
+  language?: string;
   levelCode: string;
   modules: ExamModule[];
   nameSv: string;
@@ -164,10 +168,14 @@ export interface CatalogueCourse extends Course {
 }
 
 export interface Programme {
+  /** Whose plan was read: "HT 2024", or "HT 2027" for a master's programme. */
+  admission?: string;
   code: string;
+  /** Missing means "civilingenjör". A master's programme's terms 1, 2, 3 are stored as 7, 8, 9: the same calendar terms. */
+  kind?: "civilingenjör" | "master";
   name: string;
   nameSv: string;
-  specialisations: { code: string; name: string }[];
+  specialisations: { code: string; name: string; nameSv?: string }[];
   url: string;
 }
 
@@ -177,6 +185,15 @@ export interface Catalogue {
   /** The day the university's pages were read, YYYY-MM-DD. */
   builtAt: string;
   courses: CatalogueCourse[];
+  /** Programmes a student may look for here in vain, and why. */
+  leftOut?: {
+    code: string;
+    /** A programme with nearly the same plan. */
+    insteadOf?: string;
+    name: string;
+    nameSv: string;
+    reason: string;
+  }[];
   programmes: Programme[];
   source: string;
   terms: Record<StudyTerm, string>;
