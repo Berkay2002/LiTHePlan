@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Catalogue } from "@/types/course";
 import { findProblems } from "./check";
 import { toExamination } from "./examination";
+import { toOfferings } from "./offerings";
 import { parseCourse } from "./parse-course";
 import { parseProgramme } from "./parse-programme";
 import { readRestrictions } from "./restrictions";
@@ -91,6 +92,43 @@ describe("a programme plan (6CDDD, HT 2024, seven of its courses)", () => {
   });
 });
 
+describe("a master's plan (6METO, HT 2027, two of its courses and the thesis)", () => {
+  const plan = parseProgramme(page("6METO.en.html"));
+  const rows = (code: string) =>
+    plan.rows
+      .filter((row) => row.code === code)
+      .map((row) => ({
+        ...row,
+        campus: "Distans",
+        programme: plan.code,
+        term: row.term as 7 | 8 | 9,
+      }));
+
+  it("puts terms 1, 2, 3 where the same calendar terms are: 7, 8, 9", () => {
+    expect(plan).toMatchObject({
+      admission: "HT 2027",
+      name: "Master's Programme in Applied Ethology and Animal Biology",
+      terms: { 7: "Autumn 2027", 8: "Spring 2028", 9: "Autumn 2028" },
+    });
+    expect(rows("NBID60")).toMatchObject([{ term: 8, period: 1 }]);
+  });
+
+  it("reads a course over the turn of two terms as one", () => {
+    expect(toOfferings(rows("NBID72"))).toEqual([
+      {
+        campus: "Distans",
+        continues: { periods: { 1: [] }, term: 9 },
+        periods: { 2: [] },
+        term: 8,
+      },
+    ]);
+  });
+
+  it("stops when half of such a course is missing", () => {
+    expect(() => toOfferings(rows("NBID72").slice(0, 1))).toThrow("NBID72");
+  });
+});
+
 describe("a course page", () => {
   it("reads TAMS32 in English", () => {
     const course = parseCourse(page("TAMS32.en.html"));
@@ -124,6 +162,7 @@ describe("a course page", () => {
       block: "1",
       campus: "Linköping, Valla",
       ecv: "C",
+      language: "Swedish/English",
       period: "1",
       plan: "/program/6cyyy/5741",
       programme: "6CYYY",
@@ -208,6 +247,7 @@ describe("the wordings of an exclusion", () => {
     "Kursen kan ej ingå i examen tillsammans med TDDD14, TAMS75, TAMS33 ellerTAMS38",
     "Få ej ingå i examen tillsammans med TAMS75, TAMS33 eller TAMS38.",
     "Kan inte ingå i examen samtidigt som TAMS75, TAMS33 eller TAMS38.",
+    "The course can no be included in degree together with TAMS75, TAMS33, TAMS38.",
   ])("%s", (sentence) => {
     expect(read(sentence)).toMatchObject({
       excludes: ["TAMS75", "TAMS33", "TAMS38"],

@@ -1,13 +1,17 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import type {
-  Catalogue,
-  CatalogueCourse,
-  Offering,
-  StudyTerm,
-} from "@/types/course";
+import type { Catalogue, CatalogueCourse, StudyTerm } from "@/types/course";
 import { toExamination } from "./examination";
 import { fetchedOn, getPage, SOURCE } from "./fetch";
-import { required } from "./html";
+import { text as plainText, required } from "./html";
+import {
+  flatten,
+  group,
+  type PlannedRow,
+  type Row,
+  sorted,
+  toOfferings,
+  unique,
+} from "./offerings";
 import { type CoursePage, parseCourse } from "./parse-course";
 import {
   type PlanRow,
@@ -16,19 +20,24 @@ import {
 } from "./parse-programme";
 import { readRestrictions } from "./restrictions";
 
+// Term 7 of the one and term 1 of the other are the same autumn
 const ADMISSION = "HT 2024";
+const MASTER_ADMISSION = "HT 2027";
+/** Whoever was admitted last before this has finished, so nobody misses the programme. */
+const RECENT = "HT 2023";
+/** Closed programmes whose plan is another one's but for a few courses. */
+const INSTEAD: Record<string, string> = {
+  "6CIEI": "6CIII",
+  "6CYYI": "6CYYY",
+  "6METH": "6METO",
+};
 const TERMS = [7, 8, 9] as const;
 const NO_MAIN_FIELD = "Inget huvudområde";
 
-type PlannedRow = PlanRow & { programme: string; term: StudyTerm };
-type Row = PlannedRow & { campus: string };
 interface Pages {
   en: CoursePage;
   sv: CoursePage;
 }
-
-const unique = <T>(values: T[]) => [...new Set(values)];
-const sorted = <T>(values: Iterable<T>) => [...values].sort();
 
 const mustGet = async (url: string) => {
   const html = await getPage(url);
@@ -38,38 +47,72 @@ const mustGet = async (url: string) => {
   return html;
 };
 
-function group<T>(items: T[], key: (item: T) => string) {
-  const groups = new Map<string, T[]>();
-  for (const item of items) {
-    groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
-  }
-  return groups;
+/** Every five-year engineering programme and two-year master's programme of the faculty, with a page that lists its admissions. */
+async function findProgrammes() {
+  const engineering = await mustGet("/?Term=civilingenj%C3%B6r&Type=programme");
+  const master = await mustGet("/en/?Term=master&Type=programme");
+  return new Map(
+    [
+      ...[...engineering.matchAll(/\/program\/(6C[A-Z]{3})\//g)].map(
+        ([, code]) => [code, `/en/program/${code}`] as const
+      ),
+      ...[...master.matchAll(/\/en\/program\/(6M[A-Z]{3})\/\d+/g)].map(
+        ([url, code]) => [code, url] as const
+      ),
+    ].sort()
+  );
 }
 
 async function readProgrammes() {
-  const search = await mustGet("/?Term=civilingenj%C3%B6r&Type=programme");
-  const codes = sorted(
-    unique([...search.matchAll(/\/program\/(6C[A-Z]{3})\//g)].map((m) => m[1]))
-  );
   const programmes: Catalogue["programmes"] = [];
+  const leftOut: NonNullable<Catalogue["leftOut"]> = [];
   const rows: PlannedRow[] = [];
   const terms = {} as Catalogue["terms"];
 
-  for (const code of codes) {
-    const admissions = parseAdmissions(await mustGet(`/en/program/${code}`));
-    const plans = admissions.filter((plan) => plan.admission === ADMISSION);
+  for (const [code, page] of await findProgrammes()) {
+    const master = code.startsWith("6M");
+    const wanted = master ? MASTER_ADMISSION : ADMISSION;
+    const html = await mustGet(page);
+    const admissions = parseAdmissions(html);
+    const leaveOut = async (reason: string) => {
+      const name = (text: string) =>
+        required(/<h1>([\s\S]*?),\s*\d+\s*(?:credits|hp)/, text, code)[1];
+      const swedish = await mustGet(admissions[0].url.replace("/en/", "/"));
+      leftOut.push({
+        code,
+        name: plainText(name(html)),
+        nameSv: plainText(name(swedish)),
+        reason,
+        ...(INSTEAD[code] && { insteadOf: INSTEAD[code] }),
+      });
+    };
+    const plans = admissions.filter((plan) => plan.admission === wanted);
     if (plans.length > 1) {
-      throw new Error(`${code} has several plans for ${ADMISSION}`);
+      throw new Error(`${code} has several plans for ${wanted}`);
     }
     if (plans.length === 0) {
-      console.log(`${code}: nobody was admitted ${ADMISSION}`);
+      const newest = admissions[0].admission;
+      const first = admissions.at(-1)?.admission;
+      if (newest >= RECENT) {
+        await leaveOut(
+          newest < wanted
+            ? `The newest plan published is for students admitted ${newest}.`
+            : `The first students were admitted ${first}, and terms 7 to 9 are not published yet.`
+        );
+      }
       continue;
     }
     const [{ url }] = plans;
     const plan = parseProgramme(await mustGet(url));
     const swedish = parseProgramme(await mustGet(url.replace("/en/", "/")));
-    if (plan.code !== code || plan.admission !== ADMISSION) {
+    if (plan.code !== code || plan.admission !== wanted) {
       throw new Error(`${url} is the plan for ${plan.code} ${plan.admission}`);
+    }
+    if (TERMS.some((term) => !plan.terms[term])) {
+      await leaveOut(
+        `Only a part of the plan for ${wanted} is published: ${Object.values(plan.terms).join(", ")}.`
+      );
+      continue;
     }
 
     // The two languages must say the same thing about everything except names and notes. Their row order differs.
@@ -91,7 +134,14 @@ async function readProgrammes() {
       code,
       name: plan.name,
       nameSv: swedish.name,
-      specialisations: plan.specialisations,
+      kind: master ? "master" : "civilingenjör",
+      admission: wanted,
+      specialisations: plan.specialisations.map((one) => ({
+        ...one,
+        nameSv: swedish.specialisations.find(
+          ({ code: own }) => own === one.code
+        )?.name,
+      })),
       url: SOURCE + url,
     });
     for (const row of plan.rows) {
@@ -100,12 +150,12 @@ async function readProgrammes() {
       }
     }
   }
-  return { programmes, rows, terms };
+  return { leftOut, programmes, rows, terms };
 }
 
 /** "Linköping, Valla" is Linköping. A course without a place is "Distans", as in saved plans. */
 const cityOf = (campus: string) =>
-  /^(?:Distance|Ortsoberoende)$/.test(campus)
+  /^(?:Distance|Ortsoberoende)(?:,|$)/.test(campus)
     ? "Distans"
     : campus.split(",")[0];
 
@@ -164,74 +214,22 @@ function campusOf(row: PlannedRow, page: CoursePage): string {
   return city;
 }
 
-/** One offering per occasion: rows with "*" are one course over both periods, rows without are one occasion each. */
-function toOfferings(rows: Row[]): Offering[] {
-  const occasions = new Map<
-    string,
-    { offering: Offering; programmes: Set<string> }
-  >();
-  const plans = group(rows, (row) =>
-    [row.programme, row.specialisation, row.term].join()
+/** TMHL63 is in Swedish in the third year and in English later, so only the years of this catalogue count. */
+function languageOf({ code, offered }: CoursePage): string {
+  const [language, ...others] = unique(
+    offered
+      .filter(
+        ({ programme, term }) =>
+          /^6M/.test(programme) ||
+          (/^6C/.test(programme) && Number.parseInt(term, 10) >= TERMS[0])
+      )
+      .map((row) => row.language)
+      .filter(Boolean)
   );
-  for (const plan of plans.values()) {
-    for (const occasion of plan[0].split ? [plan] : plan.map((row) => [row])) {
-      const [{ campus, code, programme, split, term }] = occasion;
-      const periods = Object.fromEntries(
-        occasion.map((row) => [row.period, row.blocks])
-      );
-      if (split && !(periods[1] && periods[2] && occasion.length === 2)) {
-        throw new Error(`${code}: "*" in term ${term}, but not both periods`);
-      }
-      const key = JSON.stringify([term, campus, periods]);
-      const known = occasions.get(key) ?? {
-        offering: { campus, periods, term },
-        programmes: new Set(),
-      };
-      known.programmes.add(programme);
-      occasions.set(key, known);
-    }
+  if (others.length > 0) {
+    throw new Error(`${code} is in ${language} and ${others.join(", ")}`);
   }
-  const all = [...occasions.values()];
-  return all
-    .sort(
-      (a, b) =>
-        a.offering.term - b.offering.term ||
-        b.programmes.size - a.programmes.size ||
-        JSON.stringify(a.offering).localeCompare(JSON.stringify(b.offering))
-    )
-    .map(({ offering, programmes }) =>
-      all.filter((other) => other.offering.term === offering.term).length > 1
-        ? { ...offering, programmes: sorted(programmes) }
-        : offering
-    );
-}
-
-/** The old, flat fields. Enough for lists and filters; a plan must read `offerings`. */
-function flatten(offerings: Offering[], split: boolean) {
-  const period = sorted(
-    unique(offerings.flatMap((offering) => Object.keys(offering.periods)))
-  );
-  const [first] = offerings;
-  // Through both periods: one module per period, by position, "-" for not timetabled (as in saved plans).
-  const perPeriod = [first.periods[1], first.periods[2]].map((blocks) =>
-    String(blocks?.[0] ?? "-")
-  );
-  const block = split
-    ? perPeriod.filter(() => perPeriod.some((value) => value !== "-"))
-    : sorted(
-        unique(
-          offerings.flatMap((offering) =>
-            Object.values(offering.periods).flat().map(String)
-          )
-        )
-      );
-  return {
-    block,
-    campus: first.campus as CatalogueCourse["campus"],
-    pace: split ? ("50%" as const) : ("100%" as const),
-    period,
-    term: unique(offerings.map((offering) => String(offering.term))),
-  };
+  return language ?? "";
 }
 
 function toCourse(
@@ -276,10 +274,12 @@ function toCourse(
   const offerings = toOfferings(rows);
   const inProgrammes = [
     ...new Map(
-      rows.map(({ ecv, programme, specialisation, term }) => [
-        [programme, term, specialisation].join(),
-        { code: programme, ecv, specialisation, term },
-      ])
+      rows
+        .filter((row) => offerings.some(({ term }) => term === row.term))
+        .map(({ ecv, programme, specialisation, term }) => [
+          [programme, term, specialisation].join(),
+          { code: programme, ecv, specialisation, term },
+        ])
     ).values(),
   ];
   const own = programmes.filter((programme) =>
@@ -333,6 +333,7 @@ function toCourse(
     huvudomrade: sv.mainFields.join(", "),
     examinator: en.examiner || null,
     studierektor: en.director || null,
+    ...(languageOf(en) && { language: languageOf(en) }),
     examination: toExamination(en.modules),
     modules: en.modules,
     // Where the English page leaves the text out, the Swedish one is better than nothing
@@ -343,10 +344,12 @@ function toCourse(
   };
 }
 
-const { programmes, rows, terms } = await readProgrammes();
+const { leftOut, programmes, rows, terms } = await readProgrammes();
 const courses: CatalogueCourse[] = [];
+/** Theses. Most are in the term after these; in four master's programmes a longer one starts earlier. */
+const THESIS = /^TQXX/;
 for (const [code, own] of group(
-  rows.filter((row) => !row.cancelled),
+  rows.filter((row) => !(row.cancelled || THESIS.test(row.code))),
   (row) => row.code
 )) {
   const pages = await readCourse(code);
@@ -366,8 +369,11 @@ const catalogue: Catalogue = {
   admission: ADMISSION,
   terms,
   programmes,
+  leftOut,
   courses,
 };
 mkdirSync("data", { recursive: true });
 writeFileSync("data/courses.json", `${JSON.stringify(catalogue, null, 1)}\n`);
-console.log(`${courses.length} courses, ${programmes.length} programmes`);
+console.log(
+  `${courses.length} courses, ${programmes.length} programmes, ${leftOut.length} left out`
+);

@@ -36,6 +36,9 @@ export async function getPage(url: string): Promise<string | null> {
     return readFileSync(file, "utf8") || null;
   }
 
+  if (process.env.CATALOGUE_OFFLINE) {
+    throw new Error(`${url} is not in the cache, and CATALOGUE_OFFLINE is set`);
+  }
   mkdirSync(CACHE_DIR, { recursive: true });
   for (;;) {
     await sleep(Math.max(0, lastFetch + DELAY_MS - Date.now()));
