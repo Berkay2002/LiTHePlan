@@ -12,27 +12,17 @@
         "credits": 6,
         "level": "avancerad nivå",
         "levelCode": "A1N",
-        "block": [
-          "1",
-          "3"
-        ],
+        "block": ["1", "3"],
         "campus": "Linköping",
         "pace": "50%",
-        "period": [
-          "1",
-          "2"
-        ],
+        "period": ["1", "2"],
         "term": 7,
         "offerings": [
           {
             "campus": "Linköping",
             "periods": {
-              "1": [
-                1
-              ],
-              "2": [
-                3
-              ]
+              "1": [1],
+              "2": [3]
             },
             "term": 7
           }
@@ -45,22 +35,16 @@
             "term": 7
           }
         ],
-        "programs": [
-          "Master's Programme in Chemistry"
-        ],
+        "programs": ["Master's Programme in Chemistry"],
         "orientations": [],
         "excludes": [],
         "notes": null,
-        "huvudomraden": [
-          "Kemi"
-        ],
+        "huvudomraden": ["Kemi"],
         "huvudomrade": "Kemi",
         "examinator": "A Name",
         "studierektor": "A Name",
         "language": "English",
-        "examination": [
-          "PROJ"
-        ],
+        "examination": ["PROJ"],
         "modules": [
           {
             "code": "PRA1",
@@ -82,28 +66,16 @@
         "credits": 9,
         "level": "avancerad nivå",
         "levelCode": "A1N",
-        "block": [
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
+        "block": ["1", "2", "3", "4"],
         "campus": "Linköping",
         "pace": "100%",
-        "period": [
-          "2"
-        ],
+        "period": ["2"],
         "term": 8,
         "offerings": [
           {
             "campus": "Linköping",
             "periods": {
-              "2": [
-                1,
-                2,
-                3,
-                4
-              ]
+              "2": [1, 2, 3, 4]
             },
             "term": 8
           }
@@ -122,17 +94,12 @@
         "orientations": [],
         "excludes": [],
         "notes": null,
-        "huvudomraden": [
-          "Biologi"
-        ],
+        "huvudomraden": ["Biologi"],
         "huvudomrade": "Biologi",
         "examinator": "A Name",
         "studierektor": "A Name",
         "language": "English",
-        "examination": [
-          "PROJ",
-          "UPG"
-        ],
+        "examination": ["PROJ", "UPG"],
         "modules": [
           {
             "code": "UPG2",
@@ -167,31 +134,23 @@
         "credits": 6,
         "level": "grundnivå",
         "levelCode": "G2F",
-        "block": [
-          "3"
-        ],
+        "block": ["3"],
         "campus": "Linköping",
         "pace": "100%",
-        "period": [
-          "2"
-        ],
+        "period": ["2"],
         "term": 9,
         "offerings": [
           {
             "campus": "Linköping",
             "periods": {
-              "2": [
-                3
-              ]
+              "2": [3]
             },
             "term": 7
           },
           {
             "campus": "Linköping",
             "periods": {
-              "2": [
-                3
-              ]
+              "2": [3]
             },
             "term": 9
           }
@@ -263,23 +222,14 @@
           "Bioengineering",
           "External"
         ],
-        "excludes": [
-          "NVFA10"
-        ],
+        "excludes": ["NVFA10"],
         "notes": "The course may not be included in a degree together with: NVFA10",
-        "huvudomraden": [
-          "Biologi",
-          "Kemisk biologi",
-          "Kemi"
-        ],
+        "huvudomraden": ["Biologi", "Kemisk biologi", "Kemi"],
         "huvudomrade": "Biologi, Kemisk biologi, Kemi",
         "examinator": "A Name",
         "studierektor": "A Name",
         "language": "Swedish/English",
-        "examination": [
-          "LAB",
-          "TEN"
-        ],
+        "examination": ["LAB", "TEN"],
         "modules": [
           {
             "code": "LAB1",

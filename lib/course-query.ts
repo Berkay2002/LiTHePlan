@@ -1,3 +1,4 @@
+import { offeringsFor } from "@/lib/programme-offerings";
 import type { ListedCourse, Offering, StudyTerm } from "@/types/course";
 
 /** What the student is looking for. Kept in the page's address, so a search can be shared and the back button works. */
@@ -7,6 +8,8 @@ export interface CourseQuery {
   examsWith: string[];
   examsWithout: string[];
   huvudomrade: string | null;
+  /** The language you can follow it in; a "Swedish/English" course is found by both. */
+  language: "English" | "Swedish" | null;
   level: "avancerad nivå" | "grundnivå" | null;
   period: 1 | 2 | null;
   /** Programme code, e.g. "6CDDD". */
@@ -23,6 +26,7 @@ export const EMPTY_QUERY: CourseQuery = {
   examsWith: [],
   examsWithout: [],
   huvudomrade: null,
+  language: null,
   level: null,
   period: null,
   programme: null,
@@ -32,6 +36,8 @@ export const EMPTY_QUERY: CourseQuery = {
 };
 
 const LEVELS = { a: "avancerad nivå", g: "grundnivå" } as const;
+
+const LANGUAGES = { en: "English", sv: "Swedish" } as const;
 
 const oneOf = <Value extends number>(
   text: string | null,
@@ -43,12 +49,15 @@ const readList = (text: string | null) =>
 
 export function readQuery(params: URLSearchParams): CourseQuery {
   const level = params.get("level");
+  const language = params.get("lang");
   return {
     block: oneOf(params.get("block"), [1, 2, 3, 4]),
     campus: params.get("campus") || null,
     examsWith: readList(params.get("exam")),
     examsWithout: readList(params.get("noexam")),
     huvudomrade: params.get("area") || null,
+    language:
+      language === "en" || language === "sv" ? LANGUAGES[language] : null,
     level: level === "a" || level === "g" ? LEVELS[level] : null,
     period: oneOf(params.get("period"), [1, 2]),
     programme: params.get("programme") || null,
@@ -74,6 +83,7 @@ export function writeQuery(query: CourseQuery): URLSearchParams {
   set("level", query.level && (query.level === LEVELS.a ? "a" : "g"));
   set("area", query.huvudomrade);
   set("campus", query.campus);
+  set("lang", query.language && (query.language === "English" ? "en" : "sv"));
   set("exam", query.examsWith.join(","));
   set("noexam", query.examsWithout.join(","));
   return params;
@@ -89,17 +99,83 @@ export function countFilters(query: CourseQuery): number {
     query.level,
     query.huvudomrade,
     query.campus,
+    query.language,
     ...query.examsWith,
     ...query.examsWithout,
   ].filter(Boolean).length;
 }
 
+const DIACRITICS = /\p{Diacritic}/gu;
+/** "C++" and "C#" are words. */
+const NOT_IN_WORD = /[^\p{L}\p{N}+#]+/u;
+const NOT_IN_CODE = /[^a-z0-9]/g;
+const LIKE_ONE = /[il]/g;
+
 /** Lower case without accents, so "overforing" finds "Överföring". */
-const simplify = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
+export const simplify = (text: string) =>
+  text.normalize("NFD").replace(DIACRITICS, "").toLowerCase();
+
+const toWords = (text: string) => text.split(NOT_IN_WORD).filter(Boolean);
+
+/** "tsbk 07", "TSBK-07" and "TSBKO7" are all TSBK07. */
+const toCode = (text: string) =>
+  simplify(text)
+    .replace(NOT_IN_CODE, "")
+    .replaceAll("o", "0")
+    .replace(LIKE_ONE, "1");
+
+const SMALL_WORDS = new Set([
+  "and",
+  "for",
+  "i",
+  "in",
+  "och",
+  "of",
+  "the",
+  "to",
+]);
+
+const readInitials = (name: string) =>
+  toWords(name)
+    .filter((word) => !SMALL_WORDS.has(word))
+    .map((word) => word[0])
+    .join("");
+
+interface SearchText {
+  code: string;
+  everything: string;
+  initials: string[];
+  names: string[];
+  words: string[];
+}
+
+/** Worked out once per course: a list of 545 is searched many times for every letter typed. */
+const searchTexts = new WeakMap<ListedCourse, SearchText>();
+
+const readSearchText = (course: ListedCourse): SearchText => {
+  const known = searchTexts.get(course);
+  if (known) {
+    return known;
+  }
+  const names = [course.name, course.nameSv].map(simplify);
+  const text = {
+    code: toCode(course.id),
+    everything: simplify(
+      [
+        course.id,
+        ...names,
+        ...course.huvudomraden,
+        ...(course.orientations ?? []),
+        course.examinator ?? "",
+      ].join(" ")
+    ),
+    initials: names.map(readInitials),
+    names,
+    words: names.flatMap(toWords),
+  };
+  searchTexts.set(course, text);
+  return text;
+};
 
 /** Term, period, block and campus have to be true of one and the same offering. */
 const offeringMatches = (offering: Offering, query: CourseQuery): boolean => {
@@ -132,40 +208,65 @@ const programmeMatches = (course: ListedCourse, query: CourseQuery): boolean =>
       (!query.specialisation || place.specialisation === query.specialisation)
   );
 
-/** 0 = the code starts with it, 1 = a name does, 2 = it is somewhere in there, null = no match. */
-const rankText = (course: ListedCourse, words: string[]): number | null => {
+/** Best first: the code, how a name begins, whole words in a name, anywhere in a name, the subject or the examiner. Null = no match. */
+const rankText = (course: ListedCourse, text: string): number | null => {
+  const words = toWords(text);
   if (words.length === 0) {
     return 0;
   }
-  const code = course.id.toLowerCase();
-  if (words.length === 1 && code.startsWith(words[0])) {
+  const known = readSearchText(course);
+  if (known.code.startsWith(toCode(text))) {
     return 0;
   }
-  const names = [course.name, course.nameSv].map(simplify);
-  if (names.some((name) => name.startsWith(words.join(" ")))) {
+  const phrase = words.join(" ");
+  if (
+    known.names.some((name) => name.startsWith(phrase)) ||
+    (phrase.length > 1 &&
+      phrase.length < 5 &&
+      known.initials.some((initials) => initials.startsWith(phrase)))
+  ) {
     return 1;
   }
-  const everything = simplify(
-    [
-      code,
-      ...names,
-      ...course.huvudomraden,
-      ...(course.orientations ?? []),
-      course.examinator ?? "",
-    ].join(" ")
+  if (
+    words.every((word) => known.words.some((other) => other.startsWith(word)))
+  ) {
+    return 2;
+  }
+  if (words.every((word) => known.names.some((name) => name.includes(word)))) {
+    return 3;
+  }
+  return words.every((word) => known.everything.includes(word)) ? 4 : null;
+};
+
+const languageMatches = (course: ListedCourse, query: CourseQuery) =>
+  !query.language || (course.language?.includes(query.language) ?? false);
+
+/**
+ * What a student should meet first. In a programme: what everyone there must take, then what most of its
+ * specialisations hold. Without one: what most programmes give.
+ */
+const weigh = (course: ListedCourse, programme: string | null): number => {
+  if (!programme) {
+    return new Set(course.inProgrammes.map(({ code }) => code)).size;
+  }
+  const places = course.inProgrammes.filter(({ code }) => code === programme);
+  return (
+    new Set(places.map(({ specialisation }) => specialisation)).size +
+    (places.some(({ ecv, specialisation }) => ecv === "C" && !specialisation)
+      ? 100
+      : 0)
   );
-  return words.every((word) => everything.includes(word)) ? 2 : null;
 };
 
 export function findCourses(
   courses: Iterable<ListedCourse>,
   query: CourseQuery
 ): ListedCourse[] {
-  const words = simplify(query.text).split(/\s+/).filter(Boolean);
-  const found: { course: ListedCourse; rank: number }[] = [];
+  const text = simplify(query.text).trim();
+  const found: { course: ListedCourse; rank: number; weight: number }[] = [];
 
   for (const course of courses) {
-    const rank = rankText(course, words);
+    const rank = rankText(course, text);
     if (
       rank !== null &&
       (!query.level || course.level === query.level) &&
@@ -176,32 +277,45 @@ export function findCourses(
       !query.examsWithout.some((exam) =>
         (course.examination as string[]).includes(exam)
       ) &&
+      languageMatches(course, query) &&
       programmeMatches(course, query) &&
       course.offerings.some((offering) => offeringMatches(offering, query))
     ) {
-      found.push({ course, rank });
+      found.push({ course, rank, weight: weigh(course, query.programme) });
     }
   }
 
   return found
-    .sort((a, b) => a.rank - b.rank || a.course.id.localeCompare(b.course.id))
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        b.weight - a.weight ||
+        (a.course.id < b.course.id ? -1 : 1)
+    )
     .map(({ course }) => course);
 }
 
-/** Puts the student's own programme first where a course is given at different times for different programmes. */
+/** The course as this programme has it: its own terms, and its own time where a course is given twice in a term. */
 export function forProgramme(
   course: ListedCourse,
   programme: string | null
 ): ListedCourse {
-  if (
-    !(programme && course.offerings.some((offering) => offering.programmes))
-  ) {
+  if (!programme) {
     return course;
   }
-  const isOwn = (offering: Offering) =>
-    offering.programmes?.includes(programme) ? 0 : 1;
-  return {
-    ...course,
-    offerings: [...course.offerings].sort((a, b) => isOwn(a) - isOwn(b)),
-  };
+  const given = offeringsFor(course, programme);
+  const isOwn = ({ programmes }: Offering) =>
+    programmes?.includes(programme) ?? false;
+  const offerings = given.filter(
+    (offering) =>
+      isOwn(offering) ||
+      !given.some((other) => other.term === offering.term && isOwn(other))
+  );
+  return offerings.length === course.offerings.length
+    ? course
+    : {
+        ...course,
+        offerings,
+        term: [...new Set(offerings.map(({ term }) => `${term}`))].sort(),
+      };
 }

@@ -1,3 +1,4 @@
+import { findOccasions, withOccasion } from "@/lib/occasions";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -7,7 +8,7 @@ import {
   getCourseBlocksForPeriod,
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
-import type { Course, Offering } from "@/types/course";
+import type { Course } from "@/types/course";
 
 /** When a course is read in a term, as text that can be compared: "4|1", "2|-" (not in period 2), "|" (no blocks set). */
 export const timeKey = (course: Course, term: MasterProgramTerm): string =>
@@ -16,14 +17,6 @@ export const timeKey = (course: Course, term: MasterProgramTerm): string =>
       ? getCourseBlocksForPeriod(course, period, term).join()
       : "-"
   ).join("|");
-
-const withFirst = <C extends Course>(course: C, first: Offering): C => ({
-  ...course,
-  offerings: [
-    first,
-    ...(course.offerings ?? []).filter((offering) => offering !== first),
-  ],
-});
 
 /** The terms a course is given in. Saved courses have had their `term` overwritten with a number. */
 export const termsOf = (course: Course): MasterProgramTerm[] =>
@@ -41,10 +34,9 @@ export function occasionsIn<C extends Course>(
   course: C,
   term: MasterProgramTerm
 ): C[] {
-  const inTerm =
-    course.offerings?.filter((offering) => offering.term === term) ?? [];
-  return inTerm.length > 1
-    ? inTerm.map((offering) => withFirst(course, offering))
+  const occasions = findOccasions(course, term, null);
+  return occasions.length > 1
+    ? occasions.map((occasion) => withOccasion(course, occasion))
     : [course];
 }
 

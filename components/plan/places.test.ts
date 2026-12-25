@@ -11,6 +11,7 @@ import {
   findContinuing,
   findFreeTerms,
   isHalfHere,
+  joinRows,
   layoutTerm,
   listPeriod,
 } from "./places";
@@ -27,6 +28,19 @@ describe("layoutTerm", () => {
     expect(layout.gaps).toHaveLength(6);
   });
 
+  it("draws a course on full time once, over all four blocks, and leaves split blocks apart", () => {
+    const [full] = joinRows(layoutTerm(pick(["NBID87"]), 7).pieces);
+    expect(full).toMatchObject({ block: 1, rows: 4 });
+    const [course] = pick(["NBID87"]);
+    const split = [1, 3].map((block) => ({
+      block: block as 1 | 3,
+      course,
+      span: 1 as const,
+      startsIn: 1 as const,
+    }));
+    expect(joinRows(split)).toHaveLength(2);
+  });
+
   it("puts two courses in one place as a clash, and never loses a place", () => {
     const layout = layoutTerm(pick(DEMO_PLANS.half[7]), 7);
     expect(layout.clashes).toMatchObject([{ block: 2, period: 1 }]);
@@ -41,10 +55,7 @@ describe("layoutTerm", () => {
 describe("listPeriod", () => {
   const ids = (codes: string[], term: 7 | 8 | 9, period: 1 | 2) => {
     const { groups, open } = listPeriod(pick(codes), term, period);
-    return [
-      groups.map((group) => group.map(({ course }) => course.id)),
-      open,
-    ];
+    return [groups.map((group) => group.map(({ course }) => course.id)), open];
   };
 
   it("lists in block order, with clashing courses in one group", () => {

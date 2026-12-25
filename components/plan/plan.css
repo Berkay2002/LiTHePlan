@@ -1,7 +1,17 @@
+@keyframes term-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--from) * 1rem));
+  }
+}
+
 @layer components {
   .piece-code,
   .gap-count,
-  .credits b {
+  .sum b,
+  .list-name,
+  .list-block b,
+  .period-open button {
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
   }
@@ -10,8 +20,10 @@
     --row-seam: 3px;
     position: relative;
     display: grid;
-    grid-template-rows: repeat(4, var(--place));
-    grid-template-columns: 1fr 1fr;
+    grid-template-rows:
+      [b1] var(--place) [b2] var(--place) [b3] var(--place) [b4] var(--place)
+      [b5];
+    grid-template-columns: [p1] minmax(0, 1fr) [p2] minmax(0, 1fr) [end];
     gap: var(--row-seam) var(--seam);
   }
 
@@ -63,25 +75,63 @@
     white-space: nowrap;
   }
 
-  /* A course that changes block: a bar in the seam that touches only its own two pieces. */
+  .piece-new {
+    color: var(--ink);
+    outline: 2px dashed var(--ink);
+    outline-offset: -2px;
+  }
+
+  .piece-credits {
+    display: none;
+  }
+
+  /* A course that changes block: a thin bracket in the seam, from the middle of one piece to the middle of the other. */
   .step {
-    --bar: max(2px, calc(var(--seam) * 0.25));
-    grid-column: 1 / 3;
+    --half: calc(var(--place) / 2);
+    position: relative;
+    grid-column: p1 / span 2;
     justify-self: center;
-    width: var(--bar);
-    background: var(--piece);
+    width: var(--seam);
+    margin-block: var(--half);
+    color: var(--ink);
+    pointer-events: none;
   }
 
-  .piece[data-step="1"] {
-    margin-right: calc(var(--seam) * -0.6);
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+  .step::before,
+  .step::after {
+    position: absolute;
+    content: "";
+    border: 0 solid;
   }
 
-  .piece[data-step="2"] {
-    margin-left: calc(var(--seam) * -0.6);
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+  .step::before {
+    inset-block: 0;
+    left: 0;
+    width: var(--lane, 50%);
+    border-right-width: 2px;
+  }
+
+  .step::after {
+    right: 0;
+    width: calc(100% - var(--lane, 50%));
+  }
+
+  .step[data-turn="down"]::before {
+    border-top-width: 2px;
+  }
+
+  .step[data-turn="down"]::after {
+    bottom: 0;
+    border-bottom-width: 2px;
+  }
+
+  .step[data-turn="up"]::before {
+    border-bottom-width: 2px;
+  }
+
+  .step[data-turn="up"]::after {
+    top: 0;
+    border-top-width: 2px;
   }
 
   .clash {
@@ -94,7 +144,7 @@
   }
 
   /* Two courses that want the same time: both in the clash colour, pushed apart. */
-  .clash .piece {
+  .clash:not(.together) .piece {
     color: var(--on-clash);
     background: var(--clash);
     box-shadow: none;
@@ -131,9 +181,20 @@
     gap: 3px;
   }
 
+  .rivals > div:not(.piece) {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
   .rivals .piece {
     min-height: 7.5rem;
     padding: 0.75rem;
+  }
+
+  .rivals .piece-name {
+    padding-bottom: 0.75rem;
+    overflow-wrap: break-word;
   }
 
   .piece-note {
@@ -144,10 +205,11 @@
   .rivals .piece-code {
     font-size: 1.5rem;
   }
+  /* ---------- The plan page: title and sums ---------- */
   .plan-head {
     display: grid;
-    gap: 1.5rem;
-    padding-block: 0.75rem 1.5rem;
+    gap: 1rem;
+    padding-block: 0.75rem 1.25rem;
   }
 
   .plan-title {
@@ -158,167 +220,397 @@
     justify-content: space-between;
   }
 
-  .plan-title > p {
-    flex-basis: 100%;
-    order: 1;
+  .plan-lead {
     max-width: 46ch;
+    text-wrap: balance;
   }
 
-  .plan-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .sums {
+    display: grid;
     gap: 0.5rem;
   }
 
-  .plan-credits {
+  .sum {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.25rem;
-  }
-
-  .credits:nth-child(3) {
-    flex-basis: 100%;
-  }
-
-  .credits p {
-    display: flex;
-    gap: 0.3rem;
+    gap: 0.4rem;
     align-items: baseline;
-    font-size: 0.9375rem;
-    line-height: 1.1;
+    line-height: 1.3;
   }
 
-  .credits b {
-    font-size: 2.375rem;
+  .sum b {
+    flex: none;
     font-weight: 700;
-    line-height: 0.95;
+  }
+
+  .sum-total b {
+    font-size: 3.5rem;
+    line-height: 0.85;
     letter-spacing: -0.03em;
   }
 
-  .credits-places {
-    --count: 15;
-    display: grid;
-    grid-template-columns: repeat(15, 0.4375rem);
-    gap: 2px;
-    margin-top: 0.375rem;
+  .sum-parts .sum b {
+    min-width: 2ch;
   }
 
-  .credits-places span {
-    height: 0.625rem;
-    overflow: hidden;
-    border-radius: 2px;
+  .sum-pieces {
+    display: none;
   }
 
-  .credits-gap {
-    box-shadow: inset 0 -1px 0 var(--rule);
+  /* ---------- What to check ---------- */
+  .plan-notes {
+    max-width: 70ch;
+    padding-block: 0.25rem 1.25rem;
   }
 
-  .credits-places .credits-gap {
-    border-radius: 0;
+  .plan-notes h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.3;
   }
 
-  .credits-gap i {
+  .plan-notes li + li {
+    margin-top: 0.5rem;
+  }
+
+  .plan summary {
     display: block;
-    height: 100%;
-    background: var(--piece);
+    width: fit-content;
+    padding-block: 0.625rem;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .credits-solid {
-    background: var(--piece);
+  .plan summary::-webkit-details-marker {
+    display: none;
   }
 
-  .credits-open {
-    background: var(--sheet);
-    box-shadow: inset 0 0 0 1.5px var(--ink);
+  /* A cross that loses its upright when the text is open. */
+  .plan summary::after {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.5rem;
+    content: "";
+    background:
+      linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
   }
 
-  .issues {
-    padding-bottom: 1.25rem;
+  .plan [open] > summary::after {
+    background-size:
+      100% 2px,
+      0 0;
   }
 
-  .issues li {
+  .note-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.25rem;
-    align-items: baseline;
   }
 
-  .issue-actions {
+  .clash-note {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.25rem;
+    padding-top: 0.375rem;
   }
 
-  .plan-board {
+  .clash-note p {
+    flex-basis: 100%;
+  }
+
+  .clash-note b {
+    color: var(--clash);
+  }
+
+  /* ---------- One term at a time on a phone ---------- */
+  .term-tabs-track {
+    position: sticky;
+    top: var(--message, 0px);
+    z-index: 20;
+    background: var(--ground);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .term-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .term-tabs button {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-width: 0;
+    height: 3.5rem;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .term-tabs button[aria-pressed="true"] {
+    box-shadow: inset 0 -3px var(--ink);
+  }
+
+  .term-tabs b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .term-tabs [aria-pressed="false"] b {
+    font-weight: 400;
+  }
+
+  .term-tabs .figure {
+    flex: none;
+    height: 2rem;
+  }
+
+  @media (max-width: 22.5rem) {
+    .term-tabs button {
+      gap: 0.375rem;
+    }
+
+    .term-tabs .figure {
+      height: 1.375rem;
+    }
+  }
+
+  /* ---------- The terms ---------- */
+  .plan-terms {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem 1.25rem;
+    gap: 2.5rem;
+    padding-top: 1.25rem;
+    outline: none;
+    scroll-margin-top: 3.5rem;
   }
 
   .plan-term-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
+    gap: 0 0.625rem;
     align-items: baseline;
-    margin-bottom: 0.25rem;
   }
 
   .plan-term-head h2 {
     font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.1;
   }
 
   .plan-term-credits {
     margin-left: auto;
+    font-weight: 700;
+  }
+
+  @media (min-width: 44rem) {
+    .term-tabs-track {
+      display: none;
+    }
+  }
+
+  @media (max-width: 43.99rem) {
+    .plan-term-head h2 {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    /* The term's own tab has said it. */
+    .plan-term-head:not([data-clash]) .plan-term-credits {
+      display: none;
+    }
+
+    @media screen {
+      .plan-term:not([data-shown]) {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .plan-terms[style] .plan-term[data-shown] {
+          animation: term-in 180ms var(--ease-out);
+        }
+      }
+    }
+  }
+
+  /* ---------- A term as a list ---------- */
+  .term-list {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .period-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+  }
+
+  .period-head h3 {
     font-weight: 600;
   }
 
+  .period-open {
+    display: flex;
+    align-items: center;
+    color: var(--soft);
+  }
+
+  .period-open > span {
+    margin-right: 0.375rem;
+  }
+
+  .period-open button {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    border-radius: var(--corner);
+  }
+
+  .period-open button:last-child {
+    margin-right: -0.75rem;
+  }
+
+  .period-open button span {
+    padding-inline: 0.1em;
+    border-bottom: 1px solid;
+  }
+
+  .period-open button[data-none] {
+    color: var(--soft);
+  }
+
+  .period-open button[data-none] span {
+    border-color: transparent;
+  }
+
+  .period-open button:active {
+    background: var(--hover);
+  }
+
+  .list-group {
+    display: grid;
+    gap: 3px;
+  }
+
+  .list-group + .list-group {
+    margin-top: 3px;
+  }
+
+  /* Two courses in one place are one shape: they can't both stay there. */
+  .piece[data-clash] + .piece[data-clash] {
+    margin-top: -3px;
+    border-top: 1px solid var(--on-clash);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  .piece[data-clash]:has(+ .piece[data-clash]) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .list-group > .clash-note {
+    padding-bottom: 0.75rem;
+  }
+
+  .term-list .piece {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.125rem 0.75rem;
+    align-items: baseline;
+    padding: 0.75rem 0.875rem;
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .term-list .piece:active {
+    transform: scale(0.985);
+  }
+
+  .term-list .piece[data-clash] {
+    color: var(--on-clash);
+    background: var(--clash);
+    box-shadow: none;
+  }
+
+  .list-name {
+    grid-column: 1 / -1;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .list-facts .piece-code {
+    font-weight: 600;
+  }
+
+  .list-block b {
+    font-weight: 700;
+  }
+
+  .list-continues {
+    padding-block: 0.5rem;
+  }
+
+  /* ---------- A term as a board ---------- */
   .large {
-    --place: 4.75rem;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.25rem 0.5rem;
+    --place: 6.25rem;
+    --seam: 1.25rem;
+    grid-template-rows:
+      [names] auto [b1] minmax(var(--place), auto) [b2] minmax(
+        var(--place),
+        auto
+      )
+      [b3] minmax(var(--place), auto) [b4] minmax(var(--place), auto) [b5] auto;
+    grid-template-columns: [blocks] auto [p1] minmax(0, 1fr) [p2] minmax(0, 1fr) [end];
   }
 
-  .large-periods {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-column: 2;
-    gap: 0.625rem;
-  }
-
-  .large-periods,
-  .large-blocks {
+  .large-label {
+    padding-bottom: 0.25rem;
     font-size: 0.875rem;
     color: var(--soft);
   }
 
-  .large-blocks {
-    display: grid;
-    grid-template-rows: repeat(4, var(--place));
-    grid-column: 1;
-    gap: 3px;
-  }
-
-  .large-blocks > span {
+  .large-block {
     padding-top: 0.5rem;
-  }
-
-  .large-block-word {
-    display: none;
+    margin-right: -0.625rem;
   }
 
   .large .gap,
   .large .piece {
-    padding: 0.5rem 0.625rem;
+    padding: 0.5rem 0.75rem;
   }
 
-  .large .piece-code,
-  .large .gap-count {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.1;
+  .large .piece {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0 0.5rem;
+    align-content: flex-start;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .large .piece-code {
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  .large .piece-credits {
+    display: inline;
+    font-size: 0.875rem;
+  }
+
+  .large .piece-name {
+    flex-basis: 100%;
+    line-height: 1.2;
+    overflow-wrap: break-word;
   }
 
   .large .gap {
@@ -329,8 +621,9 @@
   }
 
   .large .gap-count {
-    font-size: 1.875rem;
+    font-size: 2.5rem;
     font-weight: 300;
+    line-height: 1.1;
     letter-spacing: -0.02em;
   }
 
@@ -341,172 +634,218 @@
     text-underline-offset: 0.2em;
   }
 
-  .large .gap:active,
-  .large .gap[aria-pressed="true"] {
-    padding-inline: 0.625rem;
+  .large .gap[data-none] {
+    color: var(--soft);
+  }
+
+  .large .gap:active {
+    padding-inline: 0.75rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .large .gap:hover {
-      padding-inline: 0.625rem;
+      padding-inline: 0.75rem;
     }
-
-    .large .gap:hover .gap-word {
-      color: inherit;
-    }
-  }
-
-  .large .piece-name {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    margin-top: 0.125rem;
-    overflow: hidden;
-    -webkit-line-clamp: 2;
-    font-size: 0.875rem;
-    line-height: 1.15;
-    overflow-wrap: anywhere;
   }
 
   .large .clash {
-    position: relative;
+    grid-auto-rows: auto;
+    align-content: stretch;
   }
 
   .large .clash .piece {
-    justify-content: center;
-    padding-block: 0;
+    padding-block: 0.375rem;
   }
 
   .large .clash .piece:nth-child(odd) {
-    margin-right: 28%;
+    margin-right: 12%;
   }
 
   .large .clash .piece:nth-child(even) {
-    margin-left: 28%;
+    margin-left: 12%;
   }
 
   .large .clash .piece-code {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
   }
 
   .large .clash .piece-name {
-    display: none;
-  }
-
-  .large .clash-word {
-    position: absolute;
-    top: 0.375rem;
-    right: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: 0.9375rem;
   }
 
   .large-unplaced {
     display: grid;
-    grid-column: 2;
-    gap: 3px;
+    grid-template-columns: [p1] minmax(0, 1fr) [p2] minmax(0, 1fr) [end];
+    grid-row: b5;
+    grid-column: p1 / end;
+    grid-auto-flow: dense;
+    gap: 3px var(--seam);
+    align-content: start;
+    padding-top: 0.5rem;
   }
 
   .plan-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 2rem;
-    align-items: baseline;
-    justify-content: space-between;
-    padding-block: 1.25rem 4rem;
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+    justify-items: start;
+    padding-block: 1.5rem 4rem;
   }
 
-  @media (max-width: 22.5rem) {
-    .large .clash-word {
-      right: 0.25rem;
-      font-size: 0.75rem;
-    }
+  .plan-foot > .field {
+    width: 100%;
+    max-width: 30rem;
   }
 
+  .plan-foot p {
+    max-width: 60ch;
+  }
+
+  .plan-key span {
+    margin-right: 1rem;
+    white-space: nowrap;
+  }
+
+  .plan-counting p + p {
+    margin-top: 0.75rem;
+  }
+
+  .plan-key i {
+    display: inline-block;
+    width: 1.25rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 1px;
+  }
+
+  .plan-key i[data-kind="solid"] {
+    background: var(--piece);
+    background-clip: border-box;
+    border-color: var(--piece-edge);
+  }
+
+  .plan-key i[data-kind="open"] {
+    background: var(--sheet);
+  }
+
+  /* ---------- Computer ---------- */
   @media (min-width: 64rem) {
     .plan-head {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--columns);
+      gap: 0 var(--columns);
       padding-block: 1.25rem 2rem;
     }
 
-    .plan-title > p {
-      margin-top: 0.5rem;
-    }
-
     .plan-title {
-      display: block;
+      flex-direction: column;
+      row-gap: 1.25rem;
+      align-items: flex-start;
+      justify-content: flex-start;
     }
 
-    .plan-credits {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .sums {
+      grid-template-columns: subgrid;
       grid-column: 2 / -1;
-      gap: 1.25rem var(--columns);
+      gap: 0 var(--columns);
     }
 
-    .credits:nth-child(3) {
-      grid-column: 2;
+    .plan-lead {
+      grid-column: 2 / -1;
+      padding-top: 1rem;
     }
 
-    .plan-title .plan-actions {
-      margin-top: 1.25rem;
-    }
-
-    .plan-board {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--columns);
-    }
-
-    .large {
-      --place: 6.25rem;
-    }
-
-    .large .piece-code {
-      font-size: 1.5rem;
-    }
-
-    .large .piece-name {
-      font-size: 1rem;
-    }
-
-    .large .clash .piece-name {
-      display: block;
-      text-overflow: ellipsis;
-      font-size: 0.875rem;
-      white-space: nowrap;
-    }
-
-    .large .board {
-      --seam: 1.25rem;
-    }
-
-    .large-periods {
-      gap: 1.25rem;
-    }
-
-    .large .gap-count {
-      font-size: 2.5rem;
-    }
-
-    .credits p {
+    .sum {
       font-size: 1.125rem;
     }
 
-    .credits b {
+    .sum-total b,
+    .sum-parts .sum-advanced b {
+      min-width: 0;
       font-size: clamp(4rem, 6vw, 5.5rem);
+      line-height: 0.85;
+      letter-spacing: -0.03em;
     }
 
-    .credits:nth-child(3) b {
-      font-size: 2.375rem;
+    .sum-area {
+      margin-top: 1rem;
     }
 
-    .credits-places {
-      grid-template-columns: repeat(15, minmax(0, 1fr));
+    .sum-pieces {
+      display: grid;
       gap: 3px;
+      margin-top: 1rem;
     }
 
-    .credits-places span {
+    .sum-pieces span {
       height: 1rem;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .sum-pieces [data-kind="solid"],
+    .sum-pieces i {
+      background: var(--piece);
+      box-shadow: inset 0 0 0 1px var(--piece-edge);
+    }
+
+    .sum-pieces i {
+      display: block;
+      height: 100%;
+    }
+
+    .sum-pieces [data-kind="open"] {
+      background: var(--sheet);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    .sum-pieces [data-kind="gap"] {
+      border-radius: 0;
+      box-shadow: inset 0 -1px 0 var(--rule);
+    }
+
+    /* Under the same three columns as the terms. */
+    .plan-notes {
+      max-width: none;
+    }
+
+    .plan-notes ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem var(--columns);
+    }
+
+    .plan-notes li + li {
+      margin-top: 0;
+    }
+
+    .plan-foot {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 var(--columns);
+    }
+
+    .plan-foot > button {
+      justify-self: end;
+    }
+
+    /* Three terms on the same lines, so that a place that grows in one grows in all. */
+    .plan-terms {
+      grid-template-rows: auto auto auto repeat(4, minmax(6.25rem, auto)) auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px var(--columns);
+      padding-top: 0;
+    }
+
+    .plan-term {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-row: 1 / span 8;
+    }
+
+    .plan-term .large {
+      grid-template-rows: subgrid [names] [b1] [b2] [b3] [b4] [b5];
+      grid-row: 3 / span 6;
     }
   }
 }

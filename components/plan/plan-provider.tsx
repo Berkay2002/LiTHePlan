@@ -10,9 +10,9 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { forProgramme } from "@/lib/course-query";
 import { DEMO_PLANS } from "@/lib/demo-plans";
-import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { findPlanChanges, type PlanChange } from "@/lib/plan-changes";
 import { findPlanIssues, type PlanIssue } from "@/lib/plan-checks";
 import type { PlanCodes } from "@/lib/plan-link";
@@ -165,6 +165,12 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       ),
     [allCourses, programme]
   );
+  // A saved course can stand in a term, or at a time, that isn't the programme's own: it keeps that, so it needs them all.
+  const everyCourse = useMemo(
+    () =>
+      allCourses && new Map(allCourses.map((course) => [course.id, course])),
+    [allCourses]
+  );
   const [coursesFailed, setCoursesFailed] = useState(false);
   const [question, setQuestion] = useState<PlanQuestion | null>(null);
   const [previous, setPrevious] = useState<StudentProfile | null>(null);
@@ -237,7 +243,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo((): PlanContextValue => {
     const saved = snapshot?.plan ?? null;
-    const plan = saved && courses ? refreshPlan(saved, courses) : saved;
+    const plan = saved && everyCourse ? refreshPlan(saved, everyCourse) : saved;
     const current = plan ?? EMPTY_PLAN;
 
     const put = (
@@ -276,8 +282,8 @@ export function PlanProvider({ children }: { children: ReactNode }) {
 
     return {
       acceptChanges() {
-        if (courses) {
-          change((before) => refreshPlan(before, courses));
+        if (everyCourse) {
+          change((before) => refreshPlan(before, everyCourse));
         }
       },
       add(course, term, isChosen) {
@@ -315,7 +321,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
           }
         },
       },
-      changes: saved && courses ? findPlanChanges(saved, courses) : [],
+      changes: saved && everyCourse ? findPlanChanges(saved, everyCourse) : [],
       clear: (term) =>
         change((before) =>
           term ? clearTermInProfile(before, term) : clearProfile(before)
@@ -362,6 +368,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
   }, [
     snapshot,
     courses,
+    everyCourse,
     coursesFailed,
     question,
     previous,
