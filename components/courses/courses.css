@@ -457,7 +457,7 @@
 
   .row-name {
     grid-area: name;
-    font-size: 1.0625rem;
+    font-size: min(1.0625rem, 6.9cqi);
     font-weight: 600;
     line-height: 1.2;
     hyphens: auto;
@@ -853,6 +853,10 @@
         "level level level"
         "when when when";
     }
+
+    .row-name {
+      font-size: min(1.0625rem, 11cqi);
+    }
   }
 
   /* Against the head's own width, and in its text size: large text goes on more lines instead. */
@@ -1025,6 +1029,18 @@
     .programme-name {
       flex-basis: 100%;
       font-size: min(1.125rem, 11cqi);
+    }
+  }
+
+  @media (max-width: 19rem) {
+    .all-courses .programme {
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .all-courses .programme-name {
+      flex-basis: 100%;
+      font-size: min(1.125rem, 8.5vw);
     }
   }
 
