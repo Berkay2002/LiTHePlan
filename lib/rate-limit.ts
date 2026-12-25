@@ -1,10 +1,10 @@
 /**
  * Limits on calls per IP address and minute, counted in this server instance's own memory.
  *
- * shortcut: each instance counts on its own and forgets when it stops, so this slows down
- * abuse but doesn't stop someone determined. Behind it, Supabase Auth allows 150 password
- * sign-ins per 5 minutes and IP address, and for /api/auth/login that address is this
- * server's, not the visitor's. Move the sign-in counter to Postgres for a limit that holds.
+ * shortcut: each instance counts on its own and forgets when it stops, and a fixed window lets
+ * up to twice the limit through around its edge. This slows down abuse but doesn't stop someone
+ * determined, who can also call Supabase Auth directly with the public key. The limits that hold
+ * for sign-in are the ones set in Supabase (Authentication, Rate Limits).
  */
 
 const WINDOW_MS = 60_000;
