@@ -12,6 +12,7 @@ const BY_CODE: Record<string, Kind> = {
   KTR: "TEN", // written test
   LAB: "LAB",
   MOM: "SEM", // active participation
+  MUN: "MUN",
   PRA: "PROJ",
   PRO: "PROJ",
   SEM: "SEM",
@@ -31,8 +32,7 @@ const byName = (name: string): Kind => {
 };
 
 /**
- * The five kinds the list and its filters know. Voluntary modules are left out, and so is an oral exam (MUN): none of
- * the five is true for it. `modules` holds everything.
+ * The six kinds the list and its filters know. Voluntary modules are left out; `modules` holds everything.
  */
 export function toExamination(modules: ExamModule[]): Kind[] {
   const kinds = modules
@@ -41,9 +41,6 @@ export function toExamination(modules: ExamModule[]): Kind[] {
       const letters = code.slice(0, 3);
       if (letters === "UPG") {
         return byName(name);
-      }
-      if (letters === "MUN") {
-        return [];
       }
       if (!BY_CODE[letters]) {
         throw new Error(`Unknown kind of examination ${code}: ${name}`);

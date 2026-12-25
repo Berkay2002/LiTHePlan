@@ -12,8 +12,9 @@ import {
   toOfferings,
   unique,
 } from "./offerings";
-import { type CoursePage, parseCourse } from "./parse-course";
+import { type CoursePage, type OfferedRow, parseCourse } from "./parse-course";
 import {
+  notesOf,
   type PlanRow,
   parseAdmissions,
   parseProgramme,
@@ -97,7 +98,7 @@ async function readProgrammes() {
         await leaveOut(
           newest < wanted
             ? `The newest plan published is for students admitted ${newest}.`
-            : `The first students were admitted ${first}, and terms 7 to 9 are not published yet.`
+            : `The first students were admitted ${first} and reach term 7 in ${first?.replace(/\d+/, (year) => String(Number(year) + 3))}.`
         );
       }
       continue;
@@ -144,9 +145,19 @@ async function readProgrammes() {
       })),
       url: SOURCE + url,
     });
+    const place = (row: PlanRow) =>
+      [row.code, row.term, row.period, row.specialisation].join();
+    const swedishNotes = new Map(
+      swedish.rows.map((row) => [place(row), row.notes])
+    );
     for (const row of plan.rows) {
       if (TERMS.includes(row.term as StudyTerm)) {
-        rows.push({ ...row, programme: code, term: row.term as StudyTerm });
+        rows.push({
+          ...row,
+          notes: notesOf(row.notes, swedishNotes.get(place(row)) ?? []),
+          programme: code,
+          term: row.term as StudyTerm,
+        });
       }
     }
   }
@@ -158,6 +169,25 @@ const cityOf = (campus: string) =>
   /^(?:Distance|Ortsoberoende)(?:,|$)/.test(campus)
     ? "Distans"
     : campus.split(",")[0];
+
+const seasonOf = (term: number) => (term === 8 ? "Spring" : "Autumn");
+
+/** Where and when a course is given: the page shows one season, so the other one is read when a plan needs it. */
+async function readOffered(
+  { editions, offered }: CoursePage,
+  rows: PlannedRow[]
+) {
+  const found = [...offered];
+  for (const season of unique(rows.map((row) => seasonOf(row.term)))) {
+    const other = editions.find((url) =>
+      url.includes(season === "Spring" ? "/vt-" : "/ht-")
+    );
+    if (other && !offered.some((row) => row.term.includes(season))) {
+      found.push(...parseCourse(await mustGet(other)).offered);
+    }
+  }
+  return found;
+}
 
 /** Both languages of a course page. They must agree on everything that isn't language. */
 async function readCourse(code: string): Promise<Pages> {
@@ -196,11 +226,15 @@ async function readCourse(code: string): Promise<Pages> {
 }
 
 /** The plans don't say where a course is given, the course page does: per programme and period when it varies. */
-function campusOf(row: PlannedRow, page: CoursePage): string {
-  const cities = (rows: CoursePage["offered"]) =>
+function campusOf(row: PlannedRow, everything: OfferedRow[]): string {
+  const inSeason = everything.filter(({ term }) =>
+    term.includes(seasonOf(row.term))
+  );
+  const offered = inSeason.length > 0 ? inSeason : everything;
+  const cities = (rows: OfferedRow[]) =>
     unique(rows.map(({ campus }) => cityOf(campus)).filter(Boolean));
-  const all = cities(page.offered);
-  const own = page.offered.filter(
+  const all = cities(offered);
+  const own = offered.filter(
     ({ period, programme }) =>
       programme === row.programme &&
       period.split(", ").includes(String(row.period))
@@ -255,9 +289,13 @@ function toCourse(
   const enNotice = en.sections["Specific information"] ?? "";
   const svNotice = sv.sections["Särskild information"] ?? "";
   // TRTE18 says only in Swedish that it can't be chosen freely from semester 7
+  // TDDE10's English page leaves out one of the courses that it can't be combined with
   const onlyInSwedish =
-    svNotice.includes("Ej generellt valbar") &&
-    !enNotice.includes("Not generically selectable");
+    (svNotice.includes("Ej generellt valbar") &&
+      !enNotice.includes("Not generically selectable")) ||
+    restrictions[1].excludes.some(
+      (other) => svNotice.includes(other) && !enNotice.includes(other)
+    );
   const specificInformation = onlyInSwedish
     ? [enNotice, svNotice].filter(Boolean).join("\n")
     : enNotice || svNotice;
@@ -317,10 +355,25 @@ function toCourse(
       )
     ),
     ...(notes.length > 0 && {
-      planNotes: notes.map(([text, found]) => ({
-        programmes: unique(found.map(({ row }) => row.programme)),
-        text,
-      })),
+      planNotes: notes.map(([text, found]) => {
+        const programmes = unique(found.map(({ row }) => row.programme));
+        const places = (some: Row[]) =>
+          new Map(
+            some.map(({ programme, specialisation, term }) => [
+              [programme, specialisation, term].join(),
+              { programme, specialisation, term },
+            ])
+          );
+        const standsOn = places(found.map(({ row }) => row));
+        const all = places(
+          rows.filter((row) => programmes.includes(row.programme))
+        );
+        return {
+          programmes,
+          text,
+          ...(standsOn.size < all.size && { standsOn: [...standsOn.values()] }),
+        };
+      }),
     }),
     excludes,
     ...(coordinatedWith.length > 0 && { coordinatedWith }),
@@ -335,7 +388,16 @@ function toCourse(
     studierektor: en.director || null,
     ...(languageOf(en) && { language: languageOf(en) }),
     examination: toExamination(en.modules),
-    modules: en.modules,
+    modules: en.modules.map((module, index) => ({
+      ...module,
+      name:
+        module.name === "Translation is not available"
+          ? sv.modules[index].name
+          : module.name,
+    })),
+    ...((en.entryRequirements || sv.entryRequirements) && {
+      entryRequirements: en.entryRequirements || sv.entryRequirements,
+    }),
     // Where the English page leaves the text out, the Swedish one is better than nothing
     prerequisites: en.prerequisites || sv.prerequisites,
     content: en.content || sv.content,
@@ -353,9 +415,13 @@ for (const [code, own] of group(
   (row) => row.code
 )) {
   const pages = await readCourse(code);
+  if (pages.en.disused) {
+    console.log(`  look: ${code} is in a plan, but: ${pages.en.disused}`);
+  }
+  const offered = await readOffered(pages.en, own);
   courses.push(
     toCourse(
-      own.map((row) => ({ ...row, campus: campusOf(row, pages.en) })),
+      own.map((row) => ({ ...row, campus: campusOf(row, offered) })),
       pages,
       programmes
     )

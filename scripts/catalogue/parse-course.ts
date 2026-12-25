@@ -23,10 +23,14 @@ export interface CoursePage {
   content: string;
   credits: number;
   director: string;
-  /** "The course is disused…" with its replacement, when the page says so. */
+  /** "The course is disused…" with its replacement, or that every occasion is cancelled, when the page says so. */
   disused: string;
   /** Which edition of the syllabus the page shows, "HT 2027". */
   edition: string;
+  /** The page's address for every edition, newest first: "/en/kurs/TGTU94/vt-2027". */
+  editions: string[];
+  /** What a student must have to take the course. `prerequisites` is only the knowledge it builds on. */
+  entryRequirements: string;
   examiner: string;
   level: string;
   mainFields: string[];
@@ -126,15 +130,25 @@ export function parseCourse(html: string): CoursePage {
       "Director of studies or equivalent",
       "Studierektor eller motsvarande"
     ),
-    disused: text(
-      overview.match(
-        /<div class="overview-disused-message">([\s\S]*?)<\/div>/
-      )?.[1] ?? ""
-    ),
+    // Up to three boxes: closed, closed with every occasion cancelled, and only cancelled
+    disused: [
+      ...overview.matchAll(
+        /<div class="overview-(?:disused|inactive)-message(?:-inactive)?">([\s\S]*?)<\/div>/g
+      ),
+    ]
+      .map((message) => text(message[1]))
+      .join(" "),
     edition: text(
       html.match(
         /<option value="[^"]+" selected="selected">([\s\S]*?)<\/option>/
       )?.[1] ?? ""
+    ),
+    editions: [
+      ...html.matchAll(/<option value="((?:\/en)?\/kurs\/[^"]+)"/g),
+    ].map(([, url]) => url),
+    entryRequirements: section("Entry requirements", "Förkunskapskrav").replace(
+      /^-$/,
+      ""
     ),
     examiner: fact("Examiner", "Examinator"),
     level: section("Advancement level", "Fördjupningsnivå"),

@@ -2,9 +2,7 @@
   "programme": "6MAER",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MAER/6603",
-  "mainFields": [
-    "Flygteknik"
-  ],
+  "mainFields": ["Flygteknik"],
   "remarks": [
     "O/V in term 3 (autumn 2028): the syllabus asks for ONE course marked O/V (\"en kurs markerad med O/V\"), the notes on the rows for TMPM10 (12 hp) or both TMAL07 and TMAL08 (6 hp each). Both sentences are in the file, neither with `choose`: with 1, TMAL07 alone would look enough.",
     "The thesis must be \"inom området för den profil som studenterna valt\", but the programme has no profiles, neither in the syllabus nor in the plan. Left out.",
@@ -39,11 +37,7 @@
       "heading": "Termin 3 HT 2028",
       "sv": "TMPM10 alternativt TMAL07+TMAL08 måste ingå i examen.",
       "en": "Either TMPM10 Project Course Advanced - Applied Mechanics, or both TMAL07 Prototype Realization - Project Course and TMAL08 Aircraft Systems Engineering - Project Course, must be in the degree.",
-      "courses": [
-        "TMPM10",
-        "TMAL07",
-        "TMAL08"
-      ]
+      "courses": ["TMPM10", "TMAL07", "TMAL08"]
     },
     {
       "kind": "advanced",
@@ -58,9 +52,7 @@
       "heading": "Examenskrav",
       "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: … minst 30 hp kurser från huvudområdet (flygteknik)",
       "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Flygteknik (Aeronautical Engineering). The thesis comes on top of them.",
-      "mainFields": [
-        "Flygteknik"
-      ],
+      "mainFields": ["Flygteknik"],
       "minAdvancedCredits": 30
     },
     {
@@ -68,9 +60,7 @@
       "heading": "Examenskrav",
       "sv": "30 hp examensarbete inom huvudområdet (flygteknik) … ett examensarbete inom huvudområdet flygteknik presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
       "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Flygteknik (Aeronautical Engineering), presented and passed under the rules of the Institute of Technology (LiTH).",
-      "mainFields": [
-        "Flygteknik"
-      ],
+      "mainFields": ["Flygteknik"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -85,6 +75,15 @@
       "heading": "Examenskrav",
       "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
       "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }
