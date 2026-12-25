@@ -26,6 +26,18 @@ import type { StudentProfile } from "@/types/profile";
 
 const ADDRESS_WAITS_MS = 300;
 
+/** Whether a click opens another of the site's pages in this window. */
+const opensAnotherPage = (event: MouseEvent) => {
+  const link = event.target instanceof Element && event.target.closest("a");
+  return (
+    link &&
+    link.target === "" &&
+    link.origin === window.location.origin &&
+    link.pathname !== window.location.pathname &&
+    !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+  );
+};
+
 const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -44,6 +56,7 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   const [wantsAll, setWantsAll] = useState(false);
   const [sort, setSort] = useState<CourseSort | null>(null);
   const [isAddressRead, setIsAddressRead] = useState(false);
+  const isLeaving = useRef(false);
 
   const query = useMemo(
     () => ({ ...filters, programme }),
@@ -76,8 +89,18 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     }
   }, [chosen, isKnown, setProgramme]);
 
+  // The last letters typed can reach `query` after a link was pressed. Next drops the way to a page for any later
+  // change of the address, so from that press on there is none.
   useEffect(() => {
-    if (!isAddressRead) {
+    const notice = (event: MouseEvent) => {
+      isLeaving.current = Boolean(opensAnotherPage(event));
+    };
+    window.addEventListener("click", notice, true);
+    return () => window.removeEventListener("click", notice, true);
+  }, []);
+
+  useEffect(() => {
+    if (!isAddressRead || isLeaving.current) {
       return;
     }
     const write = () => {
