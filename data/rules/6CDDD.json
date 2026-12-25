@@ -12,7 +12,7 @@
     "TANA21 or TANA24: the syllabus and TANA24's row in term 7 say one of TANA21 and TANA24. TANA21's rows (terms 7 and 9) say \"en av TANA09 eller TANA21\" and TANA24's row in term 9 says \"en av TANA09, TANA21 eller TANA24\". TANA09 is not in the plan. The rule follows the syllabus.",
     "TANA24 is called \"Beräkningsmatematik för datateknik\" in the syllabus and \"Beräkningsmatematik inom datateknik\" in the plan.",
     "Row notes that only repeat a syllabus rule have no rule of their own: TANA21 and TANA24, and \"Ingår i alternativobligatorium i profilen\" on the O/V rows of Programmering och algoritmer.",
-    "Industriell ekonomi: \"Antingen TDEI74 eller TEIO13 läses i profilen\" means one of the two, but `choose` is left out because scripts/catalogue/rules.ts doesn't recognise \"Antingen … eller\" as the number 1. The note stands on the term 8 rows only; TDEI74 is also marked O/V in term 9, without a note.",
+    "Industriell ekonomi: the note \"Antingen TDEI74 eller TEIO13 läses i profilen\" stands on the term 8 rows only; TDEI74 is also marked O/V in term 9, without a note.",
     "Industriell ekonomi is a profile here, but not a huvudområde the degree can be taken in: its 30 hp at avancerad nivå in an allowed huvudområde may have to come from courses outside the profile. The sentences for Industriell ekonomi and Medicinsk informatik are therefore split in two rules, one about the profile and one about the huvudområde.",
     "Säkra system: the text asks for \"två valbara kurser\" without naming them, so the rule carries no `courses` or `choose`. It doesn't say whether the O/V choice between TDDE21 and TDDE63 is one of the two; the plan gives that choice as a requirement of its own.",
     "TSTE06 carries the note \"Kursen är inställd 2020\" (cancelled 2020) in the plan for spring 2028: old text, not a rule.",
@@ -94,10 +94,7 @@
       "heading": "Examenskrav",
       "sv": "En av följande kurser ska vara avklarad med godkänt resultat: TANA21 Beräkningsmatematik … TANA24 Beräkningsmatematik för datateknik",
       "en": "One of these courses must be passed: TANA21 Scientific Computing, TANA24 Numerical Algorithms in Computer Science.",
-      "courses": [
-        "TANA21",
-        "TANA24"
-      ],
+      "courses": ["TANA21", "TANA24"],
       "choose": 1
     },
     {
@@ -149,9 +146,7 @@
       "heading": "Termin 8 VT 2028",
       "sv": "TINT02 Interkulturell kompetens och interkulturell kommunikation, fortsättningskurs … Se förkunskapskrav i kursplan kring utlandsstudier eller motsvarande.",
       "en": "TINT02 Intercultural Competence and Intercultural Communication, Continued Course: see the entry requirements in the course syllabus about studies abroad or the equivalent.",
-      "courses": [
-        "TINT02"
-      ]
+      "courses": ["TINT02"]
     },
     {
       "kind": "profile",
@@ -162,9 +157,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DAIM"
-      ],
+      "specialisations": ["DAIM"],
       "sv": "AI och maskininlärning … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå",
       "en": "AI and Machine Learning: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
       "minCredits": 36,
@@ -173,9 +166,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DAUT"
-      ],
+      "specialisations": ["DAUT"],
       "sv": "Autonoma system … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå",
       "en": "Autonomous Systems: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
       "minCredits": 36,
@@ -184,9 +175,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DDSA"
-      ],
+      "specialisations": ["DDSA"],
       "sv": "Datorseende och signalanalys … Obligatoriska och valbara kurser i profilen, minst 36 hp ska ingå",
       "en": "Computer Vision and Signal Analysis: compulsory and elective courses in the profile, at least 36 hp.",
       "minCredits": 36
@@ -194,9 +183,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DDAS"
-      ],
+      "specialisations": ["DDAS"],
       "sv": "Datorsystem … Obligatoriska och valbara kurser i profilen, minst 48 hp ska ingå",
       "en": "Computer Systems Architecture: compulsory and elective courses in the profile, at least 48 hp.",
       "minCredits": 48
@@ -204,21 +191,15 @@
     {
       "kind": "compulsory",
       "heading": "Termin 9 HT 2028",
-      "specialisations": [
-        "DDAS"
-      ],
+      "specialisations": ["DDAS"],
       "sv": "TDDE21 Avancerad projektkurs: Säkra distribuerade och inbyggda system … Obligatorisk i profilen Datorsystem för studenter med antagningsår 2020 och senare.",
       "en": "Computer Systems Architecture: TDDE21 Advanced Project Course: Secure Distributed and Embedded Systems is compulsory in the profile for students admitted in 2020 or later.",
-      "courses": [
-        "TDDE21"
-      ]
+      "courses": ["TDDE21"]
     },
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DIDS"
-      ],
+      "specialisations": ["DIDS"],
       "sv": "Inbyggda digitala system … Obligatoriska och valbara kurser i profilen, minst 36 hp ska ingå",
       "en": "Embedded Digital Systems: compulsory and elective courses in the profile, at least 36 hp.",
       "minCredits": 36
@@ -226,18 +207,14 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DIND"
-      ],
+      "specialisations": ["DIND"],
       "sv": "Industriell ekonomi … Obligatoriska kurser i profilen, kompletteras med övrigt kursutbud",
       "en": "Industrial Economics: the compulsory courses in the profile, supplemented with other courses."
     },
     {
       "kind": "main-field",
       "heading": "Profiler",
-      "specialisations": [
-        "DIND"
-      ],
+      "specialisations": ["DIND"],
       "sv": "Industriell ekonomi … kompletteras med övrigt kursutbud för att totalt uppnå minst 30 hp på avancerad nivå i för programmet tillåtet huvudområde för masterexamen.",
       "en": "Industrial Economics: the profile's courses are supplemented with other courses, to reach a total of at least 30 hp at avancerad nivå in a huvudområde that the programme allows for the master's degree.",
       "mainFields": [
@@ -251,23 +228,16 @@
     {
       "kind": "one-of",
       "heading": "Termin 8 VT 2028",
-      "specialisations": [
-        "DIND"
-      ],
+      "specialisations": ["DIND"],
       "sv": "Antingen TDEI74 eller TEIO13 läses i profilen.",
       "en": "Industrial Economics: either TDEI74 Business Analytics or TEIO13 Leadership and Organizational Change is taken in the profile.",
-      "courses": [
-        "TDEI74",
-        "TEIO13"
-      ],
+      "courses": ["TDEI74", "TEIO13"],
       "choose": 1
     },
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DMEI"
-      ],
+      "specialisations": ["DMEI"],
       "sv": "Medicinsk informatik … Obligatoriska och valbara kurser i profilen, minst 36 hp ska ingå",
       "en": "Medical Informatics: compulsory and elective courses in the profile, at least 36 hp.",
       "minCredits": 36
@@ -275,9 +245,7 @@
     {
       "kind": "main-field",
       "heading": "Profiler",
-      "specialisations": [
-        "DMEI"
-      ],
+      "specialisations": ["DMEI"],
       "sv": "Medicinsk informatik … kompletteras med övrigt kursutbud för att totalt uppnå minst 30 hp på avancerad nivå i för programmet tillåtet huvudområde för masterexamen.",
       "en": "Medical Informatics: the profile's courses are supplemented with other courses, to reach a total of at least 30 hp at avancerad nivå in a huvudområde that the programme allows for the master's degree.",
       "mainFields": [
@@ -291,9 +259,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DDME"
-      ],
+      "specialisations": ["DDME"],
       "sv": "Mikroelektronik … Obligatoriska och valbara kurser i profilen, minst 36 hp ska ingå",
       "en": "Microelectronics: compulsory and elective courses in the profile, at least 36 hp.",
       "minCredits": 36
@@ -301,9 +267,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DPAL"
-      ],
+      "specialisations": ["DPAL"],
       "sv": "Programmering och algoritmer … Obligatoriska och valbara kurser i profilen, minst 42 hp varav 30 hp på avancerad nivå.",
       "en": "Programming and Algorithms: compulsory and elective courses in the profile, at least 42 hp, of which 30 hp at avancerad nivå.",
       "minCredits": 42,
@@ -312,26 +276,16 @@
     {
       "kind": "one-of",
       "heading": "Profiler",
-      "specialisations": [
-        "DPAL"
-      ],
+      "specialisations": ["DPAL"],
       "sv": "Programmering och algoritmer … Därav minst två av TATA64, TDDD08, TDDD14, TDDD20, TDDE34",
       "en": "Programming and Algorithms: at least two of TATA64, TDDD08, TDDD14, TDDD20 and TDDE34.",
-      "courses": [
-        "TATA64",
-        "TDDD08",
-        "TDDD14",
-        "TDDD20",
-        "TDDE34"
-      ],
+      "courses": ["TATA64", "TDDD08", "TDDD14", "TDDD20", "TDDE34"],
       "choose": 2
     },
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DSPE"
-      ],
+      "specialisations": ["DSPE"],
       "sv": "Spelprogrammering … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå",
       "en": "Computer Games Programming: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
       "minCredits": 36,
@@ -340,9 +294,7 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DSMU"
-      ],
+      "specialisations": ["DSMU"],
       "sv": "Storskalig mjukvaruutveckling … Obligatoriska och valbara kurser i profilen, minst 36 hp varav 30 hp på avancerad nivå",
       "en": "Large Scale Software Engineering: compulsory and elective courses in the profile, at least 36 hp, of which 30 hp at avancerad nivå.",
       "minCredits": 36,
@@ -351,24 +303,17 @@
     {
       "kind": "profile",
       "heading": "Profiler",
-      "specialisations": [
-        "DSEC"
-      ],
+      "specialisations": ["DSEC"],
       "sv": "Säkra system … Obligatoriska och två valbara kurser i profilen.",
       "en": "Secure Systems: the compulsory courses and two elective courses in the profile."
     },
     {
       "kind": "one-of",
       "heading": "Termin 9 HT 2028",
-      "specialisations": [
-        "DSEC"
-      ],
+      "specialisations": ["DSEC"],
       "sv": "En av TDDE63 eller TDDE21 ska läsas i profilen Säkra system",
       "en": "Secure Systems: one of TDDE63 Advanced Project Course: Information Security and TDDE21 Advanced Project Course: Secure Distributed and Embedded Systems must be taken in the profile.",
-      "courses": [
-        "TDDE63",
-        "TDDE21"
-      ],
+      "courses": ["TDDE63", "TDDE21"],
       "choose": 1
     }
   ]

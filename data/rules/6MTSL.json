@@ -2,9 +2,7 @@
   "programme": "6MTSL",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MTSL/6590",
-  "mainFields": [
-    "Transportsystem"
-  ],
+  "mainFields": ["Transportsystem"],
   "remarks": [
     "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
     "The syllabus says nothing about courses from outside the programme plan: \"Valbara kurser från programplanen\" (electives from the plan) fill the degree. The university's general rules on applying to the programme board stand further down the page.",
@@ -41,9 +39,7 @@
       "heading": "Examenskrav",
       "sv": "Minst 90 hp kurser på avancerad nivå, inklusive examensarbete (30 hp), där minst 60 hp (examensarbete och kurser) är inom huvudområde Transportsystem.",
       "en": "Of the 90 hp at avancerad nivå, at least 60 hp (thesis and courses together) must be in the huvudområde Transportsystem (Transportation Systems Engineering).",
-      "mainFields": [
-        "Transportsystem"
-      ],
+      "mainFields": ["Transportsystem"],
       "minAdvancedCredits": 60,
       "includesThesis": true
     },
@@ -52,9 +48,7 @@
       "heading": "Examenskrav",
       "sv": "Examensarbete (30 hp) på avancerad nivå, inom huvudområde Transportsystem, examinerat vid Tekniska högskolan vid Linköpings universitet.",
       "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Transportsystem (Transportation Systems Engineering), examined at the Institute of Technology at Linköping University.",
-      "mainFields": [
-        "Transportsystem"
-      ],
+      "mainFields": ["Transportsystem"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -69,9 +63,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet krävs att studenten är antagen till programmet och har minst 60 hp från kurser ur programplanen, varav minst 30 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start the thesis you must be admitted to the programme and have at least 60 hp of courses from the programme plan, of which at least 30 hp must be at avancerad nivå in the huvudområde.",
-      "mainFields": [
-        "Transportsystem"
-      ],
+      "mainFields": ["Transportsystem"],
       "minCredits": 60,
       "minAdvancedCredits": 30
     },

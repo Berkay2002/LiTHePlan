@@ -2,13 +2,11 @@
   "programme": "6MMEC",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MMEC/6578",
-  "mainFields": [
-    "Maskinteknik"
-  ],
+  "mainFields": ["Maskinteknik"],
   "remarks": [
     "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
     "Left out: PhD courses can be taken after approval by the executive committee of the programme board (no number in the text).",
-    "Industriell produktion (Manufacturing Engineering) is a specialisation in the syllabus but has no table in the plan. The specialisation filter on the plan tab instead lists \"Avancerad industrialisering\" (Advanced Industrialization, AVIN), also without a table and not named in the syllabus. The syllabus's own requirement for it, \"Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1\", is therefore not a rule here.",
+    "Industriell produktion (Manufacturing Engineering) is a specialisation in the syllabus but has no table in the plan. The specialisation filter on the plan tab instead lists \"Avancerad industrialisering\" (Advanced Industrialization, AVIN), also without a table and not named in the syllabus. The syllabus's own requirement for it, \"Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1\", is a rule of kind \"other\" here, with TMAI03, which the plan marks.",
     "TMMI46 isn't in the plan. The plan has TMAI03 Industriell automation in term 1, with the note \"Obligatorisk för profilen Industriell produktion\", so TMAI03 has probably replaced it.",
     "Is a specialisation compulsory? \"Innehåll\" says that the student chooses one after term 1 (\"Därefter väljer studenten en specialisering\"), but the degree requirements don't ask for one, and \"Profiler\" says only that it is written in the degree certificate if its requirements are met. Written as that, not as a must.",
     "Term 1 has three courses marked O/V (TMAI03, TMHL41, TMHP51). The page says which one three of the specialisations need, but never how many a student must take, nor what applies to Konstruktionsmaterial and Konstruktionsteknik och produktutveckling. The compulsory courses of term 1 are 24 hp, so one of the three fills the term. Not made a rule.",
@@ -46,26 +44,25 @@
     {
       "kind": "compulsory",
       "heading": "Profiler",
-      "specialisations": [
-        "MCFM"
-      ],
+      "specialisations": ["MCFM"],
       "sv": "Mekatronik: TMHP51 måste väljas i termin 1",
       "en": "Mechatronics: TMHP51 Hydraulic Servo Systems must be chosen in term 1.",
-      "courses": [
-        "TMHP51"
-      ]
+      "courses": ["TMHP51"]
     },
     {
       "kind": "compulsory",
       "heading": "Profiler",
-      "specialisations": [
-        "MCAM"
-      ],
+      "specialisations": ["MCAM"],
       "sv": "Tillämpad mekanik: TMHL41 måste väljas i termin 1",
       "en": "Applied Mechanics: TMHL41 Continuum Mechanics must be chosen in term 1.",
-      "courses": [
-        "TMHL41"
-      ]
+      "courses": ["TMHL41"]
+    },
+    {
+      "kind": "other",
+      "heading": "Profiler",
+      "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1 … TMAI03 Industriell automation … Obligatorisk för profilen Industriell produktion",
+      "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. TMMI46 isn't in the plan; it marks TMAI03 Industrial Automation as compulsory for this specialisation instead. (Our note: the plan has no list of courses for the specialisation. Ask the study counsellor.)",
+      "courses": ["TMAI03"]
     },
     {
       "kind": "advanced",
@@ -80,9 +77,7 @@
       "heading": "Examenskrav",
       "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (maskinteknik)",
       "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Maskinteknik (Mechanical Engineering). The thesis comes on top of them.",
-      "mainFields": [
-        "Maskinteknik"
-      ],
+      "mainFields": ["Maskinteknik"],
       "minAdvancedCredits": 30
     },
     {
@@ -90,9 +85,7 @@
       "heading": "Examenskrav",
       "sv": "30 hp examensarbete inom huvudområdet (maskinteknik) ett examensarbete inom huvudområdet Maskinteknik presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
       "en": "The degree needs a 30 hp thesis in the huvudområde Maskinteknik (Mechanical Engineering), presented and passed according to the rules of the Institute of Technology.",
-      "mainFields": [
-        "Maskinteknik"
-      ],
+      "mainFields": ["Maskinteknik"],
       "minCredits": 30,
       "includesThesis": true
     },
@@ -113,6 +106,15 @@
       "heading": "Examenskrav",
       "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
       "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }

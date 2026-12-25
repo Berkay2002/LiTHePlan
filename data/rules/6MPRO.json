@@ -2,9 +2,7 @@
   "programme": "6MPRO",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MPRO/6616",
-  "mainFields": [
-    "Kemisk biologi"
-  ],
+  "mainFields": ["Kemisk biologi"],
   "remarks": [
     "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
     "The syllabus, in both languages, doesn't say that courses from the bachelor's degree can't be counted again. 6MICS, 6MIND, 6MMEC, 6MSUS and 6MTSL say it.",
@@ -35,18 +33,14 @@
     {
       "kind": "profile",
       "heading": "Undervisnings- och arbetsformer",
-      "specialisations": [
-        "PROI"
-      ],
+      "specialisations": ["PROI"],
       "sv": "Två alternativa programplaner tillämpas, beroende på vilka kunskaper studenten har med sig från tidigare kandidatexamen. … \"Intern\" är för studerande med kandidatexamen i kemisk biologi från LiU och eventuellt andra studenter som har med sig kunskaper motsvarande lärandemålen i TFKE37 Biomätteknik, TFTB55 Bioinformatik, TFKE75 Projektkurs i molekylärbiologiska tekniker samt NKED28 Proteinkemi.",
       "en": "Internal: this plan is for students with a bachelor's degree in chemical biology from LiU, and possibly other students who already know what is taught in TFKE37 Biological Measurements, TFTB55 Bioinformatics, TFKE75 Project course in Molecular Biology Techniques and NKED28 Protein Chemistry."
     },
     {
       "kind": "profile",
       "heading": "Undervisnings- och arbetsformer",
-      "specialisations": [
-        "PROE"
-      ],
+      "specialisations": ["PROE"],
       "sv": "Två alternativa programplaner tillämpas, beroende på vilka kunskaper studenten har med sig från tidigare kandidatexamen. … \"Extern\" är för studenter som uppfyller den särskilda behörigheten för antagning till programmet, men inte har kunskaper motsvarande lärandemålen i TFKE37, TFTB55, TFKE75 samt NKED28.",
       "en": "External: this plan is for students who meet the admission requirements but don't already know what is taught in TFKE37 Biological Measurements, TFTB55 Bioinformatics, TFKE75 Project course in Molecular Biology Techniques and NKED28 Protein Chemistry."
     },
@@ -63,9 +57,7 @@
       "heading": "Examenskrav",
       "sv": "minst 90 hp kurser på avancerad nivå, varav minst 30 hp kurser inom huvudområdet kemisk biologi",
       "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Kemisk biologi (Chemical Biology). The thesis comes on top of them.",
-      "mainFields": [
-        "Kemisk biologi"
-      ],
+      "mainFields": ["Kemisk biologi"],
       "minAdvancedCredits": 30
     },
     {
@@ -73,9 +65,7 @@
       "heading": "Examenskrav",
       "sv": "minst 30 hp examensarbete inom huvudområdet kemisk biologi … examensarbete omfattande minst 30 hp på avancerad nivå eller motsvarande examinerat vid tekniska fakulteten vid Linköpings universitet",
       "en": "The degree needs a thesis of at least 30 hp at avancerad nivå, or the equivalent, in the huvudområde Kemisk biologi (Chemical Biology), examined at the Faculty of Science and Engineering at Linköping University.",
-      "mainFields": [
-        "Kemisk biologi"
-      ],
+      "mainFields": ["Kemisk biologi"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -114,9 +104,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 60 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 30 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start a 60 hp thesis you must be admitted to the programme and have completed at least 30 hp of courses in it, of which 24 hp must be at avancerad nivå in the huvudområde.",
-      "mainFields": [
-        "Kemisk biologi"
-      ],
+      "mainFields": ["Kemisk biologi"],
       "minCredits": 30,
       "minAdvancedCredits": 24
     },
@@ -125,9 +113,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 45 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 35 hp från kurser inom programmet, varav 24 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start a 45 hp thesis you must be admitted to the programme and have completed at least 35 hp of courses in it, of which 24 hp must be at avancerad nivå in the huvudområde.",
-      "mainFields": [
-        "Kemisk biologi"
-      ],
+      "mainFields": ["Kemisk biologi"],
       "minCredits": 35,
       "minAdvancedCredits": 24
     },
@@ -136,9 +122,7 @@
       "heading": "Självständigt arbete (examensarbete)",
       "sv": "För tillträde till examensarbetet på 30 hp krävs att studenten är antagen till masterprogrammet och har slutfört minst 60 hp från kurser inom programmet, varav 30 hp måste vara på avancerad nivå inom huvudområdet.",
       "en": "To start a 30 hp thesis you must be admitted to the programme and have completed at least 60 hp of courses in it, of which 30 hp must be at avancerad nivå in the huvudområde.",
-      "mainFields": [
-        "Kemisk biologi"
-      ],
+      "mainFields": ["Kemisk biologi"],
       "minCredits": 60,
       "minAdvancedCredits": 30
     },

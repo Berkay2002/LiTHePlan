@@ -23,10 +23,49 @@
      "minCredits": 150
     },
     {
+     "kind": "access",
+     "heading": "Anvisningar för studieplanering",
+     "sv": "Studieplanering sker regelmässigt när den studerande: inte uppfyller krav för uppflyttning till högre terminer. För att den studerande i de fallen ska kunna delta i kurser från högre årskurser krävs dessutom beslut om dispens",
+     "en": "If you don't meet the requirements for moving up to higher terms, you make a study plan with the study counsellor, and to take courses from later years you also need a decision that exempts you."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "Tillträde gäller i den mån resurserna så tillåter och plats finns tillgänglig. Vid val av kurs på annat program eller forskarutbildningskurser gäller att de i kursplanen för kursen angivna förkunskaperna bör vara inhämtade.",
+     "en": "You get into another programme's course or a PhD course only as far as resources allow and there is room, and you should already have the prior knowledge that its syllabus names."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "För att läsa forskarutbildningskurser krävs att den studerande är på masternivå, dvs motsvarande åk 4-5, eller följer ett masterprogram.",
+     "en": "To take PhD courses you must be at master's level, that is in years 4 to 5, or follow a master's programme."
+    },
+    {
      "kind": "outside",
      "heading": "Tillgodoräknande av kurser utanför programplanen",
      "sv": "För att tillgodoräkna kurser utanför programplanen (t.ex. fristående kurser eller kurser på annat program) i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
-     "en": "To count a course from outside your programme plan (for example a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+     "en": "To count a course from outside your programme plan (for example a freestanding course or a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+     "kind": "outside",
+     "heading": "Del av utbildningen utomlands",
+     "sv": "Vid utbyte av studier (kurser) vid tekniska fakulteten vid LiU mot studier utomlands godkänner utbildningsledaren en preliminär studieplan. Efter utbytet ansöker studenten om tillgodoräknande av avslutade kurser. Riktlinjen för tillgodoräknande vid ett utbyte är att kurserna ska vara i linje med programmets inriktning.",
+     "en": "If you study a term abroad, the faculty programme director approves a preliminary study plan. After the exchange you apply to have the courses you finished counted. The guideline is that they must be in line with the programme's direction."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX33",
+     "sv": "För tillträde till examensarbetet krävs minst 240 högskolepoäng inom programmet. Dessutom krävs att samtliga obligatoriska kurser från termin 1 till och med 6 är avslutade samt att studenten har 30 hp på avancerad nivå inom huvudområdet för examensarbetet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you need at least 240 hp within the programme, all compulsory courses from terms 1 to 6 passed, and 30 hp at avancerad nivå in the main field of the thesis. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 240,
+     "minAdvancedCredits": 30
+    },
+    {
+     "kind": "language",
+     "heading": "Redovisning",
+     "sv": "Examensarbetet ska redovisas muntligt och skriftligt, på svenska eller engelska. … Programnämnden kan medge att redovisningen gör även på andra språk.",
+     "en": "The thesis must be presented orally and in writing, in Swedish or English. The programme board can allow other languages."
     },
     {
      "kind": "access",
@@ -52,10 +91,40 @@
      "en": "Courses marked voluntary (F) in the programme plan can't count towards the degree."
     },
     {
+     "kind": "access",
+     "heading": "Anvisningar för studieplanering",
+     "sv": "Studieplanering sker regelmässigt när den studerande: inte uppfyller krav för uppflyttning till högre terminer. För att den studerande i de fallen ska kunna delta i kurser från högre årskurser krävs dessutom beslut om dispens",
+     "en": "If you don't meet the requirements for moving up to higher terms, you make a study plan with the study counsellor, and to take courses from later years you also need a decision that exempts you."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "Tillträde gäller i den mån resurserna så tillåter och plats finns tillgänglig. Vid val av kurs på annat program eller forskarutbildningskurser gäller att de i kursplanen för kursen angivna förkunskaperna bör vara inhämtade.",
+     "en": "You get into another programme's course or a PhD course only as far as resources allow and there is room, and you should already have the prior knowledge that its syllabus names."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "För att läsa forskarutbildningskurser krävs att den studerande är på masternivå, dvs motsvarande åk 4-5, eller följer ett masterprogram.",
+     "en": "To take PhD courses you must be at master's level, that is in years 4 to 5, or follow a master's programme."
+    },
+    {
      "kind": "outside",
      "heading": "Tillgodoräknande av kurser utanför programplanen",
      "sv": "För att tillgodoräkna kurser utanför programplanen i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
      "en": "To count a course from outside your programme plan you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+     "kind": "outside",
+     "heading": "Del av utbildningen utomlands",
+     "sv": "Vid utbyte av studier (kurser) vid tekniska fakulteten vid LiU mot studier utomlands godkänner utbildningsledaren en preliminär studieplan. Efter utbytet ansöker studenten om tillgodoräknande av avslutade kurser. Riktlinjen för tillgodoräknande vid ett utbyte är att kurserna ska vara i linje med programmets inriktning.",
+     "en": "If you study a term abroad, the faculty programme director approves a preliminary study plan. After the exchange you apply to have the courses you finished counted. The guideline is that they must be in line with the programme's direction."
+    },
+    {
+     "kind": "language",
+     "heading": "Examination",
+     "sv": "Examensarbetet ska redovisas muntligt och skriftligt, på svenska eller engelska. Observera att för de internationella masterprogrammen är redovisningsspråk engelska.",
+     "en": "The thesis must be presented orally and in writing, in Swedish or English. For the international master's programmes it must be in English."
     },
     {
      "kind": "access",
@@ -769,7 +838,7 @@
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -962,7 +1031,7 @@
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -1057,7 +1126,7 @@
      "kind": "one-of",
      "heading": "Examenskrav",
      "sv": "För att uppfylla målen under rubriken (se ovan): … Företags- och affärsmässiga villkor skall minst 6 hp vara godkända av följande kurser; TEIE53 Industriell ekonomi … TEIO94 Entreprenörskap och idéutveckling",
-     "en": "Business: at least 6 hp must be passed from TEIE53 Industrial Economics and TEIO94 (entrepreneurship and idea development).",
+     "en": "Business: at least 6 hp must be passed from TEIE53 Industrial Economics and TEIO94 Entrepreneurship and Idea Development.",
      "courses": [
       "TEIE53",
       "TEIO94"
@@ -1119,6 +1188,16 @@
     "Energi- och miljöteknik",
     "Maskinteknik",
     "Tillämpad matematik"
+   ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "IMKV",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -1534,7 +1613,7 @@
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -1975,6 +2054,24 @@
     "Kemisk biologi",
     "Teknisk biologi"
    ],
+   "notGiven": [
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "KBIB",
+     "term": 8
+    },
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "KBPS",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "KBIB",
@@ -2041,7 +2138,8 @@
      "heading": "Examenskrav",
      "sv": "För att uppfylla krav för civilingenjörsexamen i kemisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser kompletterat med valbara kurser ur programplanen (inklusive kandidatprojekt och examensarbete) så att 300 hp uppnås.",
      "en": "For the degree you must pass all compulsory courses and elective courses from the programme plan, bachelor project and thesis included, so that 300 hp is reached.",
-     "minCredits": 300
+     "minCredits": 300,
+     "includesThesis": true
     },
     {
      "kind": "compulsory",
@@ -2250,8 +2348,8 @@
     {
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
-     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -2263,8 +2361,8 @@
     {
      "kind": "access",
      "heading": "Termin 7 HT 2027",
-     "sv": "Termin 7 HT 2027 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i databasteknik (motsvarande TDDE49) behövs.",
-     "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49).",
+     "sv": "Termin 7 HT 2027 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i databasteknik (motsvarande TDDE49) behövs. … Termin 9 HT 2028 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i programmering och databaser krävs.",
+     "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49). In term 9 the plan says, for the profile Protein Science and Technology, that prior knowledge of programming and databases is required.",
      "courses": [
       "TDDD43"
      ]
@@ -2447,7 +2545,7 @@
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -2466,6 +2564,16 @@
     "Elektroteknik",
     "Medicinsk teknik",
     "Teknisk fysik"
+   ],
+   "notGiven": [
+    {
+     "code": "TBMT09",
+     "ecv": "C",
+     "name": "Physiological Pressures and Flows",
+     "nameSv": "Fysiologiska tryck och flöden",
+     "specialisation": "MEMO",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -2540,7 +2648,8 @@
      "heading": "Examenskrav",
      "sv": "För att uppfylla krav för civilingenjörsexamen i medicinsk teknik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
-     "minCredits": 300
+     "minCredits": 300,
+     "includesThesis": true
     },
     {
      "kind": "compulsory",
@@ -2863,8 +2972,8 @@
     {
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
-     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -3413,6 +3522,16 @@
     "Industriell ekonomi",
     "Maskinteknik"
    ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "KVAL",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "AVIN",
@@ -3709,7 +3828,7 @@
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
-     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first.",
+     "en": "To take courses in term 7 you must have at least 150 hp from the programme's first six terms by 1 August. If you don't, you must make an individual plan with the study counsellor, where the unfinished courses from terms 1 to 6 come first. The plan must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -3726,6 +3845,24 @@
    "code": "6CTBI",
    "mainFields": [
     "Teknisk biologi"
+   ],
+   "notGiven": [
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "TBBI",
+     "term": 8
+    },
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "TBIB",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -3803,7 +3940,8 @@
      "heading": "Examenskrav",
      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk biologi, 300 hp, skall studenten ha fullgjort: … kursfordringar med godkänt resultat innefattande samtliga obligatoriska kurser kompletterat med valbara kurser ur programplanen (inklusive kandidatprojekt och examensarbete) så att 300 hp uppnås.",
      "en": "For the degree you must pass all compulsory courses and elective courses from the programme plan, bachelor project and thesis included, so that 300 hp is reached.",
-     "minCredits": 300
+     "minCredits": 300,
+     "includesThesis": true
     },
     {
      "kind": "compulsory",
@@ -3943,6 +4081,18 @@
      ]
     },
     {
+     "kind": "other",
+     "heading": "Termin 7 HT 2027",
+     "specialisations": [
+      "TBBI"
+     ],
+     "sv": "Termin 7 HT 2027 … Kursen TBMI04 är dock allmänt valbar även för dem som inte läser hela strimman med eHälsa.",
+     "en": "TBMI04 eHealth: Aims and Applications is an ordinary elective for those who don't take the whole eHealth package.",
+     "courses": [
+      "TBMI04"
+     ]
+    },
+    {
      "kind": "one-of",
      "heading": "Termin 8 VT 2028",
      "specialisations": [
@@ -3956,7 +4106,7 @@
      ]
     },
     {
-     "kind": "compulsory",
+     "kind": "other",
      "heading": "Termin 8 VT 2028",
      "specialisations": [
       "TBBI"
@@ -4025,8 +4175,8 @@
     {
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
-     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -4044,6 +4194,16 @@
    "mainFields": [
     "Tillämpad matematik"
    ],
+   "notGiven": [
+    {
+     "code": "TBMT09",
+     "ecv": "C",
+     "name": "Physiological Pressures and Flows",
+     "nameSv": "Fysiologiska tryck och flöden",
+     "specialisation": "TIBM",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "TMBA",
@@ -4056,7 +4216,7 @@
     },
     {
      "code": "TMSO",
-     "name": "Master Profile in Computational Mathematics and Analysis",
+     "name": "Master Profile in Mathematical Statistics and Optimization",
      "nameSv": "Masterprofil Matematisk statistik och optimeringslära",
      "compulsory": [
       "TAMS48"
@@ -4172,7 +4332,8 @@
      "heading": "Examenskrav",
      "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
-     "minCredits": 300
+     "minCredits": 300,
+     "includesThesis": true
     },
     {
      "kind": "compulsory",
@@ -4397,8 +4558,8 @@
     {
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
-     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -4419,6 +4580,24 @@
     "Medicinsk teknik",
     "Teknisk fysik",
     "Tillämpad matematik"
+   ],
+   "notGiven": [
+    {
+     "code": "TBMT09",
+     "ecv": "C",
+     "name": "Physiological Pressures and Flows",
+     "nameSv": "Fysiologiska tryck och flöden",
+     "specialisation": "YMED",
+     "term": 8
+    },
+    {
+     "code": "TSIT12",
+     "ecv": "C",
+     "name": "Quantum Electronics and Quantum Optics",
+     "nameSv": "Kvantelektronik och kvantoptik",
+     "specialisation": "YFOT",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -4607,7 +4786,8 @@
      "heading": "Examenskrav",
      "sv": "För att uppfylla kraven för civilingenjörsexamen i teknisk fysik och elektroteknik 300 hp, skall studenten, med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
      "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
-     "minCredits": 300
+     "minCredits": 300,
+     "includesThesis": true
     },
     {
      "kind": "compulsory",
@@ -5124,8 +5304,8 @@
     {
      "kind": "access",
      "heading": "Tillträdeskrav till högre termin eller kurser",
-     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+     "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+     "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
      "minCredits": 150
     },
     {
@@ -5216,6 +5396,15 @@
      "heading": "Examenskrav",
      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MAER/6603"
@@ -5405,6 +5594,15 @@
      ],
      "sv": "Inriktning: Valbara kurser för student med ersatta obligatoriska kurser",
      "en": "These elective courses in term 1 are for students whose compulsory courses have been replaced."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MCYS/6655"
@@ -5482,6 +5680,15 @@
      "heading": "Examenskrav",
      "sv": "Courses used for the Bachelor's degree can never be included in the Master's degree.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MDES/6605"
@@ -5679,6 +5886,15 @@
      "heading": "Degree requirements",
      "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
      "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/en/program/6MELE/6577"
@@ -6175,6 +6391,15 @@
      "heading": "Examenskrav",
      "sv": "Studenter som har studerat avancerade kurser inom datavetenskap före antagningen till programmet kan få dessa kurser tillgodoräknande inom programmet och/eller få obligatorisk kurser inom programmet utbytta med andra kurser. Tillgodoräknande är endast tillämpbart på kurser som inte redan ingår i annan programexamen.",
      "en": "If you took advanced courses in computer science before you were admitted, they may be credited in the programme, or compulsory courses may be exchanged for other courses. Only courses that aren't already part of another degree can be credited."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MICS/6581"
@@ -6184,6 +6409,16 @@
    "code": "6MIND",
    "mainFields": [
     "Industriell ekonomi"
+   ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "INQM",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -6521,6 +6756,16 @@
    "mainFields": [
     "Matematik"
    ],
+   "notGiven": [
+    {
+     "code": "TGTU98",
+     "ecv": "C",
+     "name": "Mathematics, Science and Society",
+     "nameSv": "Matematik, vetenskap och samhälle",
+     "specialisation": null,
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "MEMO",
@@ -6567,7 +6812,7 @@
      "en": "All compulsory courses must be passed."
     },
     {
-     "kind": "compulsory",
+     "kind": "other",
      "heading": "Termin 2 VT 2028",
      "sv": "Ej obligatorisk för studenter som läst TGTU98 eller TGTU95 på kandidatprogrammet i matematik.",
      "en": "TGTU98 Mathematics, Science and Society is not compulsory for students who took TGTU98 or TGTU95 in the bachelor's programme in mathematics.",
@@ -6620,6 +6865,15 @@
      "heading": "Examenskrav",
      "sv": "En kurs som innehållsmässigt överlappar en annan kurs kan inte räknas med i examen.",
      "en": "A course whose content overlaps with another course can't count towards the degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MMAT/6588"
@@ -6722,6 +6976,15 @@
      ]
     },
     {
+     "kind": "other",
+     "heading": "Profiler",
+     "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1 … TMAI03 Industriell automation … Obligatorisk för profilen Industriell produktion",
+     "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. TMMI46 isn't in the plan; it marks TMAI03 Industrial Automation as compulsory for this specialisation instead. (Our note: the plan has no list of courses for the specialisation. Ask the study counsellor.)",
+     "courses": [
+      "TMAI03"
+     ]
+    },
+    {
      "kind": "advanced",
      "heading": "Examenskrav",
      "sv": "kurser på avancerad nivå A (avancerad) 90 hp varav: minst 30 hp kurser från huvudområdet (maskinteknik) 30 hp examensarbete inom huvudområdet (maskinteknik)",
@@ -6767,6 +7030,15 @@
      "heading": "Examenskrav",
      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MMEC/6578"
@@ -7020,6 +7292,15 @@
      "heading": "Examenskrav",
      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MSUS/6582"

@@ -97,25 +97,34 @@ function problems(rule: ProgrammeRule, page: string, rows: PlanRow[]) {
   return found;
 }
 
+async function mustGet(url: string) {
+  const html = await getPage(url.replace(SOURCE, ""));
+  if (!html) {
+    throw new Error(`${url} does not exist`);
+  }
+  return html;
+}
+
 /** Reads `data/rules/<code>.json` and stops unless every word, number and code in it stands on the cached page. */
 export async function readRules(code: string): Promise<RuleSource> {
   const source: RuleSource = JSON.parse(
     readFileSync(`data/rules/${code}.json`, "utf8")
   );
-  const html = await getPage(source.url.replace(SOURCE, ""));
-  if (!html) {
-    throw new Error(`${source.url} does not exist`);
-  }
+  const html = await mustGet(source.url);
   const plan = parseProgramme(html);
   if (plan.code !== source.programme || plan.admission !== source.admission) {
     throw new Error(`${source.url} is ${plan.code} ${plan.admission}`);
   }
   const page = squeeze(text(html));
-  const errors = source.rules.flatMap((rule, index) =>
-    problems(rule, page, plan.rows).map(
-      (problem) => `${code} rule ${index} (${rule.kind}): ${problem}`
-    )
-  );
+  const errors: string[] = [];
+  for (const [index, rule] of source.rules.entries()) {
+    const own = rule.url ? squeeze(text(await mustGet(rule.url))) : page;
+    errors.push(
+      ...problems(rule, own, plan.rows).map(
+        (problem) => `${code} rule ${index} (${rule.kind}): ${problem}`
+      )
+    );
+  }
   for (const field of source.mainFields) {
     if (!page.includes(squeeze(field))) {
       errors.push(`${code}: no huvudområde "${field}"`);
@@ -162,10 +171,41 @@ if (import.meta.main) {
           `${code}: rules from ${source.url}, courses from ${url}`
         );
       }
+      const english = parseProgramme(await mustGet(url)).rows;
+      const swedish = parseProgramme(
+        await mustGet(url.replace("/en/", "/"))
+      ).rows;
+      const notGiven = english
+        .filter(
+          (row) =>
+            row.cancelled &&
+            row.ecv.startsWith("C") &&
+            row.term >= 7 &&
+            row.term <= 9
+        )
+        // Once, though a course over both periods has two rows
+        .filter(
+          (row, index, all) =>
+            all.findIndex(
+              (other) =>
+                other.code === row.code &&
+                other.term === row.term &&
+                other.specialisation === row.specialisation
+            ) === index
+        )
+        .map(({ code: course, ecv, name, specialisation, term }) => ({
+          code: course,
+          ecv,
+          name,
+          nameSv: swedish.find((row) => row.code === course)?.name ?? name,
+          specialisation,
+          term,
+        }));
       programmes.push({
         admission: admission ?? catalogue.admission,
         code,
         mainFields: source.mainFields,
+        ...(notGiven.length > 0 && { notGiven }),
         profiles: specialisations.map((one) => ({
           ...one,
           compulsory: marked(code, one.code, "C"),
