@@ -41,7 +41,7 @@ const SortSelect = dynamic(
   {
     // As wide as the list that comes, so that a long name breaks where it will stay.
     loading: () => (
-      <span aria-hidden="true" className="sort min-h-11 w-52">
+      <span aria-hidden="true" className="sort min-h-11 w-52 items-center">
         <span className="field-label">Sort</span>
       </span>
     ),
