@@ -207,9 +207,15 @@ export function PlanStrip({
               <p className="strip-sum">
                 <b>{advancedCredits}</b>{" "}
                 <span>
-                  {isMaster
-                    ? "hp avancerad nivå"
-                    : `hp avancerad nivå, ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed`}
+                  hp <span className="whitespace-nowrap">avancerad nivå</span>
+                  {isMaster ? null : (
+                    <>
+                      ,{" "}
+                      <span className="whitespace-nowrap">
+                        {MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed
+                      </span>
+                    </>
+                  )}
                 </span>
               </p>
             </div>

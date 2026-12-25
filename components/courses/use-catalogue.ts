@@ -57,7 +57,10 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   useBrowserLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const wanted = readQuery(params);
-    setFilters(wanted);
+    // On a slow phone somebody can have typed before this script was here.
+    const typed =
+      document.querySelector<HTMLInputElement>("#search")?.value ?? "";
+    setFilters({ ...wanted, text: wanted.text || typed });
     setFitsWith(params.has("fits") ? "latest" : null);
     setWantsAll(params.has("all"));
     setSort(readSort(params.get("sort")));

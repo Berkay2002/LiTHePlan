@@ -1,4 +1,3 @@
-import { preload } from "react-dom";
 import { inEnglish } from "@/components/about/admission";
 import { Catalogue } from "@/components/courses/catalogue";
 import { EarlyChoice } from "@/components/courses/early-choice";
@@ -42,12 +41,6 @@ const leftOut = (catalogue.leftOut ?? []).map((programme) => ({
 }));
 
 export default function Home() {
-  // The whole list, on its way while the scripts still load: a link to a search needs it for its first row.
-  preload("/courses.json", {
-    as: "fetch",
-    crossOrigin: "anonymous",
-    fetchPriority: "low",
-  });
   return (
     <SitePage>
       <EarlyChoice />

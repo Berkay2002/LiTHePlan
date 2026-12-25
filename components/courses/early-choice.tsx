@@ -11,14 +11,28 @@ import type { ProgrammeOption } from "./programme-choice";
 const SCRIPT = `try{let p=new URLSearchParams(location.search);p.delete("demo");const s=localStorage.getItem("litheplan-programme");if(p.size||s)document.documentElement.dataset.list=!s&&p.size===1&&p.has("all")?"all":"courses"}catch(e){}`;
 
 export function EarlyChoice() {
+  const isServer = typeof window === "undefined";
   return (
-    <script
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant, and the only way to run before the first paint
-      dangerouslySetInnerHTML={{ __html: SCRIPT }}
-      suppressHydrationWarning
-      // Coming here from another page there is nothing to hide, and React would warn about a script it doesn't run.
-      type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
-    />
+    <>
+      <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant, and the only way to run before the first paint
+        dangerouslySetInnerHTML={{ __html: SCRIPT }}
+        suppressHydrationWarning
+        // Coming here from another page there is nothing to hide, and React would warn about a script it doesn't run.
+        type={isServer ? "text/javascript" : "text/plain"}
+      />
+      {/* The whole list, on its way while the scripts still load. Only in this page's own file: other pages fetch a
+          link's page ahead, and would load the list a second time. */}
+      {isServer ? (
+        <link
+          as="fetch"
+          crossOrigin="anonymous"
+          fetchPriority="low"
+          href="/courses.json"
+          rel="preload"
+        />
+      ) : null}
+    </>
   );
 }
 
