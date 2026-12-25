@@ -1,4 +1,4 @@
-import { listedById } from "@/lib/catalogue";
+import { catalogue, listedById } from "@/lib/catalogue";
 import { findPlanIssues } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
@@ -10,6 +10,7 @@ import { termNumber } from "@/lib/term-names";
 import { CopyPlan } from "./copy-plan";
 import { GoneCourses } from "./gone-courses";
 import { Ways } from "./no-plan";
+import { PlanPaper } from "./plan-paper";
 import { PrintButton } from "./print-button";
 import { ReaderBoard } from "./reader-board";
 import {
@@ -33,7 +34,14 @@ export function LevelKey() {
 }
 
 /** What somebody else has chosen: every name at the time it takes. */
-export function SharedPlanView({ plan }: { plan: SharedPlan }) {
+export function SharedPlanView({
+  address,
+  plan,
+}: {
+  /** The page's own, without https://, for the paper version. */
+  address: string;
+  plan: SharedPlan;
+}) {
   const profile = asProfile(plan.terms);
   const evaluation = evaluateProfile(profile);
   const issues = findPlanIssues(profile, listedById);
@@ -132,6 +140,14 @@ export function SharedPlanView({ plan }: { plan: SharedPlan }) {
         <GoneCourses courses={plan.gone} nameTerm={name} />
         {count > 0 ? <PrintButton /> : null}
       </div>
+      {count > 0 ? (
+        <PlanPaper
+          address={address}
+          programme={plan.programme}
+          readOn={catalogue.builtAt}
+          terms={plan.terms}
+        />
+      ) : null}
     </>
   );
 }

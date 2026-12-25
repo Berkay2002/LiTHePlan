@@ -11,32 +11,17 @@ import {
 import { SitePage } from "@/components/site/site-page";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
-import { isSavedPlanId, loadSavedPlan } from "@/lib/saved-plan";
-import { planFromLink, planFromRow, type SharedPlan } from "@/lib/shared-plan";
+import { isSavedPlanId } from "@/lib/saved-plan";
+import { planFromLink, type SharedPlan } from "@/lib/shared-plan";
 import { termNumber } from "@/lib/term-names";
+import { openPlan, readAddress } from "./open-plan";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
-const readAddress = async (params: Props["params"]): Promise<string> => {
-  const { id } = await params;
-  try {
-    return decodeURIComponent(id);
-  } catch {
-    return id;
-  }
-};
-
-type Answer = SharedPlan | "missing" | "unavailable";
-
-const openSavedPlan = async (id: string): Promise<Answer> => {
-  const answer = await loadSavedPlan(id);
-  if (answer.status !== "found") {
-    return answer.status;
-  }
-  return planFromRow(answer.row) ?? "missing";
-};
+const addressOf = (id: string) =>
+  `${new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app").host}/profile/${id}`;
 
 const describePlan = (
   plan: SharedPlan
@@ -59,8 +44,8 @@ const describePlan = (
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const id = await readAddress(params);
-  const plan = isSavedPlanId(id) ? await openSavedPlan(id) : planFromLink(id);
+  const id = readAddress((await params).id);
+  const plan = await openPlan(id);
   const words =
     plan && typeof plan === "object"
       ? describePlan(plan)
@@ -79,8 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function SavedPlan({ id }: { id: string }) {
-  const plan = await openSavedPlan(id);
-  if (plan === "missing") {
+  const plan = await openPlan(id);
+  if (plan === null || plan === "missing") {
     return (
       <NoPlan
         title={
@@ -113,11 +98,11 @@ async function SavedPlan({ id }: { id: string }) {
       </NoPlan>
     );
   }
-  return <SharedPlanView plan={plan} />;
+  return <SharedPlanView address={addressOf(id)} plan={plan} />;
 }
 
 export default async function SharedPlanPage({ params }: Props) {
-  const id = await readAddress(params);
+  const id = readAddress((await params).id);
   if (isSavedPlanId(id)) {
     return (
       <SitePage>
@@ -139,7 +124,7 @@ export default async function SharedPlanPage({ params }: Props) {
   }
   return (
     <SitePage>
-      <SharedPlanView plan={plan} />
+      <SharedPlanView address={addressOf(id)} plan={plan} />
     </SitePage>
   );
 }
