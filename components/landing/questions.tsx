@@ -5,6 +5,10 @@ import { JsonLd } from "@/components/site/json-ld";
 import { catalogue } from "@/lib/catalogue";
 import { REPOSITORY_URL } from "@/lib/site";
 
+const admittedToMaster = inEnglish(
+  catalogue.programmes.find(({ kind }) => kind === "master")?.admission ?? ""
+);
+
 const QUESTIONS: {
   answer: string;
   /** Beside the answer on the page, where a link is of use. */
@@ -14,7 +18,7 @@ const QUESTIONS: {
 }[] = [
   {
     answer: "No.",
-    more: "A student made it. It is not affiliated with Linköping University.",
+    more: "Someone who studied at LiU made it. It is not affiliated with Linköping University.",
     question: "Is this official?",
   },
   {
@@ -39,7 +43,7 @@ const QUESTIONS: {
         Open Studieinfo
       </a>
     ),
-    more: `The university’s own pages, read on ${formatDate(catalogue.builtAt)}, for engineers admitted in ${inEnglish(catalogue.admission)}. Plans for coming terms can still change.`,
+    more: `The university’s own pages, read on ${formatDate(catalogue.builtAt)}, for engineers admitted in ${inEnglish(catalogue.admission)} and master’s students admitted in ${admittedToMaster}. Plans for coming terms can still change.`,
     question: "Where do the courses come from?",
   },
   {

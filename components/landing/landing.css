@@ -346,7 +346,7 @@
 }
 
 /*
- * The story: courses come down into their places, a second one comes down where one already stands, and one of the two
+ * The story: courses come down into their places, a second one wants a place where one already stands, and one of the two
  * moves to its other term. It is told once, by the clock, with transform and opacity alone. What appears and goes at a
  * stroke does it by visibility: opacity would press a block flat for as long as it has a say.
  */
@@ -386,28 +386,27 @@
     }
 
     .landing-rivals > .landing-half {
-      right: 18%;
       bottom: calc(50% + 2px);
+      left: 18%;
       animation:
         landing-push var(--story),
         landing-first-seen var(--story);
     }
 
     .landing-rivals > .landing-half:last-child {
-      --push: -11%;
+      --push: -100%;
 
       top: calc(50% + 2px);
-      right: 0;
+      right: 18%;
       bottom: 0;
-      left: 18%;
+      left: 0;
       animation-name: landing-push, landing-second-seen;
     }
 
     .landing-places > [data-role="rival"] {
       animation:
         landing-second var(--story),
-        landing-rival-seen var(--story),
-        landing-appear 0.15s 2.5s backwards;
+        landing-rival-seen var(--story);
     }
 
     .landing-places > [data-role="moved"] {
@@ -512,16 +511,21 @@
   }
 }
 
+/* Comes in from the side, until it touches the course that stands there. */
 @keyframes landing-second {
   0%,
   35.7% {
-    transform: translateZ(var(--fall));
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    transform: translateX(-250%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7);
   }
 
-  41.4%,
+  41.4% {
+    transform: translateX(-100%);
+  }
+
+  41.5%,
   100% {
-    transform: translateZ(0);
+    transform: none;
   }
 }
 
@@ -541,11 +545,11 @@
   }
 }
 
-/* Both give way: they start one over the other and end as far apart as the place lets them. */
+/* The first is pushed aside, the second goes on into the room below it: never one over the other. */
 @keyframes landing-push {
   0%,
   41.4% {
-    transform: translateX(var(--push, 11%));
+    transform: translateX(var(--push, -22%));
     animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   }
 

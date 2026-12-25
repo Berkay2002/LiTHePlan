@@ -48,7 +48,7 @@ export function Pair() {
         <p>
           They never clash, so no timetable warns you. LiTHePlan does, before
           you add the second one. {inPairs} of the {listedCourses.length}{" "}
-          courses have a pair like this.
+          courses can’t count together with another one here.
         </p>
         <Link className="text-link" href={compareHref([...PAIR])}>
           See the two side by side

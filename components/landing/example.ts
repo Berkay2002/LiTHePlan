@@ -26,15 +26,17 @@ import {
 import type { ListedCourse } from "@/types/course";
 import { createEmptyProfile } from "@/types/profile";
 
-/** A real plan for Computer Science and Software Engineering, 90 hp. The test beside this says what must stay true. */
+/** A real plan for Computer Science and Software Engineering, with all that the programme asks for in these terms. The test beside this says what must stay true. */
 export const EXAMPLE = {
   /** Stood in the same place as `rival` at first; its other time ends the clash. */
   moved: { from: 7, id: "TDDD04", rival: "TDTS08", to: 9 },
   plan: {
-    7: ["TDDE01", "TDTS08", "TDDD56", "TDDE45", "TDDD07"],
+    7: ["TDDE01", "TDTS08", "TGTU99", "TDDE45", "TDDD07"],
     8: ["TAOP88", "TSBK07", "TDDE07", "TDDD20", "TDDE31"],
-    9: ["TDDE15", "TDDC90", "TDDD04", "TSBB22"],
+    9: ["TDDE15", "TDDC90", "TDDD04", "TDDE19", "TDDD89"],
   } satisfies PlanCodes,
+  /** AI and Machine Learning: the programme asks for one whole profile. */
+  profile: "DAIM",
   programme: "6CMJU",
 } as const;
 
@@ -67,8 +69,6 @@ export interface Candidate {
 export interface OpenPlace extends Place {
   courses: Candidate[];
   key: string;
-  /** One or two short names of them. */
-  names: string;
 }
 
 type Found = Omit<Candidate, "against"> & {
@@ -125,17 +125,6 @@ const isAgainst = (one: Found, other: Found) => {
   );
 };
 
-/** Two names in a place stay within two lines. */
-const ROOM = 42;
-
-const shortNames = (courses: Found[]) => {
-  const [first = "", second = ""] = courses
-    .map(({ name }) => name)
-    .sort((a, b) => a.length - b.length || a.localeCompare(b));
-  const both = `${first}, ${second}`;
-  return second && both.length <= ROOM ? both : first;
-};
-
 /** The example's open places, with every course that fits in each. */
 export const openPlaces: OpenPlace[] = (() => {
   const found = MASTER_PROGRAM_TERMS.flatMap((term) =>
@@ -162,7 +151,6 @@ export const openPlaces: OpenPlace[] = (() => {
       places: one.places,
     })),
     key: placeKey(place),
-    names: shortNames(courses),
   }));
 })();
 
@@ -227,7 +215,7 @@ export const PAIR = ["TDDC17", "TNM096"] as const;
 export const CHOICE = ["TDDE16", "TEIM11"] as const;
 
 /** What a friend who opens the link has in their own plan too. */
-export const FRIENDS = ["TDDE01", "TDDD56", "TDDE07", "TDDE15"];
+export const FRIENDS = ["TDDE01", "TGTU99", "TDDE07", "TDDE15"];
 
 /** The course that is looked at closely: taken in term 7 or 9, with others that build on it. */
 export const CLOSE = "TDDE01";

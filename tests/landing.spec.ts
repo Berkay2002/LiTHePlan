@@ -58,6 +58,22 @@ test("a course goes into the example plan and comes out again", async ({
   await expect(add).toBeFocused();
 });
 
+test("an open place never names a course that no longer fits", async ({
+  page,
+}) => {
+  await raiseBoard(page);
+  const other = openPlace(page, "term 7, period 2, block 3");
+  const before = Number.parseInt((await other.textContent()) ?? "", 10);
+  await expect(other).toContainText("Abstract Algebra");
+  await openPlace(page, "term 7, period 1, block 3").click();
+  // Abstract Algebra needs this place too
+  await page
+    .getByRole("button", { name: "Add TANA21 to the example plan" })
+    .click();
+  await expect(other).toContainText(`${before - 1}`);
+  await expect(other).not.toContainText("Abstract Algebra");
+});
+
 test("the search on the start page leads to the list", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Or search" }).fill("grafik");

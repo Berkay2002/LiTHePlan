@@ -4,14 +4,17 @@ import {
   findFreeTerms,
   layoutTerm,
 } from "@/components/plan/places";
+import rules from "@/data/programme-rules.json";
 import { getCourse, listedById, listedCourses } from "@/lib/catalogue";
 import { idsAfter } from "@/lib/course-after";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { courseDetails } from "@/lib/course-details";
 import { findPlanIssues } from "@/lib/plan-checks";
+import { readGoals } from "@/lib/plan-goals";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { evaluateProfile } from "@/lib/profile-evaluation";
 import { offeringsFor } from "@/lib/programme-offerings";
+import type { ProgrammeRules } from "@/types/programme-rules";
 import {
   buildExample,
   CHOICE,
@@ -28,8 +31,10 @@ import { measurePlan } from "./ruler";
 
 vi.mock("server-only", () => ({}));
 
-const { moved, plan: codes, programme } = EXAMPLE;
+const { moved, plan: codes, profile, programme } = EXAMPLE;
 const plan = planOf(codes);
+const planned: string[] = Object.values(codes).flat();
+const programmeRules = rules as unknown as ProgrammeRules;
 
 /** The landing page tells these things with this plan. After a yearly update another course may have to take over. */
 describe("the plan on the landing page", () => {
@@ -45,6 +50,80 @@ describe("the plan on the landing page", () => {
           `${id} in term ${term}`
         ).toBe(true);
       }
+    }
+  });
+
+  it("is enough for the degree, by the sums that the site counts", () => {
+    const goals = readGoals(programmeRules)[programme];
+    const { advancedByArea, advancedCredits, totalCredits } =
+      evaluateProfile(plan);
+    expect(totalCredits).toBeGreaterThanOrEqual(goals.total);
+    expect(goals.advanced).not.toBeNull();
+    expect(advancedCredits).toBeGreaterThanOrEqual(goals.advanced ?? 0);
+    const [most] = advancedByArea.filter(({ area }) =>
+      goals.areas.includes(area)
+    );
+    expect(most.credits).toBeGreaterThanOrEqual(goals.area);
+  });
+
+  it("has all that the programme demands in terms 7 to 9, and one whole profile", () => {
+    const own = programmeRules.programmes.find(
+      ({ code }) => code === programme
+    );
+    const placesOf = (id: string) =>
+      known(id).inProgrammes.filter(({ code }) => code === programme);
+    const compulsory = listedCourses.filter(({ inProgrammes }) =>
+      inProgrammes.some(
+        ({ code, ecv, specialisation }) =>
+          code === programme &&
+          ecv === "C" &&
+          (specialisation === null || specialisation === profile)
+      )
+    );
+    // The page names it, beside "a course in optimisation"
+    expect(compulsory.map(({ id }) => id)).toContain("TDDD89");
+    expect(planned).toEqual(
+      expect.arrayContaining(compulsory.map(({ id }) => id))
+    );
+    for (const id of planned) {
+      expect(
+        placesOf(id).some(({ ecv }) => ecv !== "V"),
+        `${id} counts in the degree`
+      ).toBe(true);
+    }
+
+    const chosen = own?.profiles.find(({ code }) => code === profile);
+    expect(planned).toEqual(
+      expect.arrayContaining(chosen?.compulsory ?? ["no such profile"])
+    );
+    const inProfile = planned
+      .filter((id) =>
+        placesOf(id).some(({ specialisation }) => specialisation === profile)
+      )
+      .map(known);
+    const sum = (courses: typeof inProfile) =>
+      courses.reduce((total, { credits }) => total + credits, 0);
+    const asked = (own?.rules ?? []).filter(
+      ({ specialisations }) =>
+        !specialisations || specialisations.includes(profile)
+    );
+    const choices = asked.filter(({ kind }) => kind === "one-of");
+    expect(choices.length).toBeGreaterThan(0);
+    for (const { choose, courses = [] } of choices) {
+      expect(
+        courses.filter((id) => planned.includes(id)).length
+      ).toBeGreaterThanOrEqual(choose ?? 1);
+    }
+    const sums = asked.filter(
+      ({ kind, minCredits, specialisations }) =>
+        kind === "profile" && specialisations && minCredits
+    );
+    expect(sums).toHaveLength(1);
+    for (const { minAdvancedCredits = 0, minCredits = 0 } of sums) {
+      expect(sum(inProfile)).toBeGreaterThanOrEqual(minCredits);
+      expect(
+        sum(inProfile.filter(({ level }) => level === "avancerad nivå"))
+      ).toBeGreaterThanOrEqual(minAdvancedCredits);
     }
   });
 
@@ -76,19 +155,17 @@ describe("the plan on the landing page", () => {
   it("has open places, and something fits in each", () => {
     const open = buildExample().flatMap((term) => term.open);
     expect(open.length).toBeGreaterThan(0);
-    for (const { courses, names } of open) {
+    for (const { courses } of open) {
       expect(courses.length).toBeGreaterThan(0);
-      expect(names).not.toBe("");
     }
   });
 
   it("has as many courses for each place as the planner says", () => {
-    const planned = new Set<string>(Object.values(codes).flat());
     const counts = countPerPlace(
       listedCourses,
       programme,
       findFreeTerms(plan, listedCourses),
-      planned
+      new Set(planned)
     );
     expect(
       Object.fromEntries(
@@ -118,9 +195,11 @@ describe("the plan on the landing page", () => {
   });
 
   it("measures more than the degree asks for", () => {
-    const { area, evaluation, pieces } = measurePlan();
+    const { area, evaluation, outside, pieces } = measurePlan();
     expect(area).toBe("Datateknik");
     expect(evaluation.advancedCredits).toBeGreaterThanOrEqual(60);
+    // "All but TAOP88 count in Datateknik"
+    expect(outside).toEqual(["TAOP88"]);
     // The rulers of 30 and 60 hp lie along the first pieces, and all of those have to count
     expect(pieces).toHaveLength(15);
     expect(
@@ -139,8 +218,8 @@ describe("the other examples on the landing page", () => {
       fitting.length,
     ];
     expect(counts).toEqual([...new Set(counts)].sort((a, b) => b - a));
-    // Four stand beside each other
-    expect(fitting).toHaveLength(4);
+    // Three stand beside each other
+    expect(fitting).toHaveLength(3);
   });
 
   it("has two courses that can't both count and never clash", () => {
@@ -173,8 +252,6 @@ describe("the other examples on the landing page", () => {
   });
 
   it("shares courses with a friend", () => {
-    expect(Object.values(codes).flat()).toEqual(
-      expect.arrayContaining(FRIENDS)
-    );
+    expect(planned).toEqual(expect.arrayContaining(FRIENDS));
   });
 });

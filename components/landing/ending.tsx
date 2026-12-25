@@ -7,7 +7,7 @@ export function Ending(props: ComponentProps<typeof Start>) {
     <section className="ending">
       <h2 className="wrap">Now plan yours.</h2>
       <Start {...props} />
-      <p className="wrap">Free, and made by a student.</p>
+      <p className="wrap">Free, and made by someone who studied at LiU.</p>
     </section>
   );
 }
