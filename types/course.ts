@@ -94,52 +94,6 @@ export interface Course {
   term: string[];
 }
 
-/**
- * Type guard to validate if an object conforms to the Course interface
- */
-export function isValidCourse(course: unknown): course is Course {
-  if (!course || typeof course !== "object") {
-    return false;
-  }
-
-  const courseObj = course as Record<string, unknown>;
-
-  return (
-    typeof courseObj.id === "string" &&
-    typeof courseObj.name === "string" &&
-    typeof courseObj.credits === "number" &&
-    (courseObj.level === "grundnivå" || courseObj.level === "avancerad nivå") &&
-    Array.isArray(courseObj.term) &&
-    courseObj.term.every(
-      (t) => typeof t === "string" && ["7", "8", "9"].includes(t)
-    ) &&
-    Array.isArray(courseObj.period) &&
-    courseObj.period.every(
-      (p) => typeof p === "string" && ["1", "2"].includes(p)
-    ) &&
-    Array.isArray(courseObj.block) &&
-    courseObj.block.every(
-      (b) => typeof b === "string" && ["1", "2", "3", "4"].includes(b)
-    ) &&
-    (courseObj.pace === "100%" || courseObj.pace === "50%") &&
-    Array.isArray(courseObj.examination) &&
-    courseObj.examination.every(
-      (e) =>
-        typeof e === "string" &&
-        ["TEN", "LAB", "PROJ", "SEM", "UPG", "MUN"].includes(e)
-    ) &&
-    ["Linköping", "Norrköping", "Distans"].includes(
-      courseObj.campus as string
-    ) &&
-    Array.isArray(courseObj.programs) &&
-    (courseObj.orientations === undefined ||
-      Array.isArray(courseObj.orientations)) &&
-    (courseObj.notes === undefined ||
-      courseObj.notes === null ||
-      typeof courseObj.notes === "string")
-  );
-}
-
 /** A course as `data/courses.json` holds it: everything in `Course`, plus what only the course page needs. */
 export interface CatalogueCourse extends Course {
   content?: string;

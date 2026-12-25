@@ -2,6 +2,9 @@ import { type BrowserContext, expect, type Page } from "@playwright/test";
 
 type Terms = Record<7 | 8 | 9, string[]>;
 
+/** Where the plan has room to show all three terms at once. */
+const isComputer = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024;
+
 /**
  * What a student does on the site, in the words the site uses. When a button is renamed, this is the only file to
  * change. What the plan holds is read from the browser's storage, because that is what has to survive.
@@ -46,12 +49,47 @@ export const student = (page: Page) => {
       await expect(page).toHaveURL(/\/profile\/edit/);
     },
 
-    async chooseProgramme(name: string) {
+    /** By name, as it stands in the list on the first page. On a phone the master's programmes are under their own tab. */
+    async chooseProgramme(name: string, kind?: "master") {
+      const tab = page.locator(`input[data-kind="${kind}"]`);
+      if (kind && !isComputer(page)) {
+        await tab.locator("..").click();
+      }
       await page
-        .getByRole("combobox", { name: "Your programme" })
-        .filter({ visible: true })
+        .locator(`[data-kind="${kind ?? "civilingenjör"}"]`)
+        .getByRole("link", { name: new RegExp(`^${name} \\d+ courses`) })
         .click();
-      await page.getByRole("option", { exact: true, name }).click();
+      await expect(
+        page.getByRole("heading", { exact: true, name })
+      ).toBeVisible();
+    },
+
+    /** On a computer the filters stand above the list; on a phone they open in a sheet. */
+    async filterByPlace(place: {
+      block: number;
+      period: number;
+      term: number;
+    }) {
+      if (isComputer(page)) {
+        for (const name of [
+          `Term ${place.term}`,
+          `Period ${place.period}`,
+          `Block ${place.block}`,
+        ]) {
+          await page.getByRole("button", { exact: true, name }).click();
+        }
+        return;
+      }
+      await page.getByRole("button", { name: /^Filters/ }).click();
+      const filters = page.getByRole("dialog", { name: "Filters" });
+      for (const name of [
+        `^Term ${place.term}`,
+        `^Period ${place.period}, block ${place.block}`,
+        "^Show \\d+ course",
+      ]) {
+        await filters.getByRole("button", { name: new RegExp(name) }).click();
+      }
+      await expect(filters).toBeHidden();
     },
 
     async search(text: string) {
@@ -64,28 +102,50 @@ export const student = (page: Page) => {
         .click();
     },
 
+    /** The question a course asks when it is given in more than one term, or more than once. */
+    whenQuestion: (code: string) =>
+      page.getByRole("dialog", { name: `When will you take ${code}?` }),
+
+    async chooseTerm(code: string, term: number) {
+      await this.whenQuestion(code)
+        .getByRole("button", { name: new RegExp(`^Add to term ${term}`) })
+        .first()
+        .click();
+    },
+
     /** Finds a course by its code and adds it, answering "which term" if the site asks. */
     async findAndAdd(code: string, term: 7 | 8 | 9) {
       await this.search(code);
       await this.add(code);
-      const question = page.getByRole("dialog", {
-        name: `Which term for ${code}?`,
+      const question = this.whenQuestion(code);
+      const added = row(code).getByRole("button", {
+        name: new RegExp(`^Remove ${code}`),
       });
-      const added = page.getByText(new RegExp(`^${code} added to term`));
       await expect(question.or(added).first()).toBeVisible();
       if (await question.isVisible()) {
-        await question.getByRole("button", { name: `Term ${term}` }).click();
+        await this.chooseTerm(code, term);
       }
       await this.expectPlan({ [term]: expect.arrayContaining([code]) });
     },
 
+    /** The course as it stands in one term of the plan page. A phone shows one term at a time. */
+    async inPlan(code: string, term: number) {
+      if (!isComputer(page)) {
+        await page
+          .getByRole("button", { name: new RegExp(`^Term ${term} `) })
+          .click();
+      }
+      return page
+        .getByRole("region", { name: `Term ${term}` })
+        .getByRole("button", {
+          name: new RegExp(`^${code} |^(?!Move ).* ${code} `),
+        })
+        .first();
+    },
+
     /** Opens a course from the plan page. */
-    async openInPlan(code: string) {
-      await page
-        .getByRole("main")
-        .getByRole("button", { name: new RegExp(`^${code} `) })
-        .first()
-        .click();
+    async openInPlan(code: string, term: number) {
+      await (await this.inPlan(code, term)).click();
       const sheet = page.getByRole("dialog", { name: code });
       await expect(sheet).toBeVisible();
       return sheet;
@@ -109,15 +169,12 @@ export const student = (page: Page) => {
       await expect.poll(() => this.savedPlan()).toMatchObject(terms);
     },
 
-    /** The course codes the plan page shows. */
-    async expectShown(codes: string[]) {
-      for (const code of codes) {
-        await expect(
-          page
-            .getByRole("main")
-            .getByRole("button", { name: new RegExp(`^${code} `) })
-            .first()
-        ).toBeVisible();
+    /** The plan page shows these courses, each in its term. */
+    async expectShown(terms: Record<number, string[]>) {
+      for (const [term, codes] of Object.entries(terms)) {
+        for (const code of codes) {
+          await expect(await this.inPlan(code, Number(term))).toBeVisible();
+        }
       }
     },
   };

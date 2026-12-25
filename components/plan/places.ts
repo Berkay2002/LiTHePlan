@@ -107,7 +107,12 @@ function layoutBlock(
   both: [Course[], Course[]]
 ) {
   const [[first, ...others], second] = both;
-  if (first && others.length === 0 && second.length === 1 && second[0] === first) {
+  if (
+    first &&
+    others.length === 0 &&
+    second.length === 1 &&
+    second[0] === first
+  ) {
     layout.pieces.push({ block, course: first, span: 2, startsIn: 1 });
     return;
   }

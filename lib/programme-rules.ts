@@ -253,7 +253,8 @@ export function getRulesNaming(courseId: string): CourseRule[] {
         rule.en.includes(courseId) ||
         rule.sv.includes(courseId);
       if (listed && isNamed) {
-        const earlier = found.get(rule.sv) ?? {
+        const key = rule.sv.toLowerCase();
+        const earlier = found.get(key) ?? {
           ...toText(rule),
           programmes: [],
         };
@@ -264,7 +265,7 @@ export function getRulesNaming(courseId: string): CourseRule[] {
             url: rule.url ?? programme.url,
           });
         }
-        found.set(rule.sv, earlier);
+        found.set(key, earlier);
       }
     }
   }

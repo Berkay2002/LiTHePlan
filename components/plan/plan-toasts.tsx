@@ -35,16 +35,21 @@ export function PlanToasts() {
       return;
     }
     const [id, inTerm] = placed[0] ?? [];
+    const isSwap = removed.length > 0 && placed.length > 0;
     const term = inTerm && termNumber(inTerm);
     let message = `${removed.length} courses removed`;
-    if (id && removed.length > 0) {
-      message = `${id} is in term ${term}, ${removed.join(" and ")} is out`;
+    if (isSwap) {
+      message = `${id} added to term ${term}, ${removed.join(" and ")} removed`;
     } else if (id) {
       message = `${id} ${old.has(id) ? "moved to" : "added to"} term ${term}`;
     } else if (removed.length === 1) {
       message = `${removed[0]} removed`;
     }
-    showToast(message, { action: { label: "Undo", onClick: undo } });
+    showToast(message, {
+      action: { label: "Undo", onClick: undo },
+      // One course took another's place: what went out is never silent.
+      isAlwaysSeen: isSwap,
+    });
   }, [plan, termNumber, undo]);
 
   return null;

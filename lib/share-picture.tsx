@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 import { layoutTerm } from "@/components/plan/places";
+import { COLOURS } from "@/lib/colours";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
@@ -12,17 +13,7 @@ import type { Course } from "@/types/course";
 /** The pictures that chats show for a shared link: always the light theme, no text under 26 px. */
 export const SHARE_SIZE = { height: 630, width: 1200 };
 
-/** The light theme of app/globals.css. `next/og` can't read CSS variables. */
-export const SHARE_COLOURS = {
-  clash: "#b8143f",
-  gap: "#cac7c6",
-  ground: "#e0dedc",
-  ink: "#3e0a1c",
-  onClash: "#ffffff",
-  onInk: "#f8f5f3",
-  sheet: "#f8f7f6",
-  soft: "#69434f",
-};
+export const SHARE_COLOURS = COLOURS.light;
 
 const MARGIN = 52;
 
@@ -60,22 +51,24 @@ export async function sharePicture(children: ReactNode) {
   );
 }
 
+const LOGO = (process.env.LOGO ?? "")
+  .replaceAll("currentColor", SHARE_COLOURS.ink)
+  .replaceAll("var(--clash)", SHARE_COLOURS.clash);
+const [, logoWidth, logoHeight] =
+  LOGO.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)?.map(Number) ?? [];
+const logoScale =
+  (Number(LOGO.match(/height="([\d.]+)rem"/)?.[1]) * 29) / logoHeight;
+
 export function ShareLogo() {
   return (
-    <div
-      style={{
-        alignSelf: "flex-start",
-        borderBottom: `4px solid ${SHARE_COLOURS.ink}`,
-        display: "flex",
-        fontSize: 46,
-        letterSpacing: -0.5,
-        lineHeight: 1.1,
-      }}
-    >
-      <span style={{ fontWeight: 700 }}>LiTH</span>
-      <span style={{ color: SHARE_COLOURS.clash, fontWeight: 700 }}>e</span>
-      <span style={{ fontWeight: 300 }}>Plan</span>
-    </div>
+    // biome-ignore lint/performance/noImgElement: drawn into a picture, not on a page
+    <img
+      alt=""
+      height={logoHeight * logoScale}
+      src={`data:image/svg+xml,${encodeURIComponent(LOGO)}`}
+      style={{ alignSelf: "flex-start" }}
+      width={logoWidth * logoScale}
+    />
   );
 }
 

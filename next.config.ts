@@ -1,6 +1,35 @@
+import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
+/** The colours live in globals.css alone. What can't read CSS gets them from there, through lib/colours.ts. */
+const css = readFileSync("app/globals.css", "utf8");
+const coloursIn = (theme: string) =>
+  Object.fromEntries(
+    [
+      ...css
+        .slice(css.indexOf(`\n${theme} {`))
+        .split("}")[0]
+        .matchAll(/--([\w-]+): (#\w+);/g),
+    ].map(([, role, colour]) => [
+      role.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()),
+      colour,
+    ])
+  );
+
 const nextConfig: NextConfig = {
+  env: {
+    COLOURS_DARK: JSON.stringify(coloursIn(".dark")),
+    COLOURS_LIGHT: JSON.stringify(coloursIn(":root")),
+    LOGO: readFileSync("assets/logo.svg", "utf8").replace(/\s*\n\s*/g, ""),
+  },
+  // A shared plan's own noindex can arrive after the head, once the database has answered.
+  headers: () =>
+    Promise.resolve([
+      {
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        source: "/profile/:id",
+      },
+    ]),
   redirects: () =>
     Promise.resolve([
       // Addresses the old site gave out: to search engines, installed copies and in its own links.

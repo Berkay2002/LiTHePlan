@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { capitalise, joinWords } from "@/components/plan/places";
+import { CourseRules } from "@/components/rules/course-rules";
 import removed from "@/data/removed-courses.json";
 import { catalogue, listedCourses } from "@/lib/catalogue";
 import {
@@ -80,6 +81,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         </div>
       </div>
       <Programmes rows={programmes} />
+      <CourseRules courseId={course.id} />
       {excluded.length > 0 ? (
         <Either course={course} excluded={excluded} />
       ) : null}
@@ -277,11 +279,11 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
           ? "In one programme’s plan"
           : `In ${rows.length} programmes’ plans`}
       </h2>
-      <ul className="programmes">
+      <ul className="course-programmes">
         {joinAlike(rows).map(
           ({ code, isMaster, names, notes, parts, terms }) => (
             <li key={code}>
-              <div className="programmes-part">
+              <div className="course-programmes-part">
                 {parts.map((part, index) => (
                   <p data-ecv={part.ecv} key={part.ecv}>
                     {partText(
@@ -302,13 +304,13 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
                 ) : null}
               </div>
               <div>
-                <ul className="programmes-names">
+                <ul className="course-programmes-names">
                   {names.map((name) => (
                     <li key={name}>{name}</li>
                   ))}
                 </ul>
                 {notes.map(({ text, where }) => (
-                  <p className="programmes-note" key={text}>
+                  <p className="course-programmes-note" key={text}>
                     <q lang={languageOf(text)}>{text}</q>
                     {where ? ` (${where})` : null}
                   </p>
@@ -410,7 +412,7 @@ function Facts({ course }: { course: CatalogueCourse }) {
     <section className="course-part">
       <h2>On the university’s page</h2>
       <div>
-        <dl className="facts">
+        <dl className="studieinfo-facts">
           {facts.map(({ name, value }) => (
             <div key={name}>
               <dt>{name}</dt>

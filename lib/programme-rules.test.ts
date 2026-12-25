@@ -69,7 +69,10 @@ describe("the rules that name a course", () => {
     const rules = getRulesNaming("TANA21");
     expect(rules.length).toBeGreaterThan(0);
     expect(rules[0].programmes.length).toBeGreaterThan(0);
-    expect(new Set(rules.map(({ sv }) => sv)).size).toBe(rules.length);
+    // Chemical and Engineering Biology write the same rule with one capital letter apart.
+    expect(new Set(rules.map(({ sv }) => sv.toLowerCase())).size).toBe(
+      rules.length
+    );
   });
 
   it("is empty for a course that no rule names", () => {

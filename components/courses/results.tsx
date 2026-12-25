@@ -29,6 +29,8 @@ export function Results({
     query,
     reset,
     setFits,
+    setSort,
+    sort,
   },
   counts,
   leftOut,
@@ -67,6 +69,7 @@ export function Results({
       <ListHead
         count={found?.length ?? null}
         counts={counts}
+        countWith={countWith}
         fits={fits}
         nameTerm={nameTerm}
         onChange={change}
@@ -74,9 +77,11 @@ export function Results({
         onFits={setFits}
         onPlace={choosePlace}
         onReset={reset}
+        onSort={setSort}
         programme={programme}
         query={query}
         selected={selected}
+        sort={sort}
       />
       {named.length > 0 ? (
         <p className="list-programmes">

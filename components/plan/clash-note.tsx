@@ -10,16 +10,17 @@ export function ClashNote({ issue }: { issue: ClashIssue }) {
   if (!plan) {
     return null;
   }
-  const ways = findWaysOut(plan, issue, courses);
+  // Without the course list nobody knows which other times the student's programme has.
+  const ways = courses && findWaysOut(plan, issue, courses);
   const same = issue.courseIds.length > 2 ? "all" : "both";
   return (
     <div className="clash-note">
       <p>
         <b>Clash.</b> {joinWords(issue.courseIds)} {same} use{" "}
         {describePlaces(issue.places)}.
-        {ways.length === 0 ? " No other time for them is free." : null}
+        {ways?.length === 0 ? " No other time for them is free." : null}
       </p>
-      {ways.map(({ course, term }) => (
+      {ways?.map(({ course, term }) => (
         <button
           className="text-link"
           key={course.id}

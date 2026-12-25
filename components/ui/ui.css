@@ -1,5 +1,4 @@
 @layer components {
-  .logo,
   .code-title,
   /* Large text on a small phone: long words break, and the way out stays on the screen */
   .sheet-head > div {
@@ -13,21 +12,12 @@
   }
 
   .logo {
-    display: inline-block;
-    font-weight: 300;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    border-bottom: 0.1em solid;
+    display: block;
+    width: fit-content;
   }
 
-  .logo b {
-    font-weight: 750;
-  }
-
-  .logo-e {
-    font-weight: 750;
-    color: var(--logo-e);
+  .logo svg {
+    display: block;
   }
 
   .icon-button {
@@ -73,11 +63,15 @@
 
   .text-link {
     display: inline-block;
-    padding-block: 0.625rem;
+    padding-block: 0.6875rem;
     font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
+  }
+
+  p .text-link {
+    display: inline;
   }
 
   .mark {
@@ -225,7 +219,6 @@
 
   .figure-solid {
     fill: var(--piece);
-    stroke: var(--piece-edge);
   }
 
   .figure-open {
@@ -362,8 +355,14 @@
     margin-top: -0.5rem;
   }
 
+  .sheet-head > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .sheet-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding: 0.25rem 1rem 1.25rem;
     overflow-y: auto;
@@ -381,28 +380,20 @@
     --message: 3.5rem;
   }
 
+  /* Moved out of sight, never `visibility: hidden`: a screen reader only reads what was there before the words. */
   .toast {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
-    visibility: hidden;
     min-height: 3.5rem;
     color: var(--on-ink);
     background: var(--ink);
     translate: 0 -100%;
-    transition:
-      translate 200ms var(--ease-out),
-      visibility 200ms;
+    transition: translate 200ms var(--ease-out);
   }
 
   .toast[data-open] {
-    visibility: visible;
     translate: none;
-  }
-
-  /* Hidden to the eye only: a quiet message is still read out. */
-  .toast:not([data-open]):has(p) {
-    visibility: visible;
   }
 
   .toast-content {

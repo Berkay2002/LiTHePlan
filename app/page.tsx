@@ -1,3 +1,5 @@
+import { preload } from "react-dom";
+import { inEnglish } from "@/components/about/admission";
 import { Catalogue } from "@/components/courses/catalogue";
 import { EarlyChoice } from "@/components/courses/early-choice";
 import { SitePage } from "@/components/site/site-page";
@@ -31,7 +33,18 @@ const programmes = catalogue.programmes
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+const leftOut = (catalogue.leftOut ?? []).map((programme) => ({
+  ...programme,
+  reason: inEnglish(programme.reason),
+}));
+
 export default function Home() {
+  // The whole list, on its way while the scripts still load: a link to a search needs it for its first row.
+  preload("/courses.json", {
+    as: "fetch",
+    crossOrigin: "anonymous",
+    fetchPriority: "low",
+  });
   return (
     <SitePage>
       <EarlyChoice />
@@ -40,7 +53,7 @@ export default function Home() {
           0,
           FIRST_ROWS
         )}
-        leftOut={catalogue.leftOut ?? []}
+        leftOut={leftOut}
         options={options}
         programmes={programmes}
         terms={catalogue.terms}

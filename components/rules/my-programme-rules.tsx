@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
@@ -16,21 +15,33 @@ export function MyProgrammeRules() {
     null
   );
   const [isFailed, setIsFailed] = useState(false);
+  /** A code this browser saved, for a programme the university has dropped. */
+  const [dropped, setDropped] = useState<string | null>(null);
+
+  /** The latest choice, since the answer for an earlier one can arrive after it. */
+  const wanted = useRef(programme);
 
   const load = useCallback(async () => {
+    wanted.current = programme;
     if (!programme) {
       return;
     }
     setIsFailed(false);
     try {
       const response = await fetch(`/programme-rules/${programme}`);
+      if (response.status === 404) {
+        setDropped(programme);
+        return;
+      }
       if (!response.ok) {
         throw new Error(`The rules answered ${response.status}`);
       }
       const rules: RulesView = await response.json();
-      setView({ code: programme, rules });
+      if (wanted.current === programme) {
+        setView({ code: programme, rules });
+      }
     } catch {
-      setIsFailed(true);
+      setIsFailed(wanted.current === programme);
     }
   }, [programme]);
 
@@ -58,14 +69,14 @@ export function MyProgrammeRules() {
     <div className="rules">
       <div className="rules-head">
         <h2>What your programme asks for</h2>
-        {programme ? (
+        {programme && programme !== dropped ? (
           <p role="status">
             {isFailed ? "The rules couldn’t be loaded." : "Opening the rules"}
           </p>
         ) : (
           <p>
-            <Link href="/">Choose your programme</Link> in the course list, and
-            its own rules for the degree stand here.
+            Choose your programme above, and its own rules for the degree stand
+            here.
           </p>
         )}
         {isFailed ? (

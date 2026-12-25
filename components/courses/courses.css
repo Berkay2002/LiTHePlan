@@ -89,6 +89,7 @@
   /* What the list holds. */
   .list-title {
     display: flex;
+    flex-wrap: wrap;
     gap: 0 1rem;
     align-items: last baseline;
     justify-content: space-between;
@@ -99,7 +100,9 @@
   }
 
   .list-title h2 {
+    flex: 1 1 12rem;
     text-wrap: balance;
+    overflow-wrap: anywhere;
     view-transition-name: programme;
   }
 
@@ -113,15 +116,23 @@
     gap: 0.25rem 1rem;
     align-items: center;
     padding-bottom: 0.75rem;
+    container-type: inline-size;
   }
 
-  .list-head > .list-title {
+  .list-title {
     flex: 1 0 100%;
   }
 
+  /* On a phone its parts are the head's own. */
+  .list-top {
+    display: contents;
+  }
+
   .list-count {
+    min-width: 0;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
+    overflow-wrap: anywhere;
   }
 
   .list-count b,
@@ -138,28 +149,7 @@
   }
 
   .list-terms {
-    display: flex;
-    align-items: center;
     margin-left: auto;
-  }
-
-  .list-terms legend {
-    float: left;
-    margin-right: 0.375rem;
-  }
-
-  .list-term {
-    min-width: 2.75rem;
-    height: 2.75rem;
-    font-size: 1.375rem;
-    font-weight: 300;
-    font-stretch: 112%;
-    border-radius: var(--corner);
-  }
-
-  .list-term[aria-pressed="true"] {
-    font-weight: 700;
-    box-shadow: inset 0 0 0 2px var(--chosen);
   }
 
   .list-filters {
@@ -193,11 +183,136 @@
     align-items: baseline;
   }
 
-  /* While somebody searches on a phone the hits come first: one line says how many. */
-  .list-head[data-text] > .list-title,
-  .list-head[data-text] > .list-terms,
-  .list-head[data-text] > .switch {
+  /* On a computer the filters stand open: the long lists beside the search field, the rest in two rows. */
+  .filter-selects {
     display: none;
+  }
+
+  .filter-selects .select,
+  .sort .select {
+    height: 3rem;
+    font-size: 1rem;
+  }
+
+  .is-chosen .select {
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--chosen);
+  }
+
+  .filter-selects .field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .sort {
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+  }
+
+  .sort .field-label {
+    margin: 0;
+    font-weight: 400;
+    color: var(--soft);
+  }
+
+  .sort .select {
+    height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-weight: 600;
+    background: var(--sheet) padding-box;
+    border-block: 2px solid transparent;
+    border-radius: 3px / 5px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 4px 2rem;
+    align-items: center;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .filter-group > span {
+    color: var(--soft);
+  }
+
+  /* One strip per question, cut into its answers. */
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2px;
+  }
+
+  /* 40 px to see, 44 px to press. */
+  .toggle {
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding-inline: 0.625rem;
+    background: var(--sheet) padding-box;
+    border-block: 2px solid transparent;
+  }
+
+  .toggle:first-child {
+    border-radius: 3px 0 0 3px / 5px 0 0 5px;
+  }
+
+  .toggle:last-child {
+    border-radius: 0 3px 3px 0 / 0 5px 5px 0;
+  }
+
+  .filter-numbers .toggle {
+    font-size: 1.375rem;
+    font-weight: 300;
+    font-stretch: 112%;
+  }
+
+  .toggle[aria-pressed="true"] {
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px var(--chosen);
+  }
+
+  /* As wide as it gets when it is chosen, so that nothing beside it moves. */
+  .toggle::after {
+    display: block;
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    content: attr(data-label);
+  }
+
+  .toggle[data-none] {
+    color: var(--soft);
+  }
+
+  .filter-clear {
+    margin-left: auto;
+  }
+
+  /* While somebody searches on a phone the hits come first: one line says how many. */
+  @media (max-width: 47.99rem) {
+    .list-head[data-text] h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .list-head[data-text] > .list-title .text-link,
+    .list-head[data-text] > .list-terms,
+    .list-head[data-text] > .switch {
+      display: none;
+    }
   }
 
   /* One course on a line, or on three where the page is narrow. */
@@ -263,6 +378,10 @@
     flex-wrap: wrap;
     grid-area: facts;
     gap: 0 0.875rem;
+  }
+
+  .row-level {
+    overflow-wrap: anywhere;
   }
 
   .row-credits {
@@ -349,6 +468,7 @@
 
   .nothing {
     padding-block: 1.5rem;
+    overflow-wrap: anywhere;
   }
 
   .nothing-count {
@@ -383,12 +503,109 @@
 
   [data-list="courses"] .early-rows {
     display: block;
-    padding-top: 7rem;
+    padding-top: 7.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .strip-row > .filter-button {
+      display: none;
+    }
+
+    .strip-row > .filter-selects {
+      display: grid;
+      flex: none;
+      grid-auto-columns: 10rem;
+      grid-auto-flow: column;
+      gap: 0.5rem;
+      min-width: 20.5rem;
+    }
+
+    .strip-row > .filter-selects[data-count="3"] {
+      min-width: 31rem;
+    }
+
+    .list-top {
+      display: flex;
+      flex: 1 0 100%;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: last baseline;
+    }
+
+    .list-top > .list-title {
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
+      text-wrap: balance;
+    }
+
+    /* "Change" follows the last word of the name. */
+    .list-top h2 {
+      display: inline;
+      margin-right: 0.75rem;
+    }
+
+    .list-top > .list-count {
+      flex: none;
+      margin-right: auto;
+    }
+
+    .list-head[data-text] .list-count {
+      flex: 0 1 auto;
+    }
+
+    [data-list="courses"] .early-rows {
+      padding-top: 9.25rem;
+    }
+
+    .list-top > .switch,
+    .list-top > .sort {
+      flex: none;
+    }
   }
 
   @media (min-width: 80rem) {
-    .list-head > .list-title {
-      flex: 0 1 auto;
+    .strip-row > .filter-selects {
+      grid-auto-columns: 12rem;
+      min-width: 24.5rem;
+    }
+
+    .strip-row > .filter-selects[data-count="3"] {
+      min-width: 37rem;
+    }
+  }
+
+  /* Against the head's own width, and in its text size: large text goes on more lines instead. */
+  @container (min-width: 74rem) {
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      column-gap: 1rem;
+      justify-content: space-between;
+    }
+
+    /* The words are as wide as the longest in their column, so that the choices stand in line. */
+    .filter-group:nth-of-type(4n + 1) > span {
+      min-width: 4rem;
+    }
+
+    .filter-group:nth-of-type(4n + 2) > span {
+      min-width: 3.375rem;
+    }
+
+    .filter-group:nth-of-type(4n + 3) > span {
+      min-width: 5.625rem;
+    }
+
+    .filter-clear {
+      justify-self: start;
+      margin-left: 0;
+    }
+  }
+
+  @container (min-width: 56rem) {
+    .list-top {
+      flex-wrap: nowrap;
     }
   }
 
@@ -399,7 +616,8 @@
 
   .programme-groups {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
   }
 
   .programme-tab {
@@ -524,7 +742,6 @@
   }
 
   .left-out-list .text-link {
-    padding-block: 0.5rem;
     text-align: left;
   }
 
@@ -536,7 +753,7 @@
     .programme-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 4rem;
+      gap: 0 clamp(2rem, 5cqi, 4rem);
     }
 
     .programme-columns > .programme-group {
@@ -545,6 +762,10 @@
 
     .programme-kind {
       display: inline;
+    }
+
+    .programme-group h3 span {
+      white-space: nowrap;
     }
   }
 
@@ -570,8 +791,8 @@
 
   .options-across {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-    gap: 0 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    gap: 0 0.75rem;
   }
 
   .options-across .option {
@@ -588,6 +809,11 @@
     color: var(--soft);
   }
 
+  .option > :first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .option-count {
     font-size: 1.25rem;
     font-weight: 300;
@@ -601,22 +827,21 @@
 
   .time-picker {
     display: grid;
-    grid-template-rows: auto repeat(4, 2.75rem);
-    grid-template-columns: auto 1fr 1fr;
-    gap: 3px 0.875rem;
+    grid-template-rows: auto repeat(4, minmax(2.75rem, auto));
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: 3px min(0.875rem, 3vw);
   }
 
   .time-head,
   .time-side {
     min-height: 2.75rem;
-    padding-right: 0.75rem;
+    padding-right: min(0.75rem, 1vw);
     text-align: left;
-    white-space: nowrap;
     border-radius: var(--corner);
   }
 
   .time-head {
-    padding-left: 0.625rem;
+    padding-left: min(0.5rem, 2vw);
   }
 
   .time-head[aria-pressed="true"],
@@ -651,11 +876,16 @@
     }
 
     .row-add[aria-pressed="false"]:hover,
-    .list-term:hover,
+    .filter-selects .select:hover,
     .option:not(:disabled):hover,
     .time-place:hover,
     .filter-button:hover {
       background: var(--hover);
+    }
+
+    .toggle:hover,
+    .sort .select:hover {
+      background-color: var(--hover);
     }
 
     .time-head:hover,
@@ -668,7 +898,10 @@
   /* Beside the small plan there is room for the icon only. */
   @media (max-width: 47.99rem) {
     .strip[data-shut] .filter-word {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
   }
 
@@ -684,6 +917,10 @@
 
     .list-head {
       column-gap: 0.5rem;
+    }
+
+    .list-terms {
+      gap: 0.25rem;
     }
 
     .row-facts {
@@ -710,17 +947,12 @@
     }
 
     .list-title h2 {
+      flex: 0 1 auto;
       font-size: 1.625rem;
     }
 
     .nothing-count b {
       font-size: 4rem;
-    }
-
-    .list-head[data-text] > .list-title,
-    .list-head[data-text] > .list-terms,
-    .list-head[data-text] > .switch {
-      display: flex;
     }
   }
 

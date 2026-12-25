@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { COLOURS } from "@/lib/colours";
 
 /** For those who put the site on their home screen. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    background_color: "#e0dedc",
+    background_color: COLOURS.light.ground,
     description: "Choose your courses for terms 7, 8 and 9.",
     display: "standalone",
     icons: [
@@ -20,6 +21,6 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "LiTHePlan",
     short_name: "LiTHePlan",
     start_url: "/",
-    theme_color: "#e0dedc",
+    theme_color: COLOURS.light.ground,
   };
 }

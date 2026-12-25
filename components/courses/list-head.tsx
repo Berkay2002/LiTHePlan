@@ -1,11 +1,17 @@
 "use client";
 
 import { XIcon } from "@phosphor-icons/react";
+import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import { type Place, placeKey } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
+import { useIsWide } from "@/components/plan/use-wide";
 import { Checkbox } from "@/components/ui/checkbox";
-import type { CourseQuery } from "@/lib/course-query";
+import {
+  type CourseQuery,
+  type CourseSort,
+  EMPTY_QUERY,
+} from "@/lib/course-query";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -17,6 +23,7 @@ import {
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
 import { type ActiveFilter, listFilters } from "./active-filters";
+import { FilterBar } from "./filter-bar";
 import type { ProgrammeOption } from "./programme-choice";
 
 const PLACES: Place[] = MASTER_PROGRAM_TERMS.flatMap((term) =>
@@ -25,10 +32,15 @@ const PLACES: Place[] = MASTER_PROGRAM_TERMS.flatMap((term) =>
   )
 );
 
-/** What the list holds, and the two questions asked most: which term, and does it fit. */
+const SortSelect = dynamic(() =>
+  import("./filter-selects").then((module) => module.SortSelect)
+);
+
+/** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */
 export function ListHead({
   count,
   counts,
+  countWith,
   fits,
   nameTerm,
   onChange,
@@ -36,14 +48,17 @@ export function ListHead({
   onFits,
   onPlace,
   onReset,
+  onSort,
   programme,
   query,
   selected,
+  sort,
 }: {
   /** Null until the course list is here. */
   count: number | null;
   /** How many courses fit in each open place of the plan. */
   counts: ReadonlyMap<string, number> | null;
+  countWith: (change: Partial<CourseQuery>) => number | null;
   fits: boolean;
   nameTerm: (term: MasterProgramTerm) => number;
   onChange: (change: Partial<CourseQuery>) => void;
@@ -51,12 +66,15 @@ export function ListHead({
   onFits: (fits: boolean) => void;
   onPlace: (place: Place) => void;
   onReset: () => void;
+  onSort: (sort: CourseSort | null) => void;
   programme: ProgrammeOption | undefined;
   query: CourseQuery;
   /** The place in the plan the list is about. */
   selected: Place | null;
+  sort: CourseSort | null;
 }) {
   const { plan } = usePlan();
+  const isWide = useIsWide();
   const text = query.text.trim();
   // The term has its own buttons here.
   const filters = listFilters({ ...query, term: null }, programme, nameTerm);
@@ -92,47 +110,81 @@ export function ListHead({
 
   return (
     <div className="list-head" data-text={text ? "" : undefined}>
-      <div className="list-title">
-        <h2>
-          {programme ? shortenProgramme(programme.name) : "All programmes"}
-        </h2>
-        <button className="text-link" onClick={onChangeProgramme} type="button">
-          {programme ? "Change" : "Choose yours"}
-          <span className="sr-only"> programme</span>
-        </button>
-      </div>
-      <p aria-live="polite" className={count === 0 ? "sr-only" : "list-count"}>
-        {count === null ? (
-          <span>Loading the courses</span>
-        ) : (
-          <>
-            <b>{count}</b> <span>{describeCount(count, fits, text)}</span>
-          </>
-        )}
-      </p>
-      <fieldset className="list-terms">
-        <legend>Term</legend>
-        {MASTER_PROGRAM_TERMS.map((term) => (
+      <div className="list-top">
+        <div className="list-title">
+          <h2>
+            {programme ? shortenProgramme(programme.name) : "All programmes"}
+          </h2>
           <button
-            aria-label={`Term ${nameTerm(term)}`}
-            aria-pressed={query.term === term}
-            className="list-term"
-            key={term}
-            onClick={() =>
-              onChange({ term: query.term === term ? null : term })
-            }
+            className="text-link"
+            onClick={onChangeProgramme}
             type="button"
           >
-            {nameTerm(term)}
+            {programme ? "Change" : "Choose yours"}
+            <span className="sr-only"> programme</span>
           </button>
-        ))}
-      </fieldset>
-      {hasPlan ? (
-        <Checkbox checked={fits} onChange={onFits}>
-          Fits my plan
-        </Checkbox>
+        </div>
+        <p
+          aria-live="polite"
+          className={count === 0 ? "sr-only" : "list-count"}
+        >
+          {count === null ? (
+            <span>Loading the courses</span>
+          ) : (
+            <>
+              <b>{count}</b> <span>{describeCount(count, fits, text)}</span>
+            </>
+          )}
+        </p>
+        {isWide ? null : (
+          <fieldset className="filter-group filter-numbers list-terms">
+            <legend className="sr-only">Term</legend>
+            <span aria-hidden="true">Term</span>
+            <div className="toggles">
+              {MASTER_PROGRAM_TERMS.map((term) => (
+                <button
+                  aria-label={`Term ${nameTerm(term)}`}
+                  aria-pressed={query.term === term}
+                  className="toggle"
+                  key={term}
+                  onClick={() =>
+                    onChange({ term: query.term === term ? null : term })
+                  }
+                  type="button"
+                >
+                  {nameTerm(term)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        {hasPlan ? (
+          <Checkbox checked={fits} onChange={onFits}>
+            Fits my plan
+          </Checkbox>
+        ) : null}
+        {isWide ? (
+          <SortSelect
+            hasProgramme={programme !== undefined}
+            onChange={onSort}
+            sort={sort}
+          />
+        ) : null}
+      </div>
+      {isWide ? (
+        <FilterBar
+          countWith={countWith}
+          fits={fits}
+          nameTerm={nameTerm}
+          onChange={onChange}
+          onClear={() => {
+            onChange({ ...EMPTY_QUERY, text: query.text });
+            onFits(false);
+          }}
+          query={query}
+        />
       ) : null}
-      {filters.length > 0 && filledBy.length === 0 ? (
+      {!isWide && filters.length > 0 && filledBy.length === 0 ? (
         <FilterList filters={filters} onChange={onChange} onReset={onReset} />
       ) : null}
       {filledBy.length > 0 && selected ? (

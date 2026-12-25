@@ -21,7 +21,7 @@ export function PlanFigure({
   return (
     <svg
       aria-hidden="true"
-      className="figure plan-figure"
+      className="figure plan-mini"
       viewBox={`0 0 ${TERM * 3 + BETWEEN * 2} ${HEIGHT * 4 + GAP * 3}`}
     >
       {MASTER_PROGRAM_TERMS.map((term, index) => {

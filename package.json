@@ -33,7 +33,8 @@
     "fix": "ultracite fix",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test && playwright test -c playwright.accounts.config.ts",
+    "icons": "bun scripts/icons.ts",
     "data:build": "bun scripts/catalogue/build.ts && bun scripts/catalogue/rules.ts",
     "data:check": "bun scripts/catalogue/check.ts"
   },

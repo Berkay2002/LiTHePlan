@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { allCourses, coursesAt, programmeName } from "./helpers/courses";
+import {
+  allCourses,
+  coursesAt,
+  programmeName,
+  removedCourses,
+} from "./helpers/courses";
 import { leavePlan, planOf, student } from "./helpers/student";
 
 const COMPUTER_SCIENCE = "6CDDD";
@@ -19,12 +24,7 @@ test("finds a course by programme and place, and adds it", async ({ page }) => {
 
   await me.openCourses();
   await me.chooseProgramme(programmeName(COMPUTER_SCIENCE));
-  await page.getByRole("button", { name: /^Filters/ }).click();
-  const filters = page.getByRole("dialog", { name: "Filters" });
-  await filters.getByRole("button", { name: "Term 8" }).click();
-  await filters.getByRole("button", { name: /^Period 1, block 4/ }).click();
-  await filters.getByRole("button", { name: /^Show \d+ course/ }).click();
-  await expect(filters).toBeHidden();
+  await me.filterByPlace(place);
 
   const codes = page.locator('main li a[href^="/course/"]');
   await expect(codes).toHaveCount(expected.length);
@@ -57,8 +57,7 @@ test("a course given in two terms asks which one", async ({ page }) => {
   await me.openCourses();
   await me.search("TDDE01");
   await me.add("TDDE01");
-  const question = page.getByRole("dialog", { name: "Which term for TDDE01?" });
-  await question.getByRole("button", { name: "Term 9" }).click();
+  await me.chooseTerm("TDDE01", 9);
   await me.expectPlan({ 7: [], 9: ["TDDE01"] });
 });
 
@@ -74,8 +73,9 @@ test("two courses in the same block clash: said in the list and in the plan", as
 
   await me.findAndAdd("TSKS36", 8);
   await me.openPlan();
+  await me.expectShown({ 8: ["TSBK07", "TSKS36"] });
   await expect(page.getByRole("main")).toContainText(
-    "TSBK07 and TSKS36 share term 8, period 1, block 4."
+    "TSBK07 and TSKS36 both use period 1, block 4."
   );
 });
 
@@ -116,10 +116,7 @@ test("courses that exclude each other: keep the old one, or take the new one", a
 
   await me.add("TANA21");
   await question.getByRole("button", { name: "Take TANA21 instead" }).click();
-  await page
-    .getByRole("dialog", { name: "Which term for TANA21?" })
-    .getByRole("button", { name: "Term 9" })
-    .click();
+  await me.chooseTerm("TANA21", 9);
   await me.expectPlan({ 7: [], 9: ["TANA21"] });
 
   await me.undo();
@@ -137,11 +134,11 @@ test("moves, removes, undoes, and keeps it all after a reload", async ({
   );
   await me.openPlan();
 
-  const sheet = await me.openInPlan("TDDE01");
+  const sheet = await me.openInPlan("TDDE01", 7);
   await sheet.getByRole("button", { name: /^Move to term 9/ }).click();
   await me.expectPlan({ 7: ["TDDD04"], 9: ["TDDE01"] });
 
-  await (await me.openInPlan("TSBK07"))
+  await (await me.openInPlan("TSBK07", 8))
     .getByRole("button", { name: "Remove from the plan" })
     .click();
   await me.expectPlan({ 8: [] });
@@ -149,7 +146,7 @@ test("moves, removes, undoes, and keeps it all after a reload", async ({
   await me.expectPlan({ 7: ["TDDD04"], 8: ["TSBK07"], 9: ["TDDE01"] });
 
   await page.reload();
-  await me.expectShown(["TDDD04", "TSBK07", "TDDE01"]);
+  await me.expectShown({ 7: ["TDDD04"], 8: ["TSBK07"], 9: ["TDDE01"] });
   await me.expectPlan({ 7: ["TDDD04"], 8: ["TSBK07"], 9: ["TDDE01"] });
 });
 
@@ -173,7 +170,7 @@ test("a plan changed in one tab shows in the other", async ({
   const alsoMe = student(other);
   await alsoMe.openCourses();
   await alsoMe.findAndAdd("TSBK07", 8);
-  await me.expectShown(["TSBK07"]);
+  await me.expectShown({ 8: ["TSBK07"] });
 });
 
 test("works on when the browser refuses to save, and says so", async ({
@@ -212,25 +209,64 @@ test("a plan that can't be read is kept aside, not overwritten", async ({
   ).toBe("{broken");
 });
 
+test("a master's programme counts its terms from 1", async ({ page }) => {
+  const me = student(page);
+  await me.openCourses();
+  await me.chooseProgramme("Computer Science", "master");
+  await me.search("TDDE01");
+  await me.add("TDDE01");
+  await me
+    .whenQuestion("TDDE01")
+    .getByRole("button", { name: /^Add to term 3/ })
+    .click();
+  // Kept as term 9, like every plan before it, and called term 3 on the page.
+  await me.expectPlan({ 7: [], 9: ["TDDE01"] });
+  await me.followToPlan();
+  await me.expectShown({ 3: ["TDDE01"] });
+});
+
+test("adds a course from its own page", async ({ page }) => {
+  const me = student(page);
+  await page.goto("/course/TSBK07");
+  await page.getByRole("button", { name: /^Add/ }).first().click();
+  await me.expectPlan({ 8: ["TSBK07"] });
+});
+
+test("a course that is no longer given stays in the plan and says why", async ({
+  context,
+  page,
+}) => {
+  const gone = removedCourses.find(({ replacedBy }) => replacedBy);
+  const plan = JSON.parse(planOf(allCourses, { 7: ["TDDE01"] }));
+  plan.terms[7].push({ ...plan.terms[7][0], id: gone?.code });
+  await leavePlan(context, JSON.stringify(plan));
+  const me = student(page);
+  await me.openPlan();
+  await expect(page.getByRole("main")).toContainText(gone?.reason ?? "");
+  await expect(
+    page.getByRole("link", { name: `See ${gone?.replacedBy}` })
+  ).toBeVisible();
+  await me.expectPlan({ 7: ["TDDE01", gone?.code].sort() });
+});
+
 test.describe("plans that earlier versions saved", () => {
   const folder = "tests/fixtures/saved-plans";
   for (const file of readdirSync(folder).sort()) {
     test(file.replace(".json", ""), async ({ context, page }) => {
       const text = readFileSync(`${folder}/${file}`, "utf8");
-      const terms: Record<string, { id: string }[]> = JSON.parse(text).terms;
-      const codes = Object.values(terms).flatMap((list) =>
-        list.map(({ id }) => id)
-      );
+      const saved: Record<string, { id: string }[]> = JSON.parse(text).terms;
+      const codes = (term: number) => saved[term].map(({ id }) => id);
+      const terms = { 7: codes(7), 8: codes(8), 9: codes(9) };
       const me = student(page);
       await leavePlan(context, text);
       await me.openPlan();
-      await me.expectShown(codes);
+      await me.expectShown(terms);
 
       // Then it is an ordinary plan: something can be added, and nothing old is lost.
       await me.openCourses();
       await me.findAndAdd("TDDD20", 8);
       await me.openPlan();
-      await me.expectShown([...codes, "TDDD20"]);
+      await me.expectShown({ ...terms, 8: [...terms[8], "TDDD20"] });
     });
   }
 });
