@@ -1,5 +1,6 @@
 "use client";
 
+import { XIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 interface Message {
@@ -54,7 +55,7 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-/** The place for messages: over the header, and above the list's own row when the page has scrolled. */
+/** The place for messages: at the top of the window, instead of what stands there. */
 export function Toaster() {
   const message = useSyncExternalStore(
     subscribe,
@@ -104,6 +105,16 @@ export function Toaster() {
               type="button"
             >
               {message.action.label}
+            </button>
+          ) : null}
+          {isSeen ? (
+            <button
+              aria-label="Close the message"
+              className="icon-button"
+              onClick={() => show(null)}
+              type="button"
+            >
+              <XIcon size={20} weight="bold" />
             </button>
           ) : null}
         </div>

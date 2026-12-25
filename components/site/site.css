@@ -84,6 +84,7 @@
 
   .site-footer-inner {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem var(--columns, 2.5rem);
   }
 
@@ -100,10 +101,12 @@
     text-underline-offset: 0.2em;
   }
 
+  /* On a phone in three columns, so that no link stands alone on a line. */
   .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0 0.5rem;
+    max-width: 22.5rem;
   }
 
   .footer-links a {
@@ -136,7 +139,11 @@
     }
 
     .footer-links {
+      display: flex;
+      flex-wrap: wrap;
       grid-column: 1 / -1;
+      gap: 0 1.5rem;
+      max-width: none;
     }
   }
 

@@ -1,3 +1,4 @@
+import { FigureClash } from "@/components/ui/figure";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -58,20 +59,11 @@ export function PlanFigure({
               );
             })}
             {clashes.map(({ block, period }) => (
-              <g className="figure-clash" key={`${period}-${block}`}>
-                <rect
-                  height={HEIGHT / 2 - 0.5}
-                  width={WIDTH * 0.75}
-                  x={x(period)}
-                  y={y(block)}
-                />
-                <rect
-                  height={HEIGHT / 2 - 0.5}
-                  width={WIDTH * 0.75}
-                  x={x(period) + WIDTH * 0.25}
-                  y={y(block) + HEIGHT / 2 + 0.5}
-                />
-              </g>
+              <FigureClash
+                key={`${period}-${block}`}
+                top={y(block)}
+                x={x(period)}
+              />
             ))}
           </g>
         );
