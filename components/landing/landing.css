@@ -1,0 +1,890 @@
+@layer components {
+  /* The page is the lighter of the two greys here, so that the open places are the darker one. */
+  body:has(.landing) {
+    background: var(--page);
+  }
+
+  :root {
+    --page: var(--sheet);
+    --open: var(--ground);
+  }
+
+  .dark {
+    --page: var(--ground);
+    --open: var(--sheet);
+  }
+
+  .landing :is(h1, h2) {
+    font-family: var(--font-shoulders), var(--font-anek), sans-serif;
+    font-weight: 900;
+    font-stretch: normal;
+    letter-spacing: -0.005em;
+  }
+
+  /*
+   * The opening: words, then the plan. This much is for every browser, without movement.
+   */
+  .landing-opening {
+    --between: 0.375rem;
+    --label: 2.5rem;
+    --row: 6.25rem;
+    /* From a place in term 7 to the same one in term 9: under each other on a phone, else side by side. */
+    --to-x: 0rem;
+    --to-y: calc(800% + 6 * var(--between) + 2 * (var(--label) + 2.25rem));
+  }
+
+  .landing-words {
+    display: grid;
+    padding-block: 0.375rem 1.75rem;
+    container-type: inline-size;
+  }
+
+  .landing h1 {
+    font-size: 15.8cqi;
+    line-height: 0.9;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .landing-tall {
+    display: none;
+  }
+
+  .landing-sub {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+  }
+
+  .landing-start {
+    margin-top: 0.875rem;
+  }
+
+  /* Whoever has a plan isn't shown the other button first. */
+  :root[data-plan="saved"] .landing-start:not([data-read]) {
+    visibility: hidden;
+  }
+
+  .landing-start .button {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+    font-stretch: 112%;
+    text-align: start;
+  }
+
+  .landing-free {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--soft);
+  }
+
+  .landing-free a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .landing-telling {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .landing-telling p {
+    display: grid;
+  }
+
+  .landing-telling span {
+    grid-area: 1 / 1;
+  }
+
+  .landing-telling span[aria-hidden] {
+    opacity: 0;
+  }
+
+  .landing-telling span:first-child {
+    color: var(--clash);
+  }
+
+  .landing-story {
+    flex: none;
+    min-height: 2.75rem;
+    margin-block: -0.75rem;
+    font-weight: 400;
+    color: var(--soft);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .landing-stage {
+    padding-bottom: 4rem;
+  }
+
+  .landing-programmes {
+    padding-block: 4rem;
+  }
+
+  .landing-programmes h2 {
+    margin-bottom: 1.5rem;
+    font-size: min((100vw - 2rem) * 0.104, 4.5rem);
+    line-height: 1.02;
+  }
+
+  .landing-stage h2 {
+    margin-block: 1.5rem 1.25rem;
+    font-size: min((100vw - 2rem) * 0.131, 6.25rem);
+    line-height: 1.02;
+  }
+
+  .landing-stage h2 span {
+    white-space: nowrap;
+  }
+
+  .landing-board {
+    display: grid;
+    gap: 2.25rem;
+    container-type: inline-size;
+  }
+
+  .landing-term h3 {
+    height: var(--label);
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    white-space: nowrap;
+  }
+
+  .landing-term h3 span {
+    margin-left: 0.375rem;
+    font-size: 1rem;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: var(--soft);
+  }
+
+  .landing-places {
+    display: grid;
+    grid-template-rows: repeat(4, minmax(var(--row), auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--between);
+  }
+
+  .landing-open,
+  .landing-top {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem 0.625rem 0.625rem;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .landing-open {
+    font-size: 0.875rem;
+    color: var(--soft);
+    background: var(--open);
+  }
+
+  .landing-open b {
+    font-size: 2.25rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .landing-open small {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .landing-piece {
+    position: relative;
+  }
+
+  .landing-top {
+    height: 100%;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--on-piece);
+    background: var(--piece);
+  }
+
+  .landing-top b {
+    font-family: var(--font-shoulders), var(--font-anek), sans-serif;
+    font-size: min(2.75rem, 12.2cqi);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+
+  .landing-piece[data-basic] .landing-top {
+    color: var(--ink);
+    background: var(--page);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .landing-rivals {
+    display: none;
+    background: var(--open);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .landing-open:hover {
+      background: var(--hover);
+    }
+
+    .landing-free a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .landing-opening {
+      --row: 8rem;
+      --apart: 1.25rem;
+      --to-x: calc(400% + 2 * var(--between) + 2 * var(--apart));
+      --to-y: 0rem;
+    }
+
+    .landing-words {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 0 2.5rem;
+      padding-block: 1.5rem 2rem;
+    }
+
+    .landing h1 {
+      font-size: 9cqi;
+    }
+
+    .landing-act {
+      align-self: end;
+    }
+
+    .landing-sub {
+      margin-top: 0;
+    }
+
+    .landing-telling {
+      grid-column: 1 / -1;
+      margin-top: 1.5rem;
+    }
+
+    .landing-stage h2 {
+      font-size: min(7vw, 7rem);
+    }
+
+    /* Three terms side by side, from here on. */
+    .landing-board {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--apart);
+    }
+
+    .landing-term h3 span {
+      font-size: 0.9375rem;
+    }
+
+    .landing-open,
+    .landing-top {
+      padding: 0.5rem 0.5rem 0.625rem;
+    }
+
+    .landing-top b {
+      font-size: 4.3cqi;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .landing-opening {
+      --between: 0.5rem;
+      --row: 7.25rem;
+      --apart: 2.75rem;
+    }
+
+    .landing-open,
+    .landing-top {
+      padding: 0.625rem 0.75rem 0.75rem;
+      font-size: clamp(0.9375rem, 1.15cqi, 1.125rem);
+    }
+
+    .landing-top b {
+      font-size: 3.6cqi;
+    }
+  }
+}
+
+/*
+ * The story: courses come down into their places, a second one comes down where one already stands, and one of the two
+ * moves to its other term. It is told once, by the clock, with transform and opacity alone. What appears and goes at a
+ * stroke does it by visibility: opacity would press a block flat for as long as it has a say.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .landing-opening:not([data-still]) {
+    --story: 7s;
+
+    .landing-piece {
+      animation:
+        landing-land 0.6s var(--at) backwards,
+        landing-appear 0.15s var(--at) backwards;
+    }
+
+    .landing-rivals {
+      display: block;
+    }
+
+    .landing-rivals > .landing-piece {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      visibility: hidden;
+      animation:
+        landing-move var(--story) both,
+        landing-move-seen var(--story),
+        landing-appear 0.15s 0.2s backwards;
+    }
+
+    .landing-rivals > .landing-half {
+      right: 18%;
+      bottom: calc(50% + 2px);
+      animation:
+        landing-push var(--story),
+        landing-first-seen var(--story);
+    }
+
+    .landing-rivals > .landing-half:last-child {
+      --push: -11%;
+
+      top: calc(50% + 2px);
+      right: 0;
+      bottom: 0;
+      left: 18%;
+      animation-name: landing-push, landing-second-seen;
+    }
+
+    .landing-places > [data-role="rival"] {
+      animation:
+        landing-second var(--story),
+        landing-rival-seen var(--story),
+        landing-appear 0.15s 2.5s backwards;
+    }
+
+    .landing-places > [data-role="moved"] {
+      animation: landing-arrive var(--story);
+    }
+
+    .landing-telling span {
+      animation: landing-say var(--story);
+    }
+
+    .landing-telling span:nth-child(2) {
+      animation-name: landing-say-next;
+    }
+
+    .landing-telling span:last-child {
+      animation-name: landing-say-last;
+    }
+  }
+}
+
+/* It passes over other black blocks, and has to be told from them. */
+.landing-rivals .landing-top {
+  box-shadow: 0 0 0 3px var(--page);
+}
+
+.landing-half .landing-top {
+  color: var(--on-clash);
+  white-space: nowrap;
+  background: var(--clash);
+  box-shadow: none;
+}
+
+.landing-half .landing-top b {
+  margin-block: auto;
+}
+
+@keyframes landing-land {
+  0% {
+    transform: translateZ(7rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  72% {
+    transform: translateZ(0);
+    animation-timing-function: ease-out;
+  }
+
+  84% {
+    transform: translateZ(0.25rem);
+    animation-timing-function: ease-in;
+  }
+}
+
+/* Lands with the first of its term, stands there until the other one comes, and goes over to term 9. */
+@keyframes landing-move {
+  0%,
+  2.9% {
+    transform: translateZ(7rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  9%,
+  71.4% {
+    transform: translateZ(0);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  79% {
+    transform: translateZ(4rem);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  94% {
+    transform: translate3d(var(--to-x), var(--to-y), 4rem);
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translate3d(var(--to-x), var(--to-y), 0);
+  }
+}
+
+@keyframes landing-move-seen {
+  0%,
+  41.4%,
+  71.5%,
+  99.9% {
+    visibility: visible;
+  }
+
+  41.5%,
+  71.4%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes landing-arrive {
+  0%,
+  99.8% {
+    visibility: hidden;
+  }
+}
+
+@keyframes landing-second {
+  0%,
+  35.7% {
+    transform: translateZ(7rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  41.4%,
+  100% {
+    transform: translateZ(0);
+  }
+}
+
+@keyframes landing-rival-seen {
+  0%,
+  35.6%,
+  41.5%,
+  76% {
+    visibility: hidden;
+  }
+
+  35.7%,
+  41.4%,
+  76.1%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* Both give way: they start one over the other and end as far apart as the place lets them. */
+@keyframes landing-push {
+  0%,
+  41.4% {
+    transform: translateX(var(--push, 11%));
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  47%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes landing-first-seen {
+  0%,
+  41.4%,
+  71.5%,
+  100% {
+    visibility: hidden;
+  }
+
+  41.5%,
+  71.4% {
+    visibility: visible;
+  }
+}
+
+@keyframes landing-second-seen {
+  0%,
+  41.4%,
+  76.1%,
+  100% {
+    visibility: hidden;
+  }
+
+  41.5%,
+  76% {
+    visibility: visible;
+  }
+}
+
+@keyframes landing-say {
+  0%,
+  41.4%,
+  71%,
+  100% {
+    opacity: 0;
+  }
+
+  43%,
+  69% {
+    opacity: 1;
+  }
+}
+
+@keyframes landing-say-next {
+  0%,
+  72%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  74%,
+  94% {
+    opacity: 1;
+  }
+}
+
+@keyframes landing-say-last {
+  0%,
+  97% {
+    opacity: 0;
+  }
+}
+
+/*
+ * The turn: the plan leans back, and scrolling raises it. It follows how much of the words has left the window, so it
+ * runs both ways and can't meet them. Anything that can't do this has the flat plan under the words, from above.
+ */
+@supports (animation-timeline: view()) and (timeline-scope: --words) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
+    .landing-opening {
+      --thick: 1.25rem;
+      /* Above the plan as it ends: the second headline. */
+      --head: calc(min((100vw - 2rem) * 0.131, 6.25rem) * 2.04 + 2.5rem);
+
+      timeline-scope: --words;
+    }
+
+    .landing-words {
+      z-index: 1;
+      view-timeline: --words;
+    }
+
+    .landing-stage {
+      position: sticky;
+      top: var(--head);
+      padding-bottom: 0;
+    }
+
+    .landing-stage h2 {
+      position: absolute;
+      bottom: 100%;
+      margin-block: 0 1.25rem;
+      animation: landing-appear linear backwards;
+      animation-timeline: --words;
+      animation-range: exit 88% exit 100%;
+    }
+
+    /* Room to look at it before the page goes on. */
+    .landing-opening::after {
+      display: block;
+      height: calc(var(--head) + 4rem);
+      content: "";
+    }
+
+    .landing-stage {
+      container-type: inline-size;
+    }
+
+    .landing-board {
+      --lean: 26deg;
+      --near: 0.87;
+
+      container-type: normal;
+      transform-origin: 0 0;
+      /* Not `both`: when it has risen it is an ordinary, flat part of the page again, with sharp text. */
+      animation: landing-rise linear backwards;
+      animation-timeline: --words;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .landing-board,
+    .landing-term,
+    .landing-places,
+    .landing-rivals,
+    .landing-piece {
+      transform-style: preserve-3d;
+    }
+
+    .landing-top {
+      transform: translateZ(var(--thick));
+    }
+
+    /* The front of a course, and the side that is seen from the middle. */
+    .landing-piece::before,
+    .landing-piece::after {
+      position: absolute;
+      top: 0;
+      content: "";
+      background: var(
+        --edge,
+        color-mix(in srgb, var(--piece) 78%, var(--taken))
+      );
+      transform-origin: 0 0;
+    }
+
+    .landing-piece::before {
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: var(--thick);
+      transform: translateZ(var(--thick)) rotateX(-90deg);
+    }
+
+    .landing-piece::after {
+      left: 100%;
+      width: var(--thick);
+      height: 100%;
+      background: var(
+        --side,
+        color-mix(in srgb, var(--piece) 62%, var(--taken))
+      );
+      transform: translateZ(var(--thick)) rotateY(90deg);
+    }
+
+    .landing-piece[data-period="2"]::after {
+      left: 0;
+    }
+
+    .landing-half {
+      --edge: color-mix(in srgb, var(--clash) 78%, #000);
+      --side: color-mix(in srgb, var(--clash) 62%, #000);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) and (
+      min-height: 30rem
+    ) {
+    .landing-opening {
+      --head: calc(min(7vw, 7rem) + 3.5rem);
+    }
+
+    .landing-board {
+      --lean: 24deg;
+      --near: 0.87;
+    }
+
+    /* Term 7 stands left of the middle and term 9 right of it, whole. */
+    [data-term="7"] .landing-piece::after {
+      left: 100%;
+    }
+
+    [data-term="9"] .landing-piece::after {
+      left: 0;
+    }
+  }
+
+  /*
+   * On a computer the first screen is the words at the left and term 7 at the right. When the words have gone, the
+   * camera draws back until all three terms stand in front of you.
+   */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (
+      min-height: 34rem
+    ) {
+    .landing-opening {
+      --unit: min(1vw, 16px, 1.75svh);
+      --top: 3.5svh;
+      --title: min((100vw - 5rem) * 0.0775, 7.35rem);
+      --row: clamp(6.25rem, 25svh - var(--title) / 4 - 3.75rem, 10rem);
+
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .landing-words {
+      grid-area: 1 / 1;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-self: start;
+      min-height: 88svh;
+      padding-block: calc(var(--top) + 1rem) 2rem;
+      pointer-events: none;
+      animation: landing-leave linear both;
+      animation-timeline: --words;
+      animation-range: exit 0% exit 20%;
+    }
+
+    .landing-words > :is(.landing-act, .landing-telling) > * {
+      pointer-events: auto;
+    }
+
+    .landing-tall {
+      display: inline;
+    }
+
+    .landing-flat {
+      display: none;
+    }
+
+    .landing h1 {
+      font-size: calc(var(--unit) * 10.5);
+      line-height: 0.87;
+    }
+
+    .landing-act {
+      grid-area: 2 / 1;
+      align-self: start;
+      width: min(27.5rem, 100%);
+      margin-top: calc(var(--unit) * 1.8);
+    }
+
+    .landing-sub {
+      font-size: clamp(1.0625rem, var(--unit) * 1.7, 1.75rem);
+    }
+
+    .landing-start {
+      margin-top: calc(var(--unit) * 1.8);
+    }
+
+    .landing-telling {
+      grid-area: 1 / 2;
+      align-self: start;
+      margin: 0 1.5rem 0 1rem;
+      font-size: 1.25rem;
+    }
+
+    .landing-story {
+      font-size: 1rem;
+    }
+
+    .landing-stage {
+      top: 0;
+      grid-area: 1 / 1 / 3;
+      align-self: start;
+      min-height: 100svh;
+      padding-top: var(--top);
+    }
+
+    .landing-opening::after {
+      grid-row: 2;
+      height: 118svh;
+    }
+
+    .landing-stage h2 {
+      position: static;
+      height: var(--title);
+      margin-block: 0 2.25rem;
+      font-size: var(--title);
+      animation-range: exit 80% exit 94%;
+    }
+
+    .landing-board {
+      --lean: 22deg;
+
+      animation-name: landing-draw-back;
+      animation-range: exit 16% exit 90%;
+    }
+
+    .landing-term {
+      animation: landing-appear linear backwards;
+      animation-timeline: --words;
+      animation-range: exit 54% exit 70%;
+    }
+
+    [data-term="9"] {
+      animation-range: exit 87% exit 98%;
+    }
+
+    [data-term="7"] {
+      animation: none;
+    }
+
+    /* The side that is seen from the middle of term 7. */
+    [data-term="7"] .landing-piece[data-period="2"]::after {
+      left: 0;
+    }
+  }
+  /* Names take three lines here. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (
+      max-width: 78rem
+    ) {
+    .landing-opening {
+      --row: 7.75rem;
+    }
+  }
+}
+
+@keyframes landing-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes landing-leave {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    transform: translate(50cqi, 0) perspective(105rem) rotateX(var(--lean))
+      scale3d(var(--near), var(--near), 1) translateX(-50%);
+  }
+
+  to {
+    transform: translate(50cqi, 0) perspective(105rem) rotateX(0deg)
+      scale3d(1, 1, 0.01) translateX(-50%);
+  }
+}
+
+@keyframes landing-draw-back {
+  from {
+    transform: translate(75.5cqi, calc(3.25rem - var(--title)))
+      perspective(135rem) rotateX(var(--lean)) scale3d(1.37, 1.37, 1)
+      translateX(-16%);
+  }
+
+  to {
+    transform: translate(50cqi, 0) perspective(135rem) rotateX(0deg)
+      scale3d(1, 1, 0.01) translateX(-50%);
+  }
+}
