@@ -145,7 +145,7 @@ export function TermList({
             ))}
             {here.map(({ course }) => (
               <p className="list-continues" key={course.id}>
-                {course.id} {course.name} goes on here from the term before,{" "}
+                {course.id} {course.name} continues here from the term before,{" "}
                 {describeCredits(course, true)}.
               </p>
             ))}

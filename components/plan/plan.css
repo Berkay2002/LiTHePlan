@@ -5,6 +5,12 @@
   }
 }
 
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}
+
 @layer components {
   .piece-code,
   .gap-count,
@@ -246,6 +252,10 @@
     font-weight: 700;
   }
 
+  .sum-total {
+    flex-wrap: wrap;
+  }
+
   .sum-total b {
     font-size: 3.5rem;
     line-height: 0.85;
@@ -268,6 +278,12 @@
   [data-plan="saved"] .plan[data-waiting] > :not(.plan-head),
   [data-plan="saved"] .plan[data-waiting] .sums {
     visibility: hidden;
+  }
+
+  /* A plan from an earlier version is about to be redrawn, with a note above it. On a slow network it shows as it is. */
+  .plan[data-redrawn] > :not(.plan-head) {
+    visibility: hidden;
+    animation: show 0s 3s forwards;
   }
 
   @media (min-width: 44rem) {
@@ -357,7 +373,7 @@
   /* ---------- One term at a time on a phone ---------- */
   .term-tabs-track {
     position: sticky;
-    top: var(--message, 0px);
+    top: 0;
     z-index: 20;
     container-type: inline-size;
     background: var(--ground);
@@ -418,7 +434,7 @@
     }
 
     .term-tabs b {
-      font-size: min(1rem, 8cqi);
+      font-size: min(1rem, 7.5cqi);
     }
   }
 
@@ -553,16 +569,16 @@
     margin-top: 3px;
   }
 
-  /* Two courses in one place are one shape: they can't both stay there. */
-  .piece[data-clash] + .piece[data-clash] {
-    margin-top: -3px;
-    border-top: 1px solid var(--on-clash);
+  /* Two courses in one place: pushed apart, as in every drawing of a clash. */
+  .piece[data-clash]:nth-child(odd) {
+    margin-right: 2.25rem;
     border-start-start-radius: 0;
-    border-start-end-radius: 0;
+    border-end-start-radius: 0;
   }
 
-  .piece[data-clash]:has(+ .piece[data-clash]) {
-    border-end-start-radius: 0;
+  .piece[data-clash]:nth-child(even) {
+    margin-left: 2.25rem;
+    border-start-end-radius: 0;
     border-end-end-radius: 0;
   }
 
@@ -624,13 +640,16 @@
 
   .large-label {
     padding-bottom: 0.25rem;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 2vw);
     color: var(--soft);
+  }
+
+  .large-blocks {
+    margin-right: -0.375rem;
   }
 
   .large-block {
     padding-top: 0.5rem;
-    margin-right: -0.625rem;
   }
 
   .large .gap,
@@ -638,6 +657,7 @@
     padding: 0.5rem 0.75rem;
   }
 
+  /* Its words measure themselves against it (cqi): the widest code and the longest word stand whole in a narrow column. */
   .large .piece {
     display: flex;
     flex-flow: row wrap;
@@ -645,20 +665,27 @@
     align-content: flex-start;
     align-items: baseline;
     justify-content: space-between;
+    container-type: inline-size;
   }
 
   .large .piece-code {
-    font-size: 1.375rem;
+    font-size: min(1.375rem, 22cqi);
     line-height: 1.15;
   }
 
   .large .piece-credits {
     display: inline;
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 22cqi);
+  }
+
+  .large .piece-note {
+    font-size: min(0.875rem, 22cqi);
   }
 
   .large .piece-name {
     flex-basis: 100%;
+    min-width: 0;
+    font-size: min(1rem, 18.5cqi);
     line-height: 1.2;
     overflow-wrap: break-word;
   }
@@ -716,11 +743,11 @@
   }
 
   .large .clash .piece-code {
-    font-size: 1.125rem;
+    font-size: min(1.125rem, 22cqi);
   }
 
   .large .clash .piece-name {
-    font-size: 0.9375rem;
+    font-size: min(0.9375rem, 18.5cqi);
   }
 
   .large-unplaced {
@@ -783,6 +810,12 @@
     background: var(--sheet);
   }
 
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .large .piece {
+      padding-inline: 0.5rem;
+    }
+  }
+
   /* ---------- Computer ---------- */
   @media (min-width: 64rem) {
     .plan-head {
@@ -810,13 +843,13 @@
     }
 
     .sum {
-      font-size: 1.125rem;
+      font-size: min(1.125rem, 2.4vw);
     }
 
     .sum-total b,
     .sum-parts .sum-advanced b {
       min-width: 0;
-      font-size: clamp(4rem, 6vw, 5.5rem);
+      font-size: min(6vw, 5.5rem);
       line-height: 0.85;
       letter-spacing: -0.03em;
     }

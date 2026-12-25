@@ -30,8 +30,7 @@ export function PlanToasts() {
     }
     const removed = [...old.keys()].filter((id) => !now.has(id));
     const placed = [...now].filter(([id, term]) => old.get(id) !== term);
-    // More than one placed at once is a whole plan copied: the page that does it says so itself.
-    if (removed.length + placed.length === 0 || placed.length > 1) {
+    if (removed.length + placed.length === 0) {
       return;
     }
     const [id, inTerm] = placed[0] ?? [];
