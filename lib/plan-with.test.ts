@@ -50,6 +50,18 @@ describe("weighCourse", () => {
   });
 });
 
+describe("a course that can't count together with one in the plan", () => {
+  it("adds nothing to the sums", () => {
+    const { after, before } = weighCourse(
+      addCourseToProfile(empty, get("TANA21"), 7),
+      get("TANA24"),
+      9
+    );
+    expect(before.totalCredits).toBe(6);
+    expect(after.totalCredits).toBe(6);
+  });
+});
+
 describe("listCompulsory", () => {
   it("has a list for each specialisation where it is compulsory", () => {
     const lists = listCompulsory(get("TDDE01"), courses);

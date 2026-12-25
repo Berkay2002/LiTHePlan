@@ -94,6 +94,11 @@
     letter-spacing: -0.02em;
   }
 
+  /* Room for the plan, until the browser has read whether there is one. */
+  .where[data-waiting] .plan-figure {
+    visibility: hidden;
+  }
+
   .plan-figure {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

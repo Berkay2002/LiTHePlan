@@ -43,7 +43,7 @@ const blocksOf = (file: string, term: 7 | 8 | 9, id: string) => {
 describe.each(files)("plan saved as %s", (file) => {
   const saved = JSON.parse(read(file));
 
-  it("opens with every course in its term and the same credits", () => {
+  it("opens with every course in its term, and the credits that count", () => {
     const { items, store } = open(read(file));
     const { plan, saved: isSaved } = store.getSnapshot();
 
@@ -52,7 +52,11 @@ describe.each(files)("plan saved as %s", (file) => {
         saved.terms[term].map(({ id }: Course) => id)
       );
     }
-    expect(plan.metadata.total_credits).toBe(saved.metadata.total_credits);
+    // Before December 2026 both of two courses that can't count together were in the sum
+    const bothCounted = file.startsWith("2-") ? 6 : 0;
+    expect(plan.metadata.total_credits).toBe(
+      saved.metadata.total_credits - bothCounted
+    );
     expect(isSaved).toBe(true);
     expect(items.has(PLAN_BACKUP_KEY)).toBe(false);
   });

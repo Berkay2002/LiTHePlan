@@ -1,3 +1,4 @@
+import { findLeftOut } from "@/lib/plan-exclusions";
 import {
   MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
   MASTER_PROGRAM_TARGET_CREDITS,
@@ -36,6 +37,8 @@ export interface ProfileEvaluation {
   errors: string[];
   isComplete: boolean;
   isValid: boolean;
+  /** Left out of every sum, because a course they can't count together with is in it. */
+  leftOut: string[];
   meetsAdvancedRequirement: boolean;
   metadata: StudentProfile["metadata"];
   remainingCredits: number;
@@ -106,8 +109,15 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
   const courseIds = new Set<string>();
   const programCredits = new Map<string, number>();
   const areaCredits = new Map<string, number>();
-  const uncountedCourses: string[] = [];
   const termEvaluations: ProfileTermEvaluation[] = [];
+  const everyCourse = MASTER_PROGRAM_TERMS.flatMap(
+    (term) => getProfileTermCourses(profile, term) ?? []
+  );
+  const uncountedCourses = everyCourse
+    .filter((course) => !countsInDegree(course))
+    .map(({ id }) => id);
+  const leftOut = findLeftOut(everyCourse.filter(countsInDegree));
+  const notInSums = new Set([...uncountedCourses, ...leftOut]);
 
   let totalCredits = 0;
   let advancedCredits = 0;
@@ -146,8 +156,7 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
       }
 
       totalCourses += 1;
-      if (!countsInDegree(course)) {
-        uncountedCourses.push(course.id);
+      if (notInSums.has(course.id)) {
         continue;
       }
 
@@ -212,6 +221,7 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
     errors,
     isComplete: totalCredits >= MASTER_PROGRAM_TARGET_CREDITS,
     isValid,
+    leftOut: [...leftOut],
     meetsAdvancedRequirement:
       advancedCredits >= MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
     metadata: {
@@ -224,7 +234,7 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
     topPrograms,
     totalCourses,
     totalCredits,
-    uncountedCourses,
+    uncountedCourses: [...new Set(uncountedCourses)],
     warnings,
   };
 }
