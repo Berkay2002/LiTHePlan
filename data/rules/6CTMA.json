@@ -9,7 +9,8 @@
       "heading": "Examenskrav",
       "sv": "För att uppfylla krav för civilingenjörsexamen i teknisk matematik 300 hp, ska studenten med godkänt resultat, ha fullgjort: … valbara kurser i programplanen så att kravet på 300 hp uppnås",
       "en": "For the degree you must pass 300 hp, filled up with elective courses from the programme plan.",
-      "minCredits": 300
+      "minCredits": 300,
+      "includesThesis": true
     },
     {
       "kind": "compulsory",
@@ -200,8 +201,8 @@
     {
       "kind": "access",
       "heading": "Tillträdeskrav till högre termin eller kurser",
-      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren.",
-      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor.",
+      "sv": "För tillträde till kurs på termin 7 krävs minst 150 hp inom programmets första 6 terminer senast den första augusti. De studenter som inte uppfyller kraven ska göra en individuell plan hos studievägledaren. I första hand ska de icke avklarade kurserna från termin 1-6 inplaneras. Planering ska ske enligt programnämndens riktlinjer.",
+      "en": "To take courses in term 7 you need at least 150 hp from the programme's first 6 terms by 1 August. Students who don't meet this must make an individual plan with the study counsellor. The unfinished courses from terms 1 to 6 come first in it, and it must follow the programme board's guidelines.",
       "minCredits": 150
     },
     {
@@ -214,7 +215,7 @@
   "remarks": [
     "The master profile's \"Minst 4 kurser på avancerad nivå\" has no `choose`: the text gives no list, only \"de inom profilen föreslagna kurserna\", and only courses at avancerad nivå in the plan of the chosen master profile count.",
     "Business list: the syllabus names TEAE01 and TEAE05. The note on TEAE01 in term 9 says instead \"Alternativobligatorisk med TEIO94 Entreprenörskap och idéutveckling (Gäller ej inriktningen Finansiell matematik. För den inriktningen är TEAE01 obligatorisk)\". TEIO94 isn't in the plan, while TEAE05 is marked O/V there and refers to the syllabus. The rule follows the syllabus.",
-    "The English page gives TMBA and TMSO the same name, \"Master Profile in Computational Mathematics and Analysis\". The syllabus calls TMSO \"Mathematical Statistics and Optimization\".",
+    "The English page calls TMSO \"Master Profile in Mathematical Statistics and Optimization\" in semester 7 and gives it TMBA's name in semesters 8 and 9. The build takes the name that is its own.",
     "TIBM: TBMT09 is compulsory but struck through in the plan (term 8), with no other term.",
     "The syllabus says that the master profile contains a course on sustainable development and the technical specialisation at least one project course. In the plan these are compulsory (TAMS48 in both master profiles) or O/V, so they have no rules of their own.",
     "There is no list on society and sustainability (MTS) with a minimum in this syllabus, unlike 6CYYY and 6CMED.",

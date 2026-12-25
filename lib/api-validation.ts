@@ -20,7 +20,7 @@ const CourseSchema = z.object({
   period: z.array(z.string()),
   block: z.array(z.string()),
   pace: z.enum(["100%", "50%"]),
-  examination: z.array(z.enum(["TEN", "LAB", "PROJ", "SEM", "UPG"])),
+  examination: z.array(z.enum(["TEN", "LAB", "PROJ", "SEM", "UPG", "MUN"])),
   campus: z.enum(["Linköping", "Norrköping", "Distans"]),
   programs: z.array(z.string()),
   orientations: z.array(z.string()),
