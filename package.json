@@ -21,34 +21,21 @@
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "lightningcss": "^1.32.0",
-    "lint-staged": "^16.4.0",
-    "supabase": "^2.78.1",
     "tailwindcss": "^4.3.0",
     "typescript": "^5.9.3",
     "ultracite": "7.8.2",
     "vitest": "^4.1.8"
   },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "bunx ultracite fix"
-    ]
-  },
   "name": "litheplan",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "typecheck": "tsc --noEmit",
     "start": "next start",
-    "lint": "ultracite check",
-    "lint:fix": "ultracite fix",
-    "format": "ultracite fix",
     "check": "ultracite check",
-    "test": "playwright test",
-    "test:ui": "playwright test --ui",
-    "test:unit": "vitest run",
-    "test:chromium": "playwright test --project=chromium",
-    "test:report": "playwright show-report",
     "fix": "ultracite fix",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
     "data:build": "bun scripts/catalogue/build.ts && bun scripts/catalogue/rules.ts",
     "data:check": "bun scripts/catalogue/check.ts"
   },
