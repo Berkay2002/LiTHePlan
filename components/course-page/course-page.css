@@ -70,6 +70,12 @@
     text-wrap: balance;
   }
 
+  @media (max-width: 63.99rem) {
+    .course-first:not([data-several]) {
+      padding-bottom: 0;
+    }
+  }
+
   .course-first:not([data-several]) .ways-yours {
     order: 1;
   }
@@ -139,6 +145,10 @@
     --place: 3.25rem;
     --seam: min(1.25rem, 5vw);
     --row-seam: 3px;
+    /* A code is 4.5 times as wide as it is high, and has to fit in half the board. */
+    --label: 3rem;
+    --code: calc((100cqi - var(--label) - 2rem - 2 * var(--seam)) / 9);
+    --shift: 22%;
     display: grid;
     grid-template-rows: auto repeat(4, minmax(var(--place), auto));
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
@@ -196,7 +206,7 @@
   }
 
   .time-slab b {
-    font-size: min(1.5rem, 8.4cqi);
+    font-size: min(1.5rem, var(--code));
     font-weight: 700;
     font-stretch: 112%;
     letter-spacing: -0.01em;
@@ -212,34 +222,61 @@
     margin-top: 0.25rem;
   }
 
-  .time-rival {
+  .time-others,
+  .time-shared {
     display: grid;
-    align-content: start;
-    padding: 0.375rem 0.5rem;
-    overflow: hidden;
-    font-size: min(1rem, 5cqi);
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .time-rival,
+  .time-own {
+    padding: 0.1875rem min(0.5rem, 3cqi);
+    font-size: min(1rem, 0.78 * var(--code));
     font-weight: 600;
-    line-height: 1.1;
-    color: var(--ink);
-    background: var(--taken);
+    font-stretch: 112%;
+    line-height: 1.3;
     border-radius: var(--corner);
   }
 
+  .time-rival {
+    background: var(--taken);
+  }
+
   .dark .time-rival {
-    color: var(--on-clash);
+    color: var(--on-ink);
   }
 
-  /* Two in one place: they share its width, so that neither lies on the other. */
-  .time-slab[data-half] {
-    margin-right: 45%;
+  .time-own {
+    font-weight: 700;
   }
 
-  .time-rival[data-half] {
-    margin-left: calc(55% + 3px);
+  /* Several in one place are pushed apart, as in the plan: none of them has it to itself. */
+  .time-shared > :nth-child(odd) {
+    margin-right: var(--shift);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
   }
 
-  .time-slab[data-clash],
-  .time-rival[data-clash] {
+  .time-shared > :nth-child(even) {
+    margin-left: var(--shift);
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  /* The bracket to the second period begins at the course's own piece. */
+  .time-shared[data-step] > :nth-child(odd) {
+    margin-right: 0;
+    margin-left: var(--shift);
+  }
+
+  .time-shared[data-step] > :nth-child(even) {
+    margin-right: var(--shift);
+    margin-left: 0;
+  }
+
+  .time-shared[data-clash] > * {
     color: var(--on-clash);
     background: var(--clash);
     box-shadow: none;
@@ -339,20 +376,25 @@
     line-height: 1.3;
   }
 
-  .course-text p + p {
+  .course-text :is(p, ul) + :is(p, ul) {
     margin-top: 0.375rem;
   }
 
-  .course-text [data-point] {
-    padding-left: 0.5em;
-    text-indent: -0.5em;
+  .course-text ul {
+    padding-left: 1.125rem;
+    list-style: disc;
   }
 
-  .course-text .course-lead + p {
+  .course-text li + li {
+    margin-top: 0.25rem;
+  }
+
+  .course-text .course-lead + * {
     margin-top: 0.75rem;
   }
 
-  .course-text summary {
+  .course-text summary,
+  .course-rules summary {
     width: fit-content;
     padding-block: 0.625rem;
     font-weight: 500;
@@ -362,7 +404,8 @@
     list-style: none;
   }
 
-  .course-text summary::-webkit-details-marker {
+  .course-text summary::-webkit-details-marker,
+  .course-rules summary::-webkit-details-marker {
     display: none;
   }
 
@@ -370,7 +413,7 @@
     display: none;
   }
 
-  /* Codes of which one can count, as large as the page's own */
+  /* Codes that can't count together with the page's own */
   .either {
     display: grid;
     gap: 0.75rem;
@@ -388,10 +431,6 @@
     font-weight: 300;
     font-stretch: 112%;
     line-height: 1.375;
-  }
-
-  b.either-code {
-    font-weight: 700;
   }
 
   a.either-code {
@@ -532,8 +571,8 @@
   .beside {
     display: grid;
     grid-template-rows: auto repeat(4, minmax(5.25rem, auto));
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.25rem;
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: 0 min(1.25rem, 5vw);
   }
 
   .beside-places {
@@ -541,7 +580,11 @@
     grid-template-rows: subgrid;
     grid-template-columns: subgrid;
     grid-row: 2 / -1;
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
+  }
+
+  .beside .time-block {
+    padding-top: 0.6875rem;
   }
 
   .beside a {
@@ -559,6 +602,14 @@
     font-weight: 300;
     font-stretch: 112%;
     line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  /* One course through both periods: its line isn't broken between them. */
+  .beside-through {
+    box-shadow: inset 0 -1px 0 var(--rule);
   }
 
   .beside-places .beside-own {
@@ -692,11 +743,12 @@
     }
 
     .ways:not([data-count="1"]) .time-board :is(.time-period, .time-block),
-    .ways:not([data-count="1"]) .time-board :is(.time-slab, .time-rival) > * {
+    .ways:not([data-count="1"]) .time-slab > * {
       display: none;
     }
 
-    .ways:not([data-count="1"]) .time-rival {
+    .ways:not([data-count="1"]) :is(.time-rival, .time-own) {
+      padding: 0;
       font-size: 0;
     }
   }
@@ -718,6 +770,10 @@
       grid-template-rows: auto 1fr;
     }
 
+    .ways:not([data-count="1"]) .time-board {
+      --label: 2.25rem;
+    }
+
     .ways:not([data-count="1"]) .time-block:not(.time-corner) span {
       display: none;
     }
@@ -726,8 +782,8 @@
       display: block;
     }
 
-    .ways:not([data-count="1"]) .time-slab:not([data-half]) b {
-      font-size: min(2.25rem, 8.4cqi);
+    .ways:not([data-count="1"]) .time-slab b {
+      font-size: min(2.25rem, var(--code));
     }
 
     /* The drawing says it; only words that add something are left to see. */
@@ -787,9 +843,21 @@
     }
   }
 
-  /* Half a place holds a code of half the size. */
-  .way .time-slab[data-half] b {
-    font-size: min(1.375rem, 4.4cqi);
+  /* Three terms side by side with little room: the pieces need it more than the air between them. */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .ways[data-count="3"] {
+      gap: 2.5rem 1.5rem;
+    }
+
+    .ways[data-count="3"] .time-board {
+      --seam: 0.5rem;
+      --shift: 8%;
+    }
+
+    .ways[data-count="3"] :is(.time-rival, .time-own) {
+      padding-inline: 0.25rem;
+      font-size: calc(0.92 * var(--code));
+    }
   }
 
   @media (min-width: 64rem) {
@@ -862,7 +930,7 @@
     .ways[data-count="1"] .way-text {
       grid-row: 3;
       grid-column: 1;
-      align-self: end;
+      align-self: start;
       width: min(100%, 22rem);
     }
 
@@ -958,8 +1026,14 @@
       padding: 0.625rem 0.75rem;
     }
 
-    .ways[data-count="1"] .time-slab:not([data-half]) b {
-      font-size: min(3.25rem, 7.4cqi);
+    .ways[data-count="1"] .time-slab b {
+      font-size: min(3.25rem, var(--code));
+    }
+
+    .ways[data-count="1"] :is(.time-rival, .time-own) {
+      padding-inline: 0.75rem;
+      font-size: min(1.375rem, 0.78 * var(--code));
+      line-height: 1.6;
     }
 
     .ways[data-count="1"] .time-slab span {

@@ -12,15 +12,18 @@ import {
   groupProgrammes,
   joinAlike,
   languageOf,
+  leadOf,
   listWays,
   type Neighbour,
   noticeOf,
   type ProgrammePart,
   type ProgrammeRow,
   partInWords,
+  readLines,
   splitText,
   teachingInWords,
 } from "@/lib/course-page";
+import { EMPTY_QUERY, findCourses, writeQuery } from "@/lib/course-query";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { CatalogueCourse, Offering, RemovedCourse } from "@/types/course";
 import { CourseWays } from "./course-ways";
@@ -100,7 +103,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
   );
 }
 
-/** Courses of which one can count, their codes as large as the choice is. */
+/** The university says this of one course and another, never of the others among themselves: only this one is named above. */
 function Either({
   course,
   excluded,
@@ -110,12 +113,8 @@ function Either({
 }) {
   return (
     <section className="course-part">
-      <h2>Only one of these counts in a degree</h2>
+      <h2>Can’t count in the same degree as {course.id}</h2>
       <ul className="either">
-        <li>
-          <b className="either-code">{course.id}</b>
-          <span>This course</span>
-        </li>
         {excluded.map(({ id, name, onSite }) => (
           <li key={id}>
             {onSite ? (
@@ -137,21 +136,22 @@ function Either({
   );
 }
 
-/** The university's texts are lines, some of them points in a list. */
 const Lines = ({ text }: { text: string }) =>
-  text
-    .split("\n")
-    .filter((line) => line.trim())
-    .map((line) => (
-      <p data-point={line.startsWith("•") ? "" : undefined} key={line}>
-        {line}
-      </p>
-    ));
+  readLines(text).map((part) =>
+    typeof part === "string" ? (
+      <p key={part}>{part}</p>
+    ) : (
+      <ul key={part[0]}>
+        {part.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    )
+  );
 
 function LongText({ lead, text }: { lead?: boolean; text: string }) {
-  const [first, after] =
-    lead && !text.startsWith("•") ? splitText(text, 140) : ["", text];
-  const [start, rest] = splitText(after);
+  const first = lead ? leadOf(text) : "";
+  const [start, rest] = splitText(text.slice(first.length));
   return (
     <div className="course-text" lang={languageOf(text)}>
       {first ? <p className="course-lead">{first}</p> : null}
@@ -339,6 +339,33 @@ function Beside({
   if (neighbours.length === 0) {
     return null;
   }
+  // Where no course for the same students fits, the way to all the others
+  const open = STUDY_PERIODS.flatMap((period) =>
+    STUDY_BLOCKS.filter(
+      (block) =>
+        !(
+          offering.periods[period]?.includes(block) ||
+          neighbours.some(
+            (one) =>
+              one.block === block && (one.span === 2 || one.period === period)
+          )
+        )
+    ).map((block) => {
+      const query = {
+        ...EMPTY_QUERY,
+        block,
+        campus: offering.campus,
+        period,
+        term: offering.term,
+      };
+      return {
+        block,
+        count: findCourses(listedCourses, query).length,
+        href: `/?${writeQuery(query)}`,
+        period,
+      };
+    })
+  );
   return (
     <section className="course-part beside-part">
       <h2>
@@ -350,9 +377,19 @@ function Beside({
             aria-hidden="true"
             className="time-period"
             key={period}
-            style={{ gridColumn: period }}
+            style={{ gridColumn: period + 1 }}
           >
             Period {period}
+          </span>
+        ))}
+        {STUDY_BLOCKS.map((block) => (
+          <span
+            aria-hidden="true"
+            className="time-block"
+            key={block}
+            style={{ gridRow: block + 1 }}
+          >
+            Block {block}
           </span>
         ))}
         <ul className="beside-places">
@@ -378,13 +415,25 @@ function Beside({
               {course.id}
             </li>
           ))}
+          {open.map(({ block, count, href, period }) => (
+            <li
+              key={`${period}-${block}-others`}
+              style={{ gridColumn: period, gridRow: block }}
+            >
+              <Link href={href} prefetch={false}>
+                <b>{count}</b> courses at this time
+              </Link>
+            </li>
+          ))}
           {neighbours.map(({ block, id, name, period, span }) => (
             <li
+              className={span === 2 ? "beside-through" : undefined}
               key={id}
               style={{ gridColumn: `${period} / span ${span}`, gridRow: block }}
             >
               <Link href={`/course/${id}`} prefetch={false}>
                 <b>{id}</b> {name}
+                {span === 2 ? ", both periods" : null}
               </Link>
             </li>
           ))}

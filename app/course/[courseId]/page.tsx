@@ -19,13 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = getCourse(code);
   if (!course) {
     const gone = removed.find((one) => one.code === code);
-    return { title: gone ? `${code} ${gone.name}` : "Page not found" };
+    return { title: gone ? `${code} ${gone.name}` : "Course not found" };
   }
   const title = `${course.id} ${course.name}`;
   const seasons = [...new Set(course.offerings.map(({ term }) => term))].map(
     (term) => catalogue.terms[term].toLowerCase()
   );
-  const description = `${course.name} (${course.id}) at Linköping University: ${course.credits} hp, ${course.level}, given in ${joinWords(seasons)}. Its timetable blocks, examination, programmes and the courses that fit beside it.`;
+  const description = `Unofficial course page: ${course.name} (${course.id}) at Linköping University, ${course.credits} hp, ${course.level}, given in ${joinWords(seasons)}. Its timetable blocks, examination, programmes and the courses that fit beside it.`;
   return {
     alternates: { canonical: `/course/${course.id}` },
     description,

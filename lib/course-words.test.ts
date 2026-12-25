@@ -66,6 +66,15 @@ describe("a course's part in a programme", () => {
     ]);
     expect(describePart(get("TMPP02"), programme("6CDDD"))).toEqual([]);
   });
+
+  it("doesn't take an empty field for not being in the plan", () => {
+    const unstated = "Compulsory or elective: not stated";
+    expect(describePart(get("TDDE88"), programme("6MDES"))).toEqual([unstated]);
+    const parts = describePart(get("TBMI04"), programme("6CKEB"));
+    expect(parts).toHaveLength(2);
+    expect(parts[0]).toMatch(/^Elective in .+ and .+/);
+    expect(parts[1]).toBe(unstated);
+  });
 });
 
 describe("finding a programme", () => {

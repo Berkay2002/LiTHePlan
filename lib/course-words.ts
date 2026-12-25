@@ -84,6 +84,8 @@ const PARTS: Record<string, string> = {
   "C/E": "One of a group you choose from",
   E: "Elective",
   V: "Voluntary, doesn’t count in the degree",
+  // The university left the field empty: that is not the same as not being in the plan
+  "": "Compulsory or elective: not stated",
 };
 
 /** What the course is in a programme: ["Compulsory in Cybersecurity", "Elective"]. Empty when it isn't in it. */
@@ -112,7 +114,10 @@ export function describePart(
       return [];
     }
     const names = new Set(here.map((place) => nameOf(place.specialisation)));
-    const isForAll = inChosen.length > 0 || names.has(undefined) || ecv === "E";
+    const isForAll =
+      inChosen.length > 0 ||
+      names.has(undefined) ||
+      (ecv === "E" && places.every((place) => place.ecv));
     return isForAll
       ? [PARTS[ecv]]
       : [`${PARTS[ecv]} in ${join([...names].map(String), "and")}`];

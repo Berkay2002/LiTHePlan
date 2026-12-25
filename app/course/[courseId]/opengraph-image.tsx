@@ -39,6 +39,9 @@ const nameSize = (name: string, wide: boolean) => {
   if (name.length <= 24) {
     return wide ? 84 : 68;
   }
+  if (name.length > 70) {
+    return 42;
+  }
   return name.length <= 48 ? 58 : 48;
 };
 
@@ -109,6 +112,9 @@ export default async function Image({
           style={{ color: SHARE_COLOURS.soft, fontSize: 36, marginTop: "auto" }}
         >
           {`${course.credits} hp, ${course.level}`}
+        </div>
+        <div style={{ color: SHARE_COLOURS.soft, fontSize: 28, marginTop: 8 }}>
+          Unofficial, not from the university
         </div>
       </div>
       <div
