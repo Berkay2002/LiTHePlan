@@ -44,7 +44,10 @@ describe("createProfilePersistence", () => {
         save: saveLocal,
       },
     });
-    await persistence.loadProfile({ email: "student@example.com", id: "user-1" });
+    await persistence.loadProfile({
+      email: "student@example.com",
+      id: "user-1",
+    });
 
     await persistence.saveProfile(profile, {
       email: "student@example.com",
