@@ -1,19 +1,28 @@
 import type { Metadata } from "next";
-import { SitePage } from "@/components/site/site-page";
-import { ButtonLink } from "@/components/ui/button";
-import { SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
+import { Suspense } from "react";
+import { Entrance } from "@/components/account/entrance";
+import { SignUp } from "@/components/account/sign-up";
+import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
 
-export const metadata: Metadata = { title: "Create an account" };
+export const metadata: Metadata = {
+  robots: { follow: false, index: false },
+  title: "Create an account",
+};
 
-// shortcut: a plain page until page/account is merged
-export default function SignupPage() {
+export default function Page() {
   return (
-    <SitePage>
-      <div className="wrap page-text">
-        <h1>Create an account</h1>
+    <Entrance
+      intro="With an account your plan is safe if you lose this browser, and you can open it on another device. Planning works without one."
+      title="Create an account"
+      withPlan
+    >
+      {accountsEnabled ? (
+        <Suspense>
+          <SignUp />
+        </Suspense>
+      ) : (
         <p>{SIGN_IN_UNAVAILABLE}</p>
-        <ButtonLink href="/">All courses</ButtonLink>
-      </div>
-    </SitePage>
+      )}
+    </Entrance>
   );
 }

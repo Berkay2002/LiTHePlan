@@ -1,0 +1,81 @@
+@layer components {
+  .legal {
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.25rem 4rem;
+  }
+
+  .legal-intro {
+    max-width: 34ch;
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .legal section {
+    display: grid;
+    gap: 0.5rem 4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .legal h2 {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .legal h2 span {
+    display: block;
+    font-weight: 300;
+  }
+
+  .legal section > div {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 38rem;
+  }
+
+  .legal dl {
+    display: grid;
+  }
+
+  .legal dl > div {
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .legal dl > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .legal dt {
+    font-weight: 700;
+  }
+
+  @media (min-width: 64rem) {
+    .legal {
+      gap: 3rem;
+      padding-block: 3.5rem 6rem;
+    }
+
+    .legal h1 {
+      font-size: 5.5rem;
+      line-height: 0.95;
+    }
+
+    .legal-intro {
+      margin-top: 1.5rem;
+      font-size: 1.25rem;
+    }
+
+    .legal section {
+      grid-template-columns: 2fr 3fr;
+      padding-top: 1.25rem;
+    }
+
+    .legal h2 {
+      font-size: 2.75rem;
+    }
+  }
+}

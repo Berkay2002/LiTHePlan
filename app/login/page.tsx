@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
-import { SitePage } from "@/components/site/site-page";
-import { ButtonLink } from "@/components/ui/button";
-import { SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
+import { Entrance } from "@/components/account/entrance";
+import { SignIn } from "@/components/account/sign-in";
+import { accountsEnabled, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = {
+  robots: { follow: false, index: false },
+  title: "Sign in",
+};
 
-// shortcut: a plain page until page/account is merged
-export default function LoginPage() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ problem?: string }>;
+}) {
+  const { problem } = await searchParams;
   return (
-    <SitePage>
-      <div className="wrap page-text">
-        <h1>Sign in</h1>
+    <Entrance
+      intro="An account keeps your plan safe and lets you open it on another device. Planning works without one."
+      title="Sign in"
+      withPlan
+    >
+      {accountsEnabled ? (
+        <SignIn problem={problem} />
+      ) : (
         <p>{SIGN_IN_UNAVAILABLE}</p>
-        <ButtonLink href="/">All courses</ButtonLink>
-      </div>
-    </SitePage>
+      )}
+    </Entrance>
   );
 }

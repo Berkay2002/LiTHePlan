@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { fetchWithTimeout, getSupabasePublicEnv } from "./config";
 
+/** For route handlers only: they can renew the session cookie. No page reads the session on the server. */
 export async function createClient() {
   const cookieStore = await cookies();
   const { key, url } = getSupabasePublicEnv();
@@ -13,14 +14,8 @@ export async function createClient() {
         return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
-        try {
-          for (const { name, value, options } of cookiesToSet) {
-            cookieStore.set(name, value, options);
-          }
-        } catch {
-          // The `setAll` method was called from a Server Component.
-          // This can be ignored if you have middleware refreshing
-          // user sessions.
+        for (const { name, value, options } of cookiesToSet) {
+          cookieStore.set(name, value, options);
         }
       },
     },

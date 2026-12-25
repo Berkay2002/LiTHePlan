@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  FadersHorizontalIcon,
-  MagnifyingGlassIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { FadersHorizontalIcon } from "@phosphor-icons/react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { setLaunch } from "@/components/plan/flight";
@@ -18,28 +14,17 @@ import { keepQuiet } from "@/components/ui/toast";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
 import { countFilters } from "@/lib/course-query";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
-import {
-  findProgrammes,
-  type LeftOutProgramme,
-  shortenProgramme,
-} from "@/lib/programme-search";
+import type { LeftOutProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
-import { listFilters } from "./active-filters";
 import { CourseList, WaitingRows } from "./course-list";
 import { CourseSheet } from "./course-sheet";
 import { type FilterOptions, Filters } from "./filters";
-import { ListHead } from "./list-head";
-import { NothingFound } from "./nothing-found";
-import {
-  LeftOut,
-  ProgrammeChoice,
-  type ProgrammeOption,
-} from "./programme-choice";
+import { ProgrammeChoice, type ProgrammeOption } from "./programme-choice";
+import { Results } from "./results";
+import { SearchField } from "./search-field";
 import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
-
-const ELSEWHERE_FIRST = 5;
 
 export function Catalogue({
   firstCourses,
@@ -65,12 +50,10 @@ export function Catalogue({
     choosePlace,
     chooseProgramme,
     countWith,
-    elsewhere,
     fits,
     found,
     isDecided,
     query,
-    reset,
     setFits,
   } = catalogue;
   const counts = usePlaceCounts();
@@ -78,14 +61,10 @@ export function Catalogue({
   const [openSheet, setOpenSheet] = useState<"filters" | "programme" | null>(
     null
   );
-  const [showsElsewhere, setShowsElsewhere] = useState<ListedCourse[] | null>(
-    null
-  );
 
   const programme = programmes.find(({ code }) => code === query.programme);
-  const nameTerm = (term: MasterProgramTerm) => termNumber(term, programme?.kind);
-  const text = query.text.trim();
-  const filters = listFilters(query, programme, nameTerm);
+  const nameTerm = (term: MasterProgramTerm) =>
+    termNumber(term, programme?.kind);
   const filterCount = countFilters(query) + (fits ? 1 : 0);
   const hasPlan =
     plan !== null && Object.values(plan.terms).some((term) => term.length > 0);
@@ -146,10 +125,6 @@ export function Catalogue({
     }
   };
 
-  const named = findProgrammes(programmes, text).filter(
-    ({ code }) => code !== query.programme
-  );
-  const missing = findProgrammes(leftOut, text);
   const list = {
     onOpen: setOpenCourse,
     onToggle: toggle,
@@ -168,45 +143,10 @@ export function Catalogue({
         selected={selected}
         terms={terms}
       >
-        <label className="search-field">
-          <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />
-          <input
-            aria-label="Search courses"
-            autoCapitalize="none"
-            autoComplete="off"
-            autoCorrect="off"
-            enterKeyHint="search"
-            id="search"
-            onChange={(event) => change({ text: event.target.value })}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                // Puts the phone's keyboard away, so that the whole list can be seen.
-                event.currentTarget.blur();
-              }
-            }}
-            placeholder="Code, name or subject"
-            spellCheck={false}
-            type="search"
-            value={query.text}
-          />
-          {query.text ? (
-            <button
-              aria-label="Clear the search"
-              className="icon-button"
-              onClick={() => {
-                change({ text: "" });
-                document.getElementById("search")?.focus();
-              }}
-              type="button"
-            >
-              <XIcon size={18} weight="bold" />
-            </button>
-          ) : (
-            <kbd aria-hidden="true" className="search-key">
-              Ctrl K
-            </kbd>
-          )}
-        </label>
+        <SearchField
+          onChange={(next) => change({ text: next })}
+          text={query.text}
+        />
         <button
           aria-label={
             filterCount > 0 ? `Filters, ${filterCount} in use` : "Filters"
@@ -232,92 +172,17 @@ export function Catalogue({
         ) : null}
 
         {isDecided ? (
-          <section aria-label="Courses">
-            <ListHead
-              count={found?.length ?? null}
-              counts={counts}
-              fits={fits}
-              nameTerm={nameTerm}
-              onChange={change}
-              onChangeProgramme={() => setOpenSheet("programme")}
-              onFits={setFits}
-              onPlace={choosePlace}
-              onReset={reset}
-              programme={programme}
-              query={query}
-              selected={selected}
-            />
-            {named.length > 0 ? (
-              <p className="list-programmes">
-                {named.length === 1 ? "Programme: " : "Programmes: "}
-                {named.map(({ code, count, kind, name }) => (
-                  <button
-                    className="text-link"
-                    key={code}
-                    onClick={() => {
-                      change({ text: "" });
-                      choose(code);
-                    }}
-                    type="button"
-                  >
-                    {shortenProgramme(name)}
-                    {kind === "master" ? " (master’s)" : ""}, {count} courses
-                  </button>
-                ))}
-              </p>
-            ) : null}
-            {missing.length > 0 ? (
-              <LeftOut
-                missing={missing}
-                onChoose={(code) => {
-                  change({ text: "" });
-                  choose(code);
-                }}
-                programmes={programmes}
-              />
-            ) : null}
-            {found === null && !coursesFailed ? <WaitingRows /> : null}
-            {found && found.length > 0 ? (
-              <CourseList {...list} courses={found} />
-            ) : null}
-            {found?.length === 0 && elsewhere.length === 0 ? (
-              <NothingFound
-                countWith={countWith}
-                filters={filters}
-                fits={fits}
-                isPlace={selected !== null && !text}
-                onChange={change}
-                onFits={setFits}
-                onReset={reset}
-                text={text}
-              />
-            ) : null}
-            {elsewhere.length > 0 ? (
-              <section className="elsewhere">
-                <h3>
-                  <b>{elsewhere.length}</b> outside your programme
-                </h3>
-                <CourseList
-                  {...list}
-                  courses={
-                    showsElsewhere === elsewhere
-                      ? elsewhere
-                      : elsewhere.slice(0, ELSEWHERE_FIRST)
-                  }
-                />
-                {elsewhere.length > ELSEWHERE_FIRST &&
-                showsElsewhere !== elsewhere ? (
-                  <button
-                    className="text-link"
-                    onClick={() => setShowsElsewhere(elsewhere)}
-                    type="button"
-                  >
-                    Show all {elsewhere.length}
-                  </button>
-                ) : null}
-              </section>
-            ) : null}
-          </section>
+          <Results
+            catalogue={catalogue}
+            counts={counts}
+            leftOut={leftOut}
+            list={list}
+            nameTerm={nameTerm}
+            onChangeProgramme={() => setOpenSheet("programme")}
+            onChoose={choose}
+            programmes={programmes}
+            selected={selected}
+          />
         ) : (
           <section aria-labelledby="which" className="undecided">
             <div className="list-title">

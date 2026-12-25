@@ -61,73 +61,80 @@ export function ProgrammeChoice({
         ))}
       </div>
       <div className="programme-columns">
-      {GROUPS.map(({ kind, name, terms }) => {
-        const inGroup = programmes.filter(
-          (programme) => (programme.kind ?? "civilingenjör") === kind
-        );
-        const missing = leftOut.filter(
-          ({ code }) => isMaster(code) === (kind === "master")
-        );
-        return (
-          <section className="programme-group" data-kind={kind} key={kind}>
-            <h3>
-              <span className="programme-kind">{name}</span> <span>{terms}</span>
-              <span className="programme-unit">Courses</span>
-            </h3>
-            <ul>
-              {inGroup.map((programme, index) => {
-                const short = shortenProgramme(programme.name);
-                const before =
-                  index > 0 && shortenProgramme(inGroup[index - 1].name);
-                return (
-                  <li key={programme.code}>
-                    <span aria-hidden="true" className="programme-letter">
-                      {before && before[0] === short[0] ? "" : short[0]}
-                    </span>
-                    <a
-                      aria-current={
-                        programme.code === chosen ? "true" : undefined
-                      }
-                      className="programme"
-                      href={`/?programme=${programme.code}`}
-                      onBlur={() => onHover?.(null)}
-                      onClick={(event) => {
-                        if (event.metaKey || event.ctrlKey || event.shiftKey) {
-                          return;
+        {GROUPS.map(({ kind, name, terms }) => {
+          const inGroup = programmes.filter(
+            (programme) => (programme.kind ?? "civilingenjör") === kind
+          );
+          const missing = leftOut.filter(
+            ({ code }) => isMaster(code) === (kind === "master")
+          );
+          return (
+            <section className="programme-group" data-kind={kind} key={kind}>
+              <h3>
+                <span className="programme-kind">{name}</span>{" "}
+                <span>{terms}</span>
+                <span className="programme-unit">Courses</span>
+              </h3>
+              <ul>
+                {inGroup.map((programme, index) => {
+                  const short = shortenProgramme(programme.name);
+                  const before =
+                    index > 0 && shortenProgramme(inGroup[index - 1].name);
+                  return (
+                    <li key={programme.code}>
+                      <span aria-hidden="true" className="programme-letter">
+                        {before && before[0] === short[0] ? "" : short[0]}
+                      </span>
+                      <a
+                        aria-current={
+                          programme.code === chosen ? "true" : undefined
                         }
-                        event.preventDefault();
-                        onChoose(programme.code);
-                      }}
-                      onFocus={() => onHover?.(programme.code)}
-                      onMouseEnter={() => onHover?.(programme.code)}
-                      onMouseLeave={() => onHover?.(null)}
-                    >
-                      <span className="programme-name">
-                        {short}
-                      </span>
-                      {programme.code === chosen ? (
-                        <CheckIcon aria-hidden="true" size={18} weight="bold" />
-                      ) : null}
-                      <span className="programme-count">
-                        {programme.count}
-                        <span className="sr-only"> courses</span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <details className="left-out">
-              <summary>Not here: {missing.length} programmes</summary>
-              <LeftOut
-                missing={missing}
-                onChoose={onChoose}
-                programmes={programmes}
-              />
-            </details>
-          </section>
-        );
-      })}
+                        className="programme"
+                        href={`/?programme=${programme.code}`}
+                        onBlur={() => onHover?.(null)}
+                        onClick={(event) => {
+                          if (
+                            event.metaKey ||
+                            event.ctrlKey ||
+                            event.shiftKey
+                          ) {
+                            return;
+                          }
+                          event.preventDefault();
+                          onChoose(programme.code);
+                        }}
+                        onFocus={() => onHover?.(programme.code)}
+                        onMouseEnter={() => onHover?.(programme.code)}
+                        onMouseLeave={() => onHover?.(null)}
+                      >
+                        <span className="programme-name">{short}</span>
+                        {programme.code === chosen ? (
+                          <CheckIcon
+                            aria-hidden="true"
+                            size={18}
+                            weight="bold"
+                          />
+                        ) : null}
+                        <span className="programme-count">
+                          {programme.count}
+                          <span className="sr-only"> courses</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <details className="left-out">
+                <summary>Not here: {missing.length} programmes</summary>
+                <LeftOut
+                  missing={missing}
+                  onChoose={onChoose}
+                  programmes={programmes}
+                />
+              </details>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

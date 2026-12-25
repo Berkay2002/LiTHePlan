@@ -7,7 +7,12 @@ import {
 } from "@/components/plan/plan-provider";
 import { Sheet, useLeavingSheet } from "@/components/ui/sheet";
 import { getExcludedCourses } from "@/lib/course-conflict-utils";
-import { describeCampus, describePart, EXAMS, LANGUAGES } from "@/lib/course-words";
+import {
+  describeCampus,
+  describePart,
+  EXAMS,
+  LANGUAGES,
+} from "@/lib/course-words";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { shortenProgramme } from "@/lib/programme-search";
 import { termNumber } from "@/lib/term-names";
@@ -238,7 +243,7 @@ function Details({
       ) : null}
       <p className="course-links">
         <Link className="text-link" href={`/course/${course.id}`}>
-          Contents and prerequisites
+          Contents and entry requirements
         </Link>
         <a
           className="text-link"

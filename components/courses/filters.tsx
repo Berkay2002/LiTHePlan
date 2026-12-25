@@ -242,7 +242,11 @@ function OptionList({
     }))
     .filter(({ count, isOn }) => !isLong || isOn || count !== 0);
   if (isLong) {
-    counted.sort((a, b) => (b.count ?? Infinity) - (a.count ?? Infinity));
+    counted.sort(
+      (a, b) =>
+        (b.count ?? Number.POSITIVE_INFINITY) -
+        (a.count ?? Number.POSITIVE_INFINITY)
+    );
   }
   if (counted.length === 0) {
     return null;
