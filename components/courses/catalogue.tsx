@@ -238,7 +238,7 @@ export function Catalogue({
                 programmes={programmes}
               />
               <section className="elsewhere">
-                <h3>Courses that most programmes share</h3>
+                <h3>Courses that many programmes share</h3>
                 <CourseList {...list} courses={firstCourses} />
                 <a
                   className="text-link"

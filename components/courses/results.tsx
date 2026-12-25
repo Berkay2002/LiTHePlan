@@ -151,12 +151,12 @@ function Elsewhere({
       <h3>
         <b>{courses.length}</b> outside your programme
       </h3>
-      {list.programme?.kind === "master" ? null : (
-        <p>
-          To count one in your degree you apply to the programme board after
-          passing it.
-        </p>
-      )}
+      <p>
+        To count one in your degree you apply
+        {list.programme?.kind === "master"
+          ? " for it."
+          : " to the programme board after passing it."}
+      </p>
       <CourseList {...list} courses={showsAll ? courses : first} />
       {courses.length > FIRST && !showsAll ? (
         <button

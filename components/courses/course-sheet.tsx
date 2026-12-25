@@ -187,7 +187,7 @@ function Details({
                 ? parts.map((part) => <p key={part}>{part}</p>)
                 : `Not in the plan of ${shortenProgramme(own.name)}.${
                     own.kind === "master"
-                      ? ""
+                      ? " To count it in your degree you apply for it."
                       : " To count it in your degree you apply to the programme board after passing it."
                   }`}
             </dd>

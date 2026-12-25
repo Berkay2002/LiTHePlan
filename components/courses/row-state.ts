@@ -1,11 +1,12 @@
 import { joinWords } from "@/components/plan/places";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
+import { describeCampus } from "@/lib/course-words";
 import { findFits, type PlanIssue } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import type { ListedCourse } from "@/types/course";
+import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
 export interface RowState {
@@ -16,6 +17,16 @@ export interface RowState {
   inTerm: MasterProgramTerm | null;
   /** The term the row draws and speaks of. */
   term: MasterProgramTerm;
+}
+
+/** Where a course is given, when that isn't Linköping: ", Norrköping", ", at a distance". */
+export function describeElsewhere(course: Course, campus?: string): string {
+  if (campus === "Distans") {
+    return describeCampus(course) === "Distance"
+      ? ", at a distance"
+      : ", at a workplace";
+  }
+  return campus && campus !== "Linköping" ? `, ${campus}` : "";
 }
 
 const codes = (ids: Iterable<string>) => joinWords([...new Set(ids)]);
