@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const withRules = [builtAt, rules.builtAt].sort().at(-1);
   return [
     { lastModified: builtAt, path: "" },
+    { lastModified: builtAt, path: "/courses" },
     { path: "/about" },
     { path: "/privacy" },
     { path: "/terms" },
