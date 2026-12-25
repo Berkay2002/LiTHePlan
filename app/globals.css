@@ -67,6 +67,8 @@
 @media print {
   :root {
     --ground: #fff;
+    /* The theme also stands in the element's own style, and colours the margins. */
+    color-scheme: light !important;
     print-color-adjust: exact;
   }
 }
