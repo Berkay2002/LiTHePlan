@@ -131,7 +131,7 @@ test("a double press on Add or Maybe doesn't take it back", async ({
     page.getByRole("button", { name: /^Add/ }).filter(visible).first()
   );
   await page.waitForTimeout(600);
-  await me.expectPlan({ 7: [], 8: ["TSBK07", "TBMI26"], 9: [] });
+  await me.expectPlan({ 7: [], 8: ["TBMI26", "TSBK07"], 9: [] });
 
   await page.goto("/course/TDDE01");
   const maybe = page.getByRole("button", { name: /Maybe/ }).filter(visible);
