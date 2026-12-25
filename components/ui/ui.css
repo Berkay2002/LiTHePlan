@@ -383,6 +383,7 @@
     display: grid;
     align-items: center;
     min-height: 3.5rem;
+    font-size: 0.9375rem;
     color: var(--on-ink);
     background: var(--ink);
     translate: 0 -100%;
