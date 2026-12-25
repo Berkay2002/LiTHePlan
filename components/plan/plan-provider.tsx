@@ -245,7 +245,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     const isWaitingForDemo =
       !(everyCourse || coursesFailed) &&
       snapshot?.plan.metadata.total_credits === 0 &&
-      getDemoPlan() !== null;
+      Boolean(getDemoPlan());
     const saved = isWaitingForDemo ? null : (snapshot?.plan ?? null);
     const plan = saved && everyCourse ? refreshPlan(saved, everyCourse) : saved;
     const current = plan ?? EMPTY_PLAN;
