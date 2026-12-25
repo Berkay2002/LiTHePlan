@@ -54,6 +54,25 @@ for (const path of PAGES) {
   });
 }
 
+test("an address with a broken percent sign is a 404 like any other", async ({
+  request,
+}) => {
+  const answer = await request.get("/course/%E0%A4%A");
+  expect(answer.status()).toBe(404);
+  expect(await answer.text()).toContain("This page doesn’t exist");
+});
+
+test("a letter leads to its courses in the plain list", async ({ page }) => {
+  await page.goto("/courses/all");
+  await page
+    .getByRole("navigation", { name: "First letter" })
+    .getByRole("link", { name: "S" })
+    .click();
+  await expect(
+    page.getByRole("link", { name: /^Scientific Computing/ })
+  ).toBeInViewport();
+});
+
 test("addresses of the old site lead on", async ({ page }) => {
   for (const [from, to] of [
     ["/course", /\/courses$/],
