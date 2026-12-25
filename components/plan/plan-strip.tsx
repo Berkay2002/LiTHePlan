@@ -203,7 +203,7 @@ export function PlanStrip({
             inert={isShut}
           >
             <span className="strip-small-sum">
-              <b>{totalCredits}</b> {sum}
+              <b>{totalCredits}</b> <span>{sum}</span>
             </span>
             <PlanFigure terms={plan?.terms ?? NOTHING} />
             <span className="sr-only">Open your plan</span>
