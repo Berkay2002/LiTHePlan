@@ -39,7 +39,178 @@ test("forgives a wrong letter, and says what it searched for instead", async ({
   await expect(page).toHaveURL(/q=machne(\+|%20)learning/);
 
   await me.search("zzzzzzz");
+  await expect(count(page)).toHaveText("0 courses for “zzzzzzz”");
+  await expect(count(page)).toBeVisible();
   await expect(page.getByText("No course has “zzzzzzz”")).toBeVisible();
+});
+
+test("nothing moves under the search while somebody types, also when a word is wrong", async ({
+  page,
+}) => {
+  const sizes = isComputer(page)
+    ? [
+        [1024, 1100],
+        [1440, 1200],
+      ]
+    : [
+        [390, 844],
+        [768, 1024],
+      ];
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ height, width });
+    // The longest name of them all
+    await student(page).openCourses("?programme=6CMJU&all=1");
+    await expect(count(page)).toHaveText(/^\d+ courses$/);
+    await expect(page.locator(".results .rows")).toBeVisible();
+    const field = page.locator("#search");
+    const measure = () =>
+      page.evaluate(() => {
+        const box = (selector: string) =>
+          document.querySelector(selector)?.getBoundingClientRect();
+        return {
+          name: box(".list-head h2")?.height,
+          end: Math.round(
+            (box(".list-head")?.bottom ?? 0) - (box("#courses")?.top ?? 0)
+          ),
+        };
+      });
+    const untouched = await measure();
+    await field.focus();
+    await field.pressSequentially("m");
+    const before = await measure();
+    if (isComputer(page)) {
+      expect(before).toEqual(untouched);
+    }
+    for (const letter of "achine lerning") {
+      await field.press(letter === " " ? "Space" : letter);
+      expect(await measure(), `${width}: ${letter}`).toEqual(before);
+    }
+    await expect(count(page)).toContainText("as nothing has “machine lerning”");
+    expect(await measure()).toEqual(before);
+  }
+});
+
+test("a search in a low window shows its answer while it is typed", async ({
+  page,
+}) => {
+  const me = student(page);
+  const windows = isComputer(page)
+    ? [
+        [1366, 650],
+        [1536, 730],
+        [1440, 900],
+        [1280, 600],
+      ]
+    : [
+        [390, 664],
+        [844, 390],
+      ];
+  for (const [width, height] of windows) {
+    await page.setViewportSize({ height, width });
+    await me.openCourses("?programme=6CDDD");
+    await expect(count(page)).toHaveText(/^\d+ courses$/);
+    await page.locator("#search").click();
+    await page.keyboard.type("machine", { delay: 60 });
+    await expect(count(page)).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".results .row").first()).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(page.locator("#search")).toBeFocused();
+    await expect(page.locator("#search")).toHaveValue("machine");
+    await page.waitForTimeout(500);
+
+    // From here on the page stands still.
+    const top = await page.evaluate(() => scrollY);
+    await page.keyboard.type(" zzzz", { delay: 60 });
+    await expect(count(page)).toHaveText("0 courses for “machine zzzz”");
+    await expect(count(page)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText("No course has “machine zzzz”")).toBeInViewport(
+      { ratio: 1 }
+    );
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+  }
+});
+
+test("a course found in a low window: Back leads to the same place in the list", async ({
+  page,
+}) => {
+  if (isComputer(page)) {
+    await page.setViewportSize({ height: 650, width: 1366 });
+  }
+  await student(page).openCourses("?programme=6CDDD");
+  await page.locator("#search").click();
+  await page.keyboard.type("machine", { delay: 60 });
+  const row = page.locator(".results .row-link").nth(1);
+  await expect(row).toBeInViewport();
+  await page.waitForTimeout(600);
+  const top = await page.evaluate(() => scrollY);
+  await row.click();
+  await page.getByRole("link", { name: "More about it" }).click();
+  await expect(page).toHaveURL(/\/course\//);
+  await page.evaluate(() => history.back());
+  await expect(page).toHaveURL(/q=machine/);
+  await expect(count(page)).toContainText("for “machine”");
+  await expect
+    .poll(() => page.evaluate(() => scrollY))
+    .toBeGreaterThanOrEqual(top - 2);
+  expect(await page.evaluate(() => scrollY)).toBeLessThanOrEqual(top + 2);
+
+  // An address with a search in it doesn't move the page by itself.
+  await page.goto("/courses?programme=6CDDD&q=machine");
+  await expect(count(page)).toContainText("for “machine”");
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(10);
+});
+
+test("a row keeps its clash figure when the course is added", async ({
+  page,
+}) => {
+  const me = student(page);
+  await me.openCourses("?programme=6CDDD");
+  await me.findAndAdd("TDDE01", 7);
+  await me.search("TDDD12");
+  if (isComputer(page)) {
+    await page.getByRole("button", { exact: true, name: "Term 7" }).click();
+  }
+  const figure = me.row("TDDD12").locator(".figure");
+  if (isComputer(page)) {
+    await expect(figure.locator(".figure-clash")).toHaveCount(1);
+  }
+  await me.add("TDDD12");
+  if (await me.whenQuestion("TDDD12").isVisible()) {
+    await me.chooseTerm("TDDD12", 7);
+  }
+  await me.expectPlan({ 7: ["TDDD12", "TDDE01"] });
+  await expect(me.row("TDDD12")).toContainText("Clashes with TDDE01");
+  await expect(figure.locator(".figure-clash")).toHaveCount(1);
+  // The one it clashes with says the same.
+  await me.search("TDDE01");
+  await expect(me.row("TDDE01").locator(".figure-clash")).toHaveCount(1);
+});
+
+test("a specialisation has the same number of courses here as on the programme's page, the compulsory first", async ({
+  page,
+}, { project }) => {
+  await page.goto("/programme/6CMJU");
+  if (project.name === "phone") {
+    await page.getByRole("combobox", { name: /specialisations/ }).click();
+    await page
+      .getByRole("option", { name: "Computer Games Programming" })
+      .click();
+  } else {
+    await page
+      .getByRole("group", { name: /specialisations/ })
+      .getByText("Computer Games Programming", { exact: true })
+      .click();
+  }
+  const promised = await page.locator(".degree-aside b").innerText();
+  await page.getByRole("link", { name: "Plan with these courses" }).click();
+  await expect(count(page)).toHaveText(promised);
+  const rows = await page.locator(".results .row").allInnerTexts();
+  const isMust = rows.map((text) => text.includes("Compulsory"));
+  expect(isMust.filter(Boolean).length).toBeGreaterThan(1);
+  expect(isMust).toEqual([...isMust].sort((a, b) => Number(b) - Number(a)));
+  expect(rows.join()).toContain("TDDD89");
 });
 
 test("the search on other pages forgives and explains too", async ({

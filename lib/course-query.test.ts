@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
-import type { ListedCourse } from "@/types/course";
+import type { ListedCourse, Programme } from "@/types/course";
 import {
   EMPTY_QUERY,
   findCourses,
@@ -12,7 +12,9 @@ import {
   sortCourses,
   writeQuery,
 } from "./course-query";
+import { describePart } from "./course-words";
 import { PLANNER_PARAMS } from "./planner-address";
+import { isFor, listPlanned } from "./programme-page";
 
 const courses = data.courses as unknown as ListedCourse[];
 const find = (query: Partial<typeof EMPTY_QUERY>) =>
@@ -153,6 +155,47 @@ describe("order and filters", () => {
       expect(find({ language })).toContain(both);
     }
     expect(find({ language: "English" }).length).toBeLessThan(courses.length);
+  });
+});
+
+describe("a specialisation", () => {
+  const programmes = data.programmes as unknown as Programme[];
+  const all = programmes.flatMap((programme) =>
+    programme.specialisations.map(({ code }) => ({ programme, spec: code }))
+  );
+
+  it("holds the same courses here as on the programme's page, in every term", () => {
+    expect(all.length).toBeGreaterThan(80);
+    for (const { programme, spec } of all) {
+      const page = listPlanned(courses, programme.code).filter((course) =>
+        isFor(course, [spec])
+      );
+      for (const term of [null, 7, 8, 9] as const) {
+        const here = find({
+          programme: programme.code,
+          specialisation: spec,
+          term,
+        }).map(({ id }) => id);
+        const there = page.filter((course) => !term || course.term === term);
+        expect(here.sort(), `${programme.code} ${spec} ${term}`).toEqual(
+          [...new Set(there.map(({ id }) => id))].sort()
+        );
+      }
+    }
+  });
+
+  it("puts what its rows call compulsory before all else", () => {
+    for (const { programme, spec } of all) {
+      const isMust = find({
+        programme: programme.code,
+        specialisation: spec,
+      }).map((course) =>
+        describePart(course, programme, spec).includes("Compulsory")
+      );
+      expect(isMust, `${programme.code} ${spec}`).toEqual(
+        [...isMust].sort((a, b) => Number(b) - Number(a))
+      );
+    }
   });
 });
 

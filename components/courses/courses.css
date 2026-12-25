@@ -166,7 +166,8 @@
   }
 
   /* On a phone its parts are the head's own. */
-  .list-top {
+  .list-top,
+  .list-what {
     display: contents;
   }
 
@@ -178,8 +179,7 @@
   }
 
   .list-count b,
-  .elsewhere h3 b,
-  .nothing-count b {
+  .elsewhere h3 b {
     font-weight: 300;
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
@@ -357,7 +357,9 @@
       height: 2.75rem;
       content: "";
     }
+  }
 
+  @media (max-width: 63.99rem) {
     .list-head[data-text] h2 {
       position: absolute;
       width: 1px;
@@ -365,8 +367,11 @@
       overflow: hidden;
     }
 
-    .early-head[data-text] .list-count {
-      min-height: 1.625rem;
+    /* Two lines, always: a word written wrong needs the second, and it comes and goes while somebody types. */
+    .list-head[data-text] .list-count {
+      display: block;
+      flex: 1 0 100%;
+      min-height: 2.875rem;
     }
 
     .list-head[data-text] .list-title .text-link,
@@ -601,15 +606,6 @@
     overflow-wrap: anywhere;
   }
 
-  .nothing-count {
-    font-size: 1.125rem;
-  }
-
-  .nothing-count b {
-    font-size: 2.75rem;
-    line-height: 1;
-  }
-
   .nothing-ways {
     display: grid;
     justify-items: start;
@@ -695,14 +691,19 @@
       display: flex;
       flex: 1 0 100%;
       flex-wrap: wrap;
-      gap: 1rem;
-      align-items: last baseline;
+      gap: 0.25rem 1rem;
+      align-items: center;
     }
 
-    .list-top > .list-title {
+    /* The number has a line of its own, so that nothing beside it or under it moves with the words of a search. */
+    .list-what {
       display: block;
-      flex: 0 1 auto;
+      flex: 1 1 20rem;
       min-width: 0;
+    }
+
+    .list-title {
+      display: block;
       text-wrap: balance;
     }
 
@@ -712,17 +713,28 @@
       margin-right: 0.75rem;
     }
 
-    .list-top > .list-count {
-      flex: none;
+    /* Close under the name, whose line is as high as "Change" needs to be pressed. */
+    .list-count {
+      margin-block: -0.75rem 0.25rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    /* Not by the count's margin: at nothing found the count is only there for a screen reader. */
-    .list-top > p + * {
-      margin-left: auto;
+    .list-title .text-link {
+      position: relative;
     }
 
-    .list-head[data-text] .list-count {
-      flex: 0 1 auto;
+    /* As high without a number, after the first letter of a search. */
+    .list-count::before {
+      font-size: 1.625rem;
+      line-height: 1;
+      content: "\200b";
+    }
+
+    .early-head .list-count {
+      display: block;
+      min-height: 0;
     }
 
     /* Beside the name: Sort. */
@@ -1187,7 +1199,7 @@
     }
 
     .browse {
-      padding-top: 1.25rem;
+      padding-top: 0.75rem;
     }
 
     .list-title {

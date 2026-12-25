@@ -209,7 +209,10 @@ const programmeMatches = (course: ListedCourse, query: CourseQuery): boolean =>
     (place) =>
       place.code === query.programme &&
       (!query.term || place.term === query.term) &&
-      (!query.specialisation || place.specialisation === query.specialisation)
+      (!query.specialisation ||
+        place.specialisation === query.specialisation ||
+        // What everybody in the programme must take belongs to each of its specialisations.
+        (place.specialisation === null && place.ecv === "C"))
   );
 
 /** Best first: the code, how a name begins, whole words in a name, anywhere in a name, the subject or the examiner. Null = no match. */
@@ -369,15 +372,27 @@ export function forgive(
 const languageMatches = (course: ListedCourse, query: CourseQuery) =>
   !query.language || (course.language?.includes(query.language) ?? false);
 
+/** From what must be taken to what doesn’t count, and last what the source leaves empty. */
+const PARTS = ["C", "C/E", "E", "V", ""];
+
 /**
- * What a student should meet first. In a programme: what everyone there must take, then what most of its
- * specialisations hold. Without one: what most programmes give.
+ * What a student should meet first. In a specialisation: what the course is there, as its row says. In a programme: what
+ * everyone there must take, then what most of its specialisations hold. Without one: what most programmes give.
  */
-const weigh = (course: ListedCourse, programme: string | null): number => {
+const weigh = (
+  course: ListedCourse,
+  { programme, specialisation }: CourseQuery
+): number => {
   if (!programme) {
     return new Set(course.inProgrammes.map(({ code }) => code)).size;
   }
   const places = course.inProgrammes.filter(({ code }) => code === programme);
+  if (specialisation) {
+    const own = places.filter((one) => one.specialisation === specialisation);
+    return -Math.min(
+      ...(own.length > 0 ? own : places).map(({ ecv }) => PARTS.indexOf(ecv))
+    );
+  }
   return (
     new Set(places.map(({ specialisation }) => specialisation)).size +
     (places.some(({ ecv, specialisation }) => ecv === "C" && !specialisation)
@@ -409,7 +424,7 @@ export function findCourses(
       programmeMatches(course, query) &&
       course.offerings.some((offering) => offeringMatches(offering, query))
     ) {
-      found.push({ course, rank, weight: weigh(course, query.programme) });
+      found.push({ course, rank, weight: weigh(course, query) });
     }
   }
 

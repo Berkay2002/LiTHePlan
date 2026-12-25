@@ -122,7 +122,16 @@ export const CourseList = memo(function List({
             )}
             programme={programme?.code ?? null}
             showsHours={showsHours}
-            taken={state.inTerm ? "" : taken[state.term]}
+            taken={
+              plan && state.inTerm
+                ? takenPlaces(
+                    plan.terms[state.inTerm].filter(
+                      ({ id }) => id !== course.id
+                    ),
+                    state.inTerm
+                  )
+                : taken[state.term]
+            }
           />
         );
       })}

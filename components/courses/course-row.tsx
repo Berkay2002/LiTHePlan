@@ -24,13 +24,14 @@ interface CourseRowProps extends RowState {
   part?: string;
   programme: string | null;
   showsHours: boolean;
-  /** The plan's own places in `term`, as "period-block". */
+  /** The other courses' places in `term`, as "period-block". */
   taken: string;
 }
 
 export const CourseRow = memo(function Row({
   clashesWith,
   course,
+  drawn,
   excludedBy,
   inTerm,
   isMaybe,
@@ -54,7 +55,7 @@ export const CourseRow = memo(function Row({
       data-maybe={isMaybe ? "" : undefined}
       data-planned={inTerm ? "" : undefined}
     >
-      <CourseFigure course={course} taken={taken} term={term} />
+      <CourseFigure course={drawn} taken={taken} term={term} />
       <Link
         className="row-link row-name"
         href={`/course/${course.id}`}

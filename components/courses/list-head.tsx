@@ -139,31 +139,30 @@ export function ListHead({
   return (
     <div className="list-head" data-text={text ? "" : undefined}>
       <div className="list-top">
-        <ListTitle
-          compared={compared}
-          isMaybe={isMaybe}
-          onChange={onChangeProgramme}
-          programme={programme}
-        />
-        <p
-          aria-live="polite"
-          className={count === 0 && !corrected ? "sr-only" : "list-count"}
-        >
-          {count === null ? (
-            !coursesFailed && (
-              <span>
-                Loading<span className="sr-only"> the courses</span>
-              </span>
-            )
-          ) : (
-            <Count
-              corrected={corrected}
-              count={count}
-              fits={fits}
-              text={text}
-            />
-          )}
-        </p>
+        <div className="list-what">
+          <ListTitle
+            compared={compared}
+            isMaybe={isMaybe}
+            onChange={onChangeProgramme}
+            programme={programme}
+          />
+          <p aria-live="polite" className="list-count">
+            {count === null ? (
+              !coursesFailed && (
+                <span>
+                  Loading<span className="sr-only"> the courses</span>
+                </span>
+              )
+            ) : (
+              <Count
+                corrected={corrected}
+                count={count}
+                fits={fits}
+                text={text}
+              />
+            )}
+          </p>
+        </div>
         {isWide || (isMaybe && maybeCount === 0) ? null : (
           <fieldset className="filter-group filter-numbers list-terms">
             <legend className="sr-only">Term</legend>
