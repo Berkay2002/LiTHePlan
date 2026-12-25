@@ -1,0 +1,295 @@
+@layer components {
+  /* The page measures itself in its own letters: with larger text, a computer gets the phone's layout. */
+  .compare {
+    padding-block: 0.75rem 4rem;
+    container-type: inline-size;
+  }
+
+  .compare > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .compare-answer {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .compare-answer h1 {
+    font-size: 2.75rem;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+
+  .compare-answer h1 .light {
+    margin-top: 0.5rem;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .compare-notes {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .compare-terms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .compare-terms h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .compare-terms section p {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- The courses, and choosing one ---------- */
+  .compare-courses li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .compare-courses li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .compare-courses h2 a {
+    display: inline-block;
+    padding-top: 0.25rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .compare-name,
+  .take-one p {
+    grid-column: 1;
+    line-height: 1.25;
+  }
+
+  .take-one {
+    display: contents;
+  }
+
+  .take-one .button {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    padding-inline: 0.875rem;
+  }
+
+  .take-one p {
+    font-weight: 600;
+  }
+
+  .compare-out {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    margin-right: -0.75rem;
+  }
+
+  .compare-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-top: 0.375rem;
+  }
+
+  @media (scripting: none) {
+    .compare .needs-script {
+      display: none;
+    }
+  }
+
+  /* ---------- Work, on one ground ---------- */
+  .compare-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .compare-work h2 span {
+    display: block;
+    font-weight: 300;
+  }
+
+  .pillars {
+    --hour: calc(15rem / (var(--most) * 80 / 3));
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: 0.625rem;
+    align-items: end;
+    margin-top: 1rem;
+  }
+
+  .pillars li {
+    display: grid;
+    grid-template-rows: 1fr repeat(3, auto);
+    min-width: 0;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 0.625rem;
+  }
+
+  .pillar-own,
+  .pillar-part {
+    height: calc(var(--hours) * var(--hour));
+    border-radius: var(--corner);
+  }
+
+  .pillar-own {
+    box-shadow: inset 0 0 0 1px var(--taken);
+  }
+
+  .pillar-part {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.375rem;
+    align-content: start;
+    padding: 0.3125rem 0.5rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: var(--on-piece);
+    background: var(--piece);
+  }
+
+  .pillar-part[data-level="first"] {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .pillar-code,
+  .compare-code {
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  .pillar-sum,
+  .pillar-rest {
+    line-height: 1.25;
+  }
+
+  .pillar-sum b {
+    display: block;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  .pillar-rest {
+    margin-top: 0.25rem;
+    color: var(--soft);
+  }
+
+  /* ---------- In words ---------- */
+  .compare-facts {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .compare-facts dl {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .compare-facts dt {
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .compare-facts dd b {
+    font-stretch: 112%;
+  }
+
+  .compare-same {
+    max-width: 60ch;
+    color: var(--soft);
+  }
+
+  .compare-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .compare-columns p {
+    max-width: 60ch;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .compare-columns summary {
+    padding-block: 0.6875rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @container (min-width: 64rem) {
+    .compare > .wrap {
+      gap: 3.5rem;
+    }
+
+    .compare-answer h1 {
+      font-size: clamp(4rem, 6vw, 5.5rem);
+    }
+
+    .compare-answer h1 .light {
+      font-size: 1.875rem;
+    }
+
+    .compare-terms {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .compare-work {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .pillars {
+      --hour: calc(22rem / (var(--most) * 80 / 3));
+    }
+
+    .compare-columns {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .compare-terms[data-parts="3"] .compare-chosen {
+      grid-column: 1 / -1;
+    }
+
+    .pillars {
+      max-width: calc(var(--count) * 11rem);
+    }
+
+    /* Alone in its row it stands in columns. */
+    .compare-facts:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .compare-facts:nth-child(odd) dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+  }
+}

@@ -12,7 +12,16 @@ import "./courses.css";
 const MOST = 30;
 
 /** The course search on a page that isn't the list: the same search and rows, and a press opens the course's page. */
-export function FinderSheet({ onClose }: { onClose: () => void }) {
+export function FinderSheet({
+  onClose,
+  onPick,
+  title = "Find a course",
+}: {
+  onClose: () => void;
+  /** What a press does instead, on the page that compares courses. */
+  onPick?: (id: string) => void;
+  title?: string;
+}) {
   const { courses, plan, programme } = usePlan();
   const router = useRouter();
   const [text, setText] = useState("");
@@ -39,12 +48,16 @@ export function FinderSheet({ onClose }: { onClose: () => void }) {
     setTimeout(onClose, 350);
   };
   const open = ({ id }: { id: string }) => {
-    router.push(`/course/${id}`);
+    if (onPick) {
+      onPick(id);
+    } else {
+      router.push(`/course/${id}`);
+    }
     close();
   };
 
   return (
-    <Sheet onClose={close} open={isOpen} title="Find a course">
+    <Sheet onClose={close} open={isOpen} title={title}>
       <div className="finder">
         <label className="search-field">
           <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />
