@@ -5,7 +5,7 @@ const PLANNER = "/courses?programme=6CDDD&demo=half";
 
 /** From another page, so that there is somewhere to go back to. */
 const arrive = async (page: Page, address: string) => {
-  await page.goto("/legal/privacy");
+  await page.goto("/privacy");
   if (address.startsWith("/courses")) {
     await student(page).openCourses(address.slice("/courses".length));
   } else {
@@ -151,8 +151,10 @@ test("a page opened from a sheet: Back leads to the list as it was left", async 
 
   // The walk through the list still knows its way back.
   const next = page.getByRole("link", { name: /next/i }).first();
+  const first = page.url();
   await next.click();
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Back within the same few hundredths of a second, which only a script manages, finds the list anew, at its top
+  await expect(page).not.toHaveURL(first);
 
   await back(page);
   await expect(page).toHaveURL(before.address);
