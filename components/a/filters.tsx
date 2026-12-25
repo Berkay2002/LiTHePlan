@@ -1,6 +1,5 @@
 "use client";
 
-import { CaretDownIcon } from "@phosphor-icons/react";
 import type { CourseQuery } from "@/lib/course-query";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import {
@@ -10,6 +9,7 @@ import {
   type StudyPeriod,
 } from "@/lib/term-plan-schedule";
 import type { Programme } from "@/types/course";
+import { Select } from "./select";
 
 export interface FilterOptions {
   areas: string[];
@@ -59,40 +59,11 @@ function Choice<Value extends number | string>({
   );
 }
 
-export function Select({
-  children,
-  className = "",
-  label,
-  onChange,
-  value,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  label: string;
-  onChange: (value: string | null) => void;
-  value: string | null;
-}) {
-  return (
-    <label className={`field ${className}`}>
-      <span className="field-label">{label}</span>
-      <span className="select">
-        <select
-          onChange={(event) => onChange(event.target.value || null)}
-          value={value ?? ""}
-        >
-          {children}
-        </select>
-        <CaretDownIcon aria-hidden="true" size={18} weight="bold" />
-      </span>
-    </label>
-  );
-}
-
-const TERM_OPTIONS = MASTER_PROGRAM_TERMS.map((value) => ({
+export const TERM_OPTIONS = MASTER_PROGRAM_TERMS.map((value) => ({
   label: `Term ${value}`,
   value,
 }));
-const LEVEL_OPTIONS = [
+export const LEVEL_OPTIONS = [
   { label: "Avancerad nivå", value: "avancerad nivå" },
   { label: "Grundnivå", value: "grundnivå" },
 ] as const;
@@ -213,29 +184,24 @@ export function Filters({
       />
       {specialisations.length > 0 ? (
         <Select
+          any="All specialisations"
           label="Specialisation"
           onChange={(specialisation) => onChange({ specialisation })}
+          options={specialisations.map(({ code, name }) => ({
+            label: name,
+            value: code,
+          }))}
           value={query.specialisation}
-        >
-          <option value="">All</option>
-          {specialisations.map(({ code, name }) => (
-            <option key={code} value={code}>
-              {name}
-            </option>
-          ))}
-        </Select>
+        />
       ) : null}
       {options.areas.length > 0 ? (
         <Select
+          any="All"
           label="Huvudområde"
           onChange={(huvudomrade) => onChange({ huvudomrade })}
+          options={options.areas.map((area) => ({ label: area, value: area }))}
           value={query.huvudomrade}
-        >
-          <option value="">All</option>
-          {options.areas.map((area) => (
-            <option key={area}>{area}</option>
-          ))}
-        </Select>
+        />
       ) : null}
       <Choice
         label="Campus"

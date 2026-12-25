@@ -40,12 +40,18 @@ import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 import { CourseRow } from "./course-row";
 import { CourseSheet } from "./course-sheet";
-import { type FilterOptions, Filters, Select } from "./filters";
+import {
+  type FilterOptions,
+  Filters,
+  LEVEL_OPTIONS,
+  TERM_OPTIONS,
+} from "./filters";
 import { setLaunch } from "./flight";
 import { LargeBoard } from "./large-board";
 import { findFreeTerms, type Place } from "./places";
 import { PlanQuestions, takenPlaces } from "./plan-questions";
 import { findTravel, PlanStrip } from "./plan-strip";
+import { Select } from "./select";
 import { Sheet, useLeavingSheet } from "./sheet";
 import { usePlaceCounts } from "./use-plan-places";
 
@@ -289,21 +295,21 @@ export function Catalogue({
   /** Above the plan on a phone; in the search row, where it stays in view, on a computer. */
   const chooseProgramme = (className: string) => (
     <Select
+      any="All programmes"
+      below
       className={className}
       label="Your programme"
       onChange={(code) => {
         setProgramme(code);
         change({ specialisation: null });
       }}
+      options={options.programmes.map(({ code, name }) => ({
+        label: name,
+        value: code,
+      }))}
+      placeholder="Your programme"
       value={programme}
-    >
-      <option value="">Your programme</option>
-      {options.programmes.map(({ code, name }) => (
-        <option key={code} value={code}>
-          {name}
-        </option>
-      ))}
-    </Select>
+    />
   );
   const termSheet = useLeavingSheet(
     openTerm && (
@@ -379,34 +385,23 @@ export function Catalogue({
             ) : null}
           </label>
           <Select
+            any="All terms"
+            below
             className="max-lg:hidden"
             label="Term"
-            onChange={(term) =>
-              change({
-                term: term ? (Number(term) as MasterProgramTerm) : null,
-              })
-            }
-            value={query.term ? `${query.term}` : null}
-          >
-            <option value="">All terms</option>
-            {MASTER_PROGRAM_TERMS.map((term) => (
-              <option key={term} value={term}>
-                Term {term}
-              </option>
-            ))}
-          </Select>
+            onChange={(term) => change({ term })}
+            options={TERM_OPTIONS}
+            value={query.term}
+          />
           <Select
+            any="Both levels"
+            below
             className="max-lg:hidden"
             label="Level"
-            onChange={(level) =>
-              change({ level: level as CourseQuery["level"] })
-            }
+            onChange={(level) => change({ level })}
+            options={LEVEL_OPTIONS}
             value={query.level}
-          >
-            <option value="">Both levels</option>
-            <option value="avancerad nivå">Avancerad nivå</option>
-            <option value="grundnivå">Grundnivå</option>
-          </Select>
+          />
           <button
             className="filter-button"
             onClick={() => setAreFiltersOpen(true)}

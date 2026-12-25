@@ -223,27 +223,84 @@
   }
 
   .select {
-    position: relative;
-    display: block;
-  }
-
-  .select select {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
     height: 3rem;
-    padding-inline: 0.875rem 2.75rem;
-    text-overflow: ellipsis;
+    padding-inline: 0.875rem;
     font-size: 1.0625rem;
-    color: var(--ink);
-    appearance: none;
+    text-align: start;
     background: var(--sheet);
     border-radius: var(--corner);
   }
 
   .select svg {
-    position: absolute;
-    top: calc(50% - 9px);
-    right: 0.875rem;
-    pointer-events: none;
+    flex: none;
+    transition: rotate 160ms var(--ease-out);
+  }
+
+  .select[data-popup-open] svg {
+    rotate: 180deg;
+  }
+
+  .select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Above the sheets, since Filters has lists of its own. */
+  .select-positioner {
+    z-index: 45;
+    outline: none;
+  }
+
+  .select-popup {
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    color: var(--ink);
+    outline: 2px solid var(--ink);
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: opacity 120ms var(--ease-out);
+  }
+
+  .select-popup[data-starting-style],
+  .select-popup[data-ending-style] {
+    opacity: 0;
+  }
+
+  .select-list {
+    max-height: min(var(--available-height), 17.875rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scrollbar-color: var(--taken) transparent;
+    scrollbar-width: thin;
+  }
+
+  .select-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    cursor: default;
+    outline: none;
+  }
+
+  .select-item[data-selected] {
+    font-weight: 700;
+  }
+
+  .select-item[data-highlighted] {
+    color: var(--on-mark);
+    background: var(--mark);
   }
 
   /* ---------- A term as eight places ---------- */
@@ -877,10 +934,27 @@
   }
 
   .switch input {
+    display: grid;
     flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
-    accent-color: var(--ink);
+    place-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    appearance: none;
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+    border-radius: var(--corner);
+  }
+
+  .switch input:checked {
+    background: var(--ink);
+  }
+
+  .switch input:checked::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    content: "";
+    background: var(--on-ink);
+    clip-path: polygon(14% 47%, 5% 58%, 40% 90%, 97% 20%, 86% 10%, 39% 68%);
   }
 
   /* ---------- Sheets ---------- */
@@ -1793,6 +1867,13 @@
 
     .credits-places span {
       height: 1rem;
+    }
+  }
+
+  /* On a low window the places are lower, with room for one line of a name. */
+  @media (min-width: 64rem) and (max-height: 53rem) {
+    .strip .piece-name {
+      -webkit-line-clamp: 1;
     }
   }
 
