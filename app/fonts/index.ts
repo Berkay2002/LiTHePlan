@@ -1,16 +1,9 @@
-import localFont from "next/font/local";
+import { Anek_Latin } from "next/font/google";
 
-// Self-host Geist fonts so builds do not rely on Google Fonts downloads (sourced from https://geist.vercel.app/).
-export const geistSans = localFont({
-  src: "./GeistVF.woff2",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+/** One family: normal width for text, slightly wide and bold for codes and figures. */
+export const anek = Anek_Latin({
+  axes: ["wdth"],
   display: "swap",
-});
-
-export const geistMono = localFont({
-  src: "./GeistMonoVF.woff2",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-  display: "swap",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-anek",
 });
