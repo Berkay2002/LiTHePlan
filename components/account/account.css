@@ -267,6 +267,11 @@
     margin-top: 2rem;
   }
 
+  .entrance-plan section p {
+    margin-block: 0.375rem 0.75rem;
+    text-wrap: pretty;
+  }
+
   .aside-plans {
     width: 100%;
   }

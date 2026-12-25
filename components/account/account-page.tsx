@@ -169,24 +169,18 @@ function Top({ children, title }: { children?: ReactNode; title: string }) {
   );
 }
 
-/** Everything about the account in one place. Whoever comes here signed out is sent to sign in. */
+/** Everything about the account in one place. */
 export function AccountPage() {
-  const router = useRouter();
   const { evaluation, plan, setProgramme } = usePlan();
   const { user } = useAccount();
   const [isDeleted, setIsDeleted] = useState(false);
-  const [isSentOn, setIsSentOn] = useState(false);
 
-  // Asks the cookie, once: signing out or deleting the account here has its own way on
   useEffect(() => {
     if (readSessionUser(document.cookie)) {
       // Without an answer the page shows what the browser knows
       signOutIfGone().catch(() => undefined);
-    } else {
-      setIsSentOn(true);
-      router.replace("/login");
     }
-  }, [router]);
+  }, []);
 
   if (isDeleted) {
     return (
@@ -214,7 +208,7 @@ export function AccountPage() {
       </div>
     );
   }
-  if (!plan || isSentOn) {
+  if (!plan) {
     // Not known yet who this is
     return (
       <div className="wrap account-page">
