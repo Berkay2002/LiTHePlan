@@ -6,7 +6,7 @@
   "remarks": [
     "Left out: \"en kandidatexamen\" (a bachelor's degree) stands first among the degree requirements. It is the admission requirement to the programme and limits no course.",
     "Left out: PhD courses can be taken after approval by the executive committee of the programme board (no number in the text).",
-    "Industriell produktion (Manufacturing Engineering) is a specialisation in the syllabus but has no table in the plan. The specialisation filter on the plan tab instead lists \"Avancerad industrialisering\" (Advanced Industrialization, AVIN), also without a table and not named in the syllabus. The syllabus's own requirement for it, \"Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1\", is a rule of kind \"other\" here, without courses.",
+    "Industriell produktion (Manufacturing Engineering) is a specialisation in the syllabus but has no table in the plan. The specialisation filter on the plan tab instead lists \"Avancerad industrialisering\" (Advanced Industrialization, AVIN), also without a table and not named in the syllabus. The syllabus's own requirement for it, \"Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1\", is a rule of kind \"other\" here, with TMAI03, which the plan marks.",
     "TMMI46 isn't in the plan. The plan has TMAI03 Industriell automation in term 1, with the note \"Obligatorisk för profilen Industriell produktion\", so TMAI03 has probably replaced it.",
     "Is a specialisation compulsory? \"Innehåll\" says that the student chooses one after term 1 (\"Därefter väljer studenten en specialisering\"), but the degree requirements don't ask for one, and \"Profiler\" says only that it is written in the degree certificate if its requirements are met. Written as that, not as a must.",
     "Term 1 has three courses marked O/V (TMAI03, TMHL41, TMHP51). The page says which one three of the specialisations need, but never how many a student must take, nor what applies to Konstruktionsmaterial and Konstruktionsteknik och produktutveckling. The compulsory courses of term 1 are 24 hp, so one of the three fills the term. Not made a rule.",
@@ -60,8 +60,9 @@
     {
       "kind": "other",
       "heading": "Profiler",
-      "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1",
-      "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. (Our note: the plan has neither TMMI46 nor a list of courses for this specialisation. Ask the study counsellor.)"
+      "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1 … TMAI03 Industriell automation … Obligatorisk för profilen Industriell produktion",
+      "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. TMMI46 isn't in the plan; it marks TMAI03 Industrial Automation as compulsory for this specialisation instead. (Our note: the plan has no list of courses for the specialisation. Ask the study counsellor.)",
+      "courses": ["TMAI03"]
     },
     {
       "kind": "advanced",

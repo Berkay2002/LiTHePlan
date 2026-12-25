@@ -1256,7 +1256,7 @@
      "programmes": [
       "6METO"
      ],
-     "text": "Two of the courses NBID86, NBID60 and NBID78 should be chosen."
+     "text": "Två av kurserna NBID86, NBID60 och NBID78 ska väljas."
     }
    ],
    "excludes": [],
@@ -1433,7 +1433,7 @@
      "programmes": [
       "6METO"
      ],
-     "text": "Two of the courses NBID86, NBID60 and NBID78 should be chosen."
+     "text": "Två av kurserna NBID86, NBID60 och NBID78 ska väljas."
     }
    ],
    "excludes": [],
@@ -1847,7 +1847,7 @@
      "programmes": [
       "6METO"
      ],
-     "text": "One of the courses NBID83 or NBID86 should be chosen."
+     "text": "En av kurserna NBID86 eller NBID83 ska väljas."
     }
    ],
    "excludes": [
@@ -2025,13 +2025,13 @@
      "programmes": [
       "6METO"
      ],
-     "text": "Two of the courses NBID86, NBID60 and NBID78 should be chosen. Please note that only one internship course can be included in the degree."
+     "text": "Två av kurserna NBID86, NBID60 och NBID78 ska väljas. Notera att endast en praktikkurs kan ingå i examen."
     },
     {
      "programmes": [
       "6METO"
      ],
-     "text": "One of the courses NBID86 or NBID83 should be chosen. Please note that only one internship course can be included in the degree."
+     "text": "En av kurserna NBID86 eller NBID83 ska väljas. Notera att endast en praktikkurs kan ingå i examen."
     }
    ],
    "excludes": [

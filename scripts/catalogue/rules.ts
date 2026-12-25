@@ -178,7 +178,10 @@ if (import.meta.main) {
       const notGiven = english
         .filter(
           (row) =>
-            row.cancelled && row.ecv === "C" && row.term >= 7 && row.term <= 9
+            row.cancelled &&
+            row.ecv.startsWith("C") &&
+            row.term >= 7 &&
+            row.term <= 9
         )
         // Once, though a course over both periods has two rows
         .filter(
@@ -190,8 +193,9 @@ if (import.meta.main) {
                 other.specialisation === row.specialisation
             ) === index
         )
-        .map(({ code: course, name, specialisation, term }) => ({
+        .map(({ code: course, ecv, name, specialisation, term }) => ({
           code: course,
+          ecv,
           name,
           nameSv: swedish.find((row) => row.code === course)?.name ?? name,
           specialisation,

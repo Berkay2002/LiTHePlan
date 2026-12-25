@@ -23,10 +23,34 @@
      "minCredits": 150
     },
     {
+     "kind": "access",
+     "heading": "Anvisningar för studieplanering",
+     "sv": "Studieplanering sker regelmässigt när den studerande: inte uppfyller krav för uppflyttning till högre terminer. För att den studerande i de fallen ska kunna delta i kurser från högre årskurser krävs dessutom beslut om dispens",
+     "en": "If you don't meet the requirements for moving up to higher terms, you make a study plan with the study counsellor, and to take courses from later years you also need a decision that exempts you."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "Tillträde gäller i den mån resurserna så tillåter och plats finns tillgänglig. Vid val av kurs på annat program eller forskarutbildningskurser gäller att de i kursplanen för kursen angivna förkunskaperna bör vara inhämtade.",
+     "en": "You get into another programme's course or a PhD course only as far as resources allow and there is room, and you should already have the prior knowledge that its syllabus names."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "För att läsa forskarutbildningskurser krävs att den studerande är på masternivå, dvs motsvarande åk 4-5, eller följer ett masterprogram.",
+     "en": "To take PhD courses you must be at master's level, that is in years 4 to 5, or follow a master's programme."
+    },
+    {
      "kind": "outside",
      "heading": "Tillgodoräknande av kurser utanför programplanen",
      "sv": "För att tillgodoräkna kurser utanför programplanen (t.ex. fristående kurser eller kurser på annat program) i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
      "en": "To count a course from outside your programme plan (for example a freestanding course or a course from another programme) you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+     "kind": "outside",
+     "heading": "Del av utbildningen utomlands",
+     "sv": "Vid utbyte av studier (kurser) vid tekniska fakulteten vid LiU mot studier utomlands godkänner utbildningsledaren en preliminär studieplan. Efter utbytet ansöker studenten om tillgodoräknande av avslutade kurser. Riktlinjen för tillgodoräknande vid ett utbyte är att kurserna ska vara i linje med programmets inriktning.",
+     "en": "If you study a term abroad, the director of studies for the programme approves a preliminary study plan. After the exchange you apply to have the courses you finished counted. The guideline is that they must be in line with the programme's direction."
     },
     {
      "kind": "access",
@@ -36,6 +60,12 @@
      "en": "To start the thesis you need at least 240 hp within the programme, all compulsory courses from terms 1 to 6 passed, and 30 hp at avancerad nivå in the main field of the thesis. You must also know enough about the subject of the thesis itself.",
      "minCredits": 240,
      "minAdvancedCredits": 30
+    },
+    {
+     "kind": "language",
+     "heading": "Redovisning",
+     "sv": "Examensarbetet ska redovisas muntligt och skriftligt, på svenska eller engelska. … Programnämnden kan medge att redovisningen gör även på andra språk.",
+     "en": "The thesis must be presented orally and in writing, in Swedish or English. The programme board can allow other languages."
     },
     {
      "kind": "access",
@@ -61,10 +91,40 @@
      "en": "Courses marked voluntary (F) in the programme plan can't count towards the degree."
     },
     {
+     "kind": "access",
+     "heading": "Anvisningar för studieplanering",
+     "sv": "Studieplanering sker regelmässigt när den studerande: inte uppfyller krav för uppflyttning till högre terminer. För att den studerande i de fallen ska kunna delta i kurser från högre årskurser krävs dessutom beslut om dispens",
+     "en": "If you don't meet the requirements for moving up to higher terms, you make a study plan with the study counsellor, and to take courses from later years you also need a decision that exempts you."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "Tillträde gäller i den mån resurserna så tillåter och plats finns tillgänglig. Vid val av kurs på annat program eller forskarutbildningskurser gäller att de i kursplanen för kursen angivna förkunskaperna bör vara inhämtade.",
+     "en": "You get into another programme's course or a PhD course only as far as resources allow and there is room, and you should already have the prior knowledge that its syllabus names."
+    },
+    {
+     "kind": "outside",
+     "heading": "Läsa kurser på annat program eller forskarutbildningskurser",
+     "sv": "För att läsa forskarutbildningskurser krävs att den studerande är på masternivå, dvs motsvarande åk 4-5, eller följer ett masterprogram.",
+     "en": "To take PhD courses you must be at master's level, that is in years 4 to 5, or follow a master's programme."
+    },
+    {
      "kind": "outside",
      "heading": "Tillgodoräknande av kurser utanför programplanen",
      "sv": "För att tillgodoräkna kurser utanför programplanen i examen måste den studerande ansöka om detta och få beviljande hos programnämnden. Kursen ska vara avklarad vid ansökningstillfället.",
      "en": "To count a course from outside your programme plan you must apply to the programme board and have it approved. The course must be passed when you apply."
+    },
+    {
+     "kind": "outside",
+     "heading": "Del av utbildningen utomlands",
+     "sv": "Vid utbyte av studier (kurser) vid tekniska fakulteten vid LiU mot studier utomlands godkänner utbildningsledaren en preliminär studieplan. Efter utbytet ansöker studenten om tillgodoräknande av avslutade kurser. Riktlinjen för tillgodoräknande vid ett utbyte är att kurserna ska vara i linje med programmets inriktning.",
+     "en": "If you study a term abroad, the director of studies for the programme approves a preliminary study plan. After the exchange you apply to have the courses you finished counted. The guideline is that they must be in line with the programme's direction."
+    },
+    {
+     "kind": "language",
+     "heading": "Examination",
+     "sv": "Examensarbetet ska redovisas muntligt och skriftligt, på svenska eller engelska. Observera att för de internationella masterprogrammen är redovisningsspråk engelska.",
+     "en": "The thesis must be presented orally and in writing, in Swedish or English. For the international master's programmes it must be in English."
     },
     {
      "kind": "access",
@@ -1129,6 +1189,16 @@
     "Maskinteknik",
     "Tillämpad matematik"
    ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "IMKV",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "IIBR",
@@ -1984,6 +2054,24 @@
     "Kemisk biologi",
     "Teknisk biologi"
    ],
+   "notGiven": [
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "KBIB",
+     "term": 8
+    },
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "KBPS",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "KBIB",
@@ -2274,7 +2362,7 @@
      "kind": "access",
      "heading": "Termin 7 HT 2027",
      "sv": "Termin 7 HT 2027 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i databasteknik (motsvarande TDDE49) behövs. … Termin 9 HT 2028 … TDDD43 Datamodeller och databaser, avancerad kurs … Förkunskaper i programmering och databaser krävs.",
-     "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49). In term 9 the plan says that prior knowledge of programming and databases is required.",
+     "en": "TDDD43 Advanced Data Models and Databases needs prior knowledge of database technology (corresponding to TDDE49). In term 9 the plan says, for the profile Protein Science and Technology, that prior knowledge of programming and databases is required.",
      "courses": [
       "TDDD43"
      ]
@@ -2480,6 +2568,7 @@
    "notGiven": [
     {
      "code": "TBMT09",
+     "ecv": "C",
      "name": "Physiological Pressures and Flows",
      "nameSv": "Fysiologiska tryck och flöden",
      "specialisation": "MEMO",
@@ -3433,6 +3522,16 @@
     "Industriell ekonomi",
     "Maskinteknik"
    ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "KVAL",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "AVIN",
@@ -3746,6 +3845,24 @@
    "code": "6CTBI",
    "mainFields": [
     "Teknisk biologi"
+   ],
+   "notGiven": [
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "TBBI",
+     "term": 8
+    },
+    {
+     "code": "TEIO94",
+     "ecv": "C/E",
+     "name": "Entrepreneurship and Idea Development",
+     "nameSv": "Entreprenörskap och idéutveckling",
+     "specialisation": "TBIB",
+     "term": 8
+    }
    ],
    "profiles": [
     {
@@ -4080,6 +4197,7 @@
    "notGiven": [
     {
      "code": "TBMT09",
+     "ecv": "C",
      "name": "Physiological Pressures and Flows",
      "nameSv": "Fysiologiska tryck och flöden",
      "specialisation": "TIBM",
@@ -4466,6 +4584,7 @@
    "notGiven": [
     {
      "code": "TBMT09",
+     "ecv": "C",
      "name": "Physiological Pressures and Flows",
      "nameSv": "Fysiologiska tryck och flöden",
      "specialisation": "YMED",
@@ -4473,6 +4592,7 @@
     },
     {
      "code": "TSIT12",
+     "ecv": "C",
      "name": "Quantum Electronics and Quantum Optics",
      "nameSv": "Kvantelektronik och kvantoptik",
      "specialisation": "YFOT",
@@ -5276,6 +5396,15 @@
      "heading": "Examenskrav",
      "sv": "Kurser som använts för kandidatexamen kan aldrig ingå i masterexamen.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MAER/6603"
@@ -5465,6 +5594,15 @@
      ],
      "sv": "Inriktning: Valbara kurser för student med ersatta obligatoriska kurser",
      "en": "These elective courses in term 1 are for students whose compulsory courses have been replaced."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MCYS/6655"
@@ -5542,6 +5680,15 @@
      "heading": "Examenskrav",
      "sv": "Courses used for the Bachelor's degree can never be included in the Master's degree.",
      "en": "Courses used for your bachelor's degree can never be part of the master's degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/program/6MDES/6605"
@@ -5739,6 +5886,15 @@
      "heading": "Degree requirements",
      "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
      "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+     "kind": "access",
+     "heading": "Förkunskapskrav",
+     "url": "https://studieinfo.liu.se/kurs/TQXX30",
+     "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+     "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+     "minCredits": 60,
+     "minAdvancedCredits": 30
     }
    ],
    "url": "https://studieinfo.liu.se/en/program/6MELE/6577"
@@ -6254,6 +6410,16 @@
    "mainFields": [
     "Industriell ekonomi"
    ],
+   "notGiven": [
+    {
+     "code": "TMQU13",
+     "ecv": "C/E",
+     "name": "Customer Focused Product and Service Development",
+     "nameSv": "Kundfokuserad produkt- och tjänsteutveckling",
+     "specialisation": "INQM",
+     "term": 8
+    }
+   ],
    "profiles": [
     {
      "code": "INIM",
@@ -6593,6 +6759,7 @@
    "notGiven": [
     {
      "code": "TGTU98",
+     "ecv": "C",
      "name": "Mathematics, Science and Society",
      "nameSv": "Matematik, vetenskap och samhälle",
      "specialisation": null,
@@ -6645,7 +6812,7 @@
      "en": "All compulsory courses must be passed."
     },
     {
-     "kind": "compulsory",
+     "kind": "other",
      "heading": "Termin 2 VT 2028",
      "sv": "Ej obligatorisk för studenter som läst TGTU98 eller TGTU95 på kandidatprogrammet i matematik.",
      "en": "TGTU98 Mathematics, Science and Society is not compulsory for students who took TGTU98 or TGTU95 in the bachelor's programme in mathematics.",
@@ -6811,8 +6978,11 @@
     {
      "kind": "other",
      "heading": "Profiler",
-     "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1",
-     "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. (Our note: the plan has neither TMMI46 nor a list of courses for this specialisation. Ask the study counsellor.)"
+     "sv": "Industriell produktion: TMMI46 Industriell automation måste väljas i termin 1 … TMAI03 Industriell automation … Obligatorisk för profilen Industriell produktion",
+     "en": "Manufacturing Engineering: TMMI46 Industrial Automation must be chosen in term 1. TMMI46 isn't in the plan; it marks TMAI03 Industrial Automation as compulsory for this specialisation instead. (Our note: the plan has no list of courses for the specialisation. Ask the study counsellor.)",
+     "courses": [
+      "TMAI03"
+     ]
     },
     {
      "kind": "advanced",

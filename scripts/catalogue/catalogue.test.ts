@@ -243,6 +243,12 @@ describe("what the proof of December 2026 found missing", () => {
         ["Kursen är alternativobligatorisk tillsammans med TDDE01"]
       )
     ).toEqual(["Kursen är alternativobligatorisk tillsammans med TDDE01"]);
+    expect(
+      notesOf(
+        ["One of the courses NBID83 or NBID86 should be chosen."],
+        ["En av kurserna NBID83 och NBID86 ska väljas."]
+      )
+    ).toEqual(["En av kurserna NBID83 och NBID86 ska väljas."]);
     expect(notesOf(["Take TDDE01."], ["Läs TDDE01."])).toEqual([
       "Take TDDE01.",
     ]);

@@ -81,6 +81,15 @@
       "heading": "Degree requirements",
       "sv": "Courses overlapping each other regarding contents are not allowed to be included in the degree.",
       "en": "Courses that overlap each other in content are not allowed in the degree."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }

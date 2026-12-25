@@ -96,16 +96,16 @@ function parseRow(
 
 const CODE = /\b[A-ZÅÄÖ0-9]{4}\d{2}\b/g;
 /**
- * The English notes on a row, but the Swedish ones where English has none, names other courses (TMAI02) or calls a
- * choice between compulsory courses "optional" (TBMI26).
+ * The English notes on a row, but the Swedish ones where English has none, names other courses (TMAI02) or makes
+ * a must weaker: "optional" (TBMI26), "should" (NBID86).
  */
 export function notesOf(en: string[], sv: string[]) {
   const [english, swedish] = [en.join("\n"), sv.join("\n")];
   const codes = (words: string) => [...(words.match(CODE) ?? [])].sort().join();
   const wrong =
     codes(english) !== codes(swedish) ||
-    (english.includes("optional together") &&
-      swedish.includes("alternativobligatorisk"));
+    (/optional together|\bshould\b/.test(english) &&
+      /alternativobligatorisk|\bska\b/.test(swedish));
   return sv.length > 0 && (en.length === 0 || wrong) ? sv : en;
 }
 

@@ -72,9 +72,10 @@ export interface ProgrammeRules {
     admission: string;
     code: string;
     mainFields: string[];
-    /** Compulsory in the plan for terms 7 to 9 but struck through there: not given, so not among the courses. */
+    /** Compulsory, or one to choose from (C/E), in the plan for terms 7 to 9 but struck through there: not given. */
     notGiven?: {
       code: string;
+      ecv: string;
       name: string;
       nameSv: string;
       specialisation: string | null;
