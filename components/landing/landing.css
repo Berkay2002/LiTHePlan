@@ -355,9 +355,15 @@
     --story: 7s;
     /* From how high a course comes down: as high as it can without passing over a term's name. */
     --fall: 1rem;
+    /* The second course comes in from the edge of a phone, and on a computer from as far as the headline leaves room. */
+    --in-from: -100%;
 
     @media (min-width: 24rem) and (max-width: 39.99rem) {
       --fall: 3rem;
+    }
+
+    @media (min-width: 64rem) {
+      --in-from: -36%;
     }
 
     @media (min-width: 72rem) {
@@ -368,6 +374,11 @@
       animation:
         landing-land 0.6s var(--at) backwards,
         landing-appear 0.15s var(--at) backwards;
+    }
+
+    /* The course in the first place would come down over the name. */
+    [data-term="7"] h3 {
+      animation: landing-appear 0.15s 0.65s backwards;
     }
 
     .landing-rivals {
@@ -394,7 +405,7 @@
     }
 
     .landing-rivals > .landing-half:last-child {
-      --push: -100%;
+      --push: var(--in-from);
 
       top: calc(50% + 2px);
       right: 18%;
@@ -404,9 +415,7 @@
     }
 
     .landing-places > [data-role="rival"] {
-      animation:
-        landing-second var(--story),
-        landing-rival-seen var(--story);
+      animation: landing-rival-seen var(--story);
     }
 
     .landing-places > [data-role="moved"] {
@@ -511,41 +520,20 @@
   }
 }
 
-/* Comes in from the side, until it touches the course that stands there. */
-@keyframes landing-second {
-  0%,
-  35.7% {
-    transform: translateX(-250%);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.7);
-  }
-
-  41.4% {
-    transform: translateX(-100%);
-  }
-
-  41.5%,
-  100% {
-    transform: none;
-  }
-}
-
+/* Has the place to itself only when the other one has left it: never under it. */
 @keyframes landing-rival-seen {
   0%,
-  35.6%,
-  41.5%,
-  76% {
-    visibility: hidden;
+  87% {
+    opacity: 0;
   }
 
-  35.7%,
-  41.4%,
-  76.1%,
+  89%,
   100% {
-    visibility: visible;
+    opacity: 1;
   }
 }
 
-/* The first is pushed aside, the second goes on into the room below it: never one over the other. */
+/* The first gives way and is pushed aside, the second goes into the room that leaves: never one over the other. */
 @keyframes landing-push {
   0%,
   41.4% {
@@ -576,13 +564,13 @@
 @keyframes landing-second-seen {
   0%,
   41.4%,
-  76.1%,
+  71.5%,
   100% {
     visibility: hidden;
   }
 
   41.5%,
-  76% {
+  71.4% {
     visibility: visible;
   }
 }
