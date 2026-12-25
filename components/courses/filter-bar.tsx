@@ -142,7 +142,7 @@ function Group({
     >
       <legend className="sr-only">{label}</legend>
       <span aria-hidden="true">{label}</span>
-      <div>
+      <div className="toggles">
         {options.map(({ change, isOn, label: text, name }) => (
           <button
             aria-label={name}

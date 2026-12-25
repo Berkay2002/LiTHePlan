@@ -44,7 +44,8 @@ export function PlanFigure({
         const both = placesOf(shared, term);
         return (
           <div key={term}>
-            Term {termNumber(term, kind)}
+            <span>Term </span>
+            {termNumber(term, kind)}
             <svg
               aria-hidden="true"
               viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}
