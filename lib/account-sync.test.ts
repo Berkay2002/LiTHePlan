@@ -11,6 +11,7 @@ import {
   planKey,
   readPlansAside,
 } from "./account-sync";
+import { REPLACED_PLAN_KEY } from "./plan-backup";
 import { createPlanStore, PLAN_STORAGE_KEY } from "./plan-store";
 import { addCourseToProfile, removeCourseFromProfile } from "./profile-utils";
 
@@ -158,11 +159,16 @@ const createStorage = () => {
 };
 
 /** One open tab. Tabs that share a `storage` are the same browser. */
-function openTab(server: Server, storage = createStorage()) {
+function openTab(
+  server: Server,
+  storage = createStorage(),
+  isSignedIn?: (userId: string) => boolean
+) {
   const store = createPlanStore(() => storage);
   const sync = createAccountSync({
     cloud: server.cloud,
     getStorage: () => storage,
+    isSignedIn,
     store,
   });
   return {
@@ -626,8 +632,12 @@ describe("two devices", () => {
     laptop.sync.answer("mine");
     await settle(laptop);
     expect(laptop.state).toMatchObject({ noRoomForCopy: true, status: "ask" });
+    // The end of a double press is no second answer
+    laptop.sync.answer("mine");
+    await settle(laptop);
     expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "BBBB02"]]);
 
+    vi.advanceTimersByTime(2000);
     laptop.sync.answer("mine");
     await settle(laptop);
     expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "CCCC03"]]);
@@ -790,7 +800,150 @@ describe("a browser that lost its copy", () => {
   });
 });
 
+/** From now on there is only room for what is there, and for something small like the link. */
+const fillUp = (storage: ReturnType<typeof createStorage>) => {
+  const { setItem } = storage;
+  storage.setItem = (key, value) => {
+    if (value.length > (storage.getItem(key)?.length ?? 0) + 80) {
+      throw new Error("quota");
+    }
+    setItem(key, value);
+  };
+  return () => {
+    storage.setItem = setItem;
+  };
+};
+
+describe("a browser that is full", () => {
+  it("never puts its old copy over the course it had no room for", async () => {
+    server.put(ANNA.id, planOf("AAAA01"));
+    const tab = openTab(server);
+    await tab.signIn();
+    fillUp(tab.storage);
+    tab.add("BBBB02");
+    await settle(tab);
+    expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "BBBB02"]]);
+
+    const reloaded = openTab(server, tab.storage);
+    await reloaded.signIn();
+    expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "BBBB02"]]);
+    expect(reloaded.ids).toEqual(["AAAA01", "BBBB02"]);
+  });
+
+  it("never puts its old copy over what the other device added, however often it is opened", async () => {
+    server.put(ANNA.id, planOf("AAAA01"));
+    const phone = openTab(server);
+    await phone.signIn();
+    fillUp(phone.storage);
+    server.overwrite(ANNA.id, planOf("AAAA01", "BBBB02"));
+
+    for (let visit = 0; visit < 3; visit += 1) {
+      const opened = openTab(server, phone.storage);
+      await opened.signIn();
+      expect(opened.ids).toEqual(["AAAA01", "BBBB02"]);
+      expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "BBBB02"]]);
+    }
+    expect(server.writes).toBe(0);
+  });
+
+  it("comes to rest with two tabs, and keeps the courses of both", async () => {
+    server.put(ANNA.id, planOf("AAAA01"));
+    const first = openTab(server);
+    await first.signIn();
+    const second = openTab(server, first.storage);
+    await second.signIn();
+    fillUp(first.storage);
+
+    first.add("BBBB02");
+    await settle(first);
+    for (let turn = 0; turn < 5; turn += 1) {
+      await second.sync.refresh();
+      await first.sync.refresh();
+    }
+    expect(server.writes).toBe(1);
+    second.add("CCCC03");
+    await settle(second);
+    await first.sync.refresh();
+    const all = ["AAAA01", "BBBB02", "CCCC03"];
+    expect(server.plansOf(ANNA.id)).toEqual([all]);
+    expect([first.ids, second.ids]).toEqual([all, all]);
+  });
+
+  it("doesn't empty a new account whose first course had no room", async () => {
+    const tab = openTab(server);
+    await tab.signIn();
+    fillUp(tab.storage);
+    tab.add("AAAA01");
+    await settle(tab);
+    const reloaded = openTab(server, tab.storage);
+    await reloaded.signIn();
+    expect(server.plansOf(ANNA.id)).toEqual([["AAAA01"]]);
+    expect(reloaded.ids).toEqual(["AAAA01"]);
+  });
+
+  it("stores plan and link again as soon as there is room", async () => {
+    server.put(ANNA.id, planOf("AAAA01"));
+    const tab = openTab(server);
+    await tab.signIn();
+    const makeRoom = fillUp(tab.storage);
+    tab.add("BBBB02");
+    await settle(tab);
+    makeRoom();
+    tab.add("CCCC03");
+    // Closed before the answer came: what is stored has to be enough to go on by itself
+    const reloaded = openTab(server, tab.storage);
+    await reloaded.signIn();
+    expect(reloaded.state.status).toBe("saved");
+    expect(server.plansOf(ANNA.id)).toEqual([["AAAA01", "BBBB02", "CCCC03"]]);
+  });
+
+  it("leaves an account's plan alone when the part it can't read has no room", async () => {
+    const plan = planOf("AAAA01", "BBBB02");
+    Object.assign(plan.terms[7][1] ?? {}, { credits: "six" });
+    server.put(ANNA.id, plan);
+    const tab = openTab(server);
+    fillUp(tab.storage);
+    await tab.signIn();
+    expect(tab.state).toMatchObject({
+      problem: "unreadable",
+      status: "problem",
+    });
+    tab.add("CCCC03");
+    await settle(tab);
+    expect(server.writes).toBe(0);
+  });
+});
+
 describe("signing out and switching account", () => {
+  it("writes nothing down for somebody whom another tab has signed out", async () => {
+    let session: string | null = ANNA.id;
+    const isSignedIn = (id: string) => session === id;
+    const first = openTab(server, undefined, isSignedIn);
+    await first.signIn();
+    const second = openTab(server, first.storage, isSignedIn);
+    await second.signIn();
+
+    session = null;
+    first.sync.leave({ forget: false });
+    await second.sync.check();
+    first.add("FRIEND");
+    session = ANNA.id;
+    await first.signIn();
+
+    expect(first.state.status).toBe("ask");
+    expect(server.plansOf(ANNA.id)).toEqual([]);
+  });
+
+  it("asks when somebody else was signed in between", async () => {
+    const tab = openTab(server);
+    await tab.signIn();
+    tab.sync.setUser(BO);
+    tab.add("BOBO01");
+    await tab.signIn(ANNA);
+    expect(tab.state.status).toBe("ask");
+    expect(server.plansOf(ANNA.id)).toEqual([]);
+  });
+
   it("never puts one person's plan in another's account", async () => {
     server.put(ANNA.id, planOf("AAAA01"));
     server.put(BO.id, planOf("BOBO01"));
@@ -843,6 +996,7 @@ describe("signing out and switching account", () => {
     server.put(ANNA.id, planOf("AAAA01"));
     const tab = openTab(server);
     await tab.signIn();
+    tab.storage.setItem(REPLACED_PLAN_KEY, "{}");
     tab.sync.leave({ forget: true });
 
     expect(tab.ids).toEqual([]);

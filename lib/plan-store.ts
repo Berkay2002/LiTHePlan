@@ -24,6 +24,9 @@ export interface PlanSnapshot {
   unreadable?: boolean;
 }
 
+/** For a plan saved without an id. Always the same one: a new id at each reading would be a new plan each time. */
+const NO_ID = "saved-without-id";
+
 type PlanStorage = Pick<Storage, "getItem" | "removeItem" | "setItem">;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -64,7 +67,7 @@ export function parseSavedPlan(text: string): StudentProfile {
   return withEvaluatedProfileMetadata({
     ...fallback,
     created_at: readDate(saved.created_at, fallback.created_at),
-    id: typeof saved.id === "string" ? saved.id : fallback.id,
+    id: typeof saved.id === "string" ? saved.id : NO_ID,
     name: typeof saved.name === "string" ? saved.name : fallback.name,
     terms,
     updated_at: readDate(saved.updated_at, fallback.updated_at),
@@ -95,6 +98,8 @@ export const readsWhole = (text: string): boolean =>
 
 export function createPlanStore(getStorage: () => PlanStorage) {
   let snapshot: PlanSnapshot | null = null;
+  /** What was stored when the browser began to refuse this tab's plan. */
+  let refusedOver: string | null = null;
   const listeners = new Set<() => void>();
 
   const publish = (next: PlanSnapshot) => {
@@ -139,23 +144,38 @@ export function createPlanStore(getStorage: () => PlanStorage) {
     return snapshot;
   };
 
-  const write = (plan: StudentProfile) => {
-    let saved = true;
+  /** Undefined when the browser doesn't answer. */
+  const readText = (): string | null | undefined => {
     try {
-      getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
+      return getStorage().getItem(PLAN_STORAGE_KEY);
     } catch {
-      saved = false;
+      return;
     }
-    publish({ plan, saved });
   };
 
-  const isStored = (plan: StudentProfile): boolean => {
+  const store = (plan: StudentProfile): boolean => {
+    const stored = readText();
+    const wasRefused = snapshot?.saved === false;
+    if (wasRefused && stored !== refusedOver) {
+      // Another tab has stored a plan that this one has never shown: not this tab's to replace
+      return false;
+    }
     try {
-      return getStorage().getItem(PLAN_STORAGE_KEY) === JSON.stringify(plan);
+      getStorage().setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
+      return true;
     } catch {
+      refusedOver = stored ?? null;
       return false;
     }
   };
+
+  const write = (plan: StudentProfile) => {
+    const saved = isStored(plan) || store(plan);
+    publish({ plan, saved });
+  };
+
+  const isStored = (plan: StudentProfile): boolean =>
+    readText() === JSON.stringify(plan);
 
   return {
     getSnapshot,
@@ -186,12 +206,17 @@ export function createPlanStore(getStorage: () => PlanStorage) {
 
     /** Re-reads the storage; for when another tab has changed the plan. */
     reload() {
-      publish(read());
+      const { plan, saved } = getSnapshot();
+      const newest = read();
+      // A plan the browser refused to save is nowhere else. It only goes when the other tab has cleared the browser
+      if (saved || readText() === null || isSamePlan(newest.plan, plan)) {
+        publish(newest);
+      }
     },
 
     /** Puts another plan, with its own id, in this one's place. */
     replace(plan: StudentProfile) {
-      if (!isStored(plan)) {
+      if (!(isStored(plan) && getSnapshot().saved)) {
         write(plan);
       }
     },

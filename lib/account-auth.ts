@@ -1,6 +1,10 @@
 import { forgetSession } from "@/lib/account-session";
 import { describeAuthError, SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
-import { getAccountSync, getClient } from "@/lib/browser-account";
+import {
+  getAccountSync,
+  getClient,
+  signOutIfGone,
+} from "@/lib/browser-account";
 import { fetchWithTimeout } from "@/utils/supabase/config";
 
 /** Null when it worked, otherwise a sentence for the visitor. */
@@ -107,7 +111,10 @@ export async function deleteAccount(): Promise<Fault> {
         : "The account couldn’t be deleted right now. Nothing has been removed. Try again later.";
     }
   } catch {
-    return "No answer came, so it isn’t certain that the account is gone. Reload the page to see.";
+    // The account can be gone all the same
+    if (!(await signOutIfGone().catch(() => false))) {
+      return "No answer came, so it isn’t certain that the account is gone. Reload the page to see.";
+    }
   }
   forgetSession();
   getAccountSync().leave({ forget: false });
