@@ -688,6 +688,9 @@
     font-size: min(1rem, 18.5cqi);
     line-height: 1.2;
     overflow-wrap: break-word;
+    /* "Electromagnetic" is wider than a piece at 1024 px. Shorter words stay whole. */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 4;
   }
 
   .large .gap {
@@ -747,7 +750,7 @@
   }
 
   .large .clash .piece-name {
-    font-size: min(0.9375rem, 18.5cqi);
+    font-size: min(0.9375rem, 17.4cqi);
   }
 
   .large-unplaced {
