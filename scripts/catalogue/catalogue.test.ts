@@ -223,8 +223,10 @@ describe("a course page", () => {
       course.offered
         .filter((row) => row.programme === programme)
         .map((row) => [row.period, row.block, row.campus].join(" | "));
-    expect(given("6CDDD")).toEqual(Array(2).fill("2 | 4 | Linköping, Valla"));
-    expect(given("6CMEN")).toEqual(Array(3).fill("1 | 4 | Norrköping"));
+    expect(given("6CDDD")).toEqual(
+      new Array(2).fill("2 | 4 | Linköping, Valla")
+    );
+    expect(given("6CMEN")).toEqual(new Array(3).fill("1 | 4 | Norrköping"));
     expect(readRestrictions(course).excludes).toEqual(["TSBK02", "TSBK35"]);
   });
 });
@@ -253,6 +255,18 @@ describe("what the proof of December 2026 found missing", () => {
       "Take TDDE01.",
     ]);
     expect(notesOf(["Given in Swedish."], [])).toEqual(["Given in Swedish."]);
+  });
+
+  it("sees that a course is closed, in either kind of box", () => {
+    const html = page("TSBK38.sv.html");
+    const box = (kind: string) =>
+      html.replace(
+        /(id="overview"[^>]*>)/,
+        `$1<div class="overview-${kind}">Kursen är nedlagd.</div>`
+      );
+    for (const kind of ["disused-message", "disused-message-inactive"]) {
+      expect(parseCourse(box(kind)).disused).toBe("Kursen är nedlagd.");
+    }
   });
 
   it("counts an oral exam", () => {

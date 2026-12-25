@@ -111,7 +111,7 @@
     "name": "Nanophysics",
     "nameSv": "Nanofysik",
     "kind": "not-in-plans",
-    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026, and says that the course is cancelled then.",
     "url": "https://studieinfo.liu.se/en/kurs/TFYM03"
   },
   {
@@ -152,8 +152,8 @@
     "code": "TMKT78",
     "name": "Product Development",
     "nameSv": "Product Development",
-    "kind": "not-in-plans",
-    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in autumn 2025.",
     "url": "https://studieinfo.liu.se/en/kurs/TMKT78"
   },
   {
@@ -217,8 +217,8 @@
     "code": "TNE103",
     "name": "Organic Electronics 1",
     "nameSv": "Organisk elektronik 1",
-    "kind": "not-in-plans",
-    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for spring 2026.",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2026.",
     "url": "https://studieinfo.liu.se/en/kurs/TNE103"
   },
   {
@@ -250,7 +250,7 @@
     "name": "Procedural Methods for Images",
     "nameSv": "Procedurella metoder för bilder",
     "kind": "not-in-plans",
-    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026.",
+    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for autumn 2026, and says that the course is cancelled then.",
     "url": "https://studieinfo.liu.se/en/kurs/TNM084"
   },
   {
@@ -282,8 +282,9 @@
     "code": "TNM113",
     "name": "Procedural Sound Design for User Interfaces",
     "nameSv": "Procedurell ljuddesign för användargränssnitt",
-    "kind": "not-in-plans",
-    "reason": "The course is no longer in terms 7 to 9 for engineering students admitted in autumn 2024, nor in the master's programmes that start in autumn 2027. The newest edition of its page is for spring 2026.",
+    "kind": "closed",
+    "reason": "The university has closed the course. It was last given in spring 2025. TNM126 replaces it.",
+    "replacedBy": "TNM126",
     "url": "https://studieinfo.liu.se/en/kurs/TNM113"
   },
   {

@@ -415,6 +415,9 @@ for (const [code, own] of group(
   (row) => row.code
 )) {
   const pages = await readCourse(code);
+  if (pages.en.disused) {
+    console.log(`  look: ${code} is in a plan, but: ${pages.en.disused}`);
+  }
   const offered = await readOffered(pages.en, own);
   courses.push(
     toCourse(
