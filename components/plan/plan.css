@@ -5,6 +5,12 @@
   }
 }
 
+@keyframes show {
+  to {
+    visibility: visible;
+  }
+}
+
 @layer components {
   .piece-code,
   .gap-count,
@@ -270,6 +276,12 @@
     visibility: hidden;
   }
 
+  /* A plan from an earlier version is about to be redrawn, with a note above it. On a slow network it shows as it is. */
+  .plan[data-redrawn] > :not(.plan-head) {
+    visibility: hidden;
+    animation: show 0s 3s forwards;
+  }
+
   @media (min-width: 44rem) {
     .plan[data-waiting] > :is(.plan-terms, .plan-foot) {
       visibility: hidden;
@@ -357,7 +369,7 @@
   /* ---------- One term at a time on a phone ---------- */
   .term-tabs-track {
     position: sticky;
-    top: var(--message, 0px);
+    top: 0;
     z-index: 20;
     container-type: inline-size;
     background: var(--ground);
@@ -628,9 +640,12 @@
     color: var(--soft);
   }
 
+  .large-blocks {
+    margin-right: -0.375rem;
+  }
+
   .large-block {
     padding-top: 0.5rem;
-    margin-right: -0.625rem;
   }
 
   .large .gap,

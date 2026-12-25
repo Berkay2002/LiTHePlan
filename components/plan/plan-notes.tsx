@@ -3,12 +3,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PlanChange } from "@/lib/plan-changes";
-import { findClashesWith, type PlanIssue } from "@/lib/plan-checks";
+import {
+  findClashesWith,
+  findPlanIssues,
+  type PlanIssue,
+} from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
 import type { ListedCourse, RemovedCourse } from "@/types/course";
+import { expectCourses } from "./expected-courses";
 import { describeTime, joinWords } from "./places";
 import { usePlan } from "./plan-provider";
 import { useIsWide } from "./use-wide";
@@ -21,6 +26,8 @@ export type RemovedCourses = Record<
 
 interface Note {
   action?: ReactNode;
+  /** Known without the course list. */
+  isSure?: boolean;
   key: string;
   text: ReactNode;
 }
@@ -64,12 +71,23 @@ const describeSide = (
 
 /** What the student has to know about the plan as a whole. Clashes are told where they are, in their own term. */
 export function PlanNotes({ removed }: { removed: RemovedCourses }) {
-  const planning = usePlan();
+  const current = usePlan();
   const isWide = useIsWide();
-  const { acceptChanges, changes, plan } = planning;
+  const { acceptChanges, changes, courses, coursesFailed, plan, programme } =
+    current;
   if (!plan) {
     return null;
   }
+  // Until the course list comes, the notes it will most likely give keep their room, unseen.
+  const isWaiting = !(courses || coursesFailed);
+  const expected = isWaiting ? expectCourses(plan, programme, removed) : null;
+  const planning = expected
+    ? {
+        ...current,
+        courses: expected,
+        issues: findPlanIssues(plan, expected),
+      }
+    : current;
   const notes = [
     ...planning.issues.flatMap((issue) => noteFor(issue, planning, removed)),
     ...findCourseNotes(planning),
@@ -80,14 +98,14 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
     <>
       {notes.length > 0 ? (
         <section aria-label="To check" className="plan-notes">
-          <NoteList notes={first} />
+          <NoteList isWaiting={isWaiting} notes={first} />
           {rest.length > 0 ? (
-            <details>
+            <details className={isWaiting ? "invisible" : undefined}>
               <summary>
                 {rest.length} more {rest.length === 1 ? "thing" : "things"} to
                 check
               </summary>
-              <NoteList notes={rest} />
+              <NoteList isWaiting={isWaiting} notes={rest} />
             </details>
           ) : null}
         </section>
@@ -117,11 +135,14 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
   );
 }
 
-function NoteList({ notes }: { notes: Note[] }) {
+function NoteList({ isWaiting, notes }: { isWaiting: boolean; notes: Note[] }) {
   return (
     <ul>
-      {notes.map(({ action, key, text }) => (
-        <li key={key}>
+      {notes.map(({ action, isSure, key, text }) => (
+        <li
+          className={isWaiting && !isSure ? "invisible" : undefined}
+          key={key}
+        >
           <div>{text}</div>
           {action ? <div className="note-actions">{action}</div> : null}
         </li>
@@ -130,7 +151,9 @@ function NoteList({ notes }: { notes: Note[] }) {
   );
 }
 
-type Planning = ReturnType<typeof usePlan>;
+type Planning = Omit<ReturnType<typeof usePlan>, "courses"> & {
+  courses: ReadonlyMap<string, ListedCourse> | null;
+};
 
 function noteFor(
   issue: PlanIssue,
@@ -148,6 +171,7 @@ function noteFor(
             Remove {id}
           </TextButton>
         )),
+        isSure: true,
         key: issue.courseIds.join(),
         text: (
           <>

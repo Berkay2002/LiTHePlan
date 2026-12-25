@@ -19,6 +19,7 @@ import {
 } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
+import { isOlder } from "./expected-courses";
 import { land } from "./flight";
 import { PlanFoot } from "./plan-foot";
 import { PlanNotes, type RemovedCourses } from "./plan-notes";
@@ -30,6 +31,7 @@ import { PlanTerm } from "./plan-term";
 import { TermTabs } from "./term-tabs";
 import { useArrowKeys } from "./use-arrow-keys";
 import { useKeptFocus } from "./use-kept-focus";
+import { useRoomForMessage } from "./use-room-for-message";
 import { useHasBoard } from "./use-wide";
 
 const TERM_IN_ADDRESS = /^#term-([789])$/;
@@ -71,12 +73,23 @@ export function PlanPage({
   removed: RemovedCourses;
   terms: Record<MasterProgramTerm, string>;
 }) {
-  const { evaluation, plan, programme, setProgramme, termOf } = usePlan();
+  const {
+    courses,
+    coursesFailed,
+    evaluation,
+    plan,
+    programme,
+    setProgramme,
+    termOf,
+    undo,
+  } = usePlan();
   const hasBoard = useHasBoard();
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [shownTerm, setShownTerm] = useState<MasterProgramTerm>(7);
   const board = useRef<HTMLDivElement>(null);
   useKeptFocus(board, plan, openCourse !== null);
+  // On a phone the message takes the place of the terms' tabs.
+  useRoomForMessage(plan, hasBoard && undo !== null);
   // The ways out of a clash are no places in the plan: each keeps its own stop.
   useArrowKeys(
     board,
@@ -111,9 +124,14 @@ export function PlanPage({
 
   const goals = (programme && allGoals[programme]) || COMMON_GOALS;
   const isEmpty = evaluation.totalCourses === 0;
+  const isRedrawn = plan && !(courses || coursesFailed) && isOlder(plan);
 
   return (
-    <div className="plan" data-waiting={plan ? undefined : ""}>
+    <div
+      className="plan"
+      data-redrawn={isRedrawn ? "" : undefined}
+      data-waiting={plan ? undefined : ""}
+    >
       <div className="wrap plan-head">
         <div className="plan-title">
           <h1>My plan</h1>
