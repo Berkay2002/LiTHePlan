@@ -3,7 +3,13 @@ import data from "@/data/courses.json";
 import type { Course } from "@/types/course";
 import { createEmptyProfile, type StudentProfile } from "@/types/profile";
 import { DEMO_PLANS } from "./demo-plans";
-import { findFits, findPlanIssues, fitsPlan } from "./plan-checks";
+import {
+  findFits,
+  findOccasions,
+  findPlanIssues,
+  findWaysOut,
+  fitsPlan,
+} from "./plan-checks";
 import type { PlanCodes } from "./plan-link";
 import { evaluateProfile } from "./profile-evaluation";
 
@@ -29,9 +35,8 @@ describe("findPlanIssues", () => {
     });
     expect(findPlanIssues(plan, catalogue)).toEqual([
       {
-        blocks: [2],
         courseIds: ["TDDD04", "TDTS08"],
-        period: 1,
+        places: [{ block: 2, period: 1 }],
         term: 7,
         type: "clash",
       },
@@ -58,6 +63,53 @@ describe("findPlanIssues", () => {
       term: 7,
       type: "not-given",
     });
+  });
+});
+
+describe("clashes", () => {
+  it("names a pair once, with every place it shares", () => {
+    const plan = toPlan({ 7: ["TATA55", "TDDE29"], 8: [], 9: [] });
+    expect(findPlanIssues(plan, null)).toEqual([
+      {
+        courseIds: ["TATA55", "TDDE29"],
+        places: [
+          { block: 3, period: 1 },
+          { block: 3, period: 2 },
+        ],
+        term: 7,
+        type: "clash",
+      },
+    ]);
+  });
+
+  it("lets coordinated courses share their block", () => {
+    const plan = toPlan({ 7: ["TATA55", "TATA74"], 8: [], 9: [] });
+    expect(findPlanIssues(plan, catalogue)).toEqual([]);
+  });
+
+  it("offers a term that is free for either course", () => {
+    const plan = toPlan(DEMO_PLANS.half);
+    const [clash] = findPlanIssues(plan, catalogue);
+    expect(
+      clash.type === "clash" &&
+        findWaysOut(plan, clash).map(({ course, term }) => [course.id, term])
+    ).toEqual([
+      ["TDDD04", 9],
+      ["TDTS08", 9],
+    ]);
+  });
+
+  it("offers the other occasion in the same term", () => {
+    // TEAE01 is given in block 2 of period 1 and again in period 2; TDDD04 stands in period 1.
+    const plan = toPlan({ 7: ["TEAE01"], 8: [], 9: [] });
+    const [inTwo, inOne] = findOccasions(plan, plan.terms[7][0], 7);
+    expect(inTwo.course.offerings?.[0].periods).toEqual({ 2: [2] });
+    expect(inOne.course.offerings?.[0].periods).toEqual({ 1: [2] });
+    plan.terms[7] = [inOne.course, catalogue.get("TDDD04") as Course];
+    const [clash] = findPlanIssues(plan, catalogue);
+    const [way] = clash.type === "clash" ? findWaysOut(plan, clash) : [];
+    expect([way.course.id, way.term]).toEqual(["TEAE01", 7]);
+    expect(way.course.offerings?.[0].periods).toEqual({ 2: [2] });
   });
 });
 

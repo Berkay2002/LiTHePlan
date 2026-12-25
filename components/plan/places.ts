@@ -1,5 +1,5 @@
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
-import { findFits, fitsPlan } from "@/lib/plan-checks";
+import { findFits, findRivals, fitsPlan } from "@/lib/plan-checks";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -34,8 +34,13 @@ export interface Piece {
 }
 
 export interface TermLayout {
-  /** Two or more courses in one place. */
-  clashes: { block: StudyBlock; courses: Course[]; period: StudyPeriod }[];
+  /** Two or more courses in one place. `together`: the university has coordinated them, so they don't clash. */
+  clashes: {
+    block: StudyBlock;
+    courses: Course[];
+    period: StudyPeriod;
+    together: boolean;
+  }[];
   gaps: { block: StudyBlock; period: StudyPeriod }[];
   pieces: Piece[];
   /** Courses that change block between the periods. */
@@ -82,7 +87,12 @@ export function layoutTerm(
       if (here.length === 0) {
         layout.gaps.push({ block, period });
       } else if (here.length > 1) {
-        layout.clashes.push({ block, courses: here, period });
+        layout.clashes.push({
+          block,
+          courses: here,
+          period,
+          together: findRivals(here).length === 0,
+        });
         for (const { id } of here) {
           drawn.add(id);
         }
@@ -115,6 +125,86 @@ export function layoutTerm(
 
   return layout;
 }
+
+export interface PeriodPiece {
+  blocks: StudyBlock[];
+  course: Course;
+  /** It runs through both periods, or on into the next term: half of its credits are here. */
+  isHalf: boolean;
+}
+
+/** One period as a list: courses in block order, those that clash side by side, and the blocks nobody uses. */
+export function listPeriod(
+  courses: Course[],
+  term: MasterProgramTerm,
+  period: StudyPeriod
+): { groups: PeriodPiece[][]; open: StudyBlock[] } {
+  const pieces = courses
+    .filter((course) => courseAppearsInPeriod(course, period, term))
+    .map((course) => ({
+      blocks: getCourseBlocksForPeriod(course, period, term),
+      course,
+      isHalf: isHalfHere(course, term),
+    }))
+    .sort((a, b) => (a.blocks[0] ?? 9) - (b.blocks[0] ?? 9));
+
+  const groups: PeriodPiece[][] = [];
+  for (const piece of pieces) {
+    const clashing = groups.filter((group) =>
+      group.some(
+        (other) =>
+          other.blocks.some((block) => piece.blocks.includes(block)) &&
+          findRivals([other.course, piece.course]).length > 0
+      )
+    );
+    const [first, ...rest] = clashing;
+    if (first) {
+      first.push(...rest.flat(), piece);
+      for (const group of rest) {
+        groups.splice(groups.indexOf(group), 1);
+      }
+    } else {
+      groups.push([piece]);
+    }
+  }
+  return {
+    groups,
+    open: STUDY_BLOCKS.filter(
+      (block) => !pieces.some(({ blocks }) => blocks.includes(block))
+    ),
+  };
+}
+
+const findContinuation = (course: Course, term: MasterProgramTerm) =>
+  course.offerings?.find((offering) => offering.term === term)?.continues;
+
+export const isHalfHere = (course: Course, term: MasterProgramTerm): boolean =>
+  STUDY_PERIODS.every((period) =>
+    courseAppearsInPeriod(course, period, term)
+  ) || findContinuation(course, term) !== undefined;
+
+/** Courses of the term before that go on into this one (only NBID72 does). */
+export const findContinuing = (
+  before: Course[],
+  term: MasterProgramTerm
+): { course: Course; periods: StudyPeriod[] }[] =>
+  before.flatMap((course) => {
+    const next = findContinuation(course, (term - 1) as MasterProgramTerm);
+    return next?.term === term
+      ? [
+          {
+            course,
+            periods: STUDY_PERIODS.filter((period) => next.periods[period]),
+          },
+        ]
+      : [];
+  });
+
+/** "6 hp", or "3 of 6 hp" where only half of the course is. */
+export const describeCredits = (course: Course, isHalf: boolean): string =>
+  isHalf
+    ? `${course.credits / 2} of ${course.credits} hp`
+    : `${course.credits} hp`;
 
 /** For every course: the terms it can be read in without a clash or an exclusion. */
 export function findFreeTerms(
@@ -166,9 +256,7 @@ export function countPerPlace(
 }
 
 const list = (blocks: number[]) =>
-  blocks.length > 1
-    ? `blocks ${blocks.slice(0, -1).join(", ")} and ${blocks.at(-1)}`
-    : `block ${blocks[0]}`;
+  blocks.length > 1 ? `blocks ${joinWords(blocks)}` : `block ${blocks[0]}`;
 
 /** "period 1, block 4, then period 2, block 1" */
 export function describeTime(course: Course, term: MasterProgramTerm): string {
@@ -185,6 +273,29 @@ export function describeTime(course: Course, term: MasterProgramTerm): string {
       : `${one(1, first)}, then ${one(2, second)}`;
   }
   return inFirst ? one(1, first) : one(2, second);
+}
+
+/** "a", "a and b", "a, b and c" */
+export const joinWords = (words: (number | string)[]): string =>
+  words.length > 1
+    ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`
+    : `${words[0] ?? ""}`;
+
+/** "period 1, block 2", or "block 2 in both periods" */
+export function describePlaces(
+  places: readonly { block: StudyBlock; period: StudyPeriod }[]
+): string {
+  const [first, second] = STUDY_PERIODS.map((period) =>
+    places.filter((place) => place.period === period).map(({ block }) => block)
+  );
+  if (first.length > 0 && first.join() === second.join()) {
+    return `${list(first)} in both periods`;
+  }
+  return joinWords(
+    [first, second].flatMap((blocks, index) =>
+      blocks.length > 0 ? [`period ${index + 1}, ${list(blocks)}`] : []
+    )
+  );
 }
 
 export const capitalise = (text: string) =>
