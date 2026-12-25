@@ -1,279 +1,58 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/LiTHePlan-white-transparent.png">
-    <source media="(prefers-color-scheme: light)" srcset="public/LiTHePlan-transparent.png">
-    <img src="public/LiTHePlan-transparent.png" alt="LiTHePlan Logo" width="200"/>
-  </picture>
-  
-  # LiTHePlan
-  
-  **Intelligent course planning for Linköping University civil engineering students**
-  
-  [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?logo=next.js)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19.2-blue?logo=react)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
-  [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green?logo=supabase)](https://supabase.com/)
-  [![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?logo=vercel)](https://litheplan.vercel.app)
-  
-  [Website](https://litheplan.vercel.app) · [Report Bug](https://github.com/Berkay2002/LiTHePlan/issues) · [Request Feature](https://github.com/Berkay2002/LiTHePlan/issues)
-</div>
+# LiTHePlan
 
----
+A free, unofficial planner for the last terms of an engineering degree at Linköping University (LiU): find the courses you can take, see when they run, and put together a plan that holds.
 
-## Overview
+**[litheplan.vercel.app](https://litheplan.vercel.app)**. No account needed.
 
-<div align="center">
-  <img src="public/litheplan-screenshot.png" alt="LiTHePlan Application Screenshot" width="100%"/>
-</div>
+![The start page: a half-finished plan, and below it the courses that fit](docs/start-page.png)
 
-LiTHePlan is a modern web application that solves the course planning challenge for Linköping University (LiTH) civil engineering master's students. With the courses of terms 7 to 9 in the **15 civilingenjör programmes**, students can discover cross-disciplinary opportunities, build validated 90hp study plans, and share profiles with academic advisors.
+## What it does
 
-### The Problem
+- **Finds courses** by programme, term, period, timetable block, level, huvudområde, campus, examination and language. It covers 15 civilingenjör programmes (terms 7 to 9) and 16 master's programmes (terms 1 to 3).
+- **Shows the plan as a timetable.** Each open place says how many courses fit there.
+- **Checks the plan:** 90 hp in total, 60 hp of it avancerad nivå, 30 hp of that in one huvudområde, courses at the same time, and courses that can't count in the same degree.
+- **Shares a plan with a link.** The link itself holds the plan.
+- **Keeps the plan in your browser.** An account is optional: it is a backup, and a way to reach the plan from another device.
 
-- **Fragmented Information**: Course data scattered across multiple university systems
-- **Poor Discoverability**: No efficient way to explore courses across different programs
-- **Manual Validation**: Time-consuming spreadsheet planning with error-prone requirement checking
-- **Limited Cross-Specialization**: Students miss opportunities outside their default track
+## What it can't tell you
 
-### The Solution
+It doesn't know whether your plan meets every rule of your programme, whether you meet a course's entry requirements, or what you took in years 1 to 3. LiTHePlan has no connection to Linköping University, and courses, periods and blocks for coming terms can still change. Check your programme's syllabus on [Studieinfo](https://studieinfo.liu.se/en) or ask your study counsellor before you apply.
 
-- **Unified Course Catalog**: The courses of terms 7-9 with advanced filtering
-- **Interactive Profile Builder**: Visual drag-and-drop pinboard with real-time validation
-- **Automatic Validation**: Ensures 90hp total and 60hp advanced-level requirements
-- **Profile Sharing**: Cloud-synced profiles with unique URLs for advisor collaboration
-- **Hybrid Storage**: Guest users get localStorage persistence, authenticated users get cloud sync
+## Run it
 
----
+You need [Bun](https://bun.sh) and Node.js 24.
 
-## Key Features
-
-### Smart Course Discovery
-- **Comprehensive Catalog**: The courses of terms 7-9 in all 15 civilingenjör programmes, read from the university's own pages
-- **Advanced Filtering**: Multi-criteria search by term, level, block, pace, campus, and program
-- **Dual View Modes**: Toggle between grid and list layouts with server-side pagination
-- **Conflict Detection**: Automatically identifies and resolves mutually exclusive course selections
-- **Course Details**: Enhanced metadata including examiner, study director, and subject area
-
-### Interactive Profile Builder
-- **Visual Pinboard**: Drag-and-drop interface for organizing courses across 3 semesters
-- **Real-time Validation**: Instant feedback on credit totals and degree requirement compliance
-- **Mobile Optimized**: Touch-friendly interactions with responsive design
-- **Term Management**: Add, remove, and move courses between terms with validation
-
-### Academic Requirements
-- **Credit Tracking**: Automatic calculation of total (90hp) and advanced-level (60hp) credits
-- **Validation Indicators**: Color-coded feedback (green = valid, yellow = warning, red = error)
-- **Conflict Resolution**: Smart modal system for handling course conflicts
-- **Swedish Terminology**: Preserves official LiU academic terms (grundnivå, avancerad nivå)
-
-### Profile Management
-- **Hybrid Storage Pattern**: 
-  - **Guest Mode**: Profiles stored locally with full functionality, no signup required
-  - **Authenticated Mode**: Cloud-synced via Supabase with cross-device access
-  - **Graceful Fallback**: Automatic localStorage fallback if cloud sync fails
-- **Profile Sharing**: Generate unique URLs to share study plans with advisors
-- **Multi-Device Sync**: Real-time profile updates across browsers and devices
-
----
-
-## Tech Stack
-
-### Frontend
-- **Next.js 16**
-- **React 19.2**
-- **TypeScript**
-- **Tailwind CSS v4**
-- **shadcn/ui** component library
-- **Lucide React** icons
-
-### Backend & Data
-- **Next.js API Routes** for serverless backend
-- **Supabase** (PostgreSQL)
-- **Row-Level Security (RLS)** for data protection
-- **Real-time Subscriptions** for profile sync
-
-### State Management
-- **React Context API**
-
----
-
-## Project Structure
-
-```
-LiTHePlan/
-├── app/                          # Next.js App Router
-│   ├── page.tsx                 # Home page (course catalog)
-│   ├── layout.tsx               # Root layout with ProfileProvider
-│   ├── api/                     # API routes
-│   │   ├── courses/route.ts    # Course filtering & pagination
-│   │   ├── profile/route.ts    # Profile CRUD operations
-│   │   └── auth/               # Supabase authentication
-│   ├── login/                  # Authentication pages
-│   ├── profile/                # Profile management
-│   │   ├── [id]/page.tsx       # View shared profiles
-│   │   └── edit/page.tsx       # Edit profile
-│   └── course/[courseId]/      # Individual course pages
-│
-├── components/
-│   ├── course/                 # Course discovery features
-│   │   ├── CourseCard.tsx     # Course display component
-│   │   ├── FilterPanel.tsx    # Multi-select filters
-│   │   ├── ConflictResolutionModal.tsx
-│   │   └── TermSelectionModal.tsx
-│   ├── profile/               # Profile builder
-│   │   ├── ProfileContext.tsx # Global state (CRITICAL)
-│   │   ├── ProfilePinboard.tsx # Drag-drop interface
-│   │   └── ProfileSidebar.tsx  # Credit tracking
-│   ├── shared/                # Reusable components
-│   │   ├── DynamicNavbar.tsx
-│   │   ├── GlobalCommandPalette.tsx
-│   │   └── AlertBanner.tsx
-│   └── ui/                    # shadcn/ui primitives
-│
-├── lib/
-│   ├── profile-utils.ts       # Profile CRUD logic
-│   ├── course-conflict-utils.ts # Conflict detection
-│   ├── api-validation.ts      # Zod schemas
-│   ├── rate-limit.ts          # Limits on calls per IP
-│   └── logger.ts              # Structured logging
-│
-├── types/
-│   ├── course.ts              # Course interfaces
-│   └── profile.ts             # Profile state types
-│
-├── utils/supabase/
-│   ├── client.ts              # Browser Supabase client
-│   ├── server.ts              # Server Supabase client (SSR)
-│   └── session.ts             # Auth utilities
-│
-└── proxy.ts                    # Auth session refresh (Next.js 16)
+```sh
+bun install
+bun run dev        # http://localhost:3000
 ```
 
----
+It runs without any settings: then there are no accounts, and everything else works. To turn accounts on, put these in `.env.local`:
 
-## 🗄 Database
+| Setting | What it is |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Your own Supabase project |
+| `SUPABASE_SERVICE_ROLE_KEY` | Its secret key, used on the server only |
+| `NEXT_PUBLIC_ACCOUNTS_ENABLED=false` | Turns accounts off without removing the rest |
+| `NEXT_PUBLIC_BASE_URL` | The site's own address, for links and the sitemap |
 
-### Course data
+## Check it
 
-The courses are a file in the repo, `data/courses.json`, not rows in the database. It holds terms 7 to 9 for the 15
-civilingenjör programmes, for students admitted HT 2024, and says which day it was read.
-
-- `bun run data:build` reads the programme and course pages on https://studieinfo.liu.se (one at a time, kept in
-  `.cache/studieinfo/`; delete that folder to read them again) and writes the file. It stops when a page says something it
-  doesn't understand.
-- `bun run data:check` checks the finished file.
-
-> The data is preliminary: the university can still change courses, periods and blocks. Always check
-> studieinfo.liu.se before you apply.
-
-### Accounts
-
-Sign-in, saved plans and shared links use Supabase, and are on when its settings are there. Set
-`NEXT_PUBLIC_ACCOUNTS_ENABLED=false` to turn them off, for example while the database is paused: the catalogue and
-planning without an account work the same.
-
-## Architecture Highlights
-
-### Hybrid Storage Pattern
-
-**The Challenge**: Balancing user experience (no signup friction) with data persistence and cross-device sync.
-
-**The Solution**: Intelligent storage routing based on authentication state:
-
-```typescript
-const saveProfile = async (profile: StudentProfile) => {
-  if (user) {
-    // Authenticated: Cloud sync with localStorage fallback
-    try {
-      await supabase.from('academic_profiles').upsert({
-        user_id: user.id,
-        profile_data: profile
-      });
-    } catch (error) {
-      // Graceful degradation to localStorage
-      localStorage.setItem('profile', JSON.stringify(profile));
-    }
-  } else {
-    // Guest: Always localStorage
-    localStorage.setItem('profile', JSON.stringify(profile));
-  }
-};
+```sh
+bun run check      # lint and formatting (bun run fix repairs what it can)
+bun run typecheck
+bun run test       # logic and course data
+bun run test:e2e   # what students do, in Chromium and in Safari's engine
 ```
 
-**Benefits:**
-- Zero friction for guest users
-- Automatic upgrade to cloud sync on authentication
-- Reliable fallback ensures no data loss
-- Transparent to consuming components
+The browser tests need their browsers once: `bunx playwright install chromium webkit`.
 
-### Course list
+## The course data
 
-`/api/courses` answers from `data/courses.json`:
+`data/courses.json` is built from the university's public pages. It says which day they were read and for which admission. Nobody edits it by hand; [data/README.md](data/README.md) explains how to update it each year.
 
-```typescript
-const response = await fetch('/api/courses?term=7&level=avancerad+nivå');
-const { courses, pagination } = await response.json();
-```
+## Help
 
-### Conflict Detection System
+Is something wrong with a course, or with the site? [Open an issue](https://github.com/Berkay2002/LiTHePlan/issues). [CONTRIBUTING.md](.github/CONTRIBUTING.md) says how to send a change.
 
-Compares the course codes each course excludes (plans saved earlier only have the `notes` text, so that is read too):
-
-```typescript
-// Example: "The course may not be included in a degree together with: TSBK02"
-const conflicts = findCourseConflicts(newCourse, currentProfile);
-if (conflicts.length > 0) {
-  // Show modal - user chooses to replace or cancel
-  showConflictModal({ newCourse, conflicts });
-}
-```
-
-**Prevents academic integrity violations** while maintaining user agency.
-
----
-
-## 🔒 Security & Performance
-
-### Security Measures
-- **Row-Level Security (RLS)**: Users can only access their own profiles
-- **Input Validation**: Zod schemas with strict mode prevent injection attacks
-- **Rate Limiting**: counted per server instance
-  - Courses API: 100 requests/minute per IP
-  - Profile writes: 10 requests/minute per IP
-- **HTTPS Only**: Enforced in production
-- **No Sensitive Data**: Stack traces and debug info excluded from production responses
-
-## 🤝 Contributing
-
-This project was developed to improve student experience at Linköping University. Contributions that align with this educational mission are welcome.
-
-### Development Guidelines
-- Follow TypeScript strict mode (no `any` types)
-- Maintain WCAG 2.1 AA accessibility standards
-- Use Ultracite for code formatting (`npm run format`)
-- Add tests for new features
-- Ensure mobile responsiveness
-
-### Pull Request Process
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes following [Conventional Commits](https://www.conventionalcommits.org/)
-4. Run linting and tests (`npm run lint && npm run build`)
-5. Push to your fork and submit a pull request
-
----
-
-## License
-
-This project is developed for educational purposes at Linköping University.
-
----
-
-<div align="center">
-  <p>Built with ❤️ for Linköping University civil engineering students</p>
-  <p>
-    <a href="https://litheplan.vercel.app">Live Demo</a> ·
-    <a href="https://github.com/Berkay2002/LiTHePlan/issues">Report Bug</a> ·
-    <a href="https://github.com/Berkay2002/LiTHePlan/issues">Request Feature</a>
-  </p>
-</div>
+Built with Next.js, React, Tailwind CSS and Supabase. [MIT licence](LICENSE).
