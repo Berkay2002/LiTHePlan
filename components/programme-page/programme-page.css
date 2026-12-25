@@ -216,7 +216,7 @@
 
   .names > h2 {
     margin-bottom: 0.75rem;
-    font-size: 2rem;
+    font-size: min(2rem, 7.8vw);
   }
 
   .names > h2 span {

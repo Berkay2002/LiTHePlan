@@ -51,6 +51,13 @@ const SortSelect = dynamic(
   }
 );
 
+/** The place was filled from this list: what is left in it doesn't fit there any more. */
+const isOutdated = (
+  filledBy: string[],
+  stillFit: number | null,
+  count: number | null
+) => filledBy.length > 0 && stillFit !== count;
+
 /** What the list holds, and what is asked most: on a phone the term and whether it fits, on a computer nearly all. */
 export function ListHead({
   compared,
@@ -190,8 +197,7 @@ export function ListHead({
           </fieldset>
         )}
         <Narrow
-          // The place was filled from this list: what is left in it doesn't fit there any more.
-          fits={fits && !(filledBy.length > 0 && stillFit !== count)}
+          fits={fits && !isOutdated(filledBy, stillFit, count)}
           hasPlan={hasPlan}
           isMaybe={isMaybe}
           maybeCount={maybeCount}

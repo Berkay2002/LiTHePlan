@@ -512,7 +512,7 @@
   }
 
   .plan-term-head h2 {
-    font-size: 1.625rem;
+    font-size: min(1.625rem, 10vw);
   }
 
   .plan-term-credits {
