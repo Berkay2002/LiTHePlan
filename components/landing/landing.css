@@ -690,10 +690,11 @@
       margin-block: 0 1.25rem;
     }
 
+    /* Within a turn of the wheel: who stops there shall not find words half faded. */
     .landing-stage > :is(h2, .landing-key) {
       animation: landing-appear linear backwards;
       animation-timeline: --words;
-      animation-range: exit 88% exit 100%;
+      animation-range: exit 92% exit 94%;
     }
 
     /* Room to look at it before the page goes on. */
@@ -906,7 +907,7 @@
     }
 
     .landing-stage > :is(h2, .landing-key) {
-      animation-range: exit 80% exit 94%;
+      animation-range: exit 80% exit 82%;
     }
 
     .landing-board {
@@ -919,11 +920,11 @@
     .landing-term {
       animation: landing-appear linear backwards;
       animation-timeline: --words;
-      animation-range: exit 54% exit 70%;
+      animation-range: exit 54% exit 56%;
     }
 
     [data-term="9"] {
-      animation-range: exit 87% exit 98%;
+      animation-range: exit 87% exit 89%;
     }
 
     [data-term="7"] {

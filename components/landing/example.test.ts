@@ -202,6 +202,8 @@ describe("the plan on the landing page", () => {
     expect(outside).toEqual(["TAOP88"]);
     // The rulers of 30 and 60 hp lie along the first pieces, and all of those have to count
     expect(pieces).toHaveLength(15);
+    // Every piece is a course of its own
+    expect(new Set(pieces.map(({ id }) => id)).size).toBe(15);
     expect(
       pieces.slice(0, 10).every(({ rank }) => rank === 0),
       "ten pieces in the huvudområde, avancerad nivå"
