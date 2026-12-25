@@ -18,7 +18,7 @@ import {
   readQuery,
   writeQuery,
 } from "@/lib/course-query";
-import type { ListedCourse } from "@/types/course";
+import type { ListedCourse, Programme } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 
 const ADDRESS_WAITS_MS = 300;
@@ -27,8 +27,11 @@ const useBrowserLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** What the student is looking for, what that finds, and the address that says it. */
-export function useCatalogue() {
-  const { courses, plan, programme, setProgramme } = usePlan();
+export function useCatalogue(programmes: Pick<Programme, "code">[]) {
+  const { courses, plan, programme: chosen, setProgramme } = usePlan();
+  // An old link, or a programme that is no longer in the data.
+  const isKnown = programmes.some(({ code }) => code === chosen);
+  const programme = isKnown ? chosen : null;
   const [filters, setFilters] = useState<CourseQuery>(EMPTY_QUERY);
   /** The plan as it was when "fits my plan" was turned on, so that adding a course doesn't empty the list. */
   const [fitsWith, setFitsWith] = useState<StudentProfile | "latest" | null>(
@@ -58,6 +61,12 @@ export function useCatalogue() {
     }
     setIsAddressRead(true);
   }, [setProgramme]);
+
+  useEffect(() => {
+    if (chosen && !isKnown) {
+      setProgramme(null);
+    }
+  }, [chosen, isKnown, setProgramme]);
 
   useEffect(() => {
     if (!isAddressRead) {

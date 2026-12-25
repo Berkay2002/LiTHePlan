@@ -586,8 +586,8 @@
 
   .options-across {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-    gap: 0 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+    gap: 0 0.75rem;
   }
 
   .options-across .option {

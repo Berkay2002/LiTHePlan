@@ -44,7 +44,7 @@ export function Catalogue({
 }) {
   const planning = usePlan();
   const { coursesFailed, plan, retryCourses } = planning;
-  const catalogue = useCatalogue();
+  const catalogue = useCatalogue(programmes);
   const {
     change,
     choosePlace,
