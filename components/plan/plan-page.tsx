@@ -21,6 +21,7 @@ import type { Course } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 import { isOlder } from "./expected-courses";
 import { land } from "./flight";
+import { KeptRoom } from "./kept-room";
 import { PlanFoot } from "./plan-foot";
 import { PlanNotes, type RemovedCourses } from "./plan-notes";
 import { PlanNotices } from "./plan-notices";
@@ -126,6 +127,20 @@ export function PlanPage({
   const isEmpty = evaluation.totalCourses === 0;
   const isRedrawn = plan && !(courses || coursesFailed) && isOlder(plan);
 
+  const programmeField = (
+    <Select
+      any="No programme chosen"
+      label="Your programme"
+      onChange={setProgramme}
+      options={programmes.map(({ code, kind, name }) => ({
+        group: kind === "master" ? "Master’s" : "Civilingenjör",
+        label: name,
+        value: code,
+      }))}
+      value={programme}
+    />
+  );
+
   return (
     <div
       className="plan"
@@ -135,17 +150,21 @@ export function PlanPage({
       <div className="wrap plan-head">
         <div className="plan-title">
           <h1>My plan</h1>
-          {/* It keeps its room while there is nothing to share, so that nothing moves when there is. */}
-          <Button
-            className={isEmpty ? "invisible" : undefined}
-            onClick={() => plan && share(pathOf(plan, programme))}
-            quiet={!hasBoard}
-          >
-            <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
-            Share by link
-          </Button>
+          {/* The programme decides every number, so an empty plan begins with it. There is nothing to share yet. */}
+          {isEmpty ? (
+            programmeField
+          ) : (
+            <Button
+              onClick={() => plan && share(pathOf(plan, programme))}
+              quiet={!hasBoard}
+            >
+              <LinkSimpleIcon aria-hidden="true" size={20} weight="bold" />
+              Share by link
+            </Button>
+          )}
         </div>
         <PlanSums evaluation={evaluation} goals={goals} />
+        <p className="plan-reading">Reading your plan</p>
         {hasReached(evaluation, goals) ? (
           <p className="plan-lead">
             All three sums are reached. Your programme’s own rules still apply.
@@ -156,7 +175,9 @@ export function PlanPage({
       <div className="wrap">
         <AccountState />
         <PlanNotices />
-        <PlanNotes removed={removed} />
+        <KeptRoom>
+          <PlanNotes removed={removed} />
+        </KeptRoom>
       </div>
       <noscript>
         <p className="wrap notice">
@@ -178,17 +199,7 @@ export function PlanPage({
       </div>
 
       <PlanFoot goals={goals} hasBoard={hasBoard}>
-        <Select
-          any="No programme chosen"
-          label="Your programme"
-          onChange={setProgramme}
-          options={programmes.map(({ code, kind, name }) => ({
-            group: kind === "master" ? "Master’s" : "Civilingenjör",
-            label: name,
-            value: code,
-          }))}
-          value={programme}
-        />
+        {isEmpty ? null : programmeField}
       </PlanFoot>
 
       <div className="wrap">

@@ -70,10 +70,13 @@ export function Toaster() {
       return;
     }
     let timer: ReturnType<typeof setTimeout>;
-    // It doesn't go away under the pointer, or while its button has the focus.
+    // It doesn't go away under the pointer, while its button has the focus, or behind a sheet that hides it (ui.css).
     const leave = () => {
       timer = setTimeout(() => {
-        if (bar.current?.matches(":hover, :focus-within")) {
+        if (
+          bar.current?.matches(":hover, :focus-within") ||
+          document.querySelector(".sheet[data-open]")
+        ) {
           leave();
         } else {
           show(null);

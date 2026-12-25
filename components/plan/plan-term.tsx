@@ -6,6 +6,7 @@ import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { creditsIn } from "@/lib/profile-evaluation";
 import type { Course } from "@/types/course";
 import { ClashNote } from "./clash-note";
+import { KeptRoom } from "./kept-room";
 import { LargeBoard } from "./large-board";
 import { findContinuing, type Place } from "./places";
 import { usePlan } from "./plan-provider";
@@ -66,11 +67,11 @@ export function PlanTerm({
       </div>
       {hasBoard ? (
         <>
-          <div className="plan-term-notes">
+          <KeptRoom className="plan-term-notes">
             {clashes.map((issue) => (
               <ClashNote issue={issue} key={issue.courseIds.join()} />
             ))}
-          </div>
+          </KeptRoom>
           <LargeBoard {...shared} />
         </>
       ) : (
