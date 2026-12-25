@@ -49,7 +49,11 @@ const placeInWords = (course: CatalogueCourse) => {
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
   const ways = listWays(course.offerings);
-  const excluded = findExcluded(course, catalogue.courses, removed as RemovedCourse[]);
+  const excluded = findExcluded(
+    course,
+    catalogue.courses,
+    removed as RemovedCourse[]
+  );
   const programmes = groupProgrammes(course, catalogue.programmes);
   const isMasterOnly = programmes.every(({ isMaster }) => isMaster);
   const neighbours = findNeighbours(
@@ -206,8 +210,8 @@ function Parts({ course }: { course: CatalogueCourse }) {
         </ul>
         {sum > course.credits ? (
           <p className="parts-note">
-            Some of these replace each other: together they give {course.credits}{" "}
-            hp.
+            Some of these replace each other: together they give{" "}
+            {course.credits} hp.
           </p>
         ) : null}
       </div>

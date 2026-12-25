@@ -130,7 +130,11 @@ describe("findNeighbours", () => {
       );
       for (const one of findNeighbours(course, offering, courses, excluded)) {
         expect(excluded.has(one.id)).toBe(false);
-        for (let period: number = one.period; period < one.period + one.span; period++) {
+        for (
+          let period: number = one.period;
+          period < one.period + one.span;
+          period++
+        ) {
           const place = `${period}-${one.block}`;
           expect(taken.has(place), `${course.id} ${one.id}`).toBe(false);
           taken.add(place);

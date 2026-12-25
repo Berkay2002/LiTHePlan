@@ -208,10 +208,9 @@ export interface Neighbour {
 }
 
 /** The single place a course takes, or null when it takes more than one row. */
-const placeOf = ({ periods }: Offering): Omit<
-  Neighbour,
-  "id" | "name"
-> | null => {
+const placeOf = ({
+  periods,
+}: Offering): Omit<Neighbour, "id" | "name"> | null => {
   const [slab, ...rest] = cutSlabs(periods, 0);
   return slab && rest.length === 0 && slab.from === slab.to
     ? { block: slab.from, period: slab.period, span: slab.span }
