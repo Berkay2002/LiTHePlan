@@ -119,6 +119,7 @@
 
   .course-fold > summary {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     min-height: 3.25rem;
@@ -133,6 +134,8 @@
   }
 
   .course-fold > summary h2 {
+    flex: 1 1 0;
+    min-width: min-content;
     font-size: 1.125rem;
     font-weight: 600;
   }

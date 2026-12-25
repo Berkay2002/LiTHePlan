@@ -243,7 +243,7 @@ function AfterSource({
       {named > 0 ? (
         <>
           {others > 0
-            ? `The course’s own page names ${named} of them to go on with: `
+            ? `The course’s own page names ${named === 1 ? "one" : named} of them to go on with: `
             : "The course’s own page names what to go on with: "}
           <Continues details={details} />.{" "}
         </>
