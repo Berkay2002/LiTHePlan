@@ -69,7 +69,8 @@ const nameSize = (name: string) => {
   if (name.length <= 26) {
     return 64;
   }
-  return name.length <= 44 ? 54 : 44;
+  // A word of 15 letters is wider than the column at 54.
+  return name.length <= 44 && !/\S{15}/.test(name) ? 54 : 44;
 };
 
 export default async function Image({
@@ -122,7 +123,7 @@ export default async function Image({
         </div>
         <div
           style={{
-            fontSize: nameSv.length > 60 ? 28 : 36,
+            fontSize: nameSv.length > 60 || name.length > 44 ? 28 : 36,
             fontWeight: 300,
             lineHeight: 1.1,
             marginTop: 14,
