@@ -243,6 +243,37 @@ describe("a normal day", () => {
     expect(server.plansOf(ANNA.id)).toEqual([[]]);
   });
 
+  it("never says that a plan is in the account before it knows", async () => {
+    server.hooks.before = (kind) => {
+      if (kind !== "load") {
+        throw new Error("down");
+      }
+    };
+    const tab = openTab(server);
+    await tab.signIn();
+    tab.add("AAAA01");
+    await settle(tab);
+
+    // The page is loaded again, and the account hasn't answered yet: signing out and clearing would lose the plan
+    const reloaded = openTab(server, tab.storage);
+    reloaded.sync.setUser(ANNA);
+    expect(reloaded.state).toMatchObject({ status: "saving", unsaved: true });
+
+    const guest = openTab(server);
+    guest.add("BBBB02");
+    guest.sync.setUser(BO);
+    expect(guest.state).toMatchObject({ status: "loading", unsaved: true });
+  });
+
+  it("doesn't call a plan unsaved that was saved before the reload", async () => {
+    server.put(ANNA.id, planOf("AAAA01"));
+    const tab = openTab(server);
+    await tab.signIn();
+    const reloaded = openTab(server, tab.storage);
+    reloaded.sync.setUser(ANNA);
+    expect(reloaded.state).toMatchObject({ status: "loading", unsaved: false });
+  });
+
   it("goes on after a reload without asking anything", async () => {
     server.put(ANNA.id, planOf("AAAA01"));
     const first = openTab(server);
