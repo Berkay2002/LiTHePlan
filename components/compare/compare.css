@@ -31,6 +31,10 @@
     letter-spacing: -0.005em;
   }
 
+  .compare :is(h2, p) {
+    overflow-wrap: break-word;
+  }
+
   .compare-notes {
     display: grid;
     gap: 0.5rem;
@@ -234,6 +238,9 @@
     overflow-wrap: anywhere;
     background: var(--piece);
     border-radius: var(--corner);
+    /* Seen only where the system sets the colours */
+    outline: 1px solid transparent;
+    outline-offset: -1px;
   }
 
   .length[data-level="first"] .length-part {
@@ -250,6 +257,7 @@
   /* ---------- In words ---------- */
   .compare-facts {
     display: grid;
+    align-content: start;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
@@ -376,7 +384,6 @@
     }
 
     .compare-work {
-      --each: var(--each-large);
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--columns);
     }
@@ -409,6 +416,13 @@
     .compare-facts:nth-child(odd) dl {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--columns);
+    }
+  }
+
+  /* Under three pixels a line, heavy and thin look the same: only a wide page has room for all the lines */
+  @container (min-width: 76rem) {
+    .compare-work {
+      --each: var(--each-large);
     }
   }
 }
