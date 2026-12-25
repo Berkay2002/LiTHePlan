@@ -32,7 +32,7 @@ export default function NotFound({ words }: { words?: ReactNode }) {
             <TextField
               label="Find a course"
               name="q"
-              placeholder="Code, name or subject"
+              placeholder="Code or name"
               required
               type="search"
             />

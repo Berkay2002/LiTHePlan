@@ -35,6 +35,7 @@ export function Results({
     setMaybe,
     setSort,
     sort,
+    stillFit,
   },
   choice,
   counts,
@@ -110,6 +111,7 @@ export function Results({
             query={query}
             selected={selected}
             sort={sort}
+            stillFit={stillFit}
           />
           <Named
             key={text}

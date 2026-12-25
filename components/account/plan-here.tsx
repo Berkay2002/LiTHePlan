@@ -1,5 +1,6 @@
 "use client";
 
+import { EarlyPlan } from "@/components/plan/early-plan";
 import { useFreshPlan } from "@/components/plan/plan-provider";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import { PlanFigure } from "./plan-figure";
@@ -16,15 +17,30 @@ export function PlanHere() {
   const guest = `planned, ${here} only`;
   const mine = status === "saved" ? `${here} and your account` : here;
   const where = user ? mine : guest;
-  if (plan && evaluation.totalCourses === 0) {
-    return <p className="where">Nothing planned {here} yet</p>;
+  if (evaluation.totalCourses === 0) {
+    const nothing = <p className="where">Nothing planned {here} yet</p>;
+    return plan ? (
+      nothing
+    ) : (
+      <div className="where-waiting">
+        <EarlyPlan />
+        {nothing}
+        {/* The room of a saved plan is there from the start, its words when the browser has read it */}
+        <div className="where">
+          <p>
+            <b>{"\u00a0"}</b>
+            {"\u00a0"}
+          </p>
+          <PlanFigure only={[]} />
+        </div>
+      </div>
+    );
   }
   return (
-    <div className="where" data-waiting={plan ? undefined : ""}>
-      {/* The place is there from the start, the words when the browser has read the plan */}
+    <div className="where">
       <p>
-        <b>{plan ? `${credits} hp` : "\u00a0"}</b>
-        {plan ? where : "\u00a0"}
+        <b>{credits} hp</b>
+        {where}
       </p>
       <PlanFigure
         only={MASTER_PROGRAM_TERMS.flatMap((term) =>

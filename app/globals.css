@@ -160,8 +160,9 @@
     text-wrap: balance;
   }
 
+  /* Never larger than the h1, whatever the size of the browser's text */
   h2 {
-    font-size: 1.375rem;
+    font-size: min(1.375rem, 9vw);
     font-weight: 700;
     line-height: 1.1;
   }
@@ -185,7 +186,7 @@
 
   @media (max-width: 22.5rem) {
     h1 {
-      font-size: min(1.625rem, 8vw);
+      font-size: min(1.625rem, 11vw);
     }
   }
 

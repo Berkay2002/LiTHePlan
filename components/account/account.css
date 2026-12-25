@@ -94,9 +94,26 @@
     letter-spacing: -0.02em;
   }
 
-  /* Room for the plan, until the browser has read whether there is one. */
-  .where[data-waiting] .plan-figure {
+  /* Until the browser has read the plan: its room where one is saved, and otherwise the line that says there is none. */
+  .where-waiting div.where {
+    display: none;
     visibility: hidden;
+  }
+
+  [data-plan="saved"] .where-waiting {
+    div.where {
+      display: block;
+    }
+
+    p.where {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .where-waiting {
+      display: none;
+    }
   }
 
   .plan-figure {

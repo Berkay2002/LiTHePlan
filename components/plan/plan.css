@@ -164,6 +164,16 @@
     border-radius: var(--corner);
   }
 
+  /* The whole ring of the keyboard, over the other course too */
+  .clash:has(:focus-visible) {
+    overflow: visible;
+  }
+
+  .clash .piece:focus-visible {
+    position: relative;
+    z-index: 1;
+  }
+
   /* Two courses that want the same time: both in the clash colour, pushed apart. */
   .clash:not(.together) .piece {
     color: var(--on-clash);

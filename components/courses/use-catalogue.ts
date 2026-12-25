@@ -47,6 +47,19 @@ const readAddress = () => {
   };
 };
 
+/** Which of these courses fit in a plan, in one term or in any. */
+const findFitting = (plan: StudentProfile, courses: ListedCourse[]) => {
+  const free = findFreeTerms(plan, courses);
+  // What is already in the plan isn't counted in its open places either.
+  for (const { id } of Object.values(plan.terms).flat()) {
+    free.delete(id);
+  }
+  return (id: string, term: CourseQuery["term"]) => {
+    const terms = free.get(id) ?? [];
+    return term ? terms.includes(term) : terms.length > 0;
+  };
+};
+
 /** What the student is looking for, what that finds, and the address that says it. */
 export function useCatalogue(
   programmes: Pick<Programme, "code" | "name" | "nameSv">[],
@@ -201,14 +214,8 @@ export function useCatalogue(
       maybeWith && maybeWith !== "latest"
         ? maybeWith.flatMap((id) => courses.get(id) ?? [])
         : [...courses.values()];
-    const free =
-      fitsWith && fitsWith !== "latest" ? findFreeTerms(fitsWith, all) : null;
-    // What is already in the plan isn't counted in its open places either.
-    if (free && fitsWith && fitsWith !== "latest") {
-      for (const { id } of Object.values(fitsWith.terms).flat()) {
-        free.delete(id);
-      }
-    }
+    const fitsIn =
+      fitsWith && fitsWith !== "latest" ? findFitting(fitsWith, all) : null;
     return (wanted: CourseQuery): ListedCourse[] =>
       findCourses(
         all,
@@ -216,19 +223,21 @@ export function useCatalogue(
         maybeWith && !wanted.specialisation
           ? { ...wanted, programme: null }
           : wanted
-      ).filter(({ id }) => {
-        const freeIn = free?.get(id);
-        return (
-          !free ||
-          (wanted.term ? freeIn?.includes(wanted.term) : freeIn?.length)
-        );
-      });
+      ).filter(({ id }) => fitsIn?.(id, wanted.term) ?? true);
   }, [courses, fitsWith, isAsked, maybeWith]);
 
   const found = useMemo(
     () => search && sortCourses(search(sought), sort, sought.term),
     [search, sort, sought]
   );
+  /** The list keeps its rows when the plan changes: as many of them fit in the plan as it is now. */
+  const stillFit = useMemo(() => {
+    if (!(found && plan && fitsWith) || fitsWith === "latest") {
+      return null;
+    }
+    const fitsIn = findFitting(plan, found);
+    return found.filter(({ id }) => fitsIn(id, sought.term)).length;
+  }, [found, plan, fitsWith, sought.term]);
   /** What the words find outside the student's programme: often what somebody looks for by its code. */
   const elsewhere = useMemo(() => {
     const isWider =
@@ -337,5 +346,6 @@ export function useCatalogue(
     ),
     setSort,
     sort,
+    stillFit,
   };
 }

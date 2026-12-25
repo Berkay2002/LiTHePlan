@@ -73,6 +73,7 @@ export function ListHead({
   query,
   selected,
   sort,
+  stillFit,
 }: {
   /** The Maybe courses in the list, when it holds nothing else. */
   compared: string[];
@@ -100,6 +101,8 @@ export function ListHead({
   /** The place in the plan the list is about. */
   selected: Place | null;
   sort: CourseSort | null;
+  /** How many of the list fit in the plan as it is now. Null when that isn't asked. */
+  stillFit: number | null;
 }) {
   const { coursesFailed, plan } = usePlan();
   const isWide = useIsWide();
@@ -158,6 +161,7 @@ export function ListHead({
                 corrected={corrected}
                 count={count}
                 fits={fits}
+                stillFit={stillFit ?? count}
                 text={text}
               />
             )}
@@ -186,7 +190,8 @@ export function ListHead({
           </fieldset>
         )}
         <Narrow
-          fits={fits}
+          // The place was filled from this list: what is left in it doesn't fit there any more.
+          fits={fits && !(filledBy.length > 0 && stillFit !== count)}
           hasPlan={hasPlan}
           isMaybe={isMaybe}
           maybeCount={maybeCount}
@@ -325,22 +330,32 @@ function Count({
   corrected,
   count,
   fits,
+  stillFit,
   text,
 }: {
   corrected: string | null;
   count: number;
   fits: boolean;
+  stillFit: number;
   text: string;
 }) {
   if (isTooShort(text)) {
     return <span>Write at least two letters</span>;
   }
   const noun = count === 1 ? "course" : "courses";
-  const verb = count === 1 ? "fits" : "fit";
-  const words = [noun, fits && verb, text && `for “${corrected ?? text}”`];
+  const isLess = fits && stillFit < count;
+  const shown = isLess ? stillFit : count;
+  const verb = shown === 1 ? "fits" : "fit";
+  const words = [
+    isLess && `of ${count}`,
+    noun,
+    isLess && "still",
+    fits && verb,
+    text && `for “${corrected ?? text}”`,
+  ];
   return (
     <>
-      <b>{count}</b>{" "}
+      <b>{shown}</b>{" "}
       <span>
         {words.filter(Boolean).join(" ")}
         {corrected ? `, as nothing has “${text}”` : null}
