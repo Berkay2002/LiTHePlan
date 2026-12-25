@@ -665,7 +665,6 @@
 @supports (animation-timeline: view()) and (timeline-scope: --words) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
     .landing-opening {
-      --thick: 1.25rem;
       /* Above the plan as it ends: the second headline. */
       --head: calc(min((100vw - 2rem) * 0.131, 6.25rem) * 2.04 + 2.5rem);
 
@@ -728,60 +727,11 @@
       transform-style: preserve-3d;
     }
 
+    /* A hair above the board: in the very same plane it would take some of the presses. */
     .landing-top,
     .landing-open {
-      transform: translateZ(var(--up)) scale(var(--fine));
+      transform: translateZ(1px) scale(var(--fine));
       transform-origin: 0 0;
-    }
-
-    .landing-top {
-      --up: var(--thick);
-    }
-
-    /* In the very same plane as the board behind it, the board would take some of the presses. */
-    .landing-open {
-      --up: 1px;
-    }
-
-    /* The front of a course, and the side that is seen from the middle. */
-    .landing-piece::before,
-    .landing-piece::after {
-      position: absolute;
-      top: 0;
-      content: "";
-      background: var(
-        --edge,
-        color-mix(in srgb, var(--piece) 78%, var(--taken))
-      );
-      transform-origin: 0 0;
-    }
-
-    .landing-piece::before {
-      top: 100%;
-      left: 0;
-      width: 100%;
-      height: var(--thick);
-      transform: translateZ(var(--thick)) rotateX(-90deg);
-    }
-
-    .landing-piece::after {
-      left: 100%;
-      width: var(--thick);
-      height: 100%;
-      background: var(
-        --side,
-        color-mix(in srgb, var(--piece) 62%, var(--taken))
-      );
-      transform: translateZ(var(--thick)) rotateY(90deg);
-    }
-
-    .landing-piece[data-period="2"]::after {
-      left: 0;
-    }
-
-    .landing-half {
-      --edge: color-mix(in srgb, var(--clash) 78%, #000);
-      --side: color-mix(in srgb, var(--clash) 62%, #000);
     }
   }
 
@@ -795,15 +745,6 @@
     .landing-board {
       --lean: 24deg;
       --near: 0.87;
-    }
-
-    /* Term 7 stands left of the middle and term 9 right of it, whole. */
-    [data-term="7"] .landing-piece::after {
-      left: 100%;
-    }
-
-    [data-term="9"] .landing-piece::after {
-      left: 0;
     }
   }
 
@@ -934,11 +875,6 @@
     .landing-term h3 {
       transform: scale(var(--fine));
       transform-origin: 0 0;
-    }
-
-    /* The side that is seen from the middle of term 7. */
-    [data-term="7"] .landing-piece[data-period="2"]::after {
-      left: 0;
     }
   }
   /* Names take three lines here. */

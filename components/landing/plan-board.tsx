@@ -23,7 +23,7 @@ const placeStyle = (period: StudyPeriod, block: StudyBlock, span = 1) => ({
   gridRow: block,
 });
 
-/** A course as a block with an edge: the top, and by `::before` and `::after` the front and the side that is seen. */
+/** A course in its place. What leans and what is enlarged lies on the inner part. */
 function CoursePiece({
   at,
   piece: { block, course, span, startsIn },
@@ -35,7 +35,6 @@ function CoursePiece({
     <div
       className="landing-piece"
       data-basic={course.level === "grundnivå" ? "" : undefined}
-      data-period={startsIn}
       data-role={roleOf(course.id)}
       style={
         {
@@ -69,7 +68,6 @@ function Rivals({ piece }: { piece: Piece }) {
       {[moved.id, moved.rival].map((id) => (
         <div
           className="landing-piece landing-half"
-          data-period={piece.startsIn}
           key={id}
         >
           <p className="landing-top">
