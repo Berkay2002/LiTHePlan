@@ -244,7 +244,12 @@ export function PlanStrip({
               <PlanFigure terms={plan?.terms ?? NOTHING} />
               <span>
                 <b>{totalCredits}</b>
-                {isMaster ? "" : ` of ${MASTER_PROGRAM_TARGET_CREDITS}`}
+                {isMaster ? null : (
+                  <span className="strip-goal">
+                    {" "}
+                    of {MASTER_PROGRAM_TARGET_CREDITS}
+                  </span>
+                )}
                 <span className={isMaster ? "" : "max-lg:sr-only"}> hp</span>
                 <span className="sr-only">, open your plan</span>
               </span>

@@ -14,6 +14,19 @@
     translate: none;
   }
 
+  /* On a short page the footer stands at the bottom of the window. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  main {
+    flex: 1 0 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .site-header {
     display: flex;
     flex-wrap: wrap;

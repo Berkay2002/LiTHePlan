@@ -140,7 +140,18 @@
 
   /* While you type on a phone the field has the whole row. */
   @media (max-width: 47.99rem) {
-    .strip-row:has(#search:focus) .strip-chip {
+    /* With words in the field, only the number is left beside it. */
+    .strip[data-shut] .strip-row:has(#search:not(:placeholder-shown))
+      .strip-chip {
+      width: auto;
+    }
+
+    .strip-row:has(#search:not(:placeholder-shown))
+      :is(.strip-goal, .strip-chip .plan-figure) {
+      display: none;
+    }
+
+    .strip[data-shut] .strip-row:has(#search:focus) .strip-chip {
       width: 0;
       margin-right: -0.5rem;
       opacity: 0;
@@ -170,9 +181,8 @@
       height: 0.9375rem;
     }
 
-    .strip-chip > span {
-      width: 1.75rem;
-      overflow: hidden;
+    .strip-goal {
+      display: none;
     }
   }
 
