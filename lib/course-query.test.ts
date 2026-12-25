@@ -159,4 +159,15 @@ describe("the student's own order", () => {
     expect(readSort("time")).toBe("time");
     expect(readSort("nonsense")).toBeNull();
   });
+
+  it("puts the fewest scheduled hours first, and those with nothing planned yet last", () => {
+    const hours = sortCourses(courses, "hours", null).map(
+      (course) => course.hours?.scheduled || null
+    );
+    const known = hours.filter((value) => value !== null);
+    expect(hours.slice(0, known.length)).toEqual(
+      [...known].sort((a, b) => a - b)
+    );
+    expect(known.length).toBeLessThan(hours.length);
+  });
 });

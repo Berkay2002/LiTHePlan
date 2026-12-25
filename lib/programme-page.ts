@@ -1,6 +1,7 @@
+import { type NamedSpecialisation, sayName } from "@/lib/course-page";
 import { findOccasions } from "@/lib/occasions";
 import { STUDY_BLOCKS } from "@/lib/term-plan-schedule";
-import type { Course, Offering, Programme, StudyTerm } from "@/types/course";
+import type { Course, Offering, StudyTerm } from "@/types/course";
 
 /** A course at one of its times in a programme's plan: only what the programme page draws and says. */
 export interface PlannedCourse {
@@ -45,13 +46,17 @@ export const listPlanned = (
 export const countCourses = (courses: readonly PlannedCourse[]) =>
   new Set(courses.map(({ id }) => id)).size;
 
-/** Compulsory for everybody, or for those who read the chosen specialisation. */
-export const isMust = ({ parts }: PlannedCourse, specialisation = "") =>
-  parts[""] === "C" || parts[specialisation] === "C";
+/** Compulsory for everybody, or in one of the chosen specialisations. */
+export const isMust = (
+  { parts }: PlannedCourse,
+  chosen: readonly string[] = []
+) => parts[""] === "C" || chosen.some((code) => parts[code] === "C");
 
-/** Those of a specialisation, and those everybody must take. All of them when none is chosen. */
-export const isFor = (course: PlannedCourse, specialisation: string) =>
-  !specialisation || specialisation in course.parts || course.parts[""] === "C";
+/** Those of the chosen specialisations, and those everybody must take. All of them when none is chosen. */
+export const isFor = (course: PlannedCourse, chosen: readonly string[]) =>
+  chosen.length === 0 ||
+  chosen.some((code) => code in course.parts) ||
+  course.parts[""] === "C";
 
 export interface ScheduleRow {
   /** The block, or null for courses that take three or four of them at once. */
@@ -154,14 +159,14 @@ export function restOfTime(
 /** Who must take it, when that isn't everybody: "compulsory in Secure Systems". */
 export function specialPart(
   { parts }: PlannedCourse,
-  specialisations: Programme["specialisations"]
+  specialisations: readonly NamedSpecialisation[]
 ): string {
   if (parts[""] === "C") {
     return "compulsory";
   }
   const names = specialisations
     .filter(({ code }) => parts[code] === "C")
-    .map(({ name }) => name);
+    .map(sayName);
   if (names.length > 0) {
     return names.length === specialisations.length && names.length > 1
       ? "compulsory in every specialisation"

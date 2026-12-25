@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsWide } from "@/components/plan/use-wide";
 import type { CourseQuery } from "@/lib/course-query";
 import type { ActiveFilter } from "./active-filters";
 
@@ -8,22 +9,28 @@ export function NothingFound({
   countWith,
   filters,
   fits,
+  isMaybe,
   isPlace,
   onChange,
   onFits,
+  onMaybe,
   onReset,
   text,
 }: {
   countWith: (change: Partial<CourseQuery>) => number | null;
   filters: ActiveFilter[];
   fits: boolean;
+  /** Only the courses marked "Maybe" are asked for. */
+  isMaybe: boolean;
   /** The list is about one open place in the plan, and nothing else narrows it. */
   isPlace: boolean;
   onChange: (change: Partial<CourseQuery>) => void;
   onFits: (fits: boolean) => void;
+  onMaybe: (isMaybe: boolean) => void;
   onReset: () => void;
   text: string;
 }) {
+  const isWide = useIsWide();
   const ways = [
     ...filters,
     ...(text
@@ -32,6 +39,26 @@ export function NothingFound({
   ]
     .map((filter) => ({ ...filter, count: countWith(filter.without) ?? 0 }))
     .filter(({ count }) => count > 0);
+  if (isMaybe && !(fits || text) && filters.length === 0) {
+    return (
+      <div className="nothing nothing-ways">
+        <p>
+          Courses you haven’t decided on wait here, and never count in your
+          plan.{" "}
+          {isWide
+            ? "Press the bookmark beside a course."
+            : "Open a course and press Maybe, or pull its row to the left."}
+        </p>
+        <button
+          className="text-link"
+          onClick={() => onMaybe(false)}
+          type="button"
+        >
+          Show all courses
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="nothing">
       <p className="nothing-count">
@@ -60,6 +87,15 @@ export function NothingFound({
             type="button"
           >
             Also show courses that clash
+          </button>
+        ) : null}
+        {isMaybe ? (
+          <button
+            className="text-link"
+            onClick={() => onMaybe(false)}
+            type="button"
+          >
+            Look among all courses
           </button>
         ) : null}
         <button className="text-link" onClick={onReset} type="button">

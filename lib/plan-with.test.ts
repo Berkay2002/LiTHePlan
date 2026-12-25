@@ -3,7 +3,7 @@ import data from "@/data/courses.json";
 import { addCourseToProfile } from "@/lib/profile-utils";
 import type { Catalogue } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
-import { countCompulsory, findRoom, weighCourse } from "./plan-with";
+import { findRoom, listCompulsory, weighCourse } from "./plan-with";
 
 const { courses } = data as unknown as Catalogue;
 const get = (id: string) => {
@@ -35,22 +35,16 @@ describe("weighCourse", () => {
   });
 });
 
-describe("countCompulsory", () => {
-  it("counts a specialisation's compulsory courses, each once", () => {
-    const counts = countCompulsory(
-      get("TDDE01"),
-      "6CDDD",
-      courses,
-      new Set(["TSBK07"])
-    );
-    expect(counts.length).toBe(2);
-    for (const { all, have } of counts) {
-      expect(have).toBeGreaterThanOrEqual(1);
-      expect(all).toBeGreaterThan(have);
+describe("listCompulsory", () => {
+  it("has a list for each specialisation where it is compulsory", () => {
+    const lists = listCompulsory(get("TDDE01"), courses);
+    const own = lists.filter(({ programme }) => programme === "6CDDD");
+    expect(own.length).toBe(2);
+    for (const { ids } of lists) {
+      expect(ids).toContain("TDDE01");
+      expect(new Set(ids).size).toBe(ids.length);
     }
-    expect(countCompulsory(get("TDDE01"), "6CMED", courses, new Set())).toEqual(
-      []
-    );
+    expect(lists.some(({ programme }) => programme === "6CMED")).toBe(false);
   });
 });
 

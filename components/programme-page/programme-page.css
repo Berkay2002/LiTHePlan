@@ -158,15 +158,17 @@
   }
 
   /* ---------- One specialisation picked out ---------- */
+  .degree-choices {
+    display: grid;
+    gap: 0.75rem;
+  }
+
   .degree-choice {
-    /* One line to push sideways on a phone, so that the drawing under it stays in sight. */
-    display: flex;
-    gap: 0 0.125rem;
-    min-width: 0;
-    padding: 0.25rem 0.375rem;
-    margin-inline: -1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    display: none;
+  }
+
+  .degree-list .field-label {
+    font-size: 1rem;
   }
 
   .degree-choice legend {
@@ -200,7 +202,7 @@
   }
 
   @media (scripting: none) {
-    .degree-choice {
+    .degree-choices {
       display: none;
     }
   }
@@ -350,9 +352,16 @@
       font-size: 2.75rem;
     }
 
+    .degree-list {
+      display: none;
+    }
+
     .degree-choice {
+      display: flex;
       flex-wrap: wrap;
-      padding-inline: 0;
+      gap: 0 0.125rem;
+      min-width: 0;
+      padding-block: 0.25rem;
       margin-inline: -0.625rem;
     }
 
@@ -491,12 +500,15 @@
       gap: 0.875rem 3rem;
     }
 
+    .degree-choices {
+      grid-row: 1 / -1;
+      gap: 1.5rem;
+      align-content: start;
+    }
+
     .degree-choice {
       flex-direction: column;
-      grid-row: 1 / -1;
       padding: 0;
-      margin-inline: -0.625rem;
-      overflow: visible;
     }
 
     .degree-choice label {

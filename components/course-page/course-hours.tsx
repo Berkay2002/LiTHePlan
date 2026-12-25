@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { HoursRank } from "@/lib/course-page";
 import type { CatalogueCourse } from "@/types/course";
 
-/** Hours in one row of lines on a phone. A computer puts two such rows side by side. */
+/** Hours in one row of lines. */
 const IN_ROW = 80;
 
 /** The course's own time: one line for every hour. Heavy ones are in the timetable, thin ones are the student's own. */
@@ -28,17 +28,20 @@ export function CourseHours({
   return (
     <section className="course-part hours" id="hours">
       <h2>{total} hours of work</h2>
-      <div
-        className="hours-body"
-        style={{ "--scheduled": Math.min(scheduled, 160) } as CSSProperties}
-      >
+      <div className="hours-body">
         <p className="hours-words">
-          <span>
-            <b>{scheduled}</b> scheduled
-          </span>{" "}
-          <span>
-            <b>{self}</b> on your own
-          </span>
+          {scheduled > 0 ? (
+            <>
+              <span>
+                <b>{scheduled}</b> scheduled
+              </span>{" "}
+              <span>
+                <b>{self}</b> on your own
+              </span>
+            </>
+          ) : (
+            "None scheduled yet"
+          )}
         </p>
         <div aria-hidden="true" className="hours-lines">
           {rows.map(({ heavy, light, row }) => (
@@ -51,14 +54,18 @@ export function CourseHours({
             </span>
           ))}
         </div>
-        {rank ? (
+        {scheduled > 0 ? (
           <p className="hours-rank">
-            {rank.fewer > rank.more
-              ? `More of it scheduled than in ${rank.fewer} of the ${rank.others} other courses with ${total} hours.`
-              : `Less of it scheduled than in ${rank.more} of the ${rank.others} other courses with ${total} hours.`}
+            Preliminary, from the university’s page.
+            {rank ? ` ${sayRank(rank, total)}` : null}
           </p>
         ) : null}
       </div>
     </section>
   );
 }
+
+const sayRank = ({ fewer, more, others }: HoursRank, total: number) =>
+  fewer > more
+    ? `More scheduled than in ${fewer} of the ${others} other courses with ${total} hours.`
+    : `Less scheduled than in ${more} of the ${others} other courses with ${total} hours.`;

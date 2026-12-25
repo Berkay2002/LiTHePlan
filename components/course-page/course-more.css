@@ -6,6 +6,11 @@
     padding-block: 1.25rem 1.75rem;
   }
 
+  /* As high as it will be, for a plan that is not read yet */
+  :root[data-with] .with-room {
+    min-height: 14.25rem;
+  }
+
   .with h2 span {
     font-weight: 300;
   }
@@ -37,7 +42,6 @@
   .hours-body {
     --in-row: 80;
     /* Whole pixels, or some lines come out thicker than others */
-    --pitch: calc(100cqi / var(--in-row));
     --pitch: round(down, 100cqi / var(--in-row), 1px);
     display: grid;
     gap: 0.5rem;
@@ -46,9 +50,10 @@
 
   .hours-words {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0 1rem;
     justify-content: space-between;
-    width: calc(var(--in-row) * var(--pitch));
+    width: max(var(--in-row) * var(--pitch), min(100%, 18rem));
     font-size: 1.0625rem;
   }
 
@@ -115,6 +120,7 @@
 
   .course-fold > summary {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     min-height: 3.25rem;
@@ -129,6 +135,8 @@
   }
 
   .course-fold > summary h2 {
+    flex: 1 1 0;
+    min-width: min-content;
     font-size: 1.125rem;
     font-weight: 600;
   }
@@ -144,6 +152,12 @@
 
   .course-fold[open] > summary::after {
     content: "Hide" / "";
+  }
+
+  .fold-note {
+    padding-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--soft);
   }
 
   .course-fold > .course-text {
@@ -208,10 +222,18 @@
   }
 
   .close-list a {
+    position: relative;
     width: fit-content;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
+  }
+
+  /* Room for a finger */
+  .close-list a::after {
+    position: absolute;
+    inset: -0.5rem -0.75rem;
+    content: "";
   }
 
   .close-list small {
@@ -223,13 +245,28 @@
     font-weight: 600;
   }
 
+  .close-gone {
+    max-width: 65ch;
+  }
+
   .close > .text-link {
     width: fit-content;
+  }
+
+  /* A sharp screen shows no difference between lines of 4 and 4.4 pixels */
+  @media (min-resolution: 2dppx) {
+    .hours-body {
+      --pitch: calc(100cqi / var(--in-row));
+    }
   }
 
   @media (min-width: 48rem) {
     .with ul {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    :root[data-with] .with-room {
+      min-height: 8.5rem;
     }
 
     .close-list {
@@ -246,24 +283,8 @@
       font-size: 2rem;
     }
 
-    .hours-body {
-      --in-row: 160;
-    }
-
-    /* The second number begins where its lines do */
-    .hours-words {
-      gap: 0;
-      justify-content: start;
-    }
-
-    .hours-words span:first-child {
-      flex: none;
-      min-width: max(9rem, var(--scheduled) * var(--pitch));
-    }
-
-    .hours-lines span {
-      width: calc(80 * var(--pitch));
-      height: 4.5rem;
+    .close-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 }

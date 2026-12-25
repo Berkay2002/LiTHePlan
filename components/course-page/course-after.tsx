@@ -16,6 +16,7 @@ import {
   type LaterCourse,
   lastStart,
   sayAfter,
+  sayGiven,
   termAt,
 } from "@/lib/course-after";
 import { listWays } from "@/lib/course-page";
@@ -34,6 +35,7 @@ export function CourseAfter({
   course,
   isMasterOnly,
   later,
+  source,
   terms,
 }: {
   /** What to know before it, which stands first in time. */
@@ -41,6 +43,8 @@ export function CourseAfter({
   course: ListedCourse;
   isMasterOnly: boolean;
   later: LaterCourse[];
+  /** Where the university says that they build on it. */
+  source: ReactNode;
   terms: Record<MasterProgramTerm, string>;
 }) {
   const { programme, termNumber, termOf } = usePlan();
@@ -68,6 +72,8 @@ export function CourseAfter({
   } | null>(null);
   const wanted = choice?.planned === planned ? choice.term : planned;
   const here = places.find(({ term }) => term === (wanted ?? own)) ?? places[0];
+
+  const count = countAfter(later, here.end);
 
   const piece = useRef<HTMLElement>(null);
   const from = useRef<DOMRect | null>(null);
@@ -97,21 +103,20 @@ export function CourseAfter({
     ...places.map(({ term }) => term),
     ...later.map((one) => termAt(lastStart(one))),
   ];
-  const shown = ([7, 8, 9] as const).filter(
-    (term) => term >= Math.min(...moments) && term <= Math.max(...moments)
-  );
+  const shown = ([7, 8, 9] as const).filter((term) => moments.includes(term));
   return (
     <section className="course-part after" id="after">
       <h2>
         {later.length === 1
           ? "One course builds on it"
           : `${later.length} courses build on it`}
+        {places.length === 1 && count < later.length ? (
+          <span>, {sayGiven(count, later.length)}</span>
+        ) : null}
       </h2>
-      <p className="after-say">
-        Take it in{" "}
-        {places.length === 1 ? (
-          `term ${numberOf(here.term)}`
-        ) : (
+      {places.length > 1 ? (
+        <p className="after-say">
+          Take it in{" "}
           <span className="after-terms-choice">
             {places.map(({ term }) => (
               <button
@@ -127,12 +132,12 @@ export function CourseAfter({
               </button>
             ))}
           </span>
-        )}
-        <span aria-live="polite">
-          {" and "}
-          <b>{sayAfter(countAfter(later, here.end), later.length)}</b>
-        </span>
-      </p>
+          <span aria-live="polite">
+            {" and "}
+            <b>{sayAfter(count, later.length)}</b>
+          </span>
+        </p>
+      ) : null}
       <ol className="after-terms">
         <li>{children}</li>
         {shown.map((term) => {
@@ -151,22 +156,25 @@ export function CourseAfter({
                   .map((one) => (
                     <Name key={one.id} later={one} over={over.includes(one)} />
                   ))}
-                {place ? (
+                {place && isHere ? (
                   <li className="after-place">
                     {STUDY_PERIODS.map((period) => (
                       <span key={period} style={{ gridColumn: period }} />
                     ))}
-                    {isHere ? (
-                      <b
-                        className={`after-piece time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
-                        ref={piece}
-                        style={{
-                          gridColumn: `${place.periods[0]} / span ${place.periods.length}`,
-                        }}
-                      >
-                        {course.id}
-                      </b>
-                    ) : null}
+                    <b
+                      className={`after-piece time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
+                      ref={piece}
+                      style={{
+                        gridColumn: `${place.periods[0]} / span ${place.periods.length}`,
+                      }}
+                    >
+                      {course.id}
+                    </b>
+                  </li>
+                ) : null}
+                {place && !isHere ? (
+                  <li className="after-place after-also">
+                    {course.id} is given here too
                   </li>
                 ) : null}
                 {place
@@ -185,10 +193,7 @@ export function CourseAfter({
           );
         })}
       </ol>
-      <p className="after-source">
-        They name {course.id} as something to know before. That is advice from
-        the university, not a requirement.
-      </p>
+      {source}
     </section>
   );
 }

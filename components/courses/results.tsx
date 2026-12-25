@@ -26,9 +26,12 @@ export function Results({
     elsewhere,
     fits,
     found,
+    isMaybe,
+    maybeCount,
     query,
     reset,
     setFits,
+    setMaybe,
     setSort,
     sort,
   },
@@ -72,14 +75,18 @@ export function Results({
   return (
     <section aria-label="Courses">
       <ListHead
+        compared={isMaybe && found ? found.map(({ id }) => id) : []}
         count={found?.length ?? null}
         counts={counts}
         countWith={countWith}
         fits={fits}
+        isMaybe={isMaybe}
+        maybeCount={maybeCount}
         nameTerm={nameTerm}
         onChange={change}
         onChangeProgramme={onChangeProgramme}
         onFits={setFits}
+        onMaybe={setMaybe}
         onPlace={choosePlace}
         onReset={reset}
         onSort={setSort}
@@ -120,10 +127,12 @@ export function Results({
           countWith={countWith}
           filters={filters}
           fits={fits}
+          isMaybe={isMaybe}
           // Its term, and its period with its block.
           isPlace={selected !== null && !text && filters.length === 2}
           onChange={change}
           onFits={setFits}
+          onMaybe={setMaybe}
           onReset={reset}
           text={text}
         />
