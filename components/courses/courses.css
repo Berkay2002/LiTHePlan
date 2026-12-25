@@ -134,6 +134,11 @@
     view-transition-name: programme;
   }
 
+  /* "Maybe" is short: "Compare them" has room beside it on every phone. */
+  .list-title h2:has(+ a) {
+    flex-basis: auto;
+  }
+
   .undecided .list-title h2 {
     view-transition-name: none;
   }
@@ -372,6 +377,11 @@
 
   /* On the first screen it only costs a frame in which the rows jump. */
   .rows > :nth-child(-n + 8) {
+    content-visibility: visible;
+  }
+
+  /* Guessed heights would lead back to a place some rows away. */
+  [data-back] .row {
     content-visibility: visible;
   }
 

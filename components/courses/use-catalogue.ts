@@ -277,6 +277,8 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     ),
     elsewhere,
     fits,
+    /** The student was here a moment ago, and expects the same place in the list. */
+    isBack: left !== null,
     /** Null until the course list is here. */
     found,
     isDecided,

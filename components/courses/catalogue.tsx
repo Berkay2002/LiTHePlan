@@ -231,7 +231,11 @@ export function Catalogue({
         </div>
       </PlanStrip>
 
-      <div className="wrap browse" id="courses">
+      <div
+        className="wrap browse"
+        data-back={catalogue.isBack ? "" : undefined}
+        id="courses"
+      >
         {coursesFailed ? (
           <p className="notice">
             The course list didn’t load. Your plan is safe.{" "}
