@@ -5,6 +5,21 @@
   }
 }
 
+@keyframes reading {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+/* A name of its own, or the one above would go on instead of starting again. */
+@keyframes still-reading {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
 @keyframes show {
   to {
     visibility: visible;
@@ -217,7 +232,9 @@
   }
 
   .plan-head {
+    position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding-block: 0.75rem 1.25rem;
   }
@@ -278,6 +295,28 @@
   [data-plan="saved"] .plan[data-waiting] > :not(.plan-head),
   [data-plan="saved"] .plan[data-waiting] .sums {
     visibility: hidden;
+  }
+
+  [data-plan="saved"] .plan[data-waiting] .plan-title > .field {
+    display: none;
+  }
+
+  /* On a slow phone that takes seconds, and an empty page would look like a lost plan. */
+  .plan-reading {
+    position: absolute;
+    top: 100%;
+    visibility: hidden;
+    padding-inline: inherit;
+  }
+
+  .plan[data-redrawn] .plan-reading {
+    animation: still-reading 3s;
+  }
+
+  [data-plan="saved"] .plan[data-waiting] .plan-reading {
+    top: 0;
+    grid-row: 2;
+    animation: reading 1s 0.4s forwards;
   }
 
   /* A plan from an earlier version is about to be redrawn, with a note above it. On a slow network it shows as it is. */
@@ -774,10 +813,10 @@
     gap: 1rem;
     align-items: start;
     justify-items: start;
-    padding-block: 1.5rem 4rem;
+    padding-block: 1.5rem;
   }
 
-  .plan-foot > .field {
+  :is(.plan-title, .plan-foot) > .field {
     width: 100%;
     max-width: 30rem;
   }
@@ -843,6 +882,12 @@
       grid-template-columns: subgrid;
       grid-column: 2 / -1;
       gap: 0 var(--columns);
+    }
+
+    /* Under the title, where the button comes. */
+    [data-plan="saved"] .plan[data-waiting] .plan-reading {
+      top: 4.75rem;
+      grid-row: auto;
     }
 
     .plan-lead {

@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import {
   allCourses,
   coursesAt,
   programmeName,
   removedCourses,
 } from "./helpers/courses";
-import { leavePlan, planOf, student } from "./helpers/student";
+import { isComputer, leavePlan, planOf, student } from "./helpers/student";
 
 const COMPUTER_SCIENCE = "6CDDD";
 
@@ -77,6 +77,45 @@ test("two courses in the same block clash: said in the list and in the plan", as
   await expect(page.getByRole("main")).toContainText(
     "TSBK07 and TSKS36 both use period 1, block 4."
   );
+});
+
+test("the second half of a double click presses nothing else", async ({
+  page,
+}) => {
+  const press = async (target: Locator) => {
+    const box = await target.boundingBox();
+    if (!box) {
+      throw new Error("Nothing to press");
+    }
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    if (isComputer(page)) {
+      await page.mouse.dblclick(x, y, { delay: 30 });
+    } else {
+      await page.touchscreen.tap(x, y);
+      await page.touchscreen.tap(x, y);
+    }
+  };
+  const visible = { visible: true };
+  await page.goto("/profile/edit?demo=half");
+  const way = page.getByRole("button", { name: "Move TDDD04 to term 9" });
+  await expect(way.filter(visible).first()).toBeVisible();
+  await press(way.filter(visible).first());
+  await expect(page.getByText("TDDD04 moved to term 9")).toBeVisible();
+  await expect(page).toHaveURL(/\/profile\/edit/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // The sheet comes up under the finger, with "Move to term 9" in it.
+  await press(page.locator("[data-piece=TDDE01]").filter(visible).first());
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.waitForTimeout(400);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByText("TDDE01 moved")).toHaveCount(0);
+
+  // The message steps aside for the sheet, and its way back returns.
+  await expect(page.locator(".toast")).not.toBeInViewport();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(way.filter(visible).first()).toBeVisible();
 });
 
 test("a link pressed right after typing", async ({ page }) => {

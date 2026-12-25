@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
+import { useSinglePress } from "@/components/plan/use-single-press";
 import { showToast } from "@/components/ui/toast";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import type { StudentProfile } from "@/types/profile";
@@ -17,6 +18,8 @@ const termsById = (plan: StudentProfile) =>
 export function PlanToasts() {
   const { plan, termNumber, undo } = usePlan();
   const before = useRef<ReturnType<typeof termsById> | null>(null);
+  // Here since this stays while the page changes: a double click on a link mustn't press something on the next page.
+  useSinglePress();
 
   useEffect(() => {
     if (!plan) {
