@@ -226,6 +226,14 @@
     }
   }
 
+  /*
+   * With large text a wide window can still be too narrow for three terms beside each other: then it has the small plan.
+   * A media query doesn't notice that, a container does.
+   */
+  main:has(> .strip) {
+    container: page / inline-size;
+  }
+
   html {
     --pad-shut: 0.375rem;
     --label-shut: 1.125rem;
@@ -233,389 +241,410 @@
   }
 
   @media (min-width: 64rem) {
-    .strip-head,
-    .strip,
-    .strip-track {
-      --p: 0;
-      --sum: clamp(4rem, 6vw, 5.5rem);
-      --facts: calc(var(--sum) * 0.9 + 1rem);
-      --label: 1.75rem;
-      --pad: 0.75rem;
-      --names: 1.375rem;
-      --hint: 1.75rem;
-      --place-open: clamp(3.5rem, 12vh - 2.25rem, 5.5rem);
-      --row-shut: 3.375rem;
-      --shrink: calc(
-        2 *
-        (var(--pad) - var(--pad-shut)) +
-        var(--facts) +
-        var(--label) -
-        var(--label-shut) +
-        var(--names) +
-        var(--hint) +
-        4 *
-        (var(--place-open) - var(--place-shut)) +
-        var(--row) -
-        var(--row-shut)
-      );
-      --plan-height: calc(
-        var(--pad) *
-        2 +
-        var(--facts) +
-        var(--label) +
-        var(--names) +
-        var(--hint) +
-        4 *
-        var(--place-open) +
-        9px
-      );
-    }
+    @container page (min-width: 44rem) {
+      .strip-head,
+      .strip,
+      .strip-track {
+        --p: 0;
+        --sum: clamp(4rem, 6vw, 5.5rem);
+        --facts: calc(var(--sum) * 0.9 + 1rem);
+        --label: 1.75rem;
+        --pad: 0.75rem;
+        --names: 1.375rem;
+        --hint: 1.75rem;
+        --place-open: clamp(3.5rem, 12vh - 2.25rem, 5.5rem);
+        --row-shut: 3.375rem;
+        --shrink: calc(
+          2 *
+          (var(--pad) - var(--pad-shut)) +
+          var(--facts) +
+          var(--label) -
+          var(--label-shut) +
+          var(--names) +
+          var(--hint) +
+          4 *
+          (var(--place-open) - var(--place-shut)) +
+          var(--row) -
+          var(--row-shut)
+        );
+        --plan-height: calc(
+          var(--pad) *
+          2 +
+          var(--facts) +
+          var(--label) +
+          var(--names) +
+          var(--hint) +
+          4 *
+          var(--place-open) +
+          9px
+        );
+      }
 
-    .strip-small {
-      display: none;
-    }
+      .strip-small {
+        display: none;
+      }
 
-    /* The headline stands in the first term's column, level with the two sums in the other two. */
-    .strip-head {
-      position: relative;
-      z-index: 21;
-      padding-block: var(--pad) 0;
-      margin-bottom: calc((var(--facts) + var(--pad)) * -1);
-      pointer-events: none;
-    }
+      /* The headline stands in the first term's column, level with the two sums in the other two. */
+      .strip-head {
+        position: relative;
+        z-index: 21;
+        padding-block: var(--pad) 0;
+        margin-bottom: calc((var(--facts) + var(--pad)) * -1);
+        pointer-events: none;
+      }
 
-    .strip-head h1 {
-      width: calc((100% - 2 * var(--columns)) / 3);
-      height: var(--facts);
-      font-size: min(2.7vw, 2.5rem);
-    }
+      .strip-head h1 {
+        width: calc((100% - 2 * var(--columns)) / 3);
+        height: var(--facts);
+        font-size: min(2.7vw, 2.5rem);
+      }
 
-    /*
+      /*
      * What moves up moves with transforms: the browser counts them as no layout shift, and draws them faster. The
      * ground slides up with it. Nothing is cut off, since a course that is added flies in from the list.
      */
-    .strip-panel {
-      position: relative;
-      height: calc(var(--plan-height) + var(--row));
-      pointer-events: none;
-      background: none;
-      isolation: isolate;
-    }
-
-    .strip-panel::before {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      content: "";
-      background: var(--ground);
-      transform: translateY(calc(var(--p) * var(--shrink) * -1));
-    }
-
-    .strip-boards,
-    .strip-reopen,
-    .strip-row {
-      pointer-events: auto;
-    }
-
-    .strip-plan {
-      position: relative;
-      display: block;
-      height: var(--plan-height);
-      padding-top: var(--pad);
-    }
-
-    .strip-facts,
-    .strip-boards {
-      transform: translateY(
-        calc(var(--p) * (var(--pad-shut) - var(--pad) - var(--facts)))
-      );
-    }
-
-    .strip-facts,
-    .strip-boards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 var(--columns);
-    }
-
-    /* The sums go up with the plan and fade: the row takes over the one that matters. */
-    .strip-facts {
-      height: var(--facts);
-      overflow: hidden;
-      font-size: min(1.125rem, 1.6vw);
-      opacity: calc(1 - var(--p) * 2);
-    }
-
-    .strip-sum {
-      display: flex;
-      gap: 0.5rem;
-      align-items: last baseline;
-      align-self: start;
-      line-height: 1.15;
-      text-wrap: balance;
-    }
-
-    .strip-sum:first-child {
-      grid-column: 2;
-    }
-
-    .strip-sum b {
-      font-size: var(--sum);
-      font-weight: 700;
-      font-stretch: 112%;
-      font-variant-numeric: tabular-nums;
-      line-height: 0.9;
-      letter-spacing: -0.03em;
-    }
-
-    .strip-term {
-      min-width: 0;
-    }
-
-    .strip-label {
-      display: flex;
-      gap: 0.5em;
-      height: calc(
-        var(--label) -
-        var(--p) *
-        (var(--label) - var(--label-shut))
-      );
-      overflow: hidden;
-      font-size: calc(1rem - var(--p) * 0.125rem);
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .strip-label b {
-      font-weight: 600;
-    }
-
-    .strip-label > span:not(.strip-credits) {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .strip-credits {
-      margin-left: auto;
-    }
-
-    .strip .board {
-      --place: calc(
-        var(--place-open) -
-        var(--p) *
-        (var(--place-open) - var(--place-shut))
-      );
-      --seam: 1.25rem;
-      grid-template-rows:
-        [names] calc(var(--names) * (1 - var(--p)))
-        [b1] var(--place) [b2] var(--place) [b3] var(--place) [b4] var(--place)
-        [b5];
-      grid-template-columns: [blocks] 1.25rem [p1] minmax(0, 1fr) [p2] minmax(
-          0,
-          1fr
-        ) [end];
-      margin-top: calc(var(--row-seam) * -1);
-      contain: layout style;
-    }
-
-    /* The plan says what stands where; shut, there is no room for it. */
-    .strip-name,
-    .strip-block,
-    .strip-hint {
-      font-size: 0.875rem;
-      line-height: 1.2;
-      color: var(--soft);
-      opacity: calc(1 - var(--p) * 4);
-    }
-
-    .strip-block {
-      grid-column: blocks;
-      align-self: center;
-      white-space: nowrap;
-    }
-
-    .strip-name {
-      grid-row: names;
-      align-self: start;
-    }
-
-    .strip-hint {
-      position: absolute;
-      bottom: 0;
-      height: var(--hint);
-      font-size: 1rem;
-      transform: translateY(
-        calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
-      );
-    }
-
-    /* In columns: a name that doesn't fit under its code goes to the next column, outside the piece. Never half a name. */
-    .strip .piece {
-      flex-wrap: wrap;
-      column-gap: 1rem;
-      place-content: flex-start;
-      padding: calc(0.375rem * (1 - var(--p))) 0.625rem 0;
-      container-type: inline-size;
-    }
-
-    .strip .piece-code {
-      width: 100%;
-      /* Six wide letters are a bit over four times as wide as they are high: the code is never cut. */
-      font-size: min(1.375rem - var(--p) * 0.5625rem, 23cqi);
-      line-height: calc(1.5rem - var(--p) * 0.625rem);
-    }
-
-    .strip .piece-name {
-      width: 100%;
-      line-height: 1.15;
-      opacity: calc(1 - var(--p) * 2.5);
-    }
-
-    .strip .gap {
-      flex-wrap: wrap;
-      align-content: center;
-      container-type: inline-size;
-    }
-
-    .strip .gap[aria-pressed="true"] {
-      padding-inline: 0.625rem;
-    }
-
-    /* Shut, an open place is only its line: a number there would be too small to press. */
-    .strip .gap-count {
-      font-size: min(2.5rem - var(--p) * 1.625rem, 35cqi);
-      font-weight: 300;
-      line-height: 1;
-      opacity: calc(1 - var(--p) * 2);
-    }
-
-    .strip .gap-word {
-      opacity: calc(1 - var(--p) * 2.5);
-    }
-
-    .strip .clash {
-      gap: calc(2px * (1 - var(--p)));
-    }
-
-    .strip .clash .piece {
-      justify-content: center;
-      padding-block: 0;
-    }
-
-    .strip .clash .piece-code {
-      font-size: min(1.0625rem, (var(--place) - 4px) / 2, 23cqi);
-      line-height: 1;
-    }
-
-    .strip .clash .piece-name,
-    .strip .clash-word {
-      display: none;
-    }
-
-    /* Shut, two that clash stand side by side, so that both codes can be read, and still pushed apart. */
-    .strip[data-tight] .clash {
-      grid-auto-columns: minmax(0, 1fr);
-      grid-auto-flow: column;
-      gap: 3px;
-      overflow: visible;
-    }
-
-    .strip[data-tight] .clash .piece {
-      padding-inline: 0.375rem;
-      margin-inline: 0;
-      border-radius: 2px;
-      translate: 0 -1.5px;
-    }
-
-    .strip[data-tight] .clash .piece:nth-child(even) {
-      translate: 0 1.5px;
-    }
-
-    .strip[data-tight] .clash .piece-code {
-      font-size: min(0.8125rem, 24cqi);
-    }
-
-    @media (max-width: 80rem) {
-      .strip[data-tight] .clash .piece {
-        padding-inline: 1px;
+      .strip-panel {
+        position: relative;
+        height: calc(var(--plan-height) + var(--row));
+        pointer-events: none;
+        background: none;
+        isolation: isolate;
       }
-    }
 
-    .strip[data-tight] .piece-open {
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
+      .strip-panel::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background: var(--ground);
+        transform: translateY(calc(var(--p) * var(--shrink) * -1));
+      }
 
-    .strip[data-shut] .strip-panel {
-      box-shadow: none;
-    }
+      .strip-boards,
+      .strip-reopen,
+      .strip-row {
+        pointer-events: auto;
+      }
 
-    .strip[data-shut] .strip-panel::before {
-      box-shadow: inset 0 -1px var(--rule);
-    }
+      .strip-plan {
+        position: relative;
+        display: block;
+        height: var(--plan-height);
+        padding-top: var(--pad);
+      }
 
-    .strip-reopen:not([hidden]) {
-      position: absolute;
-      inset: 0 0 auto;
-      display: block;
-      width: 100%;
-      height: calc(
-        var(--plan-height) +
-        var(--row) -
-        var(--shrink) -
-        var(--row-shut)
-      );
-    }
+      .strip-facts,
+      .strip-boards {
+        transform: translateY(
+          calc(var(--p) * (var(--pad-shut) - var(--pad) - var(--facts)))
+        );
+      }
 
-    .strip-row {
-      align-items: flex-start;
-      transform: translateY(
-        calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
-      );
-    }
+      .strip-facts,
+      .strip-boards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 var(--columns);
+      }
 
-    .strip-chip .plan-mini {
-      display: none;
-    }
+      /* The sums go up with the plan and fade: the row takes over the one that matters. */
+      .strip-facts {
+        height: var(--facts);
+        overflow: hidden;
+        font-size: min(1.125rem, 1.6vw);
+        opacity: calc(1 - var(--p) * 2);
+      }
 
-    .strip[data-shut] .strip-chip {
-      width: 7rem;
+      .strip-sum {
+        display: flex;
+        gap: 0.5rem;
+        align-items: last baseline;
+        align-self: start;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      .strip-sum:first-child {
+        grid-column: 2;
+      }
+
+      .strip-sum b {
+        font-size: var(--sum);
+        font-weight: 700;
+        font-stretch: 112%;
+        font-variant-numeric: tabular-nums;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+      }
+
+      .strip-term {
+        min-width: 0;
+      }
+
+      .strip-label {
+        display: flex;
+        gap: 0.5em;
+        height: calc(
+          var(--label) -
+          var(--p) *
+          (var(--label) - var(--label-shut))
+        );
+        overflow: hidden;
+        font-size: min(1rem - var(--p) * 0.125rem, 2.1vw);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .strip-label b {
+        font-weight: 600;
+      }
+
+      .strip-label > span:not(.strip-credits) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .strip-credits {
+        margin-left: auto;
+      }
+
+      .strip .board {
+        --place: calc(
+          var(--place-open) -
+          var(--p) *
+          (var(--place-open) - var(--place-shut))
+        );
+        --seam: 1.25rem;
+        grid-template-rows:
+          [names] calc(var(--names) * (1 - var(--p)))
+          [b1] var(--place) [b2] var(--place) [b3] var(--place) [b4] var(
+            --place
+          )
+          [b5];
+        grid-template-columns: [blocks] 1.25rem [p1] minmax(0, 1fr) [p2] minmax(
+            0,
+            1fr
+          ) [end];
+        margin-top: calc(var(--row-seam) * -1);
+        contain: layout style;
+      }
+
+      /* The plan says what stands where; shut, there is no room for it. */
+      .strip-name,
+      .strip-block,
+      .strip-hint {
+        font-size: 0.875rem;
+        line-height: 1.2;
+        color: var(--soft);
+        opacity: calc(1 - var(--p) * 4);
+      }
+
+      .strip-block {
+        grid-column: blocks;
+        align-self: center;
+        white-space: nowrap;
+      }
+
+      .strip-name {
+        grid-row: names;
+        align-self: start;
+      }
+
+      .strip-hint {
+        position: absolute;
+        bottom: 0;
+        height: var(--hint);
+        font-size: 1rem;
+        transform: translateY(
+          calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
+        );
+      }
+
+      /* In columns: a name that doesn't fit under its code goes to the next column, outside the piece. Never half a name. */
+      .strip .piece {
+        flex-wrap: wrap;
+        column-gap: 1rem;
+        place-content: flex-start;
+        padding: calc(0.375rem * (1 - var(--p))) 0.625rem 0;
+        container-type: inline-size;
+      }
+
+      .strip .piece-code {
+        width: 100%;
+        /* Six wide letters are a bit over four times as wide as they are high: the code is never cut. */
+        font-size: min(1.375rem - var(--p) * 0.5625rem, 23cqi);
+        line-height: calc(1.5rem - var(--p) * 0.625rem);
+      }
+
+      .strip .piece-name {
+        width: 100%;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+        opacity: calc(1 - var(--p) * 2.5);
+      }
+
+      /* Long words need a smaller name in a narrow piece, and in a very narrow one the code stands alone. */
+      @container (max-width: 7.5rem) {
+        .strip .piece-name {
+          font-size: 0.875rem;
+          line-height: 1.1;
+        }
+      }
+
+      @container (max-width: 5.75rem) {
+        .strip .piece-name {
+          opacity: 0;
+        }
+      }
+
+      .strip .gap {
+        flex-wrap: wrap;
+        align-content: center;
+        container-type: inline-size;
+      }
+
+      .strip .gap[aria-pressed="true"] {
+        padding-inline: 0.625rem;
+      }
+
+      /* Shut, an open place is only its line: a number there would be too small to press. */
+      .strip .gap-count {
+        font-size: min(2.5rem - var(--p) * 1.625rem, 35cqi);
+        font-weight: 300;
+        line-height: 1;
+        opacity: calc(1 - var(--p) * 2);
+      }
+
+      .strip .gap-word {
+        opacity: calc(1 - var(--p) * 2.5);
+      }
+
+      .strip .clash {
+        gap: calc(2px * (1 - var(--p)));
+      }
+
+      .strip .clash .piece {
+        justify-content: center;
+        padding-block: 0;
+      }
+
+      .strip .clash .piece-code {
+        font-size: min(1.0625rem, (var(--place) - 4px) / 2, 23cqi);
+        line-height: 1;
+      }
+
+      .strip .clash .piece-name,
+      .strip .clash-word {
+        display: none;
+      }
+
+      /* Shut, two that clash stand side by side, so that both codes can be read, and still pushed apart. */
+      .strip[data-tight] .clash {
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 3px;
+        overflow: visible;
+      }
+
+      .strip[data-tight] .clash .piece {
+        padding-inline: 0.375rem;
+        margin-inline: 0;
+        border-radius: 2px;
+        translate: 0 -1.5px;
+      }
+
+      .strip[data-tight] .clash .piece:nth-child(even) {
+        translate: 0 1.5px;
+      }
+
+      .strip[data-tight] .clash .piece-code {
+        font-size: min(0.8125rem, 24cqi);
+      }
+
+      @media (max-width: 80rem) {
+        .strip[data-tight] .clash .piece {
+          padding-inline: 1px;
+        }
+      }
+
+      .strip[data-tight] .piece-open {
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
+
+      .strip[data-shut] .strip-panel {
+        box-shadow: none;
+      }
+
+      .strip[data-shut] .strip-panel::before {
+        box-shadow: inset 0 -1px var(--rule);
+      }
+
+      .strip-reopen:not([hidden]) {
+        position: absolute;
+        inset: 0 0 auto;
+        display: block;
+        width: 100%;
+        height: calc(
+          var(--plan-height) +
+          var(--row) -
+          var(--shrink) -
+          var(--row-shut)
+        );
+      }
+
+      .strip-row {
+        align-items: flex-start;
+        transform: translateY(
+          calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
+        );
+      }
+
+      .strip-chip .plan-mini {
+        display: none;
+      }
+
+      .strip[data-shut] .strip-chip {
+        width: 7rem;
+      }
     }
   }
 
   @media (min-width: 64rem) and (min-height: 40rem) and (
       prefers-reduced-motion: no-preference
     ) {
-    .strip-head,
-    .strip,
-    .strip-track {
-      --travel: var(--shrink);
-    }
+    @container page (min-width: 44rem) {
+      .strip-head,
+      .strip,
+      .strip-track {
+        --travel: var(--shrink);
+      }
 
-    .strip-track::before {
-      position: absolute;
-      top: 0;
-      width: 1px;
-      height: var(--travel);
-      content: "";
-      view-timeline: --strip block;
-      /* Without this the page's scroll-padding counts, and the plan starts half shut. */
-      view-timeline-inset: 0px;
+      .strip-track::before {
+        position: absolute;
+        top: 0;
+        width: 1px;
+        height: var(--travel);
+        content: "";
+        view-timeline: --strip block;
+        /* Without this the page's scroll-padding counts, and the plan starts half shut. */
+        view-timeline-inset: 0px;
+      }
+
+      .strip {
+        top: 0;
+      }
+
+      @supports (animation-timeline: view()) {
+        .strip {
+          animation: draw-together linear both;
+          animation-range: exit 0% exit 100%;
+          animation-timeline: --strip;
+        }
+      }
     }
 
     main {
       timeline-scope: --strip;
-    }
-
-    .strip {
-      top: 0;
-    }
-
-    @supports (animation-timeline: view()) {
-      .strip {
-        animation: draw-together linear both;
-        animation-range: exit 0% exit 100%;
-        animation-timeline: --strip;
-      }
     }
 
     html:has(.strip) {

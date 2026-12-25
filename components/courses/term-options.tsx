@@ -1,3 +1,4 @@
+import { joinWords } from "@/components/plan/places";
 import { takenPlaces } from "@/components/plan/plan-questions";
 import { CourseFigure } from "@/components/ui/figure";
 import { occasionsIn, termsOf } from "@/lib/course-occasions";
@@ -6,6 +7,7 @@ import { findClashesWith } from "@/lib/plan-checks";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
+import { describeElsewhere } from "./row-state";
 
 const capitalise = (text: string) => text[0].toUpperCase() + text.slice(1);
 
@@ -81,11 +83,11 @@ export function TermOptions({
               <span>{terms[term]}</span>
               <span>
                 {capitalise(time)}
-                {campus === "Norrköping" ? ", Norrköping" : ""}
+                {describeElsewhere(course, campus)}
               </span>
               {clashesWith.length > 0 ? (
                 <span className="mark">
-                  Clashes with {clashesWith.join(" and ")}
+                  Clashes with {joinWords(clashesWith)}
                 </span>
               ) : null}
             </span>

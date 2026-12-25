@@ -57,7 +57,10 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   useBrowserLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const wanted = readQuery(params);
-    setFilters(wanted);
+    // On a slow phone somebody can have typed before this script was here.
+    const typed =
+      document.querySelector<HTMLInputElement>("#search")?.value ?? "";
+    setFilters({ ...wanted, text: wanted.text || typed });
     setFitsWith(params.has("fits") ? "latest" : null);
     setWantsAll(params.has("all"));
     setSort(readSort(params.get("sort")));
@@ -77,12 +80,11 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     if (!isAddressRead) {
       return;
     }
-    const write = () => {
+    const write = (text = query.text) => {
       // For an address that turned out to ask for nothing.
       delete document.documentElement.dataset.list;
       clearTimeout(timer);
-      window.removeEventListener("click", write, true);
-      const params = writeQuery(query);
+      const params = writeQuery({ ...query, text });
       const demo = new URLSearchParams(window.location.search).get("demo");
       if (fits) {
         params.set("fits", "1");
@@ -97,15 +99,20 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
         params.set("demo", demo);
       }
       const search = params.toString();
-      window.history.replaceState(null, "", search ? `/?${search}` : "/");
+      const address = search ? `/?${search}` : "/";
+      if (address !== window.location.pathname + window.location.search) {
+        window.history.replaceState(null, "", address);
+      }
     };
     // Safari takes a hundred of these in half a minute, so it waits. But never into the middle of a pressed link's
-    // way to its page: Next would drop that for this.
+    // way to its page: Next would drop that for this. The field can be a letter ahead of `query` then.
+    const writeNow = () =>
+      write(document.querySelector<HTMLInputElement>("#search")?.value);
     const timer = setTimeout(write, ADDRESS_WAITS_MS);
-    window.addEventListener("click", write, true);
+    window.addEventListener("click", writeNow, true);
     return () => {
       clearTimeout(timer);
-      window.removeEventListener("click", write, true);
+      window.removeEventListener("click", writeNow, true);
     };
   }, [query, fits, sort, wantsAll, isAddressRead]);
 

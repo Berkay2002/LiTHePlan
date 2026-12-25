@@ -98,6 +98,23 @@ test("a link pressed right after typing", async ({ page }) => {
   }
 });
 
+test("every letter stays while a part of the page still loads", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  // On a phone the menu's script comes two seconds after the page.
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue().catch(() => undefined);
+  });
+  await page.waitForTimeout(1700);
+  const field = page.locator("#search");
+  await field.click();
+  await page.keyboard.type("TSBK07", { delay: 120 });
+  await expect(field).toHaveValue("TSBK07");
+});
+
 test("courses that exclude each other: keep the old one, or take the new one", async ({
   page,
 }) => {

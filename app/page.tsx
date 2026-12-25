@@ -1,4 +1,3 @@
-import { preload } from "react-dom";
 import { inEnglish } from "@/components/about/admission";
 import { Catalogue } from "@/components/courses/catalogue";
 import { EarlyChoice } from "@/components/courses/early-choice";
@@ -7,6 +6,9 @@ import { catalogue, listedCourses } from "@/lib/catalogue";
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 
 const FIRST_ROWS = 12;
+
+const WITHOUT_SCRIPTS =
+  ".strip,.strip-track,.undecided>.list-title .text-link,.left-out-list .text-link,.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
 
 const unique = (values: string[]) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
@@ -39,15 +41,13 @@ const leftOut = (catalogue.leftOut ?? []).map((programme) => ({
 }));
 
 export default function Home() {
-  // The whole list, on its way while the scripts still load: a link to a search needs it for its first row.
-  preload("/courses.json", {
-    as: "fetch",
-    crossOrigin: "anonymous",
-    fetchPriority: "low",
-  });
   return (
     <SitePage>
       <EarlyChoice />
+      <noscript>
+        {/* What only works with scripts isn't shown without them. */}
+        <style>{WITHOUT_SCRIPTS}</style>
+      </noscript>
       <Catalogue
         firstCourses={findCourses(listedCourses, EMPTY_QUERY).slice(
           0,

@@ -41,6 +41,15 @@ function Confirm({ tokenHash }: { tokenHash: string }) {
       <Button aria-busy={isBusy} onClick={isBusy ? undefined : confirm}>
         {isBusy ? "Confirming" : "Confirm my address"}
       </Button>
+      {fault ? (
+        <p>
+          If you have confirmed it before, your account is ready:{" "}
+          <Link className="underline" href="/login">
+            sign in
+          </Link>
+          .
+        </p>
+      ) : null}
     </div>
   );
 }

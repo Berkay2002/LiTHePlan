@@ -5,7 +5,7 @@ import { findPlanIssues } from "@/lib/plan-checks";
 import type { ListedCourse } from "@/types/course";
 import { createEmptyTerms, type StudentProfile } from "@/types/profile";
 import { listFilters } from "./active-filters";
-import { findRowState } from "./row-state";
+import { describeElsewhere, findRowState } from "./row-state";
 
 const course = (id: string) => {
   const found = (data.courses as unknown as ListedCourse[]).find(
@@ -44,6 +44,13 @@ describe("a row and the plan", () => {
     });
   });
 
+  it("names three rivals as people do", () => {
+    const plan = planWith(7, "TDDD04", "TDTS08", "TDDE01");
+    expect(stateOf("TDDD38", plan, 7).clashesWith).toBe(
+      "TDDD04, TDTS08 and TDDE01"
+    );
+  });
+
   it("knows where a planned course stands, and its clashes there", () => {
     expect(stateOf("TDDE01", planWith(7, "TDDE01", "TDDD12"))).toMatchObject({
       clashesWith: "TDDD12",
@@ -55,6 +62,17 @@ describe("a row and the plan", () => {
   it("names a course that can't be in the same degree, whichever of the two says it", () => {
     expect(stateOf("TNM108", planWith(8, "TDDE01")).excludedBy).toBe("TDDE01");
     expect(stateOf("TDDE01", planWith(8, "TNM108")).excludedBy).toBe("TNM108");
+  });
+});
+
+describe("where a course is given", () => {
+  it("is said when it isn't in Linköping", () => {
+    const say = (id: string) =>
+      describeElsewhere(course(id), course(id).offerings[0].campus);
+    expect(say("TDDE01")).toBe("");
+    expect(say("TGTU94")).toBe(", Norrköping");
+    expect(say("TINT01")).toBe(", at a distance");
+    expect(say("NBID72")).toBe(", at a workplace");
   });
 });
 
