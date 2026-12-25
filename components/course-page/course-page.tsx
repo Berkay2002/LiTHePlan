@@ -3,7 +3,6 @@ import { Fragment, type ReactNode } from "react";
 import { capitalise, joinWords } from "@/components/plan/places";
 import { RuleWords } from "@/components/rules/rule-text";
 import programmeRules from "@/data/programme-rules.json";
-import removed from "@/data/removed-courses.json";
 import { catalogue, listedById, listedCourses } from "@/lib/catalogue";
 import { compareHref, MOST_COMPARED } from "@/lib/compare";
 import {
@@ -44,13 +43,9 @@ import { readGoals } from "@/lib/plan-goals";
 import { listCompulsory } from "@/lib/plan-with";
 import { offeringsFor } from "@/lib/programme-offerings";
 import { type CourseRule, getRulesNaming } from "@/lib/programme-rules";
+import { removedCourses } from "@/lib/removed-courses";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
-import type {
-  CatalogueCourse,
-  ListedCourse,
-  Offering,
-  RemovedCourse,
-} from "@/types/course";
+import type { CatalogueCourse, ListedCourse, Offering } from "@/types/course";
 import type { ProgrammeRules } from "@/types/programme-rules";
 import { CourseAfter } from "./course-after";
 import { CourseHours } from "./course-hours";
@@ -67,11 +62,7 @@ import "./course-more.css";
 const goals = readGoals(programmeRules as unknown as ProgrammeRules);
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
-  const excluded = findExcluded(
-    course,
-    catalogue.courses,
-    removed as RemovedCourse[]
-  );
+  const excluded = findExcluded(course, catalogue.courses, removedCourses);
   const programmes = groupProgrammes(course, catalogue.programmes);
   const forEngineers = programmes.filter(({ isMaster }) => !isMaster);
   const masterTerms = course.offerings
