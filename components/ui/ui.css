@@ -45,7 +45,8 @@
     transition: transform 140ms var(--ease-out);
   }
 
-  .button:active {
+  .button:active,
+  .choice:active {
     transform: scale(0.97);
   }
 
@@ -228,6 +229,27 @@
   .figure-clash {
     fill: var(--clash);
     stroke: var(--clash);
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .choice {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  .choice[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--on-ink);
+    background: var(--ink);
   }
 
   .switch {
