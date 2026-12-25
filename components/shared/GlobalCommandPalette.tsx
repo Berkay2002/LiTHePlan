@@ -16,6 +16,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { groupCommands, useCommandRegistry } from "@/hooks/useCommandRegistry";
+import { accountsEnabled } from "@/lib/accounts";
 import type { CommandDefinition } from "@/lib/command-registry";
 import type { Course } from "@/types/course";
 import { createClient } from "@/utils/supabase/client";
@@ -180,7 +181,9 @@ export function GlobalCommandPalette() {
   }, [router, theme, setTheme, timelineToggleHandler, isTimelineVisible]);
 
   // Filter commands based on visibility
-  const visibleCommands = useCommandRegistry(commands, user);
+  const visibleCommands = useCommandRegistry(commands, user).filter(
+    (command) => accountsEnabled || command.id !== "nav-login"
+  );
   const groupedCommands = useMemo(
     () => groupCommands(visibleCommands),
     [visibleCommands]

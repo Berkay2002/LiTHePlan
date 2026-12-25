@@ -1,6 +1,10 @@
 import { type CookieMethodsServer, createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { accountsEnabled } from "@/lib/accounts";
 import { getSupabasePublicEnv } from "./config";
+
+// Renewing a session retries for up to half a minute when Supabase is silent; the page must not wait for that
+const SESSION_TIMEOUT_MS = 4000;
 
 type SetAllCookies = NonNullable<CookieMethodsServer["setAll"]>;
 type CookiesToSet = Parameters<SetAllCookies>[0];
@@ -10,6 +14,10 @@ export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
   });
+  if (!accountsEnabled) {
+    return supabaseResponse;
+  }
+
   const { key, url } = getSupabasePublicEnv();
 
   const cookies: CookieMethodsServer = {
@@ -45,7 +53,10 @@ export async function updateSession(request: NextRequest) {
   });
 
   // refreshing the auth token
-  await supabase.auth.getUser();
+  await Promise.race([
+    supabase.auth.getUser(),
+    new Promise((resolve) => setTimeout(resolve, SESSION_TIMEOUT_MS)),
+  ]);
 
   return supabaseResponse;
 }

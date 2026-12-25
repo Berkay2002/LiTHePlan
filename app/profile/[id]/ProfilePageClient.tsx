@@ -45,8 +45,10 @@ const DEFAULT_PROFILE_METADATA: SharedProfilePayload["metadata"] = {
   is_valid: false,
 };
 
+const NOT_FOUND = "Profile not found";
+
 const getProfileLoadErrorMessage = (status: number) =>
-  status === 404 ? "Profile not found" : "Failed to load profile";
+  status === 400 || status === 404 ? NOT_FOUND : "Failed to load profile";
 
 const unwrapSharedProfileResponse = (
   responseData: SharedProfileResponse
@@ -166,11 +168,14 @@ export default function ProfilePageClient({
               <Card className="w-full max-w-md bg-card border-border shadow-lg">
                 <CardContent className="pt-6 text-center">
                   <h2 className="text-xl font-semibold text-card-foreground mb-2">
-                    Profile Not Found
+                    {error === NOT_FOUND
+                      ? "Profile Not Found"
+                      : "This profile can't be opened right now"}
                   </h2>
                   <p className="text-muted-foreground">
-                    The profile you&apos;re looking for doesn&apos;t exist or
-                    has been removed.
+                    {error === NOT_FOUND
+                      ? "The profile you're looking for doesn't exist or has been removed."
+                      : "The saved profiles don't answer. Try the link again in a while."}
                   </p>
                 </CardContent>
               </Card>

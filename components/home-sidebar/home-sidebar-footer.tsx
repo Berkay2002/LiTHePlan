@@ -17,6 +17,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { accountsEnabled } from "@/lib/accounts";
 import { cn } from "@/lib/utils";
 import type { Tables } from "@/types/database";
 import { createClient } from "@/utils/supabase/client";
@@ -101,19 +102,21 @@ function GuestFooter({ isCollapsed }: { isCollapsed: boolean }) {
   return (
     <FooterShell isCollapsed={isCollapsed}>
       <FooterActionMenu isCollapsed={isCollapsed}>
-        <SidebarMenuItem>
-          <SidebarMenuButton
-            asChild
-            className={collapsedFooterButtonClassName}
-            size="lg"
-            tooltip="Log in"
-          >
-            <Link href="/login">
-              <LogIn />
-              {isCollapsed ? null : <span>Log in</span>}
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
+        {accountsEnabled ? (
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              asChild
+              className={collapsedFooterButtonClassName}
+              size="lg"
+              tooltip="Log in"
+            >
+              <Link href="/login">
+                <LogIn />
+                {isCollapsed ? null : <span>Log in</span>}
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        ) : null}
         <SidebarMenuItem>
           <SidebarMenuButton
             asChild

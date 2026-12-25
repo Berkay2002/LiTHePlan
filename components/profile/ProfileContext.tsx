@@ -28,6 +28,8 @@ import {
 } from "@/types/profile";
 import { createClient } from "@/utils/supabase/client";
 
+const AUTH_TIMEOUT_MS = 5000;
+
 type ProfileCourse = StudentProfile["terms"][MasterProgramTerm][number];
 
 type ProfileAction =
@@ -202,6 +204,13 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
     const supabase = createClient();
     let mounted = true;
 
+    // The plan saved in the browser never waits for a database that doesn't answer
+    const timeout = setTimeout(() => {
+      if (mounted) {
+        setAuthLoading(false);
+      }
+    }, AUTH_TIMEOUT_MS);
+
     const getUser = async () => {
       try {
         const {
@@ -234,6 +243,7 @@ export function ProfileProvider({ children }: ProfileProviderProps) {
 
     return () => {
       mounted = false;
+      clearTimeout(timeout);
       subscription.unsubscribe();
     };
   }, []);
