@@ -31,7 +31,7 @@ export default function GlobalError() {
       <body>
         <title>LiTHePlan stopped working</title>
         <header className="wrap site-header">
-          <a aria-label="LiTHePlan, all courses" href="/">
+          <a aria-label="LiTHePlan, start page" href="/">
             <Logo />
           </a>
         </header>
@@ -52,7 +52,7 @@ export default function GlobalError() {
               >
                 Load the page again
               </button>
-              <a className="button button-quiet" href="/">
+              <a className="button button-quiet" href="/courses">
                 All courses
               </a>
             </div>

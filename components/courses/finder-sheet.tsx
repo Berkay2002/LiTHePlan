@@ -3,7 +3,7 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useCourses } from "@/components/plan/plan-provider";
 import { Sheet } from "@/components/ui/sheet";
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 import { CourseList } from "./course-list";
@@ -13,7 +13,7 @@ const MOST = 30;
 
 /** The course search on a page that isn't the list: the same search and rows, and a press opens the course's page. */
 export function FinderSheet({ onClose }: { onClose: () => void }) {
-  const { courses, plan, programme } = usePlan();
+  const { courses, plan, programme } = useCourses();
   const router = useRouter();
   const [text, setText] = useState("");
   const [isOpen, setIsOpen] = useState(true);

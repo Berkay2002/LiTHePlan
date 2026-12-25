@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -74,13 +75,15 @@ export interface PlanContextValue {
   /** What the university has changed since the student saved these courses. The plan already counts with today's facts. */
   changes: PlanChange[];
   clear: (term?: MasterProgramTerm) => void;
-  /** Every course by code, or null until the list has arrived. */
+  /** Every course by code, or null until the list has arrived. Nobody fetches it before it is needed. */
   courses: ReadonlyMap<string, ListedCourse> | null;
   coursesFailed: boolean;
   evaluation: ProfileEvaluation;
   issues: PlanIssue[];
   /** `occasion`, from `occasionsIn`, moves it to that time; it may be in the same term. */
   move: (courseId: string, to: MasterProgramTerm, occasion?: Course) => void;
+  /** Fetches the list, once. `useCourses` and `useFreshPlan` do it for a page. */
+  needCourses: () => void;
   /** Null until the browser has read what is saved. */
   plan: StudentProfile | null;
   /** The student's programme code, remembered in this browser. */
@@ -100,6 +103,13 @@ export interface PlanContextValue {
   undo: (() => void) | null;
   /** Something saved here couldn't be read; the browser keeps it as it was, beside the plan. */
   unreadable: boolean;
+}
+
+declare global {
+  interface Window {
+    /** The course list, sent for before this script was here; see `EarlyChoice`. */
+    earlyCourses?: Promise<Response>;
+  }
 }
 
 const PlanContext = createContext<PlanContextValue | null>(null);
@@ -149,10 +159,14 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     before: StudentProfile;
   } | null>(null);
 
+  const isAsked = useRef(false);
   const loadCourses = useCallback(async () => {
+    isAsked.current = true;
     setCoursesFailed(false);
     try {
-      const response = await fetch("/courses.json");
+      const early = window.earlyCourses;
+      window.earlyCourses = undefined;
+      const response = await (early ?? fetch("/courses.json"));
       if (!response.ok) {
         throw new Error(`Course list answered ${response.status}`);
       }
@@ -170,18 +184,26 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       }
       setAllCourses(list);
     } catch {
+      isAsked.current = false;
       setCoursesFailed(true);
     }
   }, []);
+  const needCourses = useCallback(() => {
+    if (!isAsked.current) {
+      loadCourses();
+    }
+  }, [loadCourses]);
 
   useEffect(() => {
-    loadCourses();
+    if (getDemoPlan()) {
+      needCourses();
+    }
     try {
       setProgrammeState(window.localStorage.getItem(PROGRAMME_STORAGE_KEY));
     } catch {
       // Without storage the programme is only remembered while the page is open.
     }
-  }, [loadCourses]);
+  }, [needCourses]);
 
   const setProgramme = useCallback((code: string | null) => {
     setProgrammeState(code);
@@ -323,6 +345,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
           );
         }
       },
+      needCourses,
       plan,
       programme,
       question,
@@ -360,6 +383,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     lastChange,
     change,
     loadCourses,
+    needCourses,
     programme,
     setProgramme,
   ]);
@@ -386,5 +410,26 @@ export function usePlan(): PlanContextValue {
   if (!value) {
     throw new Error("usePlan must be used within a PlanProvider");
   }
+  return value;
+}
+
+/** For a page that shows the list, or every open place in the plan. */
+export function useCourses(): PlanContextValue {
+  const value = usePlan();
+  const { needCourses } = value;
+  useEffect(needCourses, [needCourses]);
+  return value;
+}
+
+/** For any other page that shows the plan: with courses in it, it is counted with today's facts and not the saved ones. */
+export function useFreshPlan(): PlanContextValue {
+  const value = usePlan();
+  const { evaluation, needCourses } = value;
+  const hasCourses = evaluation.totalCourses > 0;
+  useEffect(() => {
+    if (hasCourses) {
+      needCourses();
+    }
+  }, [hasCourses, needCourses]);
   return value;
 }

@@ -101,7 +101,7 @@ test("a link pressed right after typing", async ({ page }) => {
 test("every letter stays while a part of the page still loads", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/courses");
   await page.waitForLoadState("networkidle");
   // On a phone the menu's script comes two seconds after the page.
   await page.route(/\/_next\/static\/.*\.js/, async (route) => {
@@ -291,10 +291,10 @@ test.describe("plans that earlier versions saved", () => {
 test.describe("without scripts", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the first page still lists courses with working links", async ({
+  test("the planner still lists courses with working links", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/courses");
     await expect(
       page.locator('main li a[href^="/course/"]').first()
     ).toBeVisible();

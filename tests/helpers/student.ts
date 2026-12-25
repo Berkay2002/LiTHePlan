@@ -27,7 +27,7 @@ export const student = (page: Page) => {
     row,
 
     async openCourses(query = "") {
-      await page.goto(`/${query}`);
+      await page.goto(`/courses${query}`);
       await waitForCourses();
     },
 
@@ -49,7 +49,7 @@ export const student = (page: Page) => {
       await expect(page).toHaveURL(/\/profile\/edit/);
     },
 
-    /** By name, as it stands in the list on the first page. On a phone the master's programmes are under their own tab. */
+    /** By name, as it stands in the planner. On a phone the master's programmes are under their own tab. */
     async chooseProgramme(name: string, kind?: "master") {
       const tab = page.locator(`input[data-kind="${kind}"]`);
       if (kind && !isComputer(page)) {

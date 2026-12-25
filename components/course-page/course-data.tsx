@@ -10,7 +10,7 @@ export function CourseData({ course }: { course: CatalogueCourse }) {
   // Most courses belong to many programmes, and none of those is the way to it.
   const only = programmes.length === 1 && getProgramme(programmes[0]);
   const trail = [
-    { item: SITE_URL, name: "Courses" },
+    { item: `${SITE_URL}/courses`, name: "Courses" },
     ...(only
       ? [{ item: `${SITE_URL}/programme/${only.code}`, name: only.name }]
       : []),

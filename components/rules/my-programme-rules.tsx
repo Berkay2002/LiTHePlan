@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import type { RulesView } from "@/lib/programme-rules";
@@ -10,7 +10,7 @@ import "./rules.css";
 
 /** The rules of the programme the student has chosen, fetched on their own since most pages never need them. */
 export function MyProgrammeRules() {
-  const { plan, programme } = usePlan();
+  const { plan, programme } = useFreshPlan();
   const [view, setView] = useState<{ code: string; rules: RulesView } | null>(
     null
   );

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan, usePlan } from "@/components/plan/plan-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { deleteAccount } from "@/lib/account-auth";
@@ -29,7 +29,7 @@ function SignOut() {
     if (forget) {
       setProgramme(null);
     }
-    router.push("/");
+    router.push("/courses");
   };
 
   return (
@@ -171,7 +171,7 @@ function Top({ children, title }: { children?: ReactNode; title: string }) {
 
 /** Everything about the account in one place. */
 export function AccountPage() {
-  const { evaluation, plan, setProgramme } = usePlan();
+  const { evaluation, plan, setProgramme } = useFreshPlan();
   const { user } = useAccount();
   const [isDeleted, setIsDeleted] = useState(false);
 
@@ -201,7 +201,7 @@ export function AccountPage() {
             </div>
           ) : (
             <div className="account-actions">
-              <ButtonLink href="/">All courses</ButtonLink>
+              <ButtonLink href="/courses">All courses</ButtonLink>
             </div>
           )}
         </Top>

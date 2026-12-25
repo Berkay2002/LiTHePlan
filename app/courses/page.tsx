@@ -1,48 +1,54 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Catalogue } from "@/components/courses/catalogue";
+import { EarlyChoice } from "@/components/courses/early-choice";
+import { leftOut, programmes } from "@/components/courses/programme-list";
 import { SitePage } from "@/components/site/site-page";
-import { listedCourses } from "@/lib/catalogue";
-import "@/components/courses/courses.css";
+import { catalogue, listedCourses } from "@/lib/catalogue";
+import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
+
+const FIRST_ROWS = 12;
+
+const WITHOUT_SCRIPTS =
+  ".strip,.strip-track,.undecided>.list-title .text-link,.left-out-list .text-link,.elsewhere>.text-link,.row-add{display:none!important}.strip-head{margin:0!important}";
+
+const unique = (values: string[]) =>
+  [...new Set(values)].sort((a, b) => a.localeCompare(b, "sv"));
+
+const options = {
+  areas: unique(listedCourses.flatMap((course) => course.huvudomraden)),
+  campuses: unique(
+    listedCourses.flatMap((course) =>
+      course.offerings.map(({ campus }) => campus)
+    )
+  ),
+  exams: unique(listedCourses.flatMap((course) => course.examination)),
+};
 
 export const metadata: Metadata = {
   alternates: { canonical: "/courses" },
-  description: `The ${listedCourses.length} courses in LiTHePlan by name, each with a page of its own.`,
-  title: "All courses by name",
+  description: `Search ${listedCourses.length} courses for terms 7, 8 and 9 at Linköping University by programme, period, block and level, and see which ones fit your plan. Unofficial.`,
+  title: "Find courses for terms 7, 8 and 9",
 };
 
-const courses = [...listedCourses].sort((a, b) => a.name.localeCompare(b.name));
-
-/** Every course as a plain link, for a visitor without JavaScript: the start page's search and list need it. */
-export default function AllCourses() {
+export default function Planner() {
   return (
     <SitePage>
-      <div className="wrap browse">
-        <h1>
-          {courses.length} courses <span className="light">by name</span>
-        </h1>
-        <ul className="all-courses">
-          {courses.map(({ id, name }, index) => {
-            const letter = name[0].toUpperCase();
-            return (
-              <li key={id}>
-                <span aria-hidden="true" className="programme-letter">
-                  {courses[index - 1]?.name[0].toUpperCase() === letter
-                    ? ""
-                    : letter}
-                </span>
-                <Link
-                  className="programme"
-                  href={`/course/${id}`}
-                  prefetch={false}
-                >
-                  <span className="programme-name">{name}</span>
-                  <span className="all-code">{id}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <EarlyChoice />
+      <noscript>
+        {/* What only works with scripts isn't shown without them. */}
+        <style>{WITHOUT_SCRIPTS}</style>
+      </noscript>
+      <Catalogue
+        firstCourses={findCourses(listedCourses, EMPTY_QUERY).slice(
+          0,
+          FIRST_ROWS
+        )}
+        leftOut={leftOut}
+        options={options}
+        programmes={programmes}
+        terms={catalogue.terms}
+        total={listedCourses.length}
+      />
     </SitePage>
   );
 }

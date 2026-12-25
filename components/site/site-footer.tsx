@@ -4,7 +4,7 @@ import { catalogue } from "@/lib/catalogue";
 import type { Programme } from "@/types/course";
 
 const LINKS = [
-  { href: "/", label: "Courses" },
+  { href: "/courses", label: "Courses" },
   { href: "/profile/edit", label: "My plan" },
   { href: "/about", label: "How it works" },
   { href: "/privacy", label: "Privacy" },

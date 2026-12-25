@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useMemo } from "react";
 import { capitalise, describeTime } from "@/components/plan/places";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useCourses } from "@/components/plan/plan-provider";
 import { CourseFigure } from "@/components/ui/figure";
 import { nearestCourses } from "@/lib/nearest-courses";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 
 /** The courses an address was probably meant for; without a guess, what the server drew. */
 export function LostCourses({ children }: { children: ReactNode }) {
-  const { courses } = usePlan();
+  const { courses } = useCourses();
   const pathname = usePathname();
   const nearest = useMemo(
     () => (courses ? nearestCourses(pathname, courses.values()) : []),

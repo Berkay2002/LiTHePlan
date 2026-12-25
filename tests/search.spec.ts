@@ -143,11 +143,11 @@ test.describe("a programme's page", () => {
   }) => {
     await page.goto("/programme/6CDDD");
     const planner = page.getByRole("link", { name: "Plan with these courses" });
-    await expect(planner).toHaveAttribute("href", "/?programme=6CDDD");
+    await expect(planner).toHaveAttribute("href", "/courses?programme=6CDDD");
     await page.getByText("Secure Systems", { exact: true }).first().click();
     await expect(planner).toHaveAttribute(
       "href",
-      "/?programme=6CDDD&spec=DSEC"
+      "/courses?programme=6CDDD&spec=DSEC"
     );
     await expect(page.locator("[data-must]").first()).toHaveText(
       /^[A-Z]{3,4}\d{2}/
