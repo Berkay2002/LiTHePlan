@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 // Comes with Next.js, which uses it for pictures.
 import sharp from "sharp";
 
-/** Draws every icon file from app/icon.svg. Its mark must stay inside the middle 80 %: phones cut the corners. */
+/** Draws every icon file from app/icon.svg. */
 const draw = (size: number) =>
   sharp("app/icon.svg", { density: 1200 })
     .resize(size, size)
@@ -14,11 +14,19 @@ const files = {
   "app/apple-icon.png": 180,
   "public/icons/192.png": 192,
   "public/icons/512.png": 512,
-  "public/icons/maskable-512.png": 512,
 };
 for (const [file, size] of Object.entries(files)) {
   writeFileSync(file, await draw(size));
 }
+
+// Phones cut this one to a circle, so the mark is smaller and the ground goes on around it.
+writeFileSync(
+  "public/icons/maskable-512.png",
+  await sharp(await draw(384))
+    .extend({ background: "#e4e4e2", bottom: 64, left: 64, right: 64, top: 64 })
+    .png()
+    .toBuffer()
+);
 
 /** An .ico is a list of PNG pictures: 6 bytes of heading, 16 bytes about each, then the pictures. */
 const SIZES = [16, 32, 48];
