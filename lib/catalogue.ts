@@ -1,10 +1,11 @@
 import "server-only";
 
 import data from "@/data/courses.json";
+import { withApostrophes } from "@/lib/apostrophes";
 import type { Catalogue, CatalogueCourse, ListedCourse } from "@/types/course";
 
 /** The whole course catalogue: a dated file in the repo, built by `bun run data:build`. No database. */
-export const catalogue = data as unknown as Catalogue;
+export const catalogue = withApostrophes(data) as unknown as Catalogue;
 
 const byId = new Map(catalogue.courses.map((course) => [course.id, course]));
 

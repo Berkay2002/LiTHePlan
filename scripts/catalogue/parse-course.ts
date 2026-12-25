@@ -1,4 +1,6 @@
+import type { CourseDetails } from "@/lib/course-details";
 import type { ExamModule, Hours } from "@/types/course";
+import { readLiterature, readOutcomes } from "./details";
 import { cells, paragraphs, required, text } from "./html";
 
 /** One line of the course page's own "Course offered for" table. */
@@ -35,13 +37,16 @@ export interface CoursePage {
   /** Null where the page has the label and no number. */
   hours: Hours;
   level: string;
+  literature: CourseDetails["literature"];
   mainFields: string[];
   modules: ExamModule[];
   name: string;
   offered: OfferedRow[];
+  outcomes: CourseDetails["outcomes"];
   prerequisites: string;
   /** Every syllabus section's text by its Swedish or English heading. */
   sections: Record<string, string>;
+  teaching: string;
 }
 
 const number = (value: string) => Number(value.replace(",", "."));
@@ -99,6 +104,8 @@ export function parseCourse(html: string): CoursePage {
   );
   const section = (...names: string[]) =>
     names.map((name) => sections[name]).find(Boolean) ?? "";
+  const markup = (...names: string[]) =>
+    names.map((name) => raw[name]).find(Boolean) ?? "";
   const fact = (...names: string[]) =>
     text(names.map((name) => facts[name]).find(Boolean) ?? "");
 
@@ -166,13 +173,19 @@ export function parseCourse(html: string): CoursePage {
     examiner: fact("Examiner", "Examinator"),
     hours: readHours(fact("Education components", "Undervisningstid"), code),
     level: section("Advancement level", "Fördjupningsnivå"),
+    literature: readLiterature(markup("Course literature", "Kurslitteratur")),
     mainFields: section("Main field of study", "Huvudområde")
       .split(", ")
       .filter(Boolean),
     modules,
     name: text(title),
     offered,
+    outcomes: readOutcomes(markup("Intended learning outcomes", "Lärandemål")),
     prerequisites: section("Prerequisites", "Rekommenderade förkunskaper"),
     sections,
+    teaching: section(
+      "Teaching and working methods",
+      "Undervisnings- och arbetsformer"
+    ),
   };
 }
