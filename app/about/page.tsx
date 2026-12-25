@@ -32,7 +32,7 @@ const CHECKED = [
   `${MASTER_PROGRAM_TARGET_CREDITS} hp in all`,
   `${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå`,
   `${MASTER_PROGRAM_MIN_AREA_CREDITS} hp of them in one huvudområde`,
-  "Courses that can’t count in the same degree",
+  "Courses that can’t both count in one degree",
   "Courses in the same block",
 ];
 
@@ -169,9 +169,9 @@ export default function About() {
           <section>
             <h2>Your plan</h2>
             <p>
-              It is saved in this browser, and you don’t need an account. A link
-              you share holds the whole plan, so everyone who has the link can
-              see it.
+              It is saved in this browser, and in your account if you have one.
+              A link you share holds the whole plan, so everyone who has the
+              link can see it.
             </p>
           </section>
           <section>

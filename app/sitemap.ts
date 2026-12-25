@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/about",
+    "/privacy",
+    "/terms",
     ...catalogue.courses.map(({ id }) => `/course/${id}`),
   ];
   return paths.map((path) => ({
