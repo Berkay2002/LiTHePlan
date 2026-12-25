@@ -297,7 +297,7 @@ function Narrow({
   onMaybe: (isMaybe: boolean) => void;
 }) {
   return (
-    <>
+    <div className="list-mine">
       {hasPlan ? (
         <Checkbox checked={fits} onChange={onFits}>
           Fits my plan
@@ -306,7 +306,7 @@ function Narrow({
       <Checkbox checked={isMaybe} onChange={onMaybe}>
         Maybe{maybeCount > 0 ? ` ${maybeCount}` : ""}
       </Checkbox>
-    </>
+    </div>
   );
 }
 

@@ -190,6 +190,14 @@
     margin-left: auto;
   }
 
+  /* A line of its own on a phone, also while the number of courses isn't there yet. */
+  .list-mine {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
   .list-filters {
     display: flex;
     flex: 1 0 100%;
@@ -359,7 +367,7 @@
 
     .list-head[data-text] .list-title .text-link,
     .list-head[data-text] .list-terms,
-    .list-head[data-text] .switch {
+    .list-head[data-text] .list-mine {
       display: none;
     }
   }
@@ -395,6 +403,13 @@
   /* Guessed heights would lead back to a place some rows away. */
   [data-back] .row {
     content-visibility: visible;
+  }
+
+  /* Safari splits words that would fit. Only large text on a narrow screen may be split. */
+  @media (min-width: 20rem) {
+    .rows .row-name {
+      hyphens: manual;
+    }
   }
 
   /* The whole row opens the course; the button lies above. */
@@ -718,7 +733,7 @@
       content: "";
     }
 
-    .list-top > .switch,
+    .list-top > .list-mine,
     .list-top > .sort {
       flex: none;
     }
@@ -1161,6 +1176,10 @@
 
     .list-head {
       column-gap: 1.5rem;
+    }
+
+    .list-mine {
+      flex: none;
     }
 
     .browse {

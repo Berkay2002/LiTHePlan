@@ -199,7 +199,9 @@ test("quick presses are all answered: on next, and on the plus of an empty plan"
   page,
 }) => {
   await student(page).openCourses(`${PROGRAMME}&term=8`);
-  const [, , second] = await shown(page);
+  // Given once, so it goes in without a question
+  const second = "TDDE34";
+  expect((await shown(page))[1]).toBe(second);
   const plus = await student(page)
     .row(second)
     .locator(".row-add")
@@ -231,9 +233,9 @@ test("quick presses are all answered: on next, and on the plus of an empty plan"
   const bar = page.getByRole("navigation", {
     name: "In the list you came from",
   });
-  await expect(bar).toContainText(/3 of \d+/);
+  await expect(bar).toContainText(/2 of \d+/);
   await press(await bar.locator('[data-way="next"]').boundingBox(), 3);
-  await expect(bar).toContainText(/6 of \d+/);
+  await expect(bar).toContainText(/5 of \d+/);
 });
 
 test("walks through a programme's courses, and through the plan", async ({
