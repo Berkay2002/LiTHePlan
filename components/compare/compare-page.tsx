@@ -256,15 +256,15 @@ function Before({ courses }: { courses: CatalogueCourse[] }) {
   );
 }
 
-/** "Both speak of", or by name when only some of them do. */
+/** "Both cover", or by name when only some of them do. */
 const headShared = (ids: string[], count: number) => {
   if (ids.length < count) {
     return `${joinWords(ids)} share`;
   }
-  return count === 2 ? "Both speak of" : "All of them speak of";
+  return count === 2 ? "Both cover" : "All of them cover";
 };
 
-/** What they teach in common, large, and what else each of them speaks of. */
+/** What they teach in common, large, and what else each of them covers. */
 function Content({ courses }: { courses: CatalogueCourse[] }) {
   // The words of a Swedish text are never those of an English one, so nothing can be said of what they share
   const inEnglish = courses.filter(
@@ -302,7 +302,7 @@ function Content({ courses }: { courses: CatalogueCourse[] }) {
           </div>
         ))
       ) : (
-        <h2>What each speaks of</h2>
+        <h2>What each covers</h2>
       )}
       <ul className="compare-columns" data-pair={isPair(courses)}>
         {courses

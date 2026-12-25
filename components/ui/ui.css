@@ -504,8 +504,14 @@
   }
 }
 
-/* Nothing on paper can be pressed. */
+/* Nothing on paper can be pressed, and nothing comes in while it scrolls. */
 @media print {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+
   .button,
   .icon-button {
     display: none;
