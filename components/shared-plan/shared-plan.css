@@ -1,0 +1,421 @@
+@layer components {
+  .shared-head {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 0.75rem 1rem;
+  }
+
+  .shared-title {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .shared-title > p {
+    max-width: 46ch;
+  }
+
+  .shared-title h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .shared-notices,
+  .shared-notes {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .shared-title p a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .no-plan {
+    padding-bottom: 4rem;
+  }
+
+  .no-plan .reader-board {
+    --bar: 3.5rem;
+  }
+
+  .shared-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* As high with the button as with what replaces it, so that the terms stay where they are. */
+  .copy-plan {
+    min-height: 5.125rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .copy-plan-refused {
+    max-width: 46ch;
+    margin-bottom: 0.75rem;
+  }
+
+  .copy-plan [role="status"] {
+    outline: none;
+  }
+
+  .copy-plan-now {
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.1;
+  }
+
+  .copy-plan-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  /* Holds its line from the start, since the reader's own plan is read a moment later. */
+  .copy-plan-common {
+    min-height: 1lh;
+    margin-top: 0.5rem;
+  }
+
+  @media (scripting: none) {
+    .copy-plan,
+    .print-button {
+      display: none;
+    }
+  }
+
+  .level-key {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .level-key span {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .level-key span::before {
+    width: 1.5rem;
+    height: 0.75rem;
+    content: "";
+    border-radius: 2px;
+  }
+
+  .level-key [data-level="advanced"]::before {
+    background: var(--piece);
+  }
+
+  .level-key [data-level="first"]::before {
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+
+  .shared-terms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .shared-term-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+
+  .shared-term-head h2 {
+    font-size: 1.625rem;
+  }
+
+  .shared-term-head span {
+    font-weight: 600;
+  }
+
+  .shared-notes {
+    margin-top: 1rem;
+  }
+
+  .shared-foot {
+    padding-block: 2rem 4rem;
+  }
+
+  /*
+   * Two rows for every block: the names, as high as the longest of them, and the bars, all on one line. A block that
+   * nobody uses has only its bar row left, so that an empty term is short and the taken time stands out.
+   */
+  .reader-board {
+    --bar: 1.5rem;
+    --seam: 0.75rem;
+    --turn: 0.125rem;
+    display: grid;
+    grid-template-rows: auto repeat(4, auto var(--bar));
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--seam);
+  }
+
+  .reader-board ul {
+    display: contents;
+  }
+
+  .reader-period,
+  .reader-block {
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .reader-block {
+    grid-column: 1;
+    padding-top: 0.625rem;
+    line-height: 1;
+  }
+
+  .reader-gap {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reader-board li {
+    display: grid;
+    grid-template-rows: subgrid;
+    min-width: 0;
+  }
+
+  .reader-piece {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    min-width: 0;
+  }
+
+  .reader-name {
+    --size: 1.3125rem;
+    display: block;
+    align-self: end;
+    padding-block: 0.625rem 0.3125rem;
+    container-type: inline-size;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+
+  /* A course that goes on in the next block: its next bar, a hair below. */
+  .reader-bar:first-child {
+    grid-row: 2;
+    margin-top: 2px;
+  }
+
+  .reader-name > span {
+    display: block;
+    font-size: clamp(0.875rem, 100cqi / (var(--word) * 0.65), var(--size));
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .reader-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    align-content: start;
+    min-width: 0;
+    height: var(--bar);
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: var(--bar);
+    color: var(--on-piece);
+    white-space: nowrap;
+    background: var(--piece);
+    border-radius: var(--corner);
+  }
+
+  .reader-bar b {
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  [data-level="first"] > .reader-bar {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  /* Where a bar is too short for all three, the credits wrap out of it. */
+  .reader-credits {
+    margin-left: auto;
+  }
+
+  /* When all of it is the reader's own there is nothing to point out. */
+  .shared-head:has(.copy-plan-now) ~ * .reader-yours {
+    display: none;
+  }
+
+  .reader-board .reader-shared,
+  .reader-board .reader-unplaced,
+  .reader-unplaced .reader-piece {
+    display: block;
+  }
+
+  /* A line on its way past a course that takes both periods goes behind it. */
+  .reader-board li[data-wide] {
+    z-index: 1;
+    background: var(--ground);
+  }
+
+  .reader-shared .reader-piece {
+    grid-template-rows: auto var(--bar);
+  }
+
+  /* Two courses at the same time: pushed apart, names and bars in the colour that means nothing else. */
+  [data-clash] .reader-name {
+    color: var(--clash);
+  }
+
+  [data-clash] .reader-bar {
+    color: var(--on-clash);
+    background: var(--clash);
+    box-shadow: none;
+  }
+
+  [data-clash][data-period="1"] .reader-piece:not(:last-child),
+  [data-clash][data-period="2"] .reader-piece:last-child {
+    margin-right: 10%;
+  }
+
+  [data-clash][data-period="1"] .reader-piece:last-child,
+  [data-clash][data-period="2"] .reader-piece:not(:last-child) {
+    margin-left: 10%;
+  }
+
+  /* From the bar in the first period to the bar in the second, through the seam. */
+  .reader-step {
+    position: relative;
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: var(--seam);
+    margin-block: calc(var(--bar) / 2 - var(--turn) / 2);
+    pointer-events: none;
+  }
+
+  .reader-step::before,
+  .reader-step::after {
+    position: absolute;
+    content: "";
+    border: 0 solid var(--ink);
+  }
+
+  .reader-step::before {
+    inset-block: 0;
+    left: 0;
+    width: var(--lane);
+    border-right-width: var(--turn);
+  }
+
+  .reader-step::after {
+    inset-block: 0;
+    right: 0;
+    left: calc(var(--lane) - var(--turn));
+  }
+
+  .reader-step[data-turn="down"]::before {
+    border-top-width: var(--turn);
+  }
+
+  .reader-step[data-turn="down"]::after {
+    border-bottom-width: var(--turn);
+  }
+
+  .reader-step[data-turn="up"]::before {
+    border-bottom-width: var(--turn);
+  }
+
+  .reader-step[data-turn="up"]::after {
+    border-top-width: var(--turn);
+  }
+
+  .reader-note {
+    display: block;
+    padding-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--soft);
+  }
+
+  .gone-courses {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .gone-courses ul {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+  }
+
+  .gone-courses h3 {
+    font-weight: 600;
+  }
+
+  .gone-courses p {
+    max-width: 60ch;
+  }
+
+  @media (max-width: 63.99rem) {
+    .no-plan .reader-board:not(:first-child) {
+      display: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reader-piece:hover .reader-name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.12em;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .reader-name {
+      --size: 1.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .shared-head {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem var(--columns);
+      padding-block: 1.25rem 2.5rem;
+    }
+
+    .shared-title {
+      grid-column: 1 / 3;
+    }
+
+    .copy-plan {
+      align-self: end;
+    }
+
+    .shared-notices {
+      grid-column: 1 / 3;
+    }
+
+    .shared-terms {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--columns);
+    }
+
+    .reader-name {
+      --size: clamp(1.5rem, 1.8vw, 2rem);
+      line-height: 1;
+    }
+
+    .gone-courses ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

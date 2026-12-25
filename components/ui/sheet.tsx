@@ -11,6 +11,8 @@ interface SheetProps {
   onClose: () => void;
   open: boolean;
   title: ReactNode;
+  /** For something that needs two columns on a computer. */
+  wide?: boolean;
 }
 
 /** Keeps the last sheet on the page while it closes, when its own content is already gone. */
@@ -30,13 +32,14 @@ export function Sheet({
   onClose,
   open,
   title,
+  wide,
 }: SheetProps) {
   return (
     <Drawer.Root onOpenChange={(next) => !next && onClose()} open={open}>
       <Drawer.Portal>
         <Drawer.Backdrop className="sheet-backdrop" />
         <Drawer.Viewport className="sheet-viewport">
-          <Drawer.Popup className="sheet">
+          <Drawer.Popup className={wide ? "sheet sheet-wide" : "sheet"}>
             <div className="sheet-head">
               <div>
                 <Drawer.Title className="sheet-title">{title}</Drawer.Title>

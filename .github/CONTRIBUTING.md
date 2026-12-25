@@ -1,54 +1,20 @@
-## Contributing to LiTHePlan
+# Contributing
 
-Thank you for your interest in improving LiTHePlan. This project helps Linköping University civil engineering students plan 90hp study paths, so quality and clarity matter. The guidelines below explain how to prepare changes, open issues, and collaborate with the maintainers.
+Thank you for helping. Students plan a degree with this site, so right course data and right sums come before everything else.
 
-### Before You Start
-- Review the README to understand the vision.
-- Search the issue tracker to check whether your idea or bug has already been reported.
-- For substantial work, coordinate with the maintainers through an issue before investing significant time.
+- **A course is wrong?** Open an issue with its code and a link to its page on studieinfo.liu.se. The data is built from those pages, so don't edit `data/courses.json` by hand.
+- **A larger change?** Open an issue first, so that nobody works in vain.
 
-### Development Environment
-1. Install Node.js 20.19 or newer and npm 9 or newer.
-2. Clone the repository and install dependencies:
-   ```powershell
-   git clone https://github.com/Berkay2002/LiTHePlan.git
-   cd LiTHePlan
-   npm install
-   ```
-3. Copy `.env.example` (or create `.env.local`) and supply Supabase, Sentry, and Upstash credentials.
-4. Start the development server with `npm run dev` (defaults to http://localhost:3000).
-5. Run the type checker in watch mode with `npx tsc --watch --noEmit` when making iterative changes.
+## Send a change
 
-### Coding Standards
-- This project uses Next.js 16 (App Router), React 19.2, TypeScript 5, Tailwind CSS v4, and shadcn/ui.
-- Follow strict TypeScript patterns (`unknown` + guards instead of `any`, `import type` for type-only imports).
-- Place new components alongside related features (e.g., `components/course/`, `components/profile/`).
-- Preserve Swedish academic terminology (e.g., `avancerad nivå`, `grundnivå`, `huvudomrade`).
-- Do not mutate profile state directly; use the reducer actions exposed by `ProfileContext`.
+1. Set the project up as the [README](../README.md) says. You need no keys: without settings the site runs without accounts.
+2. Make a branch, and keep the change to one thing.
+3. Run `bun run check`, `bun run typecheck`, `bun run test` and `bun run test:e2e`.
+4. Open a pull request that says what changes for a student. Add a picture if something looks different.
 
-### Required Checks
-Before opening a pull request:
-- `npm run lint`
-- `npm run build`
-- Execute relevant Playwright tests (`npm run test` or focused `npx playwright test path/to/spec.ts`).
-- Manually verify critical flows if they are affected (course filtering, profile mutations, conflict detection, authentication, mobile layout).
+## Worth knowing
 
-### Commit and Branch Strategy
-- Use descriptive branches such as `feat/course-search-analytics` or `fix/profile-conflict-modal`.
-- Follow Conventional Commits (e.g., `feat: add course overview component`, `fix: resolve profile duplication bug`).
-- Keep commits focused; avoid bundling unrelated changes.
-
-### Opening an Issue
-When filing an issue, use the provided templates:
-- **Bug report**: Include reproduction steps, expected vs. actual behavior, environment details, and relevant logs.
-- **Feature request**: Describe the problem, the desired capability, possible alternatives, and context.
-
-### Pull Request Expectations
-- Describe the motivation and implementation at the top of the PR.
-- Reference related issues where applicable.
-- Confirm the required checks have passed and paste or summarize test output if relevant.
-- Add screenshots or screen recordings when the UI changes materially.
-- Update documentation or tests alongside the code whenever behavior changes.
-- Keep the conversation respectful and respond promptly to review feedback.
-
-Following these guidelines keeps LiTHePlan maintainable and trustworthy for students and advisors who rely on it. We appreciate every contribution that helps improve the planning experience.
+- Everything a visitor does without an account must work without a database.
+- Plans that earlier versions saved in a browser must still open. `tests/fixtures/saved-plans` holds one of each kind; add one if you change what is saved.
+- The Swedish terms stay as they are: hp, grundnivå, avancerad nivå, huvudområde.
+- Never test against a real database. `tests/helpers/supabase-standin.ts` stands in for it.

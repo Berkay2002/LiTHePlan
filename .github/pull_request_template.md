@@ -1,13 +1,8 @@
-## Summary
-Explain the change, the underlying motivation, and link to any related issues.
+## What changes for a student
 
-## Testing
-List the tests you ran and include output snippets as needed.
-- 
+## How you checked it
 
-## Checklist
-- [ ] `npm run lint`
-- [ ] `npm run build`
-- [ ] Relevant Playwright tests executed or added
-- [ ] Affected documentation updated (README or inline docs)
-- [ ] Screenshots or screen recordings attached when UI changed
+- [ ] `bun run check` and `bun run typecheck`
+- [ ] `bun run test`
+- [ ] `bun run test:e2e`
+- [ ] A picture, if something looks different

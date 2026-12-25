@@ -1,15 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
+/** Pages that shouldn't be found say noindex themselves. Blocking them here would hide that from search engines. */
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/", "/profile/edit"],
-    },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    rules: { disallow: "/api/", userAgent: "*" },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

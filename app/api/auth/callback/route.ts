@@ -1,79 +1,30 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { logger } from "@/lib/logger";
-import { authLimiter, getClientIP } from "@/lib/rate-limit";
-import { getSafeRedirectPath } from "@/lib/safe-redirect";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { accountsEnabled } from "@/lib/accounts";
 import { createClient } from "@/utils/supabase/server";
 
+/** Only a path, so that it stays on the address the visitor came to. */
+const leadTo = (path: string) =>
+  new NextResponse(null, { headers: { Location: path }, status: 303 });
+
+/**
+ * Where Google and the links in mails send people back to. It only ever leads to two addresses on this site, whatever
+ * the link says.
+ */
 export async function GET(request: NextRequest) {
-  const requestId = logger.generateRequestId();
-  const clientIP = getClientIP(request.headers);
-
-  // Rate limiting check (30 req/min to prevent auth abuse)
-  const rateLimitResult = authLimiter.limit(clientIP);
-  if (!rateLimitResult.success) {
-    logger.warn("Rate limit exceeded on auth callback", {
-      requestId,
-      clientIP,
-    });
-
-    return NextResponse.redirect(
-      new URL("/auth/auth-code-error?reason=rate_limit", request.url)
-    );
-  }
-
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = getSafeRedirectPath(searchParams.get("next"), origin);
 
-  if (code) {
-    const supabase = await createClient();
-    const { error, data } = await supabase.auth.exchangeCodeForSession(code);
-
-    if (!error) {
-      // Sync avatar from OAuth provider (e.g. Google) on every login
-      try {
-        const avatarUrl = data.session?.user?.user_metadata?.avatar_url;
-        if (avatarUrl && data.session?.user?.id) {
-          const adminClient = createAdminClient();
-          await adminClient
-            .from("profiles")
-            .update({ avatar_url: avatarUrl })
-            .eq("id", data.session.user.id);
-        }
-      } catch (avatarError) {
-        logger.warn("Failed to sync avatar from OAuth provider", {
-          requestId,
-          error: avatarError,
-        });
+  if (accountsEnabled && code) {
+    try {
+      const supabase = await createClient();
+      const { error } = await supabase.auth.exchangeCodeForSession(code);
+      if (!error) {
+        return leadTo("/profile/edit");
       }
-
-      logger.info("Auth code exchange successful", {
-        requestId,
-        nextPath: next,
-      });
-
-      const forwardedHost = request.headers.get("x-forwarded-host");
-      const isLocalEnv = process.env.NODE_ENV === "development";
-
-      if (isLocalEnv) {
-        return NextResponse.redirect(`${origin}${next}`);
-      }
-
-      if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}${next}`);
-      }
-
-      return NextResponse.redirect(`${origin}${next}`);
+      console.error("Sign-in callback failed:", error.code ?? error.message);
+    } catch (error) {
+      console.error("Sign-in callback got no answer:", error);
     }
-
-    logger.error("Auth code exchange failed", error, {
-      requestId,
-      errorCode: error.code,
-    });
-  } else {
-    logger.warn("Auth callback called without code parameter", { requestId });
   }
-
-  return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+  return leadTo("/login?problem=unfinished");
 }
