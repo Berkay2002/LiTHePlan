@@ -1,0 +1,181 @@
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { findFreeTerms, type Place } from "@/components/plan/places";
+import { usePlan } from "@/components/plan/plan-provider";
+import { showList } from "@/components/plan/plan-strip";
+import {
+  type CourseQuery,
+  countFilters,
+  EMPTY_QUERY,
+  findCourses,
+  readQuery,
+  writeQuery,
+} from "@/lib/course-query";
+import type { ListedCourse } from "@/types/course";
+import type { StudentProfile } from "@/types/profile";
+
+const ADDRESS_WAITS_MS = 300;
+
+const useBrowserLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** What the student is looking for, what that finds, and the address that says it. */
+export function useCatalogue() {
+  const { courses, plan, programme, setProgramme } = usePlan();
+  const [filters, setFilters] = useState<CourseQuery>(EMPTY_QUERY);
+  /** The plan as it was when "fits my plan" was turned on, so that adding a course doesn't empty the list. */
+  const [fitsWith, setFitsWith] = useState<StudentProfile | "latest" | null>(
+    null
+  );
+  /** The student has said that they want to see everything, whatever programme. */
+  const [wantsAll, setWantsAll] = useState(false);
+  const [isAddressRead, setIsAddressRead] = useState(false);
+
+  const query = useMemo(
+    () => ({ ...filters, programme }),
+    [filters, programme]
+  );
+  const sought = useDeferredValue(query);
+  const fits = fitsWith !== null;
+  const isNarrowed =
+    fits || filters.text.trim() !== "" || countFilters(filters) > 0;
+
+  useBrowserLayoutEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = readQuery(params);
+    setFilters(wanted);
+    setFitsWith(params.has("fits") ? "latest" : null);
+    setWantsAll(params.has("all"));
+    if (wanted.programme) {
+      setProgramme(wanted.programme);
+    }
+    setIsAddressRead(true);
+  }, [setProgramme]);
+
+  useEffect(() => {
+    if (!isAddressRead) {
+      return;
+    }
+    // From here on the page itself knows what to show; see `EarlyChoice`.
+    delete document.documentElement.dataset.list;
+    const timer = setTimeout(() => {
+      const params = writeQuery(query);
+      const demo = new URLSearchParams(window.location.search).get("demo");
+      if (fits) {
+        params.set("fits", "1");
+      }
+      if (wantsAll && !query.programme) {
+        params.set("all", "1");
+      }
+      if (demo) {
+        params.set("demo", demo);
+      }
+      const search = params.toString();
+      window.history.replaceState(null, "", search ? `/?${search}` : "/");
+    }, ADDRESS_WAITS_MS);
+    return () => clearTimeout(timer);
+  }, [query, fits, wantsAll, isAddressRead]);
+
+  // "latest" becomes the plan itself as soon as there is one.
+  if (fitsWith === "latest" && plan && courses) {
+    setFitsWith(plan);
+  }
+
+  /** Every search on the page goes through here, so that the numbers and the list always agree. */
+  const search = useMemo(() => {
+    if (!courses) {
+      return null;
+    }
+    const all = [...courses.values()];
+    const free =
+      fitsWith && fitsWith !== "latest" ? findFreeTerms(fitsWith, all) : null;
+    // What is already in the plan isn't counted in its open places either.
+    if (free && fitsWith && fitsWith !== "latest") {
+      for (const { id } of Object.values(fitsWith.terms).flat()) {
+        free.delete(id);
+      }
+    }
+    return (wanted: CourseQuery): ListedCourse[] =>
+      findCourses(all, wanted).filter(({ id }) => {
+        const freeIn = free?.get(id);
+        return (
+          !free ||
+          (wanted.term ? freeIn?.includes(wanted.term) : freeIn?.length)
+        );
+      });
+  }, [courses, fitsWith]);
+
+  const found = useMemo(() => search?.(sought) ?? null, [search, sought]);
+  /** What the words find outside the student's programme: often what somebody looks for by its code. */
+  const elsewhere = useMemo(() => {
+    if (!(search && found && sought.programme && sought.text.trim())) {
+      return [];
+    }
+    const own = new Set(found.map(({ id }) => id));
+    return search({ ...sought, programme: null, specialisation: null }).filter(
+      ({ id }) => !own.has(id)
+    );
+  }, [search, found, sought]);
+
+  const change = useCallback((next: Partial<CourseQuery>) => {
+    setFilters((before) => ({ ...before, ...next }));
+    setFitsWith((before) => before && "latest");
+  }, []);
+
+  const isDecided = programme !== null || wantsAll || isNarrowed;
+
+  // A new search starts from its first hit, also when it is made far down in the list.
+  const lastText = useRef(filters.text);
+  useEffect(() => {
+    if (lastText.current !== filters.text) {
+      lastText.current = filters.text;
+      if (document.querySelector(".strip[data-shut]")) {
+        showList(true);
+      }
+    }
+  }, [filters.text]);
+
+  return {
+    change,
+    choosePlace: useCallback((place: Place) => {
+      setFilters({ ...EMPTY_QUERY, ...place });
+      setFitsWith("latest");
+      showList();
+    }, []),
+    chooseProgramme: useCallback(
+      (code: string | null) => {
+        setProgramme(code);
+        setWantsAll(code === null);
+        setFilters((before) => ({ ...before, specialisation: null }));
+      },
+      [setProgramme]
+    ),
+    countWith: useCallback(
+      (next: Partial<CourseQuery>) =>
+        search?.({ ...sought, ...next }).length ?? null,
+      [search, sought]
+    ),
+    elsewhere,
+    fits,
+    /** Null until the course list is here. */
+    found,
+    isDecided,
+    isNarrowed,
+    query,
+    reset: useCallback(() => {
+      setFilters(EMPTY_QUERY);
+      setFitsWith(null);
+    }, []),
+    setFits: useCallback(
+      (on: boolean) => setFitsWith(on ? "latest" : null),
+      []
+    ),
+  };
+}
