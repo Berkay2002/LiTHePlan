@@ -41,10 +41,7 @@ describe("layoutTerm", () => {
 describe("listPeriod", () => {
   const ids = (codes: string[], term: 7 | 8 | 9, period: 1 | 2) => {
     const { groups, open } = listPeriod(pick(codes), term, period);
-    return [
-      groups.map((group) => group.map(({ course }) => course.id)),
-      open,
-    ];
+    return [groups.map((group) => group.map(({ course }) => course.id)), open];
   };
 
   it("lists in block order, with clashing courses in one group", () => {

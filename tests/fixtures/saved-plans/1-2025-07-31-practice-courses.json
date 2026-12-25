@@ -14,16 +14,9 @@
         "period": 1,
         "block": 1,
         "pace": "100%",
-        "examination": [
-          "TEN",
-          "LAB"
-        ],
+        "examination": ["TEN", "LAB"],
         "campus": "Linköping",
-        "programs": [
-          "Datateknik",
-          "Elektroteknik",
-          "Industriell Ekonomi"
-        ]
+        "programs": ["Datateknik", "Elektroteknik", "Industriell Ekonomi"]
       }
     ],
     "8": [
@@ -34,21 +27,11 @@
         "level": "avancerad nivå",
         "term": 8,
         "period": 2,
-        "block": [
-          1,
-          4
-        ],
+        "block": [1, 4],
         "pace": "50%",
-        "examination": [
-          "TEN",
-          "LAB"
-        ],
+        "examination": ["TEN", "LAB"],
         "campus": "Distans",
-        "programs": [
-          "Datateknik",
-          "Elektroteknik",
-          "Industriell Ekonomi"
-        ]
+        "programs": ["Datateknik", "Elektroteknik", "Industriell Ekonomi"]
       }
     ],
     "9": []

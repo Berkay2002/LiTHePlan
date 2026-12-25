@@ -11,23 +11,12 @@
         "credits": 6,
         "level": "avancerad nivå",
         "term": 7,
-        "period": [
-          "1",
-          "2"
-        ],
-        "block": [
-          "2",
-          "1"
-        ],
+        "period": ["1", "2"],
+        "block": ["2", "1"],
         "pace": "50%",
-        "examination": [
-          "PROJ",
-          "LAB"
-        ],
+        "examination": ["PROJ", "LAB"],
         "campus": "Norrköping",
-        "programs": [
-          "Media Technology and Engineering"
-        ],
+        "programs": ["Media Technology and Engineering"],
         "notes": ""
       },
       {
@@ -36,18 +25,12 @@
         "credits": 6,
         "level": "grundnivå",
         "term": 7,
-        "period": [
-          "2"
-        ],
-        "block": [
-          "2"
-        ],
+        "period": ["2"],
+        "block": ["2"],
         "pace": "100%",
         "examination": [],
         "campus": "Norrköping",
-        "programs": [
-          "Media Technology and Engineering"
-        ],
+        "programs": ["Media Technology and Engineering"],
         "notes": ""
       },
       {
@@ -56,16 +39,10 @@
         "credits": 6,
         "level": "avancerad nivå",
         "term": 7,
-        "period": [
-          "1"
-        ],
-        "block": [
-          "2"
-        ],
+        "period": ["1"],
+        "block": ["2"],
         "pace": "100%",
-        "examination": [
-          "PROJ"
-        ],
+        "examination": ["PROJ"],
         "campus": "Linköping",
         "programs": [
           "Information Technology",
@@ -83,14 +60,8 @@
         "credits": 6,
         "level": "grundnivå",
         "term": 8,
-        "period": [
-          "1",
-          "2"
-        ],
-        "block": [
-          "1",
-          "4"
-        ],
+        "period": ["1", "2"],
+        "block": ["1", "4"],
         "pace": "50%",
         "examination": [],
         "campus": "Norrköping",
@@ -106,14 +77,8 @@
         "credits": 6,
         "level": "avancerad nivå",
         "term": 8,
-        "period": [
-          "1",
-          "2"
-        ],
-        "block": [
-          "1",
-          "4"
-        ],
+        "period": ["1", "2"],
+        "block": ["1", "4"],
         "pace": "50%",
         "examination": [],
         "campus": "Norrköping",
@@ -131,22 +96,12 @@
         "credits": 6,
         "level": "grundnivå",
         "term": 9,
-        "period": [
-          "2"
-        ],
-        "block": [
-          "2+4"
-        ],
+        "period": ["2"],
+        "block": ["2+4"],
         "pace": "100%",
-        "examination": [
-          "SEM",
-          "PROJ",
-          "UPG"
-        ],
+        "examination": ["SEM", "PROJ", "UPG"],
         "campus": "Linköping, US",
-        "programs": [
-          "Biomedical Engineering"
-        ],
+        "programs": ["Biomedical Engineering"],
         "notes": ""
       }
     ]

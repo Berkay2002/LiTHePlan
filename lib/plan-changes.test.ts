@@ -24,9 +24,9 @@ const old = (id: string, facts: Partial<Course>): Course => ({
 
 describe("findPlanChanges", () => {
   it("is silent when nothing has changed", () => {
-    expect(
-      findPlanChanges(planWith(8, today("TSBK07")), catalogue)
-    ).toEqual([]);
+    expect(findPlanChanges(planWith(8, today("TSBK07")), catalogue)).toEqual(
+      []
+    );
     expect(
       findPlanChanges(
         planWith(
