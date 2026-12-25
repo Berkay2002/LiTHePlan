@@ -12,6 +12,14 @@ const findPressed = (target: EventTarget | null) =>
       target)
     : null;
 
+/** The next page has its own "next" and "previous": who presses them quickly means to walk on. */
+const isSame = (before: Element | null | undefined, now: Element | null) =>
+  before === now ||
+  (before instanceof HTMLElement &&
+    now instanceof HTMLElement &&
+    now.dataset.way !== undefined &&
+    now.dataset.way === before.dataset.way);
+
 /**
  * A press can take away what was pressed, or lay a sheet over it. The second half of a double click then lands on
  * something the student never chose, so it only counts on what the first one hit.
@@ -32,14 +40,15 @@ export function useSinglePress() {
       isSecond =
         event.pointerType !== "mouse" &&
         last !== null &&
-        last.on !== findPressed(event.target) &&
+        !isSame(last.on, findPressed(event.target)) &&
         event.timeStamp - last.at < SAME_PRESS_MS &&
         Math.hypot(event.clientX - last.x, event.clientY - last.y) <
           SAME_PLACE_PX;
       stop(event);
     };
     const onMouseDown = (event: MouseEvent) => {
-      isSecond ||= event.detail > 1 && last?.on !== findPressed(event.target);
+      isSecond ||=
+        event.detail > 1 && !isSame(last?.on, findPressed(event.target));
       stop(event);
     };
     const onClick = (event: MouseEvent) => {

@@ -32,6 +32,7 @@ let grownTo = FIRST;
 
 export const CourseList = memo(function List({
   courses,
+  isMaybeList = false,
   onOpen,
   onToggle,
   programme,
@@ -40,6 +41,7 @@ export const CourseList = memo(function List({
   term,
 }: {
   courses: ListedCourse[];
+  isMaybeList?: boolean;
   onOpen: (course: ListedCourse) => void;
   onToggle?: (course: ListedCourse, row: HTMLElement | null) => void;
   programme: ProgrammeOption | undefined;
@@ -109,6 +111,7 @@ export const CourseList = memo(function List({
             {...state}
             course={course}
             isMaybe={maybe.has(course.id)}
+            isMaybeList={isMaybeList}
             key={course.id}
             kind={programme?.kind}
             onMaybe={maybe.toggle}

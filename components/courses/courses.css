@@ -114,6 +114,11 @@
     padding-block: 0.75rem 4rem;
   }
 
+  /* Its head comes later than its rows. Without a box of its own nothing counts as moved then. */
+  .results {
+    display: contents;
+  }
+
   /* What the list holds. */
   .list-title {
     display: flex;
@@ -183,6 +188,14 @@
 
   .list-terms {
     margin-left: auto;
+  }
+
+  /* A line of its own on a phone, also while the number of courses isn't there yet. */
+  .list-mine {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 0 1rem;
   }
 
   .list-filters {
@@ -334,6 +347,13 @@
 
   /* While somebody searches on a phone the hits come first: one line says how many. */
   @media (max-width: 47.99rem) {
+    /* The line for "Fits my plan" and "Maybe". */
+    .early-head:not([data-text])::after {
+      flex: 1 0 100%;
+      height: 2.75rem;
+      content: "";
+    }
+
     .list-head[data-text] h2 {
       position: absolute;
       width: 1px;
@@ -347,7 +367,7 @@
 
     .list-head[data-text] .list-title .text-link,
     .list-head[data-text] .list-terms,
-    .list-head[data-text] .switch {
+    .list-head[data-text] .list-mine {
       display: none;
     }
   }
@@ -383,6 +403,13 @@
   /* Guessed heights would lead back to a place some rows away. */
   [data-back] .row {
     content-visibility: visible;
+  }
+
+  /* Safari splits words that would fit. Only large text on a narrow screen may be split. */
+  @media (min-width: 20rem) {
+    .rows .row-name {
+      hyphens: manual;
+    }
   }
 
   /* The whole row opens the course; the button lies above. */
@@ -623,14 +650,8 @@
     min-height: 2.75rem;
   }
 
-  [data-list="all"] .undecided > :not(.elsewhere),
-  [data-list="all"] .undecided > .elsewhere > :not(.rows) {
+  [data-list="all"] .undecided > :not(.rows) {
     display: none;
-  }
-
-  [data-list="all"] .undecided > .elsewhere {
-    padding: 0;
-    margin: 0;
   }
 
   @media (min-width: 64rem) {
@@ -712,7 +733,7 @@
       content: "";
     }
 
-    .list-top > .switch,
+    .list-top > .list-mine,
     .list-top > .sort {
       flex: none;
     }
@@ -1155,6 +1176,10 @@
 
     .list-head {
       column-gap: 1.5rem;
+    }
+
+    .list-mine {
+      flex: none;
     }
 
     .browse {
