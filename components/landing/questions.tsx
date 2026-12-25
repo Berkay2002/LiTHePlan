@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { inEnglish } from "@/components/about/admission";
-import { formatDate } from "@/components/shared-plan/words";
 import { JsonLd } from "@/components/site/json-ld";
 import { catalogue } from "@/lib/catalogue";
 import { REPOSITORY_URL } from "@/lib/site";
@@ -14,7 +12,7 @@ const QUESTIONS: {
 }[] = [
   {
     answer: "No.",
-    more: "A student made it. It is not affiliated with Linköping University.",
+    more: "Someone who studied at LiU made it.",
     question: "Is this official?",
   },
   {
@@ -39,12 +37,12 @@ const QUESTIONS: {
         Open Studieinfo
       </a>
     ),
-    more: `The university’s own pages, read on ${formatDate(catalogue.builtAt)}, for engineers admitted in ${inEnglish(catalogue.admission)}. Plans for coming terms can still change.`,
+    more: "The university’s own pages about every course and programme.",
     question: "Where do the courses come from?",
   },
   {
     answer: "Check them.",
-    more: "It counts hp, levels, huvudområde and clashes. It doesn’t check entry requirements or your programme’s own rules. Ask your study counsellor before you apply.",
+    more: "It counts hp, levels, huvudområde and clashes, but not your programme’s own rules.",
     question: "Can I trust the sums?",
   },
 ];

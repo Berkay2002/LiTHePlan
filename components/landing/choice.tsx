@@ -27,13 +27,17 @@ export function Choice() {
           </span>
         ))}
       </h2>
+      <p>Both fit the example plan. This is what tells them apart.</p>
       <div className="versus-sides">
         {courses.map((course) => (
           <div key={course.id}>
             <p className="versus-hours">
               <b>{course.hours?.scheduled}</b> hours in the timetable
             </p>
-            <p className="versus-exam">
+            <p
+              className="versus-exam"
+              data-basic={course.level === "grundnivå" ? "" : undefined}
+            >
               {groupExams(course.modules).map(({ credits, kind }) => (
                 <span key={kind} style={{ "--hp": credits } as CSSProperties}>
                   <b>{KINDS[kind]}</b> {credits} hp
@@ -46,7 +50,9 @@ export function Choice() {
         ))}
       </div>
       <div className="versus-ways">
-        <p>Maybe keeps a course beside your plan, and out of the sum.</p>
+        <p>
+          Maybe is for real: it keeps a course on your own list, out of the sum.
+        </p>
         <Link className="button" href={compareHref([...CHOICE])}>
           Compare them
         </Link>

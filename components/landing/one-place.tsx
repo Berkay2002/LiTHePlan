@@ -29,7 +29,7 @@ function Neighbour({
         data-side={side}
         data-wide={wide ? "" : undefined}
       >
-        <b>{course.id}</b> <span>{course.name}</span>
+        <b className="code">{course.id}</b> <span>{course.name}</span>
       </p>
     );
   }
@@ -104,7 +104,8 @@ export function OnePlace({ programme }: { programme: string }) {
               {courses.map((course) => (
                 <li key={course.key}>
                   <a href={`/course/${course.id}`}>
-                    <b>{course.id}</b> <span>{course.name}</span>
+                    <b className="code">{course.id}</b>{" "}
+                    <span>{course.name}</span>
                   </a>
                   <button
                     aria-label={`Add ${course.id} to the example plan`}
@@ -127,7 +128,7 @@ export function OnePlace({ programme }: { programme: string }) {
               data-basic={inPlace.isBasic ? "" : undefined}
               key={inPlace.key}
             >
-              <b>{inPlace.id}</b>
+              <b className="code">{inPlace.id}</b>
               <p>{inPlace.name}</p>
               <button
                 className="button"

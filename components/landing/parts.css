@@ -17,6 +17,39 @@
     overflow-wrap: anywhere;
   }
 
+  /*
+   * Every large course code on the page. It never breaks and never leaves its piece: the widest of all codes, with two
+   * Ms in it, is 3.42 times as wide as its letters are high, so it fits at 28 % of the room.
+   */
+  .landing .code {
+    font-family: var(--display);
+    font-size: min(var(--code, 100rem), 28cqi);
+    font-weight: 900;
+    line-height: 0.86;
+    white-space: nowrap;
+  }
+
+  .landing :has(> .code) {
+    container-type: inline-size;
+  }
+
+  /* The same where the pieces stand in rows, with nothing in them but the code. */
+  :is(.find-pieces, .ruler-pieces) > span {
+    font-family: var(--display);
+    font-size: calc(100cqi / var(--in-row) * 0.27);
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .landing-top .code {
+    --code: 2.75rem;
+
+    @media (min-width: 40rem) {
+      --code: 3.9vw;
+    }
+  }
+
   .landing section > p,
   .landing dd {
     text-wrap: pretty;
@@ -107,16 +140,8 @@
     hyphens: auto;
   }
 
-  .one li b,
-  .one-near b,
-  .one-in b {
-    font-family: var(--display);
-    font-weight: 900;
-    line-height: 0.9;
-  }
-
-  .one li b {
-    font-size: 1.5rem;
+  .one li .code {
+    --code: 1.5rem;
   }
 
   .one li button {
@@ -125,12 +150,6 @@
     place-items: center;
     width: 3.25rem;
     margin-right: -0.75rem;
-  }
-
-  @media (scripting: none) {
-    .one li button {
-      display: none;
-    }
   }
 
   .one-near {
@@ -147,8 +166,8 @@
     background: var(--piece);
   }
 
-  .one-near b {
-    font-size: min(3.5rem, 17vw);
+  .one-near .code {
+    --code: 3.5rem;
   }
 
   .one-near-open {
@@ -192,9 +211,8 @@
     background: var(--piece);
   }
 
-  .one-in b {
-    font-size: min(27vw, 14rem);
-    line-height: 0.82;
+  .one-in .code {
+    --code: 14rem;
   }
 
   .one-in .button {
@@ -269,17 +287,13 @@
     grid-template-columns: repeat(var(--in-row), minmax(0, 1fr));
     gap: 3px;
     margin-top: 0.5rem;
+    container-type: inline-size;
   }
 
   .find-pieces span {
     display: grid;
     place-items: center;
     aspect-ratio: 2;
-    overflow: hidden;
-    font-family: var(--display);
-    font-size: 0;
-    font-weight: 900;
-    line-height: 1;
     color: var(--on-piece);
     background: var(--piece);
   }
@@ -295,8 +309,11 @@
     --in-row: 6;
   }
 
-  .find-steps > li:nth-child(2) .find-pieces span {
-    font-size: 4vw;
+  /* 127 codes are too small to be read on a phone. */
+  @media (max-width: 63.99rem) {
+    .find-steps > li:nth-child(1) .find-pieces span {
+      font-size: 0;
+    }
   }
 
   .find-steps > li:nth-child(3) .find-pieces {
@@ -304,13 +321,8 @@
     gap: 4px;
   }
 
-  .find-steps > li:nth-child(3) .find-pieces span {
-    font-size: 5.6vw;
-  }
-
   .find-last {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.375rem;
     margin-top: 0.5rem;
   }
@@ -321,8 +333,7 @@
     gap: 0.75rem;
     justify-content: space-between;
     height: 100%;
-    min-height: 7.5rem;
-    padding: 0.625rem 0.75rem 0.75rem;
+    padding: 0.75rem 0.875rem 0.875rem;
     font-weight: 500;
     line-height: 1.2;
     color: var(--on-piece);
@@ -330,11 +341,14 @@
     background: var(--piece);
   }
 
-  .find-last b {
-    font-family: var(--display);
-    font-size: min(11vw, 5rem);
-    font-weight: 900;
-    line-height: 0.86;
+  .find-last .code {
+    --code: 5rem;
+  }
+
+  .landing :is(.find-last a, .every a) > span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
   }
 
   .find-search {
@@ -430,6 +444,7 @@
   .pair-sum a {
     display: block;
     padding-block: 0.25rem;
+    font-size: min(1em, 6vw);
     hyphens: auto;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -473,10 +488,13 @@
     line-height: 1;
   }
 
-  .deep-course b {
-    font-family: var(--display);
-    font-size: 2.75rem;
-    font-weight: 900;
+  .deep-course .code {
+    --code: 2.75rem;
+  }
+
+  /* As the other headlines of this page */
+  .deep .course-part > h2::after {
+    content: ".";
   }
 
   .landing .deep .course-part > h2 {
@@ -505,6 +523,10 @@
     margin-top: 1.5rem;
   }
 
+  .versus > p {
+    margin-top: 1rem;
+  }
+
   .versus-hours b {
     display: block;
     font-size: min(5.5rem, 22.5vw);
@@ -529,10 +551,16 @@
     flex-direction: column;
     justify-content: space-between;
     height: calc(var(--hp) * 2.25rem);
-    padding: 0.5rem 0.75rem 0.625rem;
+    padding: 0.5rem min(0.75rem, 3vw) 0.625rem;
     line-height: 1.1;
     color: var(--on-piece);
     background: var(--piece);
+  }
+
+  .versus-exam[data-basic] span {
+    color: var(--ink);
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--ink);
   }
 
   .versus-exam b {
@@ -550,7 +578,7 @@
     width: 100%;
     min-height: 3.5rem;
     margin-top: 1.25rem;
-    font-size: 1.0625rem;
+    font-size: min(1.0625rem, 6vw);
   }
 
   .versus-ways {
@@ -566,10 +594,12 @@
 
   /* On a phone every row of five is one mark of the ruler. */
   .ruler-body {
+    --in-row: 5;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 3px;
     margin-top: 2rem;
+    container-type: inline-size;
   }
 
   .ruler-pieces,
@@ -603,10 +633,6 @@
     display: grid;
     place-items: center;
     height: 5rem;
-    font-family: var(--display);
-    font-size: min(5.3vw, 2rem);
-    font-weight: 900;
-    line-height: 1;
     color: var(--on-piece);
     background: var(--piece);
   }
@@ -746,11 +772,11 @@
     --step: 0.0075rem;
     display: block;
     width: fit-content;
-    padding-block: max(0.375rem, (2.75rem - 0.95em) / 2);
+    padding-block: max(0.375rem, (2.75rem - 1.05em) / 2);
     font-family: var(--display);
     font-size: min(1.125rem + var(--count) * var(--step), 10vw);
     font-weight: 900;
-    line-height: 0.95;
+    line-height: 1.05;
   }
 
   .every b {
@@ -811,11 +837,27 @@
     border-radius: 0;
   }
 
+  .ending .landing-start .button svg {
+    flex: none;
+    width: 0.7em;
+    height: 0.7em;
+  }
+
+  /* What needs a script isn't shown without one. */
+  @media (scripting: none) {
+    .landing :is(.one li button, .after-say, .maybe, .versus-ways p) {
+      display: none;
+    }
+  }
+
   @media (hover: hover) and (pointer: fine) {
-    .one li a:hover span,
-    .every a:hover span {
+    .one li a:hover span {
       text-decoration: underline;
       text-underline-offset: 0.2em;
+    }
+
+    .landing :is(.find-last a, .every a):hover > span {
+      text-decoration-thickness: 3px;
     }
 
     .one li button:hover,
@@ -827,12 +869,6 @@
   @media (min-width: 48rem) {
     .landing {
       --edge: 1.5rem;
-    }
-  }
-
-  @media (max-width: 63.99rem) {
-    .one {
-      margin-top: 3rem;
     }
   }
 
@@ -895,8 +931,12 @@
       padding-left: var(--edge);
     }
 
-    .one-near b {
-      font-size: min(5.6vw, 6rem);
+    .landing-top .code {
+      --code: calc(min(3.5vw, 3.6rem) / var(--fine));
+    }
+
+    .one-near .code {
+      --code: min(5.6vw, 6rem);
     }
 
     .one-near[data-side="beside"] {
@@ -927,18 +967,24 @@
     }
 
     .one li a {
-      flex-direction: row;
-      gap: 1.25rem;
+      flex-flow: row wrap;
+      gap: 0 1.25rem;
+      align-content: center;
       align-items: center;
       justify-content: flex-start;
       min-height: 4.75rem;
       font-size: 1.125rem;
     }
 
-    .one li b {
+    .one li .code {
+      --code: 2.25rem;
       flex: none;
       width: 7.5rem;
-      font-size: 2.25rem;
+    }
+
+    /* Under the code, where the text is so large that there is no room beside it */
+    .one li a > span {
+      flex: 1 1 11rem;
     }
 
     .one-in {
@@ -946,8 +992,8 @@
       font-size: 2rem;
     }
 
-    .one-in b {
-      font-size: 17vw;
+    .one-in .code {
+      --code: 17vw;
     }
 
     .find-every[data-per-row="45"] {
@@ -975,16 +1021,8 @@
       gap: 4px;
     }
 
-    .find-pieces span {
-      font-size: min(1.16vw, 1.2rem);
-    }
-
     .find-steps > li:nth-child(2) .find-pieces {
       --in-row: 14;
-    }
-
-    .find-steps > li:nth-child(2) .find-pieces span {
-      font-size: min(1.9vw, 1.95rem);
     }
 
     .find-steps > li:nth-child(3) .find-pieces {
@@ -992,12 +1030,8 @@
       gap: 6px;
     }
 
-    .find-steps > li:nth-child(3) .find-pieces span {
-      font-size: min(2.65vw, 2.8rem);
-    }
-
     .find-last {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.5rem;
     }
 
@@ -1007,8 +1041,8 @@
       font-size: 1.25rem;
     }
 
-    .find-last b {
-      font-size: min(6vw, 7rem);
+    .find-last .code {
+      --code: 9rem;
     }
 
     .find-search {
@@ -1044,6 +1078,11 @@
 
     .pair-number i {
       flex: none;
+    }
+
+    /* Under the last 6, not under the sign before it */
+    .pair-sum > div:last-child p:last-child {
+      text-align: end;
     }
 
     .pair-words {
@@ -1098,6 +1137,7 @@
         .hours-words,
         .hours-rank,
         .versus-hours,
+        .versus > p,
         .versus-term,
         .versus-ways,
         .ruler-words,
@@ -1124,6 +1164,7 @@
     }
 
     .ruler-body {
+      --in-row: 15;
       grid-template-columns: repeat(15, minmax(0, 1fr));
       margin-top: 3.5rem;
     }
@@ -1134,7 +1175,6 @@
 
     .ruler-pieces span {
       height: 12rem;
-      font-size: min(1.9vw, 1.9rem);
     }
 
     .ruler-body li {

@@ -52,6 +52,20 @@ export function Opening() {
           <span>See what fits</span> <span>before you choose.</span>
         </h2>
         <PlanBoard />
+        <p className="landing-key">
+          <span>
+            <i /> avancerad nivå
+          </span>
+          <span>
+            <i data-basic="" /> grundnivå
+          </span>
+          <span>
+            <i data-open="" /> still open
+          </span>
+          <span>
+            Period 1 at the left, period 2 at the right, block 1 to 4 down.
+          </span>
+        </p>
       </div>
     </section>
   );

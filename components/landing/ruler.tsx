@@ -32,11 +32,16 @@ export function measurePlan() {
       }));
     })
     .sort((a, b) => a.rank - b.rank);
-  return { area, evaluation, pieces };
+  /** What doesn't count in that huvudområde. */
+  const outside = pieces.flatMap(({ id, rank }) => (rank % 2 ? [id] : []));
+  return { area, evaluation, outside: [...new Set(outside)], pieces };
 }
 
 const MEASURES = [
-  { hp: MASTER_PROGRAM_MIN_AREA_CREDITS, words: "in one huvudområde" },
+  {
+    hp: MASTER_PROGRAM_MIN_AREA_CREDITS,
+    words: "avancerad nivå in one huvudområde",
+  },
   { hp: MASTER_PROGRAM_MIN_ADVANCED_CREDITS, words: "avancerad nivå" },
   { hp: MASTER_PROGRAM_TARGET_CREDITS, words: "in all" },
 ];
@@ -47,8 +52,11 @@ const early = Object.keys(EARLY_COURSES).map((code) =>
 
 /** What the degree asks for, laid as a ruler along the plan's own pieces. */
 export function Ruler() {
-  const { area, pieces } = measurePlan();
+  const { area, outside, pieces } = measurePlan();
   const programme = getProgramme(EXAMPLE.programme);
+  const profile = programme?.specialisations.find(
+    ({ code }) => code === EXAMPLE.profile
+  );
   return (
     <section className="ruler wrap">
       <h2>Is it enough for the degree?</h2>
@@ -70,16 +78,18 @@ export function Ruler() {
       </div>
       <div className="ruler-words">
         <p>
-          Every piece is 6 hp, and these all count in {area}. The thesis gives
-          30 of the 90 hp avancerad nivå in the degree, so courses give 60. In{" "}
-          {joinWords(early)} 54 is enough.
+          Every piece is 6 hp, and{" "}
+          {outside.length > 0 ? `all but ${joinWords(outside)}` : "all of them"}{" "}
+          count in {area}. The thesis gives 30 of the 90 hp avancerad nivå in
+          the degree, so courses give 60. In {joinWords(early)} 54 is enough.
         </p>
         <p>
-          Your programme has rules of its own as well.{" "}
+          Every programme has rules of its own as well. {programme?.name} asks
+          for TDDD89, a course in optimisation and a whole profile. The example
+          plan has them all, and its profile is {profile?.name}.{" "}
           <Link className="text-link" href={`/programme/${programme?.code}`}>
-            Read them beside the courses
+            Read the rules beside the courses
           </Link>
-          , and ask your study counsellor before you apply.
         </p>
       </div>
     </section>

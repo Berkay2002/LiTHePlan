@@ -65,13 +65,13 @@ export function Find() {
         ))}
         <li>
           <h3>
-            <b>{fitting.length}</b> that fit the plan
+            <b>{fitting.length}</b> that fit the example plan
           </h3>
           <ul className="find-last">
             {fitting.map((course) => (
               <li key={course.id}>
                 <Link href={`/course/${course.id}`} prefetch={false}>
-                  <b>{course.id}</b> <span>{course.name}</span>
+                  <b className="code">{course.id}</b> <span>{course.name}</span>
                 </Link>
               </li>
             ))}

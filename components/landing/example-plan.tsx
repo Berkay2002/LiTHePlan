@@ -40,6 +40,14 @@ export function useExample() {
   return value;
 }
 
+/** "Abstract Algebra and 2 more": the shortest name, since a place is small. */
+const nameSome = (courses: Candidate[]) => {
+  const [first] = courses
+    .map(({ name }) => name)
+    .sort((a, b) => a.length - b.length || a.localeCompare(b));
+  return courses.length > 1 ? `${first} and ${courses.length - 1} more` : first;
+};
+
 export const ONE_PLACE = "one-place";
 
 /** The plan on this page: the visitor can try courses in it. It never touches their own. */
@@ -101,10 +109,12 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
   const { courseIn, fitting, show } = useExample();
   const { block, key, period, term } = place;
   const course = courseIn(key);
-  const count = fitting(key).length;
+  const courses = fitting(key);
   const where = `term ${term}, period ${period}, block ${block}`;
   const onClick = (event: { preventDefault: () => void }) => {
     event.preventDefault();
+    // So that Back leads to the plan again
+    window.history.pushState(null, "", `#${ONE_PLACE}`);
     show(key);
   };
   return course ? (
@@ -115,7 +125,7 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
       style={{ gridColumn: period, gridRow: block }}
     >
       <a className="landing-top" href={`#${ONE_PLACE}`} onClick={onClick}>
-        <b>{course.id}</b> <span>{course.name}</span>
+        <b className="code">{course.id}</b> <span>{course.name}</span>
         <span className="sr-only">, {where}</span>
       </a>
     </div>
@@ -127,10 +137,10 @@ export function BoardPlace({ place }: { place: OpenPlace }) {
       style={{ gridColumn: period, gridRow: block }}
     >
       <b>
-        {count} <small>fit</small>
+        {courses.length} <small>fit</small>
       </b>{" "}
       <span className="sr-only">in {where}: </span>
-      <span>{place.names}</span>
+      <span>{nameSome(courses)}</span>
     </a>
   );
 }
