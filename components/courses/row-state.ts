@@ -1,0 +1,69 @@
+import { doCoursesConflict } from "@/lib/course-conflict-utils";
+import { findFits, type PlanIssue } from "@/lib/plan-checks";
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import type { ListedCourse } from "@/types/course";
+import type { StudentProfile } from "@/types/profile";
+
+export interface RowState {
+  /** Codes in the plan that use one of its blocks, as words. */
+  clashesWith: string;
+  /** Codes in the plan that can't be in the same degree. */
+  excludedBy: string;
+  inTerm: MasterProgramTerm | null;
+  /** The term the row draws and speaks of. */
+  term: MasterProgramTerm;
+}
+
+const codes = (ids: Iterable<string>) => [...new Set(ids)].join(" and ");
+
+/** How a course stands to the plan: the term asked for, else the first one where it fits. */
+export function findRowState(
+  course: ListedCourse,
+  plan: StudentProfile | null,
+  issues: PlanIssue[],
+  wantedTerm: MasterProgramTerm | null
+): RowState {
+  const first = course.offerings[0].term;
+  if (!plan) {
+    return {
+      clashesWith: "",
+      excludedBy: "",
+      inTerm: null,
+      term: wantedTerm ?? first,
+    };
+  }
+  const excludedBy = codes(
+    MASTER_PROGRAM_TERMS.flatMap((term) => plan.terms[term])
+      .filter(
+        (other) => other.id !== course.id && doCoursesConflict(course, other)
+      )
+      .map(({ id }) => id)
+  );
+  const inTerm =
+    MASTER_PROGRAM_TERMS.find((term) =>
+      plan.terms[term].some(({ id }) => id === course.id)
+    ) ?? null;
+
+  if (inTerm) {
+    const rivals = issues.flatMap((issue) =>
+      issue.type === "clash" && issue.courseIds.includes(course.id)
+        ? issue.courseIds.filter((id) => id !== course.id)
+        : []
+    );
+    return { clashesWith: codes(rivals), excludedBy, inTerm, term: inTerm };
+  }
+  const fits = findFits(plan, course);
+  const fit =
+    fits.find(({ term }) => term === wantedTerm) ??
+    fits.find(({ clashesWith }) => clashesWith.length === 0) ??
+    fits[0];
+  return {
+    clashesWith: codes(fit?.clashesWith ?? []),
+    excludedBy,
+    inTerm,
+    term: fit?.term ?? first,
+  };
+}

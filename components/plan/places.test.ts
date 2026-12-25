@@ -5,9 +5,14 @@ import type { ListedCourse } from "@/types/course";
 import { createEmptyProfile } from "@/types/profile";
 import {
   countPerPlace,
+  describeCredits,
+  describePlaces,
   describeTime,
+  findContinuing,
   findFreeTerms,
+  isHalfHere,
   layoutTerm,
+  listPeriod,
 } from "./places";
 
 const courses = data.courses as unknown as ListedCourse[];
@@ -31,6 +36,63 @@ describe("layoutTerm", () => {
       layout.pieces.reduce((sum, { span }) => sum + span, 0);
     expect(places).toBe(8);
   });
+});
+
+describe("listPeriod", () => {
+  const ids = (codes: string[], term: 7 | 8 | 9, period: 1 | 2) => {
+    const { groups, open } = listPeriod(pick(codes), term, period);
+    return [groups.map((group) => group.map(({ course }) => course.id)), open];
+  };
+
+  it("lists in block order, with clashing courses in one group", () => {
+    expect(ids(DEMO_PLANS.half[7], 7, 1)).toEqual([
+      [["TDDD04", "TDTS08"], ["TDDE45"]],
+      [1, 3],
+    ]);
+    expect(ids(DEMO_PLANS.half[7], 7, 2)).toEqual([[["TDDE01"]], [2, 3, 4]]);
+  });
+
+  it("doesn't group courses the university has coordinated", () => {
+    expect(ids(["TATA55", "TATA74"], 7, 1)).toEqual([
+      [["TATA55"], ["TATA74"]],
+      [1, 2, 4],
+    ]);
+  });
+
+  it("keeps courses without a block, and leaves every block open", () => {
+    expect(ids(["TMPP02"], 7, 1)).toEqual([[["TMPP02"]], [1, 2, 3, 4]]);
+  });
+
+  it("joins a chain of clashes into one group", () => {
+    // TDDD20 takes block 3, TSBK07 block 4, TDDE37 both.
+    expect(ids(["TDDD20", "TSBK07", "TDDE37"], 8, 1)).toEqual([
+      [["TDDD20", "TDDE37", "TSBK07"]],
+      [1, 2],
+    ]);
+  });
+});
+
+it("shows both halves of a course that goes on into the next term", () => {
+  const [course] = pick(["NBID72"]);
+  expect(describeCredits(course, isHalfHere(course, 8))).toBe("7.5 of 15 hp");
+  expect(findContinuing([course], 9)).toEqual([{ course, periods: [1] }]);
+  expect(findContinuing([course], 8)).toEqual([]);
+});
+
+it("describes shared places", () => {
+  expect(describePlaces([{ block: 2, period: 1 }])).toBe("period 1, block 2");
+  expect(
+    describePlaces([
+      { block: 3, period: 1 },
+      { block: 3, period: 2 },
+    ])
+  ).toBe("block 3 in both periods");
+  expect(
+    describePlaces([
+      { block: 2, period: 1 },
+      { block: 1, period: 2 },
+    ])
+  ).toBe("period 1, block 2 and period 2, block 1");
 });
 
 describe("countPerPlace", () => {

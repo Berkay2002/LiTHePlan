@@ -15,7 +15,7 @@ const termsById = (plan: StudentProfile) =>
 
 /** Says what changed, whichever button did it, and offers to take it back. */
 export function PlanToasts() {
-  const { plan, undo } = usePlan();
+  const { plan, termNumber, undo } = usePlan();
   const before = useRef<ReturnType<typeof termsById> | null>(null);
 
   useEffect(() => {
@@ -30,10 +30,12 @@ export function PlanToasts() {
     }
     const removed = [...old.keys()].filter((id) => !now.has(id));
     const placed = [...now].filter(([id, term]) => old.get(id) !== term);
-    if (removed.length + placed.length === 0) {
+    // More than one placed at once is a whole plan copied: the page that does it says so itself.
+    if (removed.length + placed.length === 0 || placed.length > 1) {
       return;
     }
-    const [id, term] = placed[0] ?? [];
+    const [id, inTerm] = placed[0] ?? [];
+    const term = inTerm && termNumber(inTerm);
     let message = `${removed.length} courses removed`;
     if (id && removed.length > 0) {
       message = `${id} is in term ${term}, ${removed.join(" and ")} is out`;
@@ -43,7 +45,7 @@ export function PlanToasts() {
       message = `${removed[0]} removed`;
     }
     showToast(message, { action: { label: "Undo", onClick: undo } });
-  }, [plan, undo]);
+  }, [plan, termNumber, undo]);
 
   return null;
 }

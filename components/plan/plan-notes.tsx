@@ -1,0 +1,253 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { PlanChange } from "@/lib/plan-changes";
+import { findClashesWith, type PlanIssue } from "@/lib/plan-checks";
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import type { ListedCourse, RemovedCourse } from "@/types/course";
+import { describeTime, joinWords } from "./places";
+import { usePlan } from "./plan-provider";
+import { useIsWide } from "./use-wide";
+
+/** Why a course that was on the site is gone, by code. */
+export type RemovedCourses = Record<
+  string,
+  Pick<RemovedCourse, "reason" | "replacedBy">
+>;
+
+interface Note {
+  action?: ReactNode;
+  key: string;
+  text: ReactNode;
+}
+
+const SHOWN = 2;
+const SHOWN_WIDE = 3;
+/** The plans still list these in a term their own notes say they aren't given in. Read by hand; the note is shown as it stands. */
+const NOTE_SAYS_NOT_GIVEN: Record<string, MasterProgramTerm> = {
+  TDEI74: 8,
+  TMMS21: 8,
+};
+
+const IS_GIVEN = /\bges\b/i;
+
+function TextButton({
+  children,
+  onClick,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <button className="text-link" onClick={onClick} type="button">
+      {children}
+    </button>
+  );
+}
+
+function describeChange({ credits, level, term, time }: PlanChange): string {
+  const parts = [
+    credits && `gives ${credits.to} hp, not ${credits.from}`,
+    level && `is ${level.to}, not ${level.from}`,
+    time &&
+      `is in ${describeTime(time.to, term)}, not ${describeTime(time.from, term)}`,
+  ].filter((part): part is string => Boolean(part));
+  return joinWords(parts);
+}
+
+/** What the student has to know about the plan as a whole. Clashes are told where they are, in their own term. */
+export function PlanNotes({ removed }: { removed: RemovedCourses }) {
+  const planning = usePlan();
+  const isWide = useIsWide();
+  const { acceptChanges, changes, plan } = planning;
+  if (!plan) {
+    return null;
+  }
+  const notes = [
+    ...planning.issues.flatMap((issue) => noteFor(issue, planning, removed)),
+    ...findCourseNotes(planning),
+  ];
+  const shown = isWide ? SHOWN_WIDE : SHOWN;
+  const [first, rest] = [notes.slice(0, shown), notes.slice(shown)];
+  return (
+    <>
+      {notes.length > 0 ? (
+        <section aria-label="To check" className="plan-notes">
+          <NoteList notes={first} />
+          {rest.length > 0 ? (
+            <details>
+              <summary>
+                {rest.length} more {rest.length === 1 ? "thing" : "things"} to
+                check
+              </summary>
+              <NoteList notes={rest} />
+            </details>
+          ) : null}
+        </section>
+      ) : null}
+      {changes.length > 0 ? (
+        <section aria-label="Changed courses" className="plan-notes">
+          <h2>The university has changed courses since you saved them</h2>
+          <ul>
+            {changes.map((change) => (
+              <li key={change.courseId}>
+                <p>
+                  <b>{change.courseId}</b> {describeChange(change)}.
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p>
+            The plan below shows how it is now.{" "}
+            <TextButton onClick={acceptChanges}>Save it like this</TextButton>
+          </p>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+function NoteList({ notes }: { notes: Note[] }) {
+  return (
+    <ul>
+      {notes.map(({ action, key, text }) => (
+        <li key={key}>
+          <div>{text}</div>
+          {action ? <div className="note-actions">{action}</div> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+type Planning = ReturnType<typeof usePlan>;
+
+function noteFor(
+  issue: PlanIssue,
+  { courses, move, plan, remove, termNumber }: Planning,
+  removed: RemovedCourses
+): Note[] {
+  if (issue.type === "clash" || !plan) {
+    return [];
+  }
+  if (issue.type === "excluded") {
+    return [
+      {
+        action: issue.courseIds.map((id) => (
+          <TextButton key={id} onClick={() => remove(id)}>
+            Remove {id}
+          </TextButton>
+        )),
+        key: issue.courseIds.join(),
+        text: (
+          <>
+            <b>{issue.courseIds.join(" and ")}</b> can’t both count in one
+            degree.
+          </>
+        ),
+      },
+    ];
+  }
+
+  const { courseId, term } = issue;
+  if (issue.type === "not-in-catalogue") {
+    const gone = removed[courseId];
+    const saved = plan.terms[term].find(({ id }) => id === courseId);
+    return [
+      {
+        action: (
+          <>
+            {gone?.replacedBy ? (
+              <Link className="text-link" href={`/course/${gone.replacedBy}`}>
+                See {gone.replacedBy}
+              </Link>
+            ) : null}
+            <TextButton onClick={() => remove(courseId)}>
+              Remove {courseId}
+            </TextButton>
+          </>
+        ),
+        key: `gone-${courseId}`,
+        text: (
+          <>
+            <b>
+              {courseId} {saved?.name}
+            </b>{" "}
+            isn’t in the course list any more. {gone ? `${gone.reason} ` : ""}
+            {courseId} stays in your plan and still counts with the{" "}
+            {saved?.credits} hp you saved.
+          </>
+        ),
+      },
+    ];
+  }
+
+  const course = courses?.get(courseId);
+  const free = issue.givenIn.filter(
+    (to) => course && findClashesWith(plan, course, to).length === 0
+  );
+  const listed = joinWords(issue.givenIn.map(termNumber));
+  return [
+    {
+      action: (free.length > 0 ? free : issue.givenIn).map((to) => (
+        <TextButton key={to} onClick={() => move(courseId, to)}>
+          Move it to term {termNumber(to)}
+        </TextButton>
+      )),
+      key: `term-${courseId}`,
+      text: (
+        <>
+          <b>{courseId}</b> is listed for term {listed}, not term{" "}
+          {termNumber(term)}.
+          {issue.otherAutumn
+            ? " Ask your study counsellor whether you can take it then."
+            : ""}
+        </>
+      ),
+    },
+  ];
+}
+
+/** Things the courses themselves say that a student must know before choosing them. */
+function findCourseNotes({ courses, plan }: Planning): Note[] {
+  return MASTER_PROGRAM_TERMS.flatMap((term) =>
+    (plan?.terms[term] ?? []).flatMap(({ id }): Note[] => {
+      const course: ListedCourse | undefined = courses?.get(id);
+      const notes: Note[] = [];
+      if (course && NOTE_SAYS_NOT_GIVEN[id] === term) {
+        const words = course.planNotes?.find(({ text }) =>
+          IS_GIVEN.test(text)
+        )?.text;
+        if (words) {
+          notes.push({
+            key: `note-${id}`,
+            text: (
+              <>
+                <b>{id}</b> may not be given then. The programme plan says:{" "}
+                <q lang="sv">{words}</q>
+              </>
+            ),
+          });
+        }
+      }
+      if (course?.entryRequirements) {
+        notes.push({
+          key: `entry-${id}`,
+          text: (
+            <details>
+              <summary>
+                <b>{id}</b> has entry requirements you must meet
+              </summary>
+              {course.entryRequirements}
+            </details>
+          ),
+        });
+      }
+      return notes;
+    })
+  );
+}

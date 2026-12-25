@@ -1,0 +1,146 @@
+/* The layout loads this file before Tailwind, so the order of the layers has to be said here. */
+@layer theme, base, components, utilities;
+
+/* The pages nobody plans for: a wrong address, a fault, a wait, no connection. */
+@layer components {
+  .state {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .state-words > p {
+    max-width: 46ch;
+    margin-top: 0.75rem;
+  }
+
+  .state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .state-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: end;
+    max-width: 34rem;
+    margin-top: 1.5rem;
+  }
+
+  .state-search > :first-child {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  .state-search .field-help:empty {
+    display: none;
+  }
+
+  .state-list > h2 {
+    padding-bottom: 0.625rem;
+  }
+
+  .state-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 1.125rem;
+    align-items: center;
+    min-height: 6.25rem;
+    padding-block: 0.875rem;
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--rule);
+  }
+
+  .state-list li:last-child .state-row {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .state-row .figure {
+    grid-area: 1 / 1;
+    height: min(4rem, 20vw);
+  }
+
+  /* Sizes in vw are for large text on a narrow screen: a code never breaks. */
+  .state-large {
+    font-size: min(2rem, 10vw);
+    font-weight: 700;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  /* The numbers of a list stand in one column. */
+  .state-count {
+    min-width: 2.6em;
+  }
+
+  .state-row b,
+  .state-row span span {
+    display: block;
+  }
+
+  .state-soft {
+    color: var(--soft);
+  }
+
+  .state-row .state-codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75em;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.35;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.state-row:hover {
+      background: var(--hover);
+    }
+  }
+
+  a.state-row:active {
+    background: var(--hover);
+  }
+
+  /* In the flow at the end of the page, so that it never hides the last row for good. */
+  .offline {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    padding-block: 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+    font-weight: 500;
+    line-height: 1.25;
+    background: var(--ground);
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (min-width: 64rem) {
+    .state {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+      padding-block: 3.5rem 6rem;
+    }
+
+    .state-words > p {
+      font-size: 1.125rem;
+    }
+
+    .state-row {
+      min-height: 7.5rem;
+    }
+
+    .state-row .figure {
+      height: 5rem;
+    }
+
+    .state-large {
+      font-size: 2.75rem;
+    }
+  }
+}

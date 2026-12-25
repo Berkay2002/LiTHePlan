@@ -1,0 +1,89 @@
+@layer components {
+  .sheet-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .sheet-swedish {
+    display: block;
+    color: var(--soft);
+  }
+
+  .course-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .term-options {
+    display: grid;
+    gap: 3px;
+  }
+
+  .term-option {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    text-align: left;
+    background: var(--sheet);
+    border-radius: var(--corner);
+    transition: transform 140ms var(--ease-out);
+  }
+
+  button.term-option:active {
+    transform: scale(0.985);
+  }
+
+  .term-option-here {
+    background: none;
+    box-shadow: inset 0 0 0 2px var(--chosen);
+  }
+
+  .term-option .figure {
+    flex: none;
+    height: 4rem;
+  }
+
+  .term-option b {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .term-option span > span {
+    display: block;
+    width: fit-content;
+    line-height: 1.3;
+  }
+
+  .facts {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .facts dt {
+    font-weight: 700;
+  }
+
+  .facts dd {
+    max-width: 65ch;
+    overflow-wrap: anywhere;
+  }
+
+  .course-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button.term-option:hover {
+      background: var(--hover);
+    }
+  }
+}

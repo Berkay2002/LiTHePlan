@@ -1,69 +1,79 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Choice } from "@/components/ui/field";
-import { Select } from "@/components/ui/select";
 import type { CourseQuery } from "@/lib/course-query";
-import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
+import { EXAMS } from "@/lib/course-words";
 import {
-  STUDY_BLOCKS,
-  STUDY_PERIODS,
-  type StudyBlock,
-  type StudyPeriod,
-} from "@/lib/term-plan-schedule";
-import type { Programme } from "@/types/course";
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
+import type { ProgrammeOption } from "./programme-choice";
 
 export interface FilterOptions {
   areas: string[];
   campuses: string[];
   exams: string[];
-  programmes: Programme[];
 }
 
-const EXAMS: Record<string, string> = {
-  LAB: "Laboratory work",
-  PROJ: "Project",
-  SEM: "Seminars",
-  TEN: "Written exam",
-  UPG: "Assignments",
-};
+interface Option {
+  change: Partial<CourseQuery>;
+  isOn: boolean;
+  label: ReactNode;
+}
 
-export const TERM_OPTIONS = MASTER_PROGRAM_TERMS.map((value) => ({
-  label: `Term ${value}`,
-  value,
-}));
-export const LEVEL_OPTIONS = [
-  { label: "Avancerad nivå", value: "avancerad nivå" },
-  { label: "Grundnivå", value: "grundnivå" },
-] as const;
+const only = <Value,>(isOn: boolean, value: Value) => (isOn ? null : value);
 
+/** What can narrow the list, each choice with the number of courses it leaves. */
 export function Filters({
-  countAt,
+  countWith,
   fits,
+  nameTerm,
   onChange,
   onFits,
   options,
+  programme,
   query,
 }: {
-  /** How many courses of the current list are given in a place, whatever place is chosen. */
-  countAt: (period: StudyPeriod, block: StudyBlock) => number | null;
-  fits: boolean;
+  /** How many courses the list has with this change made to it. */
+  countWith: (change: Partial<CourseQuery>) => number | null;
+  /** Null while the plan is empty: then everything fits. */
+  fits: boolean | null;
+  nameTerm: (term: MasterProgramTerm) => number;
   onChange: (change: Partial<CourseQuery>) => void;
   onFits: (fits: boolean) => void;
   options: FilterOptions;
+  programme: ProgrammeOption | undefined;
   query: CourseQuery;
 }) {
-  const specialisations =
-    options.programmes.find(({ code }) => code === query.programme)
-      ?.specialisations ?? [];
+  const toggleExam = (list: "examsWith" | "examsWithout", exam: string) => {
+    const other = list === "examsWith" ? "examsWithout" : "examsWith";
+    const isOn = query[list].includes(exam);
+    return {
+      [list]: isOn
+        ? query[list].filter((value) => value !== exam)
+        : [...query[list], exam],
+      [other]: query[other].filter((value) => value !== exam),
+    };
+  };
+  const place = (period: 1 | 2 | null, block: number | null) =>
+    query.period === period && query.block === block
+      ? { block: null, period: null }
+      : { block, period };
 
   return (
     <div className="filters">
-      <Choice
-        label="Term"
-        onChange={(term) => onChange({ term })}
-        options={TERM_OPTIONS}
-        value={query.term}
+      <OptionList
+        className="options-across"
+        countWith={countWith}
+        legend="Term"
+        onChange={onChange}
+        options={MASTER_PROGRAM_TERMS.map((term) => ({
+          change: { term: only(query.term === term, term) },
+          isOn: query.term === term,
+          label: `Term ${nameTerm(term)}`,
+        }))}
       />
       <fieldset className="field">
         <legend>Place in the term</legend>
@@ -73,13 +83,7 @@ export function Filters({
               aria-pressed={query.period === period && !query.block}
               className="time-head"
               key={period}
-              onClick={() =>
-                onChange(
-                  query.period === period && !query.block
-                    ? { block: null, period: null }
-                    : { block: null, period }
-                )
-              }
+              onClick={() => onChange(place(period, null))}
               style={{ gridColumn: period + 1, gridRow: 1 }}
               type="button"
             >
@@ -91,13 +95,7 @@ export function Filters({
               aria-pressed={query.block === block && !query.period}
               className="time-side"
               key={block}
-              onClick={() =>
-                onChange(
-                  query.block === block && !query.period
-                    ? { block: null, period: null }
-                    : { block, period: null }
-                )
-              }
+              onClick={() => onChange(place(null, block))}
               style={{ gridColumn: 1, gridRow: block + 1 }}
               type="button"
             >
@@ -106,100 +104,183 @@ export function Filters({
           ))}
           {STUDY_PERIODS.flatMap((period) =>
             STUDY_BLOCKS.map((block) => {
+              const count = countWith({ block, period });
               const isChosen =
                 (query.block !== null || query.period !== null) &&
                 (query.block ?? block) === block &&
                 (query.period ?? period) === period;
               return (
                 <button
-                  aria-label={`Period ${period}, block ${block}: ${countAt(period, block) ?? "some"} courses`}
+                  aria-label={`Period ${period}, block ${block}: ${count ?? "some"} courses`}
                   aria-pressed={isChosen}
                   className="time-place"
                   key={`${period}-${block}`}
-                  onClick={() =>
-                    onChange(
-                      query.block === block && query.period === period
-                        ? { block: null, period: null }
-                        : { block, period }
-                    )
-                  }
+                  onClick={() => onChange(place(period, block))}
                   style={{ gridColumn: period + 1, gridRow: block + 1 }}
                   type="button"
                 >
-                  {countAt(period, block)}
+                  {count}
                 </button>
               );
             })
           )}
         </div>
         <p className="field-help">
-          The week’s hours are divided into four timetable blocks. Two courses
-          in the same block and period clash.
+          A week’s hours are divided into four timetable blocks. Two courses in
+          the same block and period clash.
         </p>
       </fieldset>
-      <Checkbox checked={fits} onChange={onFits}>
-        Only courses that fit my plan
-      </Checkbox>
-      <Choice
-        label="Level"
-        onChange={(level) => onChange({ level })}
-        options={LEVEL_OPTIONS}
-        value={query.level}
+      {fits === null ? null : (
+        <Checkbox checked={fits} onChange={onFits}>
+          Only courses that fit my plan
+        </Checkbox>
+      )}
+      <OptionList
+        countWith={countWith}
+        legend="Level"
+        onChange={onChange}
+        options={(["avancerad nivå", "grundnivå"] as const).map((level) => ({
+          change: { level: only(query.level === level, level) },
+          isOn: query.level === level,
+          label: level[0].toUpperCase() + level.slice(1),
+        }))}
       />
-      {specialisations.length > 0 ? (
-        <Select
-          any="All specialisations"
-          label="Specialisation"
-          onChange={(specialisation) => onChange({ specialisation })}
-          options={specialisations.map(({ code, name }) => ({
-            label: name,
-            value: code,
-          }))}
-          value={query.specialisation}
-        />
-      ) : null}
-      {options.areas.length > 0 ? (
-        <Select
-          any="All"
-          label="Huvudområde"
-          onChange={(huvudomrade) => onChange({ huvudomrade })}
-          options={options.areas.map((area) => ({ label: area, value: area }))}
-          value={query.huvudomrade}
-        />
-      ) : null}
-      <Choice
-        label="Campus"
-        onChange={(campus) => onChange({ campus })}
-        options={options.campuses.map((value) => ({ label: value, value }))}
-        value={query.campus}
+      <OptionList
+        countWith={countWith}
+        legend="Examination"
+        onChange={onChange}
+        options={options.exams.flatMap((exam) => {
+          const label = EXAMS[exam] ?? exam;
+          const withIt = {
+            change: toggleExam("examsWith", exam),
+            isOn: query.examsWith.includes(exam),
+            label,
+          };
+          return exam === "TEN"
+            ? [
+                withIt,
+                {
+                  change: toggleExam("examsWithout", exam),
+                  isOn: query.examsWithout.includes(exam),
+                  label: `No ${label.toLowerCase()}`,
+                },
+              ]
+            : [withIt];
+        })}
       />
-      {options.exams.length > 0 ? (
-        <fieldset className="field">
-          <legend>Examination</legend>
-          <div className="choices">
-            {options.exams.map((exam) => {
-              const isOn = query.examsWith.includes(exam);
-              return (
-                <button
-                  aria-pressed={isOn}
-                  className="choice"
-                  key={exam}
-                  onClick={() =>
-                    onChange({
-                      examsWith: isOn
-                        ? query.examsWith.filter((value) => value !== exam)
-                        : [...query.examsWith, exam],
-                    })
-                  }
-                  type="button"
-                >
-                  {EXAMS[exam] ?? exam}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      ) : null}
+      <OptionList
+        countWith={countWith}
+        help="Many courses are in Swedish, or in English when someone in the group doesn’t know Swedish. Those are under both."
+        legend="Language"
+        onChange={onChange}
+        options={(["English", "Swedish"] as const).map((language) => ({
+          change: { language: only(query.language === language, language) },
+          isOn: query.language === language,
+          label: language,
+        }))}
+      />
+      <OptionList
+        countWith={countWith}
+        legend="Campus"
+        onChange={onChange}
+        options={options.campuses.map((campus) => ({
+          change: { campus: only(query.campus === campus, campus) },
+          isOn: query.campus === campus,
+          label: campus === "Distans" ? "Distance or workplace" : campus,
+        }))}
+      />
+      <OptionList
+        countWith={countWith}
+        isLong
+        legend="Specialisation"
+        onChange={onChange}
+        options={(programme?.specialisations ?? []).map(({ code, name }) => ({
+          change: { specialisation: only(query.specialisation === code, code) },
+          isOn: query.specialisation === code,
+          label: name,
+        }))}
+      />
+      <OptionList
+        countWith={countWith}
+        isLong
+        legend="Huvudområde"
+        onChange={onChange}
+        options={options.areas.map((area) => ({
+          change: { huvudomrade: only(query.huvudomrade === area, area) },
+          isOn: query.huvudomrade === area,
+          label: <span lang="sv">{area}</span>,
+        }))}
+      />
     </div>
+  );
+}
+
+const LONG = 6;
+
+function OptionList({
+  className = "",
+  countWith,
+  help,
+  isLong,
+  legend,
+  onChange,
+  options,
+}: {
+  className?: string;
+  countWith: (change: Partial<CourseQuery>) => number | null;
+  help?: string;
+  /** Leaves out what gives nothing, and folds what is more than a few. */
+  isLong?: boolean;
+  legend: string;
+  onChange: (change: Partial<CourseQuery>) => void;
+  options: Option[];
+}) {
+  const counted = options
+    .map((option) => ({
+      ...option,
+      count: option.isOn ? null : countWith(option.change),
+    }))
+    .filter(({ count, isOn }) => !isLong || isOn || count !== 0);
+  if (isLong) {
+    counted.sort(
+      (a, b) =>
+        (b.count ?? Number.POSITIVE_INFINITY) -
+        (a.count ?? Number.POSITIVE_INFINITY)
+    );
+  }
+  if (counted.length === 0) {
+    return null;
+  }
+  const show = (some: typeof counted) => (
+    <ul className={`options ${className}`}>
+      {some.map(({ change, count, isOn, label }, index) => (
+        <li key={typeof label === "string" ? label : index}>
+          <button
+            aria-pressed={isOn}
+            className="option"
+            disabled={count === 0}
+            onClick={() => onChange(change)}
+            type="button"
+          >
+            <span>{label}</span>
+            <span className="option-count">{count}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+  const rest = counted.slice(LONG);
+  return (
+    <fieldset className="field">
+      <legend>{legend}</legend>
+      {show(isLong ? counted.slice(0, LONG) : counted)}
+      {isLong && rest.length > 0 ? (
+        <details className="more">
+          <summary>{rest.length} more</summary>
+          {show(rest)}
+        </details>
+      ) : null}
+      {help ? <p className="field-help">{help}</p> : null}
+    </fieldset>
   );
 }
