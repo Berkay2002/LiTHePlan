@@ -1,6 +1,7 @@
 @layer components {
   .shared-head {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     padding-block: 0.75rem 1rem;
   }
@@ -20,7 +21,8 @@
 
   .shared-sum {
     display: flex;
-    gap: 0.625rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.625rem;
     align-items: end;
     line-height: 1.25;
   }
@@ -104,7 +106,8 @@
 
   .level-key {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
     margin-bottom: 1rem;
     font-size: 0.9375rem;
   }
@@ -227,6 +230,7 @@
     display: block;
     font-size: clamp(0.875rem, 100cqi / (var(--word) * 0.65), var(--size));
     hyphens: auto;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
@@ -402,6 +406,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem var(--columns);
       padding-block: 1.25rem 2.5rem;
+    }
+
+    .shared-title h1[data-long] {
+      font-size: 1.875rem;
     }
 
     .no-plan .shared-title {
