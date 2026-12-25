@@ -61,7 +61,7 @@ export default async function Image({
         >
           <ShareLogo />
           <span style={{ color: SHARE_COLOURS.soft, fontSize: 28 }}>
-            Unofficial
+            Unofficial, not from the university
           </span>
         </div>
       </div>
