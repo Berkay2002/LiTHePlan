@@ -518,14 +518,10 @@
 
   .course-programmes-names a {
     display: inline-block;
-    padding-block: 0.25rem;
+    padding-block: 0.625rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-  }
-
-  .course-programmes-names li + li {
-    margin-top: 0.25rem;
   }
 
   .course-programmes-note {
@@ -843,6 +839,10 @@
 
     .course-programmes-names li {
       break-inside: avoid;
+    }
+
+    .course-programmes-names a {
+      padding-block: 0.25rem;
     }
 
     .either {

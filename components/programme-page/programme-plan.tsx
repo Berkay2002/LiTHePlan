@@ -94,10 +94,7 @@ export function ProgrammePlan({
             )}
           </fieldset>
         ) : null}
-        <div
-          className="degree-terms"
-          style={{ "--terms": terms.length } as React.CSSProperties}
-        >
+        <div className="degree-terms">
           {terms.map(({ number, term }) => (
             <TermDrawing
               chosen={chosen}
@@ -220,9 +217,9 @@ function TermNames({
       {loose.length > 0 ? (
         <details className="names-row">
           <summary>
-            <b>No set block</b> <span>{countInWords(loose)}</span>
+            <h3>No set block</h3> <span>{countInWords(loose)}</span>
           </summary>
-          <h3>No set block</h3>
+          <h3 className="names-title">No set block</h3>
           <Names block={null} courses={loose} period={1} {...lists} />
         </details>
       ) : null}
@@ -248,10 +245,10 @@ function NamesRow({
   return (
     <details className="names-row" open={isOpen}>
       <summary>
-        <b>{title}</b>{" "}
+        <h3>{title}</h3>{" "}
         <span>{countInWords([...row.both, ...row.first, ...row.second])}</span>
       </summary>
-      <h3>{title}</h3>
+      <h3 className="names-title">{title}</h3>
       {PLACES.map(({ key, name, period }) =>
         row[key].length > 0 ? (
           <div className="names-place" data-place={key} key={key}>

@@ -53,7 +53,8 @@
   .degree-terms {
     display: grid;
     grid-template-rows: auto repeat(4, minmax(1.25rem, auto));
-    grid-template-columns: repeat(var(--terms), minmax(0, 1fr));
+    /* Side by side, unless the text is so large that their names don't fit. */
+    grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr));
     gap: 0 0.875rem;
   }
 
@@ -101,6 +102,7 @@
     gap: var(--between);
     align-content: start;
     min-width: 0;
+    container-type: inline-size;
   }
 
   .degree-lines:empty {
@@ -244,6 +246,10 @@
   }
 
   .names-row h3 {
+    font-weight: 700;
+  }
+
+  .names-row .names-title {
     display: none;
   }
 
@@ -272,6 +278,7 @@
 
   .names-row li {
     line-height: 1.25;
+    overflow-wrap: anywhere;
     break-inside: avoid;
   }
 
@@ -388,7 +395,7 @@
 
     .degree-lines i[data-must] {
       padding-inline: 0.375rem;
-      font-size: 0.9375rem;
+      font-size: min(0.9375rem, 17cqi);
       font-weight: 700;
       font-stretch: 112%;
       line-height: 1.625rem;
@@ -415,11 +422,10 @@
         content-visibility: visible;
       }
 
-      .names-row h3 {
+      .names-row .names-title {
         display: block;
         grid-row: 1 / span 2;
         grid-column: 1;
-        font-weight: 700;
       }
 
       .names-row > ul,
@@ -498,7 +504,7 @@
     }
 
     .names-row ul {
-      columns: 2;
+      columns: 2 14rem;
       column-gap: 2rem;
     }
 

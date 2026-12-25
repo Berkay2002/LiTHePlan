@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { capitalise, describeTime, joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
-import { keepQuiet } from "@/components/ui/toast";
+import { keepQuiet, showToast } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { timeKey } from "@/lib/course-occasions";
 import {
@@ -31,9 +31,26 @@ import { EarlyPress } from "./early-press";
 import { type Rival, TimeBoard } from "./time-board";
 
 // Only when there is something to ask: most visitors never open it
+/** Its code never came, so nobody can answer: the course isn't added, and the page says why. */
+function LostQuestion() {
+  const { cancel } = usePlan().answer;
+  useEffect(() => {
+    showToast(
+      "The course wasn’t added: a part of the page didn’t load. Load the page again, then try once more.",
+      { isAlwaysSeen: true }
+    );
+    cancel();
+  }, [cancel]);
+  return null;
+}
+
 // `loading` gives it its own boundary: without one, nothing on the page can change while it is on its way.
 const PlanQuestions = dynamic(
-  () => import("@/components/plan/plan-questions").then((m) => m.PlanQuestions),
+  () =>
+    import("@/components/plan/plan-questions").then(
+      (m) => m.PlanQuestions,
+      () => LostQuestion
+    ),
   { loading: () => null }
 );
 
