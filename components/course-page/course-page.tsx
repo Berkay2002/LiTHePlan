@@ -35,6 +35,7 @@ import {
 } from "@/lib/course-page";
 import { EMPTY_QUERY, findCourses, writeQuery } from "@/lib/course-query";
 import { readGoals } from "@/lib/plan-goals";
+import { listCompulsory } from "@/lib/plan-with";
 import { type CourseRule, getRulesNaming } from "@/lib/programme-rules";
 import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type {
@@ -48,9 +49,11 @@ import { CourseAfter } from "./course-after";
 import { CourseHours } from "./course-hours";
 import { CourseWays } from "./course-ways";
 import { FitNote } from "./fit-note";
+import { MaybeButton } from "./maybe-button";
 import { OrderNote } from "./order-note";
 import { OwnFirst } from "./own-first";
 import { PlanWith } from "./plan-with";
+import { EarlyWalk, Walk, WalkOn } from "./walk";
 import "./course-page.css";
 import "./course-more.css";
 
@@ -95,6 +98,8 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
 
   return (
     <article className="wrap course">
+      <EarlyWalk />
+      <Walk id={course.id} />
       <div
         className="course-first"
         data-several={ways.length > 1 ? "" : undefined}
@@ -129,6 +134,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
               </p>
             ) : null}
             <p className="course-taught">{teachingInWords(course)}</p>
+            <MaybeButton id={course.id} />
             <noscript>
               <p>Adding it to a plan needs JavaScript</p>
             </noscript>
@@ -143,6 +149,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         />
       </div>
       <PlanWith
+        compulsory={listCompulsory(course, catalogue.courses)}
         course={listed}
         goals={goals}
         specialisations={specialisations}
@@ -184,6 +191,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
         offering={offering}
         term={term}
       />
+      <WalkOn id={course.id} />
     </article>
   );
 }

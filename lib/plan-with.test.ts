@@ -3,7 +3,7 @@ import data from "@/data/courses.json";
 import { addCourseToProfile } from "@/lib/profile-utils";
 import type { Catalogue } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
-import { countCompulsory, findRoom, weighCourse } from "./plan-with";
+import { findRoom, listCompulsory, weighCourse } from "./plan-with";
 
 const { courses } = data as unknown as Catalogue;
 const get = (id: string) => {
@@ -35,22 +35,16 @@ describe("weighCourse", () => {
   });
 });
 
-describe("countCompulsory", () => {
-  it("counts a specialisation's compulsory courses, each once", () => {
-    const counts = countCompulsory(
-      get("TDDE01"),
-      "6CDDD",
-      courses,
-      new Set(["TSBK07"])
-    );
-    expect(counts.length).toBe(2);
-    for (const { all, have } of counts) {
-      expect(have).toBeGreaterThanOrEqual(1);
-      expect(all).toBeGreaterThan(have);
+describe("listCompulsory", () => {
+  it("has a list for each specialisation where it is compulsory", () => {
+    const lists = listCompulsory(get("TDDE01"), courses);
+    const own = lists.filter(({ programme }) => programme === "6CDDD");
+    expect(own.length).toBe(2);
+    for (const { ids } of lists) {
+      expect(ids).toContain("TDDE01");
+      expect(new Set(ids).size).toBe(ids.length);
     }
-    expect(countCompulsory(get("TDDE01"), "6CMED", courses, new Set())).toEqual(
-      []
-    );
+    expect(lists.some(({ programme }) => programme === "6CMED")).toBe(false);
   });
 });
 
@@ -58,9 +52,9 @@ describe("findRoom", () => {
   // TDTS08 stands in term 7, period 1, block 2, where TDDD04 wants to be
   const full = addCourseToProfile(empty, get("TDTS08"), 7);
   const byId = new Map(courses.map((one) => [one.id, one]));
-  const [other] = [...new Set(get("TDTS08").offerings.map(({ term }) => term))].filter(
-    (term) => term !== 7
-  );
+  const [other] = [
+    ...new Set(get("TDTS08").offerings.map(({ term }) => term)),
+  ].filter((term) => term !== 7);
 
   it("moves the one in the way to another term it is given in", () => {
     const ways = findRoom(full, get("TDDD04"), 7, ["TDTS08"], byId);
@@ -70,8 +64,8 @@ describe("findRoom", () => {
   });
 
   it("offers nothing when two are in the way", () => {
-    expect(findRoom(full, get("TDDD04"), 7, ["TDTS08", "TDDE01"], byId)).toEqual(
-      []
-    );
+    expect(
+      findRoom(full, get("TDDD04"), 7, ["TDTS08", "TDDE01"], byId)
+    ).toEqual([]);
   });
 });

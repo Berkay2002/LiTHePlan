@@ -27,40 +27,39 @@ export function weighCourse(
   };
 }
 
-export interface CompulsoryCount {
-  /** How many courses the specialisation's plan marks as compulsory. */
-  all: number;
-  /** Those in the student's plan, and this one. */
-  have: number;
+/** A specialisation's compulsory courses. */
+export interface CompulsoryList {
+  ids: string[];
+  programme: string;
+  /** Its code. */
   specialisation: string;
 }
 
-/** For each specialisation where the course is compulsory: how many of its compulsory courses the plan has with this one. */
-export function countCompulsory(
-  course: Pick<ListedCourse, "id" | "inProgrammes">,
-  programme: string,
-  courses: Iterable<ListedCourse>,
-  planned: ReadonlySet<string>
-): CompulsoryCount[] {
-  const isIn = (one: ListedCourse["inProgrammes"][number]) =>
-    one.code === programme && one.ecv === "C" && one.specialisation !== null;
-  const wanted = new Set(
-    course.inProgrammes.filter(isIn).map((place) => place.specialisation)
-  );
-  const lists = new Map<string, Set<string>>();
-  for (const { id, inProgrammes } of wanted.size > 0 ? courses : []) {
-    for (const place of inProgrammes) {
-      if (isIn(place) && wanted.has(place.specialisation)) {
-        const key = `${place.specialisation}`;
-        lists.set(key, (lists.get(key) ?? new Set()).add(id));
-      }
+/** For every specialisation where the course is compulsory: all the courses that are, this one too. */
+export function listCompulsory(
+  course: Pick<ListedCourse, "inProgrammes">,
+  courses: Pick<ListedCourse, "id" | "inProgrammes">[]
+): CompulsoryList[] {
+  const lists = new Map<string, CompulsoryList>();
+  for (const { code, ecv, specialisation } of course.inProgrammes) {
+    if (ecv === "C" && specialisation) {
+      lists.set(`${code} ${specialisation}`, {
+        ids: courses
+          .filter(({ inProgrammes }) =>
+            inProgrammes.some(
+              (place) =>
+                place.code === code &&
+                place.ecv === "C" &&
+                place.specialisation === specialisation
+            )
+          )
+          .map(({ id }) => id),
+        programme: code,
+        specialisation,
+      });
     }
   }
-  return [...lists].map(([specialisation, ids]) => ({
-    all: ids.size,
-    have: [...ids].filter((id) => id === course.id || planned.has(id)).length,
-    specialisation,
-  }));
+  return [...lists.values()];
 }
 
 /** The moves that make room for a course: what clashes with it there and is free at another time, this course reckoned in. */

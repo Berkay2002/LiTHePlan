@@ -4,22 +4,25 @@ import { usePlan } from "@/components/plan/plan-provider";
 import { findArea } from "@/components/plan/plan-sums";
 import { listWays } from "@/lib/course-page";
 import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
-import { countCompulsory, weighCourse } from "@/lib/plan-with";
+import { type CompulsoryList, weighCourse } from "@/lib/plan-with";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
 import type { ListedCourse } from "@/types/course";
 
 /** What the degree gets from this course: the plan's sums with it, and what they are without. */
 export function PlanWith({
+  compulsory,
   course,
   goals: allGoals,
   specialisations,
 }: {
+  /** The compulsory courses of each specialisation where this one is. */
+  compulsory: CompulsoryList[];
   course: ListedCourse;
   goals: Record<string, PlanGoals>;
   /** The names of those that have the course, by code. */
   specialisations: Record<string, string>;
 }) {
-  const { courses, plan, programme, termOf } = usePlan();
+  const { plan, programme, termOf } = usePlan();
   const planned = new Set(
     MASTER_PROGRAM_TERMS.flatMap(
       (term) => plan?.terms[term].map(({ id }) => id) ?? []
@@ -40,12 +43,14 @@ export function PlanWith({
   const areaBefore =
     before.advancedByArea.find((one) => one.area === area?.area)?.credits ?? 0;
   // The one the plan is closest to: a course can be compulsory in five of them
-  const [closest] =
-    programme && courses
-      ? countCompulsory(course, programme, courses.values(), planned).sort(
-          (a, b) => b.have / b.all - a.have / a.all
-        )
-      : [];
+  const [closest] = compulsory
+    .filter((list) => list.programme === programme)
+    .map(({ ids, specialisation }) => ({
+      all: ids.length,
+      have: ids.filter((id) => id === course.id || planned.has(id)).length,
+      specialisation,
+    }))
+    .sort((a, b) => b.have / b.all - a.have / a.all);
   const without = (now: number, then: number) =>
     now === then ? "the same without it" : `${then} without it`;
   return (
