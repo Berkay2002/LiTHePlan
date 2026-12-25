@@ -97,7 +97,12 @@ export function CourseList({
         );
       })}
       {isMore ? (
-        <li aria-hidden="true" className="rows-end" key={shown.count} ref={end} />
+        <li
+          aria-hidden="true"
+          className="rows-end"
+          key={shown.count}
+          ref={end}
+        />
       ) : null}
     </ul>
   );
@@ -109,7 +114,7 @@ const WAITING_ROWS = 7;
 export function WaitingRows() {
   return (
     <div aria-busy="true" className="rows">
-      <p className="sr-only">The courses are on their way.</p>
+      <p className="sr-only">Loading the courses</p>
       {Array.from({ length: WAITING_ROWS }, (_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: seven equal lines that never change place
         <div aria-hidden="true" className="row row-waiting" key={index}>

@@ -1,0 +1,161 @@
+import { type ComponentProps, useMemo, useState } from "react";
+import type { Place } from "@/components/plan/places";
+import { usePlan } from "@/components/plan/plan-provider";
+import type { MasterProgramTerm } from "@/lib/profile-constants";
+import {
+  findProgrammes,
+  type LeftOutProgramme,
+  shortenProgramme,
+} from "@/lib/programme-search";
+import type { ListedCourse } from "@/types/course";
+import { listFilters } from "./active-filters";
+import { CourseList, WaitingRows } from "./course-list";
+import { ListHead } from "./list-head";
+import { NothingFound } from "./nothing-found";
+import { LeftOut, type ProgrammeOption } from "./programme-choice";
+import type { useCatalogue } from "./use-catalogue";
+
+type ListProps = Omit<ComponentProps<typeof CourseList>, "courses">;
+
+/** The list with its head, what the words find outside the programme, and the ways on when nothing is found. */
+export function Results({
+  catalogue: {
+    change,
+    choosePlace,
+    countWith,
+    elsewhere,
+    fits,
+    found,
+    query,
+    reset,
+    setFits,
+  },
+  counts,
+  leftOut,
+  list,
+  nameTerm,
+  onChangeProgramme,
+  onChoose,
+  programmes,
+  selected,
+}: {
+  catalogue: ReturnType<typeof useCatalogue>;
+  counts: ReadonlyMap<string, number> | null;
+  leftOut: LeftOutProgramme[];
+  list: ListProps;
+  nameTerm: (term: MasterProgramTerm) => number;
+  onChangeProgramme: () => void;
+  onChoose: (code: string) => void;
+  programmes: ProgrammeOption[];
+  selected: Place | null;
+}) {
+  const { coursesFailed } = usePlan();
+  const { programme } = list;
+  const text = query.text.trim();
+  const named = findProgrammes(programmes, text).filter(
+    ({ code }) => code !== query.programme
+  );
+  const missing = findProgrammes(leftOut, text);
+  const hits = named.length + missing.length + elsewhere.length;
+  const chooseNamed = (code: string) => {
+    change({ text: "" });
+    onChoose(code);
+  };
+
+  return (
+    <section aria-label="Courses">
+      <ListHead
+        count={found?.length ?? null}
+        counts={counts}
+        fits={fits}
+        nameTerm={nameTerm}
+        onChange={change}
+        onChangeProgramme={onChangeProgramme}
+        onFits={setFits}
+        onPlace={choosePlace}
+        onReset={reset}
+        programme={programme}
+        query={query}
+        selected={selected}
+      />
+      {named.length > 0 ? (
+        <p className="list-programmes">
+          {named.length === 1 ? "Programme: " : "Programmes: "}
+          {named.map(({ code, count, kind, name }) => (
+            <button
+              className="text-link"
+              key={code}
+              onClick={() => chooseNamed(code)}
+              type="button"
+            >
+              {shortenProgramme(name)}
+              {kind === "master" ? " (master’s)" : ""}, {count} courses
+            </button>
+          ))}
+        </p>
+      ) : null}
+      {missing.length > 0 ? (
+        <LeftOut
+          missing={missing}
+          onChoose={chooseNamed}
+          programmes={programmes}
+        />
+      ) : null}
+      {found === null && !coursesFailed ? <WaitingRows /> : null}
+      {found && found.length > 0 ? (
+        <CourseList {...list} courses={found} />
+      ) : null}
+      {found?.length === 0 && hits === 0 ? (
+        <NothingFound
+          countWith={countWith}
+          filters={listFilters(query, programme, nameTerm)}
+          fits={fits}
+          isPlace={selected !== null && !text}
+          onChange={change}
+          onFits={setFits}
+          onReset={reset}
+          text={text}
+        />
+      ) : null}
+      {elsewhere.length > 0 ? (
+        <Elsewhere courses={elsewhere} key={text} list={list} />
+      ) : null}
+    </section>
+  );
+}
+
+const FIRST = 5;
+
+function Elsewhere({
+  courses,
+  list,
+}: {
+  courses: ListedCourse[];
+  list: ListProps;
+}) {
+  const [showsAll, setShowsAll] = useState(false);
+  const first = useMemo(() => courses.slice(0, FIRST), [courses]);
+  return (
+    <section className="elsewhere">
+      <h3>
+        <b>{courses.length}</b> outside your programme
+      </h3>
+      {list.programme?.kind === "master" ? null : (
+        <p>
+          To count one in your degree you apply to the programme board after
+          passing it.
+        </p>
+      )}
+      <CourseList {...list} courses={showsAll ? courses : first} />
+      {courses.length > FIRST && !showsAll ? (
+        <button
+          className="text-link"
+          onClick={() => setShowsAll(true)}
+          type="button"
+        >
+          Show all {courses.length}
+        </button>
+      ) : null}
+    </section>
+  );
+}
