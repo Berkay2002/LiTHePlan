@@ -74,11 +74,17 @@ export default async function Page({ params }: Props) {
           ? `${code} ${gone.name} isn’t in the course list any more. ${gone.reason.replaceAll("'", "’")}`
           : `No course here has the code ${code}.`;
       }),
-    repeated.length > 0 &&
-      `${joinWords(repeated)} stood more than once in the link and ${repeated.length === 1 ? "is" : "are"} shown once.`,
-    tooMany.length > 0 &&
-      `Four at a time: ${joinWords(tooMany)} ${tooMany.length === 1 ? "is" : "are"} left out.`,
-  ].filter(Boolean);
+    ...(repeated.length > 0
+      ? [
+          `${joinWords(repeated)} stood more than once in the link and ${repeated.length === 1 ? "is" : "are"} shown once.`,
+        ]
+      : []),
+    ...(tooMany.length > 0
+      ? [
+          `Four at a time: ${joinWords(tooMany)} ${tooMany.length === 1 ? "is" : "are"} left out.`,
+        ]
+      : []),
+  ];
   return (
     <SitePage>
       <ComparePage courses={courses} notes={notes} />

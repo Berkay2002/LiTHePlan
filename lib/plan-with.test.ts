@@ -58,9 +58,9 @@ describe("findRoom", () => {
   // TDTS08 stands in term 7, period 1, block 2, where TDDD04 wants to be
   const full = addCourseToProfile(empty, get("TDTS08"), 7);
   const byId = new Map(courses.map((one) => [one.id, one]));
-  const [other] = [...new Set(get("TDTS08").offerings.map(({ term }) => term))].filter(
-    (term) => term !== 7
-  );
+  const [other] = [
+    ...new Set(get("TDTS08").offerings.map(({ term }) => term)),
+  ].filter((term) => term !== 7);
 
   it("moves the one in the way to another term it is given in", () => {
     const ways = findRoom(full, get("TDDD04"), 7, ["TDTS08"], byId);
@@ -70,8 +70,8 @@ describe("findRoom", () => {
   });
 
   it("offers nothing when two are in the way", () => {
-    expect(findRoom(full, get("TDDD04"), 7, ["TDTS08", "TDDE01"], byId)).toEqual(
-      []
-    );
+    expect(
+      findRoom(full, get("TDDD04"), 7, ["TDTS08", "TDDE01"], byId)
+    ).toEqual([]);
   });
 });

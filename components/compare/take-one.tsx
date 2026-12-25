@@ -1,22 +1,25 @@
 "use client";
 
 import { joinWords } from "@/components/plan/places";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { keepQuiet } from "@/components/ui/toast";
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { termsOf } from "@/lib/course-occasions";
+import { forProgramme } from "@/lib/course-query";
 import { findFits } from "@/lib/plan-checks";
+import type { ListedCourse } from "@/types/course";
 
 /** Choosing one of the compared courses into the plan, and how it stands to what is there. */
-export function TakeOne({ id }: { id: string }) {
-  const { add, courses, plan, remove, termNumber, termOf } = usePlan();
-  const course = courses?.get(id);
+export function TakeOne({ course: listed }: { course: ListedCourse }) {
+  const { add, plan, programme, remove, termNumber, termOf } = useFreshPlan();
+  const course = forProgramme(listed, programme);
+  const { id } = course;
   const inTerm = termOf(id);
   const planned = Object.values(plan?.terms ?? {}).flat();
 
   const describe = () => {
-    if (!(plan && course)) {
+    if (!plan) {
       return "";
     }
     if (inTerm) {
@@ -36,7 +39,7 @@ export function TakeOne({ id }: { id: string }) {
   };
 
   const standing = describe();
-  const terms = course ? termsOf(course) : [];
+  const terms = termsOf(course);
   return (
     <div className="take-one needs-script">
       {inTerm ? (
@@ -53,12 +56,10 @@ export function TakeOne({ id }: { id: string }) {
       ) : (
         <Button
           aria-label={`Add ${id} to ${terms.length === 1 ? `term ${termNumber(terms[0])}` : "my plan"}`}
-          disabled={!(plan && course)}
+          disabled={!plan}
           onClick={() => {
-            if (course) {
-              keepQuiet();
-              add(course);
-            }
+            keepQuiet();
+            add(course);
           }}
           quiet
         >

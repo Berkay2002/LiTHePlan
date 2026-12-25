@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
 import { foldTerms } from "@/lib/compare";
 import type { ListedCourse } from "@/types/course";
-import { describeVerdict, forStudent } from "./words";
+import { describeForMasters, describeVerdict, forStudent } from "./words";
 
 const all = data.courses as unknown as ListedCourse[];
 const pick = (...ids: string[]) =>
@@ -17,6 +17,16 @@ const verdict = (ids: string[], programme: string | null = null) => {
   const { courses, nameTerm } = forStudent(pick(...ids), programme);
   return describeVerdict(courses, nameTerm);
 };
+
+describe("without a programme", () => {
+  it("tells master’s students when their terms are others", () => {
+    expect(describeForMasters(pick("TDDE01", "TBMI26"), null)).toBe("");
+    expect(describeForMasters(pick("TDDD04", "TDTS08"), "6CDDD")).toBe("");
+    expect(describeForMasters(pick("NVFA09", "TAMS11"), null)).toContain(
+      "an engineer’s terms"
+    );
+  });
+});
 
 describe("can they be taken together", () => {
   it("says in which terms, when any mix of them works", () => {
@@ -38,8 +48,8 @@ describe("can they be taken together", () => {
       reasons: [],
       title: "Both fit",
     });
-    expect(verdict(["TDDD04", "TDTS08"], "6MICS").how).toBe(
-      "one in term 1, the other in term 3"
+    expect(verdict(["NVFA09", "TBMI19"]).how).toBe(
+      "one in term 7, the other in term 9"
     );
   });
 

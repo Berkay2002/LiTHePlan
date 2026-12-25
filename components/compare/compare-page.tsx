@@ -1,6 +1,6 @@
 import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { LazyQuestions } from "@/components/plan/lazy-questions";
 import { joinWords } from "@/components/plan/places";
 import { catalogue, listedById } from "@/lib/catalogue";
@@ -11,14 +11,26 @@ import {
   type Split,
   splitFacts,
 } from "@/lib/compare";
-import { splitText } from "@/lib/course-page";
+import { courseDetails } from "@/lib/course-details";
+import {
+  groupProgrammes,
+  languageOf,
+  shorten,
+  splitNamed,
+  splitText,
+  sumUpProgrammes,
+} from "@/lib/course-page";
 import { describeCampus } from "@/lib/course-words";
+import { findSharedContent } from "@/lib/shared-content";
 import type { CatalogueCourse } from "@/types/course";
 import { AddCourse } from "./add-course";
 import { CompareAnswer } from "./compare-answer";
+import { CompareForm } from "./compare-form";
 import { CopyLink } from "./copy-link";
-import { ExamPillars, HourPillars, scheduledOf } from "./pillars";
+import { ExamLengths, HOURS_PER_HP, HourLengths, scheduledOf } from "./lengths";
+import { ProgrammeParts } from "./programme-parts";
 import { TakeOne } from "./take-one";
+import { isPair } from "./words";
 import "@/components/shared-plan/shared-plan.css";
 import "./compare.css";
 
@@ -52,15 +64,24 @@ function headHours(courses: CatalogueCourse[]): [string, string] {
     })
     .sort((a, b) => b.scheduled - a.scheduled);
   const [most, next] = known;
-  if (known.length < courses.length || most.scheduled === next.scheduled) {
+  const least = known.at(-1);
+  if (
+    known.length < courses.length ||
+    !least ||
+    least.scheduled === most.scheduled
+  ) {
     return ["Hours", "in the timetable and on your own"];
   }
-  return courses.length === 2
-    ? [
-        `${most.scheduled - next.scheduled} more scheduled hours`,
-        `in ${most.id}`,
-      ]
-    : ["Most scheduled hours", `in ${most.id}`];
+  if (courses.length === 2) {
+    return [
+      `${most.scheduled - least.scheduled} more scheduled hours`,
+      `in ${most.id}`,
+    ];
+  }
+  return [
+    `${least.scheduled} to ${most.scheduled} scheduled hours`,
+    most.scheduled === next.scheduled ? "" : `the most in ${most.id}`,
+  ];
 }
 
 function headExams(courses: CatalogueCourse[]): [string, string] {
@@ -143,36 +164,135 @@ function Facts({ courses }: { courses: CatalogueCourse[] }) {
   );
 }
 
-function LongText({ text }: { text: string }) {
-  const [start, rest] = splitText(text, 220);
+function LongText({
+  children,
+  text,
+  wanted,
+}: {
+  children?: ReactNode;
+  text: string;
+  /** Letters to show before the rest is folded. */
+  wanted: number;
+}) {
+  const [start, rest] = splitText(text, wanted);
   return (
-    <>
-      <p>{start}</p>
+    <div lang={languageOf(text)}>
+      <p>
+        {children}
+        {start}
+      </p>
       {rest ? (
         <details>
-          <summary>Read the rest</summary>
+          <summary lang="en">Read the rest</summary>
           <p>{rest}</p>
         </details>
       ) : null}
-    </>
+    </div>
   );
 }
 
+/** Which of them names another of them as something to know before: the order to take them in. */
+function headBefore(courses: CatalogueCourse[]): string {
+  const named = courses.flatMap(({ id, prerequisites }) => {
+    const { buildsOn } = courseDetails(id);
+    const others = courses.filter(
+      (other) =>
+        other.id !== id &&
+        (buildsOn.includes(other.id) ||
+          splitNamed(prerequisites ?? "", [{ id: other.id, name: other.id }])
+            .length > 1)
+    );
+    return others.length > 0
+      ? [`${id} names ${joinWords(others.map((one) => one.id))}`]
+      : [];
+  });
+  return named.join(", ");
+}
+
 function Before({ courses }: { courses: CatalogueCourse[] }) {
+  // Three or four beside each other get less each
+  const wanted = courses.length > 2 ? 100 : 220;
+  const isNothing = courses.every(
+    ({ entryRequirements, prerequisites }) =>
+      !(entryRequirements || prerequisites)
+  );
   return (
     <section>
-      <h2>What you should know before</h2>
-      <ul className="compare-columns">
-        {courses.map(({ entryRequirements, id, prerequisites }) => (
+      <Head>
+        {[
+          "What you should know before",
+          headBefore(courses) || (isNothing ? "is not stated" : ""),
+        ]}
+      </Head>
+      {isNothing ? null : (
+        <ul className="compare-columns" data-pair={isPair(courses)}>
+          {courses.map(({ entryRequirements, id, prerequisites }) => (
+            <li key={id}>
+              <b className="compare-code">{id}</b>
+              {entryRequirements ? (
+                <LongText text={entryRequirements} wanted={wanted}>
+                  <strong lang="en">Entry requirements:</strong>{" "}
+                </LongText>
+              ) : null}
+              {prerequisites ? (
+                <LongText text={prerequisites} wanted={wanted} />
+              ) : null}
+              {prerequisites || entryRequirements ? null : <p>Not stated</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/** What they teach in common, large, and what else each of them speaks of. */
+function Content({ courses }: { courses: CatalogueCourse[] }) {
+  // The words of a Swedish text are never those of an English one, so nothing can be said of what they share
+  const inEnglish = courses.filter(
+    ({ content }) => content && languageOf(content) === "en"
+  );
+  const silent = courses.filter((one) => !inEnglish.includes(one));
+  const { own, shared } = findSharedContent(inEnglish);
+  const others = own.filter(({ words }) => words.length > 0);
+  if (inEnglish.length < 2 || shared.length + others.length === 0) {
+    return null;
+  }
+  return (
+    <section className="compare-content">
+      {shared.length > 0 ? (
+        <>
+          <h2>
+            {courses.length === 2 ? "Both speak of" : "They have in common"}
+          </h2>
+          <ul className="compare-shared">
+            {shared.map(({ ids, words }) => (
+              <li key={ids.join()}>
+                {words.join(", ")}{" "}
+                {courses.length === 2 ? null : <b>{ids.join(" ")}</b>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <Head>{["No subject word in common", "on their pages"]}</Head>
+      )}
+      <ul className="compare-columns" data-pair={isPair(courses)}>
+        {others.map(({ id, words }) => (
           <li key={id}>
             <b className="compare-code">{id}</b>
-            {entryRequirements ? (
-              <p>
-                <strong>Entry requirements:</strong> {entryRequirements}
-              </p>
-            ) : null}
-            {prerequisites ? <LongText text={prerequisites} /> : null}
-            {prerequisites || entryRequirements ? null : <p>Not stated.</p>}
+            <p>
+              {shared.length > 0 ? "Also " : ""}
+              {words.join(", ")}
+            </p>
+          </li>
+        ))}
+        {silent.map(({ content, id }) => (
+          <li key={id}>
+            <b className="compare-code">{id}</b>
+            <p>
+              {content ? "Described in Swedish only" : "Content not stated"}
+            </p>
           </li>
         ))}
       </ul>
@@ -180,86 +300,152 @@ function Before({ courses }: { courses: CatalogueCourse[] }) {
   );
 }
 
+/** The courses closest to these, by what the texts say: a start for the search. */
+const alikeTo = (ids: string[]) => [
+  ...new Set(
+    ids
+      .flatMap((id) =>
+        courseDetails(id)
+          .alike.slice(0, 3)
+          .map((one) => one.id)
+      )
+      .filter((id) => !ids.includes(id))
+  ),
+];
+
+/** For choosing a programme in the browser: all of them by name, and the specialisations these courses are in. */
+const programmesFor = (courses: CatalogueCourse[]) => {
+  const used = new Set(
+    courses.flatMap(({ inProgrammes }) =>
+      inProgrammes.map(({ specialisation }) => specialisation)
+    )
+  );
+  return catalogue.programmes
+    .map(({ code, kind, name, specialisations }) => ({
+      code,
+      kind,
+      name,
+      specialisations: specialisations
+        .filter((one) => used.has(one.code))
+        .map((one) => ({ code: one.code, name: shorten(one.name) })),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+};
+
+/** All that tells them apart. */
+function Differences({ courses }: { courses: CatalogueCourse[] }) {
+  const exams = courses.map((course) => ({
+    course,
+    parts: groupExams(course.modules),
+  }));
+  const most = Math.max(...courses.map(({ credits }) => credits));
+  const hours = Math.max(
+    ...courses.map(({ credits, hours: stated }) =>
+      Math.max(
+        credits * HOURS_PER_HP,
+        (stated?.scheduled ?? 0) + (stated?.self ?? 0)
+      )
+    )
+  );
+  return (
+    <>
+      <div
+        className="compare-work"
+        style={
+          {
+            // How many hours one line stands for: a phone has room for half the lines
+            "--each-small": Math.ceil(hours / 85),
+            "--each-large": Math.ceil(hours / 170),
+            "--most": Math.ceil(hours),
+          } as CSSProperties
+        }
+      >
+        {isSame(courses, hoursOf) ? null : (
+          <section>
+            <Head>{headHours(courses)}</Head>
+            <HourLengths courses={courses} />
+          </section>
+        )}
+        {isSame(courses, examsOf) ? null : (
+          <section>
+            <Head>{headExams(courses)}</Head>
+            <ExamLengths courses={exams} most={most} />
+          </section>
+        )}
+        <Facts courses={courses} />
+      </div>
+      <Before courses={courses} />
+      <Content courses={courses} />
+      <ProgrammeParts
+        courses={findListed(courses)}
+        programmes={programmesFor(courses)}
+        sums={courses.map((course) =>
+          sumUpProgrammes(groupProgrammes(course, catalogue.programmes))
+        )}
+      />
+    </>
+  );
+}
+
+const findListed = (courses: CatalogueCourse[]) =>
+  courses.flatMap(({ id }) => listedById.get(id) ?? []);
+
 export function ComparePage({
   courses,
   notes,
 }: {
   courses: CatalogueCourse[];
   /** What the address asked for and didn't get. */
-  notes: ReactNode[];
+  notes: string[];
 }) {
   const ids = courses.map(({ id }) => id);
-  const listed = ids.flatMap((id) => listedById.get(id) ?? []);
-  const exams = courses.map((course) => ({
-    course,
-    parts: groupExams(course.modules),
-  }));
-  const hasHours = !isSame(courses, hoursOf);
-  const hasExams = !isSame(courses, examsOf);
+  const listed = findListed(courses);
+  const hasRoom = courses.length < MOST_COMPARED;
   return (
     <article
       className="compare"
-      data-count={courses.length}
-      style={
-        {
-          "--count": courses.length,
-          "--most": Math.max(...courses.map(({ credits }) => credits)),
-        } as React.CSSProperties
-      }
+      style={{ "--count": courses.length } as CSSProperties}
     >
       <div className="wrap">
         {notes.length > 0 ? (
           <ul className="compare-notes">
-            {notes.map((note, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes on the page
-              <li key={index}>{note}</li>
+            {notes.map((note) => (
+              <li key={note}>{note}</li>
             ))}
           </ul>
         ) : null}
         <CompareAnswer courses={listed}>
           <ul className="compare-courses">
-            {courses.map(({ id, name }) => (
-              <li key={id}>
+            {listed.map((course) => (
+              <li key={course.id}>
                 <h2>
-                  <Link href={`/course/${id}`}>{id}</Link>
+                  <Link href={`/course/${course.id}`}>{course.id}</Link>
                 </h2>
-                <p className="compare-name">{name}</p>
-                <TakeOne id={id} />
-                {courses.length > 1 ? (
-                  <Link
-                    aria-label={`Take ${id} out of the comparison`}
-                    className="icon-button compare-out"
-                    href={compareHref(ids.filter((one) => one !== id))}
-                    prefetch={false}
-                    scroll={false}
-                  >
-                    <XIcon aria-hidden="true" size={18} weight="bold" />
-                  </Link>
-                ) : null}
+                <p className="compare-name">{course.name}</p>
+                <TakeOne course={course} />
+                <Link
+                  aria-label={`Take ${course.id} out of the comparison`}
+                  className="icon-button compare-out"
+                  href={compareHref(ids.filter((one) => one !== course.id))}
+                  prefetch={false}
+                  scroll={false}
+                >
+                  <XIcon aria-hidden="true" size={18} weight="bold" />
+                </Link>
               </li>
             ))}
           </ul>
           <p className="compare-ways">
-            {courses.length < MOST_COMPARED ? <AddCourse ids={ids} /> : null}
-            <CopyLink />
+            {hasRoom ? <AddCourse alike={alikeTo(ids)} ids={ids} /> : null}
+            {ids.length > 1 ? <CopyLink /> : null}
           </p>
+          {hasRoom ? (
+            <noscript>
+              <CompareForm ids={ids} />
+            </noscript>
+          ) : null}
         </CompareAnswer>
-        <div className="compare-work">
-          {hasHours ? (
-            <section>
-              <Head>{headHours(courses)}</Head>
-              <HourPillars courses={courses} />
-            </section>
-          ) : null}
-          {hasExams ? (
-            <section>
-              <Head>{headExams(courses)}</Head>
-              <ExamPillars courses={exams} />
-            </section>
-          ) : null}
-          <Facts courses={courses} />
-        </div>
-        <Before courses={courses} />
+        {courses.length > 1 ? <Differences courses={courses} /> : null}
       </div>
       <LazyQuestions terms={catalogue.terms} />
     </article>

@@ -11,6 +11,10 @@ import { forProgramme } from "@/lib/course-query";
 import { kindOf, termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse, StudyTerm } from "@/types/course";
 
+/** For CSS: two courses stand beside each other even on a phone. */
+export const isPair = (courses: unknown[]) =>
+  courses.length === 2 ? "" : undefined;
+
 const NUMBERS = ["", "one", "two", "three", "four"];
 
 /** Without a programme: the terms engineers have, unless all of the courses are for master's students only. */
@@ -68,6 +72,26 @@ const describeEither = (
     : null;
 };
 
+const termInDegree: NameTerm = (term) => term;
+
+/** Without a programme the answer is an engineer's. A master's student is told when theirs is another. */
+export function describeForMasters(
+  all: ListedCourse[],
+  programme: string | null
+): string {
+  if (programme || all.length < 2 || guessProgramme(all) === "6M") {
+    return "";
+  }
+  const answerFor = (code: string) =>
+    // Terms by the engineer's number: another name for the same term is no other answer
+    describeVerdict(forStudent(all, code).courses, termInDegree);
+  const [engineer, master] = [answerFor("6C"), answerFor("6M")];
+  if (engineer.title !== master.title) {
+    return `That is for engineers. In a master’s programme: ${master.title.toLowerCase()} ${master.how}.`;
+  }
+  return engineer.how === master.how ? "" : "Those are an engineer’s terms.";
+}
+
 export interface Verdict {
   /** The rest of the sentence. */
   how: string;
@@ -85,7 +109,13 @@ export function describeVerdict(
   const together = placeTogether(courses);
   const count = courses.length;
   if (count < 2) {
-    return { how: "", reasons: [], title: courses[0]?.id ?? "" };
+    return count === 0
+      ? { how: "two to four at a time", reasons: [], title: "Compare courses" }
+      : {
+          how: "with one, two or three others",
+          reasons: [],
+          title: `Compare ${courses[0].id}`,
+        };
   }
   if (isPossible(together)) {
     const free = findFreeTerms(together);

@@ -87,9 +87,10 @@
 
   .after-name[data-over] {
     /* Thin letters are narrower: as wide as the heavy ones, no line breaks anew when they change */
-    letter-spacing: 0.0225em;
     font-weight: 300;
     color: var(--soft);
+    /* Thin letters are narrower: as wide as the heavy ones, no line breaks anew when they change */
+    letter-spacing: 0.0225em;
   }
 
   /* The term's two periods, side by side as everywhere */

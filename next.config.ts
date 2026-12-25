@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
         source: "/profile/:id",
       },
+      {
+        // Any two to four courses make one: more pages than there are students
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        source: "/compare/:path*",
+      },
     ]),
   redirects: () =>
     Promise.resolve([
