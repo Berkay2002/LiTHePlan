@@ -22,10 +22,10 @@ export function TakeOne({
   forMasters: boolean;
 }) {
   const { add, plan, programme, remove, termOf } = useFreshPlan();
-  // Without a programme, only the terms the page's answer is about: a term that master's students have is not offered
-  const code = programme ?? (forMasters ? "6M" : "6C");
-  const nameTerm = (term: MasterProgramTerm) => termNumber(term, kindOf(code));
-  const course = forProgramme(listed, code);
+  const nameTerm = (term: MasterProgramTerm) =>
+    termNumber(term, kindOf(programme ?? (forMasters ? "6M" : "6C")));
+  // The same rule as the page's answer: without a programme, no term that only master's programmes have
+  const course = forProgramme(listed, programme);
   const { id } = course;
   const inTerm = termOf(id);
   const planned = Object.values(plan?.terms ?? {}).flat();

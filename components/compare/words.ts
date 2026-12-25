@@ -43,7 +43,7 @@ export function forStudent(
   const code = programme ?? guessProgramme(courses);
   return {
     all: courses,
-    courses: courses.map((course) => forProgramme(course, code)),
+    courses: courses.map((course) => forProgramme(course, programme)),
     nameTerm: (term) => termNumber(term, kindOf(code)),
   };
 }
@@ -77,7 +77,7 @@ function describeTerms(
 }
 
 /** What tells this time from the course's other times in the same term: TSBK38's city, TEAE01's period. */
-function describeOccasion({ course, offering }: Way): string {
+function tellApart({ course, offering }: Way): string {
   const others = (course.offerings ?? []).filter(
     (other) => other !== offering && other.term === offering.term
   );
@@ -97,7 +97,7 @@ function describeNeeded({ ways }: Together<Course>): string {
     )
   );
   return needed.length > 0
-    ? `, if you take ${joinWords(needed.map((way) => `${way.course.id} ${describeOccasion(way)}`))}`
+    ? `, if you take ${joinWords(needed.map((way) => `${way.course.id} ${tellApart(way)}`))}`
     : "";
 }
 
@@ -154,7 +154,7 @@ function findWayOut(
             id === way.course.id &&
             offerings.some(({ term }) => term === way.term)
         );
-        return `${way.course.id} in term ${nameTerm(way.term)}${isTwice ? ` ${describeOccasion(way)}` : ""}`;
+        return `${way.course.id} in term ${nameTerm(way.term)}${isTwice ? ` ${tellApart(way)}` : ""}`;
       })
     ),
     whose: foreign.every(({ course, term }) =>
@@ -209,6 +209,10 @@ export function describeForMasters(
   }
   return engineer.how === master.how ? "" : "Those are an engineer’s terms.";
 }
+
+/** "term 7 or 9" never breaks at the end of a line. */
+export const keepTerms = (words: string): string =>
+  words.replaceAll(/ (?=or \d|\d)/g, "\u00a0");
 
 export interface Verdict {
   /** The rest of the sentence. */

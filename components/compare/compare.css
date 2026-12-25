@@ -328,6 +328,7 @@
     /* The figure has a place of its own in the rows of the course list */
     grid-area: auto;
     width: 100%;
+    max-width: 16rem;
     height: auto;
   }
 

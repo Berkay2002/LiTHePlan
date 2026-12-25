@@ -8,7 +8,12 @@ import { asProfile, describeIssue } from "@/components/shared-plan/words";
 import { drawTerms } from "@/lib/compare";
 import { findPlanIssues } from "@/lib/plan-checks";
 import type { ListedCourse } from "@/types/course";
-import { describeForMasters, describeVerdict, forStudent } from "./words";
+import {
+  describeForMasters,
+  describeVerdict,
+  forStudent,
+  keepTerms,
+} from "./words";
 
 /** Can I take them all, and when? The answer in words, and their times laid over each other. */
 export function CompareAnswer({
@@ -37,7 +42,7 @@ export function CompareAnswer({
     <>
       <div className="compare-answer">
         <h1>
-          {title} {how ? <span className="light">{how}</span> : null}
+          {title} {how ? <span className="light">{keepTerms(how)}</span> : null}
         </h1>
         {reasons.map((reason) => (
           <p key={reason}>{reason}</p>

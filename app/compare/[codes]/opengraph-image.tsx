@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation";
-import { describeVerdict, forStudent } from "@/components/compare/words";
+import {
+  describeVerdict,
+  forStudent,
+  keepTerms,
+} from "@/components/compare/words";
 import { joinWords } from "@/components/plan/places";
 import { listedById } from "@/lib/catalogue";
 import { drawTerms, readCompared } from "@/lib/compare";
@@ -106,7 +110,7 @@ export default async function Image({
                 lineClamp: 2,
               }}
             >
-              {how.replaceAll(/term (?=\d)/g, "term\u00a0")}
+              {keepTerms(how)}
             </div>
           </div>
         ) : null}
