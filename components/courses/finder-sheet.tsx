@@ -38,7 +38,7 @@ export function FinderSheet({
   const router = useRouter();
   const [text, setText] = useState("");
   const [isOpen, setIsOpen] = useState(true);
-  const [opener] = useState(() => document.activeElement);
+  const [opener] = useState(() => document.activeElement as HTMLElement);
   const sought = useDeferredValue(text.trim());
 
   const { corrected, found } = useMemo(() => {
