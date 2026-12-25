@@ -1,0 +1,94 @@
+/*
+ * What the visitor's own letters look like until Anek Latin has come: as wide and as high as Anek, so that no line breaks
+ * anew and nothing jumps. Each size-adjust is how wide the site's own words are in Anek, against the same words in Arial
+ * or Roboto (Android). Bold and wide text have their own, since Anek grows more than those do.
+ */
+@font-face {
+  font-family: anek-arial;
+  font-stretch: 100%;
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  ascent-override: 96.6%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+  size-adjust: 93.2%;
+}
+
+@font-face {
+  font-family: anek-arial;
+  font-stretch: 100%;
+  font-weight: 600 800;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  ascent-override: 100.3%;
+  descent-override: 22.3%;
+  line-gap-override: 0%;
+  size-adjust: 89.7%;
+}
+
+@font-face {
+  font-family: anek-arial;
+  font-stretch: 112%;
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  ascent-override: 83.3%;
+  descent-override: 18.5%;
+  line-gap-override: 0%;
+  size-adjust: 108%;
+}
+
+@font-face {
+  font-family: anek-arial;
+  font-stretch: 112%;
+  font-weight: 600 800;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  ascent-override: 86.1%;
+  descent-override: 19.1%;
+  line-gap-override: 0%;
+  size-adjust: 104.5%;
+}
+
+@font-face {
+  font-family: anek-roboto;
+  font-stretch: 100%;
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  ascent-override: 96.3%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+  size-adjust: 93.5%;
+}
+
+@font-face {
+  font-family: anek-roboto;
+  font-stretch: 100%;
+  font-weight: 600 800;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  ascent-override: 94.1%;
+  descent-override: 20.9%;
+  line-gap-override: 0%;
+  size-adjust: 95.6%;
+}
+
+@font-face {
+  font-family: anek-roboto;
+  font-stretch: 112%;
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  ascent-override: 82.3%;
+  descent-override: 18.3%;
+  line-gap-override: 0%;
+  size-adjust: 109.3%;
+}
+
+@font-face {
+  font-family: anek-roboto;
+  font-stretch: 112%;
+  font-weight: 600 800;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  ascent-override: 81.1%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+  size-adjust: 111%;
+}
