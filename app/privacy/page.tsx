@@ -23,9 +23,9 @@ export default function Page() {
     >
       <LegalPart light="for everyone" title="In your browser">
         <p>
-          Your plan and earlier copies of it, your programme, the theme you
-          chose, and which account the plan belongs to. Clear the site’s data in
-          your browser and they are gone.
+          Your plan and earlier copies of it, the courses you marked as maybe,
+          your programme, the theme you chose, and which account the plan
+          belongs to. Clear the site’s data in your browser and they are gone.
         </p>
         <PlanHere />
         <p>

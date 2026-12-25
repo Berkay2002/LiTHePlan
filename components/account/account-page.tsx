@@ -9,6 +9,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { deleteAccount } from "@/lib/account-auth";
 import { readSessionUser } from "@/lib/account-session";
 import { getAccountSync, signOut, signOutIfGone } from "@/lib/browser-account";
+import { forgetMaybe } from "@/lib/maybe-list";
 import { AccountState } from "./account-state";
 import { Fault } from "./form";
 import { PlanHere } from "./plan-here";
@@ -28,6 +29,7 @@ function SignOut() {
     await signOut({ forget });
     if (forget) {
       setProgramme(null);
+      forgetMaybe();
     }
     router.push("/courses");
   };
@@ -193,6 +195,7 @@ export function AccountPage() {
                 onClick={() => {
                   getAccountSync().leave({ forget: true });
                   setProgramme(null);
+                  forgetMaybe();
                 }}
                 quiet
               >
