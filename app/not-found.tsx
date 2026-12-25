@@ -51,7 +51,7 @@ export default function NotFound() {
               {terms.map(({ count, season, term }) => (
                 <li key={term}>
                   <Link className="state-row" href={`/?term=${term}`}>
-                    <span className="state-open">{count}</span>
+                    <span className="state-large state-count">{count}</span>
                     <span>
                       courses in term {term}, {season}
                     </span>

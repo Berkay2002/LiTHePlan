@@ -55,7 +55,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
             <ul>
               {MASTER_PROGRAM_TERMS.map((term) => (
                 <li className="state-row" key={term}>
-                  <span className="state-open">
+                  <span className="state-large state-count">
                     {evaluation.termEvaluations.find(
                       (value) => value.term === term
                     )?.totalCredits ?? 0}

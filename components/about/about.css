@@ -23,7 +23,6 @@
   }
 
   .about h2 {
-    font-size: 1.625rem;
     text-wrap: balance;
   }
 
@@ -241,7 +240,7 @@
 
   .checks li {
     padding-block: 0.625rem;
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-stretch: 106%;
     line-height: 1.2;
     text-wrap: balance;
@@ -271,7 +270,7 @@
   }
 
   .about-count b {
-    font-size: min(4.5rem, 22.5vw);
+    font-size: min(2.75rem, 13.75vw);
     font-weight: 700;
     font-stretch: 112%;
     letter-spacing: -0.03em;
@@ -389,10 +388,6 @@
       font-size: 1.125rem;
     }
 
-    .about h2 {
-      font-size: 2rem;
-    }
-
     .about-read {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
       gap: var(--columns);
@@ -451,7 +446,7 @@
     }
 
     .degree-sum {
-      font-size: clamp(4.5rem, 6.5vw, 7rem);
+      font-size: clamp(4rem, 6vw, 5.5rem);
     }
 
     .degree-term {
@@ -465,16 +460,12 @@
     }
 
     .checks li {
-      padding-block: 0.875rem;
-      font-size: 1.75rem;
-    }
-
-    .about-count {
-      font-size: 2rem;
+      padding-block: 0.75rem;
+      font-size: 1.375rem;
     }
 
     .about-count b {
-      font-size: 8rem;
+      font-size: 4rem;
     }
   }
 }

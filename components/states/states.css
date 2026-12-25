@@ -42,8 +42,6 @@
 
   .state-list > h2 {
     padding-bottom: 0.625rem;
-    font-size: 1.0625rem;
-    font-stretch: 100%;
   }
 
   .state-row {
@@ -76,6 +74,11 @@
     letter-spacing: -0.015em;
   }
 
+  /* The numbers of a list stand in one column. */
+  .state-count {
+    min-width: 2.6em;
+  }
+
   .state-row b,
   .state-row span span {
     display: block;
@@ -83,17 +86,6 @@
 
   .state-soft {
     color: var(--soft);
-  }
-
-  /* An open number, as in an open place in the plan. */
-  .state-open {
-    min-width: 2.1em;
-    font-size: min(3.25rem, 16.25vw);
-    font-weight: 300;
-    font-stretch: 112%;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    letter-spacing: -0.03em;
   }
 
   .state-row .state-codes {
@@ -149,10 +141,6 @@
 
     .state-large {
       font-size: 2.75rem;
-    }
-
-    .state-open {
-      font-size: 5rem;
     }
   }
 }
