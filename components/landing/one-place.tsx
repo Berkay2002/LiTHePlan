@@ -72,10 +72,14 @@ export function OnePlace({ programme }: { programme: string }) {
   const place = useRef<HTMLDivElement>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: only after the course has gone in or out
   useEffect(() => {
-    if (wasPressed.current) {
-      place.current
-        ?.querySelector<HTMLElement>(`[data-press="${wasPressed.current}"]`)
-        ?.focus({ preventScroll: true });
+    const button = wasPressed.current
+      ? place.current?.querySelector<HTMLElement>(
+          `[data-press="${wasPressed.current}"]`
+        )
+      : null;
+    // A press as the page wakes up comes before the first effect: then the button isn't there yet.
+    if (button) {
+      button.focus({ preventScroll: true });
       wasPressed.current = null;
     }
   }, [inPlace]);
