@@ -1,28 +1,32 @@
 "use client";
 
 import { ListIcon, MoonIcon, SunIcon } from "@phosphor-icons/react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/logo";
-import { Sheet } from "@/components/ui/sheet";
+import { LINKS } from "./site-links";
 
-const LINKS = [
-  { href: "/", label: "Courses" },
-  { href: "/profile/edit", label: "My plan" },
-] as const;
-
-const THEMES = [
-  { label: "Light", value: "light" },
-  { label: "Dark", value: "dark" },
-  { label: "As my device", value: "system" },
-] as const;
+/** Only a phone has the menu, and it comes after the page: the sheet behind it is 40 kB of script. */
+const SiteMenu = dynamic(() =>
+  import("./site-menu").then((module) => module.SiteMenu)
+);
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { resolvedTheme, setTheme, theme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hasMenu, setHasMenu] = useState(false);
+
+  useEffect(() => {
+    if (matchMedia("(min-width: 48rem)").matches) {
+      return;
+    }
+    const wait = setTimeout(() => setHasMenu(true), 2000);
+    return () => clearTimeout(wait);
+  }, []);
 
   return (
     <header className="site-header wrap">
@@ -58,49 +62,18 @@ export function SiteHeader() {
         <button
           aria-label="Menu"
           className="icon-button md:hidden"
-          onClick={() => setIsMenuOpen(true)}
+          onClick={() => {
+            setHasMenu(true);
+            setIsMenuOpen(true);
+          }}
           type="button"
         >
           <ListIcon size={24} weight="bold" />
         </button>
       </nav>
-      <Sheet
-        onClose={() => setIsMenuOpen(false)}
-        open={isMenuOpen}
-        title="Menu"
-      >
-        <ul className="menu-links">
-          {[...LINKS, { href: "/login", label: "Sign in" }].map(
-            ({ href, label }) => (
-              <li key={href}>
-                <Link
-                  aria-current={pathname === href ? "page" : undefined}
-                  href={href}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {label}
-                </Link>
-              </li>
-            )
-          )}
-        </ul>
-        <fieldset className="field">
-          <legend>Colours</legend>
-          <div className="choices">
-            {THEMES.map(({ label, value }) => (
-              <button
-                aria-pressed={theme === value}
-                className="choice"
-                key={value}
-                onClick={() => setTheme(value)}
-                type="button"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      </Sheet>
+      {hasMenu ? (
+        <SiteMenu onClose={() => setIsMenuOpen(false)} open={isMenuOpen} />
+      ) : null}
     </header>
   );
 }
