@@ -580,6 +580,21 @@
       min-width: 31rem;
     }
 
+    /* With large text the lists don't fit beside the field: the button opens the same choices. */
+    .strip-row {
+      container: search-row / inline-size;
+    }
+
+    @container search-row (max-width: 55.99rem) {
+      .strip-row > .filter-selects {
+        display: none;
+      }
+
+      .strip-row > .filter-button {
+        display: flex;
+      }
+    }
+
     .list-top {
       display: flex;
       flex: 1 0 100%;
