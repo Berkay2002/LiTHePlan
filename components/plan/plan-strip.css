@@ -665,10 +665,9 @@
       scroll-padding-top: 10rem;
     }
 
-    /* A message takes the shut plan's place, once the course has landed there. The search row stays as it is. */
+    /* A message covers the shut plan, once the course has landed there. The search row under it stays as it is, with room for the ring around its field. */
     html:has(.strip[data-shut]) .toast {
       min-height: calc(
-        2 *
         var(--pad-shut) +
         var(--label-shut) +
         4 *

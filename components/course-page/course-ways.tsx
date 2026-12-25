@@ -28,14 +28,15 @@ import {
   STUDY_BLOCKS,
   STUDY_PERIODS,
 } from "@/lib/term-plan-schedule";
-import type { Course, ListedCourse } from "@/types/course";
+import type { Course, ListedCourse, Offering } from "@/types/course";
 import { EarlyPress } from "./early-press";
 import { type Rival, TimeBoard } from "./time-board";
 
 const rivalsIn = (
   courses: Course[],
   term: MasterProgramTerm,
-  clashesWith: string[]
+  clashesWith: string[],
+  { periods }: Offering
 ): Rival[] =>
   STUDY_PERIODS.flatMap((period) =>
     STUDY_BLOCKS.flatMap((block) => {
@@ -46,7 +47,11 @@ const rivalsIn = (
       return here.map((other) => ({
         block,
         code: other.id,
-        isClash: clashesWith.includes(other.id) || rivals.includes(other),
+        isClash:
+          rivals.includes(other) ||
+          // Only where they meet: its other half can stand alone
+          (clashesWith.includes(other.id) &&
+            periods[period]?.includes(block) === true),
         period,
       }));
     })
@@ -234,7 +239,7 @@ function WayToTake({
           isFlying={isFirst}
           isPressed={isHere && isPressed}
           offering={offering}
-          rivals={rivalsIn(others, term, clashes)}
+          rivals={rivalsIn(others, term, clashes, offering)}
         />
       </div>
       <div className="way-text">

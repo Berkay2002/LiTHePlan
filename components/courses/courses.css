@@ -713,9 +713,13 @@
       margin-right: 0.75rem;
     }
 
-    /* Close under the name, whose line is as high as "Change" needs to be pressed. */
+    /* Close under the name, whose line is as high as "Change" beside it needs to be pressed. */
+    .list-title:has(.text-link) + .list-count {
+      margin-top: -0.75rem;
+    }
+
     .list-count {
-      margin-block: -0.75rem 0.25rem;
+      margin-bottom: 0.25rem;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;

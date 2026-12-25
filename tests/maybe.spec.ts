@@ -101,6 +101,20 @@ test("a course taken off the list stays in its place until the list is asked ane
   await expect.poll(() => shown(page)).toEqual(["TDDD89"]);
 });
 
+test("the number of courses stands clear of the name above it", async ({
+  page,
+}) => {
+  for (const address of [`${PROGRAMME}&maybe=1`, "?all=1&maybe=1", PROGRAMME]) {
+    await student(page).openCourses(address);
+    const name = await page.locator(".list-top h2").boundingBox();
+    const count = await page.locator(".list-count b").first().boundingBox();
+    // The boxes have a little air of their own over and under the letters
+    expect((count?.y ?? 0) + 4, address).toBeGreaterThanOrEqual(
+      (name?.y ?? 0) + (name?.height ?? 0)
+    );
+  }
+});
+
 test("a Maybe course in the plan is decided, and a maybe again when it is taken out", async ({
   page,
 }) => {

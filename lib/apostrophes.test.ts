@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import details from "@/data/course-details.json";
 import data from "@/data/courses.json";
 import removed from "@/data/removed-courses.json";
 import type { Catalogue } from "@/types/course";
@@ -19,9 +20,25 @@ it("sets real apostrophes and one kind of dash, and leaves quotation marks and e
   });
   const shown = JSON.stringify(withApostrophes(data));
   const plain = (text: string) =>
-    text.replaceAll("’", "'").replaceAll("–", "-");
+    text
+      .replaceAll("’", "'")
+      .replaceAll("–", "-")
+      .replace(/\\u0002|\u200b|\u00ad/g, "");
   expect(plain(shown)).toBe(plain(JSON.stringify(data)));
   expect(shown).not.toMatch(/\p{L}'\p{L}/u);
+});
+
+it("leaves nothing invisible in a word", () => {
+  expect(
+    withApostrophes([
+      "genera\u0002tive",
+      "state\u00adof\u00adthe\u00ad art",
+      "human\u00ad-computer",
+      "two\nlines",
+    ])
+  ).toEqual(["generative", "state-of-the-art", "human-computer", "two\nlines"]);
+  const shown = JSON.stringify(withApostrophes([data, details]));
+  expect(shown).not.toMatch(/\\u00|[\u007f-\u009f\u00ad\u200b-\u200f\ufeff]/);
 });
 
 it("leaves no name with a hyphen for a dash, so a name is the same on every page", () => {

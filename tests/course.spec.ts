@@ -33,6 +33,18 @@ test.describe("a course page", () => {
     ).toContainText("TDDE01");
   });
 
+  test("is red only where two courses meet, not at the other's other half", async ({
+    page,
+  }) => {
+    await page.goto("/course/TNM096?demo=full");
+    const way = page.locator(".way").filter({ hasText: "Clashes with TSBK07" });
+    await expect(way.locator(".time-shared[data-clash]")).toHaveCount(1);
+    await expect(
+      way.locator(".time-others").filter({ hasText: "TSBK07" })
+    ).toHaveCount(1);
+    await expect(way.locator(".time-others[data-clash]")).toHaveCount(0);
+  });
+
   test("ends a clash by moving the other course", async ({ page }) => {
     await page.goto("/course/TSBB08?demo=half");
     const first = page.locator(".way").first();
