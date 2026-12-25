@@ -27,13 +27,16 @@ export function TextField({
         id={id}
         {...input}
       />
-      <p
-        className={error ? "field-error" : "field-help"}
-        id={`${id}-note`}
-        role={error ? "alert" : undefined}
-      >
-        {error ?? help}
-      </p>
+      {error || help ? (
+        <p
+          className={error ? "field-error" : "field-help"}
+          id={`${id}-note`}
+          key={error ? "error" : "help"}
+          role={error ? "alert" : undefined}
+        >
+          {error || help}
+        </p>
+      ) : null}
     </div>
   );
 }

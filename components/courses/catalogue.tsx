@@ -5,7 +5,6 @@ import {
   MagnifyingGlassIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Suspense,
@@ -17,14 +16,14 @@ import {
   useState,
 } from "react";
 import { setLaunch } from "@/components/plan/flight";
-import { LargeBoard } from "@/components/plan/large-board";
 import { findFreeTerms, type Place } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { PlanQuestions, takenPlaces } from "@/components/plan/plan-questions";
-import { findTravel, PlanStrip } from "@/components/plan/plan-strip";
+import { PlanStrip, showList } from "@/components/plan/plan-strip";
 import { usePlaceCounts } from "@/components/plan/use-plan-places";
 import { Select } from "@/components/ui/select";
-import { Sheet, useLeavingSheet } from "@/components/ui/sheet";
+import { Sheet } from "@/components/ui/sheet";
+import { keepQuiet } from "@/components/ui/toast";
 import {
   type CourseQuery,
   countFilters,
@@ -48,12 +47,7 @@ import type { Course, ListedCourse } from "@/types/course";
 import type { StudentProfile } from "@/types/profile";
 import { CourseRow } from "./course-row";
 import { CourseSheet } from "./course-sheet";
-import {
-  type FilterOptions,
-  Filters,
-  LEVEL_OPTIONS,
-  TERM_OPTIONS,
-} from "./filters";
+import { type FilterOptions, Filters } from "./filters";
 
 /** The address is read here, apart from the rest, so that the page itself can be built with its first courses. */
 function Address({ onRead }: { onRead: (params: URLSearchParams) => void }) {
@@ -123,10 +117,8 @@ export function Catalogue({
   const [fitsWith, setFitsWith] = useState<StudentProfile | "latest" | null>(
     null
   );
-  const [openTerm, setOpenTerm] = useState<MasterProgramTerm | null>(null);
   const [openCourse, setOpenCourse] = useState<Course | null>(null);
   const [areFiltersOpen, setAreFiltersOpen] = useState(false);
-  const list = useRef<HTMLDivElement>(null);
   const isAddressRead = useRef(false);
   const counts = usePlaceCounts();
 
@@ -235,31 +227,16 @@ export function Catalogue({
     [plan]
   );
 
-  const showList = useCallback(() => {
-    const top = list.current?.getBoundingClientRect().top ?? 0;
-    const strip = document.querySelector<HTMLElement>(".strip");
-    const shut = (strip?.offsetHeight ?? 0) - findTravel();
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollBy({
-      behavior: calm ? "auto" : "smooth",
-      top: top - shut,
-    });
-  }, []);
-
   const change = useCallback((next: Partial<CourseQuery>) => {
     setFilters((before) => ({ ...before, ...next }));
     setFitsWith((before) => before && "latest");
   }, []);
 
-  const choosePlace = useCallback(
-    (place: Place) => {
-      setFilters({ ...EMPTY_QUERY, ...place });
-      setFitsWith("latest");
-      setOpenTerm(null);
-      showList();
-    },
-    [showList]
-  );
+  const choosePlace = useCallback((place: Place) => {
+    setFilters({ ...EMPTY_QUERY, ...place });
+    setFitsWith("latest");
+    showList();
+  }, []);
 
   const reset = () => {
     setFilters(EMPTY_QUERY);
@@ -273,6 +250,7 @@ export function Catalogue({
   const toggle = useCallback(
     (course: ListedCourse, row: HTMLElement | null) => {
       const { add, remove, termOf: findTerm } = latest.current;
+      keepQuiet();
       if (findTerm(course.id)) {
         remove(course.id);
       } else {
@@ -292,51 +270,6 @@ export function Catalogue({
         } as Place)
       : null;
 
-  /** Above the plan on a phone; in the search row, where it stays in view, on a computer. */
-  const chooseProgramme = (className: string) => (
-    <Select
-      any="All programmes"
-      below
-      className={className}
-      label="Your programme"
-      onChange={(code) => {
-        setProgramme(code);
-        change({ specialisation: null });
-      }}
-      options={options.programmes.map(({ code, name }) => ({
-        label: name,
-        value: code,
-      }))}
-      placeholder="Your programme"
-      value={programme}
-    />
-  );
-  const termSheet = useLeavingSheet(
-    openTerm && (
-      <Sheet
-        description={terms[openTerm]}
-        footer={
-          <Link className="button button-quiet" href="/profile/edit">
-            Open the whole plan
-          </Link>
-        }
-        onClose={() => setOpenTerm(null)}
-        open
-        title={`Term ${openTerm}`}
-      >
-        <LargeBoard
-          counts={counts}
-          courses={plan?.terms[openTerm] ?? []}
-          onCourse={(course) => {
-            setOpenTerm(null);
-            setOpenCourse(course);
-          }}
-          onPlace={choosePlace}
-          term={openTerm}
-        />
-      </Sheet>
-    )
-  );
   const sentence = describeResult(count, query, fits);
 
   return (
@@ -344,76 +277,63 @@ export function Catalogue({
       <Suspense>
         <Address onRead={readAddress} />
       </Suspense>
-      <div className="wrap intro">
-        <h1>
-          Choose your courses{" "}
-          <span className="light">for terms 7, 8 and 9</span>
-        </h1>
-        {chooseProgramme("lg:hidden")}
-      </div>
-
       <PlanStrip
         counts={counts}
+        kind={options.programmes.find(({ code }) => code === programme)?.kind}
         onCourse={setOpenCourse}
         onPlace={choosePlace}
-        onTerm={setOpenTerm}
         selected={selected}
         terms={terms}
       >
-        <search className="wrap search">
-          {chooseProgramme("max-lg:hidden")}
-          <label className="search-field">
-            <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />
-            <input
-              aria-label="Search courses"
-              autoComplete="off"
-              enterKeyHint="search"
-              onChange={(event) => change({ text: event.target.value })}
-              placeholder="Code, name or subject"
-              type="search"
-              value={filters.text}
-            />
-            {filters.text ? (
-              <button
-                aria-label="Clear the search"
-                className="icon-button"
-                onClick={() => change({ text: "" })}
-                type="button"
-              >
-                <XIcon size={18} weight="bold" />
-              </button>
-            ) : null}
-          </label>
-          <Select
-            any="All terms"
-            below
-            className="max-lg:hidden"
-            label="Term"
-            onChange={(term) => change({ term })}
-            options={TERM_OPTIONS}
-            value={query.term}
+        <label className="search-field">
+          <MagnifyingGlassIcon aria-hidden="true" size={20} weight="bold" />
+          <input
+            aria-label="Search courses"
+            autoComplete="off"
+            enterKeyHint="search"
+            id="search"
+            onChange={(event) => change({ text: event.target.value })}
+            placeholder="Code, name or subject"
+            type="search"
+            value={filters.text}
           />
-          <Select
-            any="Both levels"
-            below
-            className="max-lg:hidden"
-            label="Level"
-            onChange={(level) => change({ level })}
-            options={LEVEL_OPTIONS}
-            value={query.level}
-          />
-          <button
-            className="filter-button"
-            onClick={() => setAreFiltersOpen(true)}
-            type="button"
-          >
-            <FadersHorizontalIcon aria-hidden="true" size={20} weight="bold" />
-            Filters{filterCount > 0 ? ` (${filterCount})` : ""}
-          </button>
-        </search>
+          {filters.text ? (
+            <button
+              aria-label="Clear the search"
+              className="icon-button"
+              onClick={() => change({ text: "" })}
+              type="button"
+            >
+              <XIcon size={18} weight="bold" />
+            </button>
+          ) : null}
+        </label>
+        <button
+          className="filter-button"
+          onClick={() => setAreFiltersOpen(true)}
+          type="button"
+        >
+          <FadersHorizontalIcon aria-hidden="true" size={20} weight="bold" />
+          <span className="filter-word">Filters</span>
+          {filterCount > 0 ? ` ${filterCount}` : ""}
+        </button>
       </PlanStrip>
 
-      <div className="wrap browse" ref={list}>
+      <div className="wrap browse" id="courses">
+        <Select
+          any="All programmes"
+          label="Your programme"
+          onChange={(code) => {
+            setProgramme(code);
+            change({ specialisation: null });
+          }}
+          options={options.programmes.map(({ code, kind, name }) => ({
+            group: kind === "master" ? "Master’s programmes" : "Civilingenjör",
+            label: name,
+            value: code,
+          }))}
+          value={programme}
+        />
         <section aria-label="Courses" className="browse-list">
           <div className="list-head">
             <h2 aria-live="polite">
@@ -538,7 +458,6 @@ export function Catalogue({
           query={query}
         />
       </Sheet>
-      {termSheet}
       <CourseSheet
         course={openCourse}
         onClose={() => setOpenCourse(null)}
