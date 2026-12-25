@@ -7,7 +7,8 @@
     --h2: min((100vw - 2rem) * 0.131, 6.25rem);
   }
 
-  .landing h2 {
+  /* Without weight of its own: the opening has another size. */
+  :where(.landing) h2 {
     font-size: var(--h2);
     line-height: 0.95;
   }
@@ -524,10 +525,21 @@
   }
 
   .versus-exam span {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     height: calc(var(--hp) * 2.25rem);
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem 0.625rem;
+    line-height: 1.1;
     color: var(--on-piece);
     background: var(--piece);
+  }
+
+  .versus-exam b {
+    font-family: var(--display);
+    font-size: min(2.25rem, 9.5vw);
+    font-weight: 900;
+    line-height: 0.95;
   }
 
   .versus-term {
@@ -818,6 +830,12 @@
     }
   }
 
+  @media (max-width: 63.99rem) {
+    .one {
+      margin-top: 3rem;
+    }
+  }
+
   @media (min-width: 64rem) {
     .landing {
       --edge: max(2.5rem, (100vw - 100rem) / 2 + 2.5rem);
@@ -958,7 +976,7 @@
     }
 
     .find-pieces span {
-      font-size: min(1.22vw, 1.22rem);
+      font-size: min(1.16vw, 1.2rem);
     }
 
     .find-steps > li:nth-child(2) .find-pieces {
@@ -1061,9 +1079,34 @@
 
     .versus-exam span {
       flex: var(--hp);
-      height: 8rem;
-      padding: 1rem 1.25rem;
+      height: 11rem;
+      padding: 1rem 1.25rem 1.25rem;
       font-size: 1.25rem;
+    }
+
+    .versus-exam b {
+      font-size: min(5vw, 5rem);
+    }
+
+    .landing
+      :is(
+        .one-note,
+        .find-search p,
+        .pair-sum p:not(.pair-number),
+        .pair-words p,
+        .deep .text-link,
+        .hours-words,
+        .hours-rank,
+        .versus-hours,
+        .versus-term,
+        .versus-ways,
+        .ruler-words,
+        .send-friend,
+        .send-print,
+        .ask p,
+        .ending > p
+      ) {
+      font-size: 1.1875rem;
     }
 
     .versus .maybe {

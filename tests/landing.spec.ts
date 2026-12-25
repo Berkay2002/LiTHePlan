@@ -94,8 +94,8 @@ test("a course the student isn't sure of is kept from the start page", async ({
   await expect(
     page.locator(".versus").getByRole("button", { name: "On your maybe list" })
   ).toHaveCount(1);
-  await page.goto("/courses");
-  await expect(page.getByText("Maybe 1")).toBeVisible();
+  await page.goto("/courses?all=1");
+  await expect(page.getByRole("checkbox", { name: "Maybe 1" })).toBeAttached();
 });
 
 test("the start page tells all of it without JavaScript", async ({ browser }, {

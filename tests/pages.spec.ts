@@ -118,6 +118,7 @@ for (const viewport of [undefined, { height: 390, width: 844 }]) {
     await page.waitForTimeout(700);
     await page
       .getByRole("link", { name: "Choose your programme" })
+      .first()
       .click({ timeout: 3000 });
     await expect(page.getByRole("dialog")).toBeVisible();
   });
