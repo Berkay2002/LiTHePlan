@@ -17,11 +17,10 @@ export function ClashNote({ issue }: { issue: ClashIssue }) {
     courses ?? (coursesFailed ? null : expectCourses(plan, programme));
   const ways = known && findWaysOut(plan, issue, known);
   const waiting = courses ? "" : "invisible";
-  const same = issue.courseIds.length > 2 ? "all" : "both";
   return (
     <div className="clash-note">
       <p>
-        <b>Clash.</b> {joinWords(issue.courseIds)} {same} use{" "}
+        <b>Clash.</b> {joinWords(issue.courseIds)} use{" "}
         {describePlaces(issue.places)}.
         {ways?.length === 0 ? (
           <span className={waiting}> No other time for them is free.</span>

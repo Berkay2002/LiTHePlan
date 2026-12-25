@@ -56,10 +56,17 @@
   }
 
   /* ---------- The courses, and choosing one ---------- */
-  .compare-courses li {
+  /* Shared columns: every button is as wide as the widest */
+  .compare-courses {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     column-gap: 0.75rem;
+  }
+
+  .compare-courses li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
     align-items: center;
     padding-block: 0.625rem;
     border-top: 1px solid var(--rule);
@@ -105,7 +112,7 @@
 
   /* A narrow phone, or large text: the name gets the whole width, and the button its own row */
   @container (max-width: 20.5rem) {
-    .compare-courses li {
+    .compare-courses {
       grid-template-columns: minmax(0, 1fr) auto;
     }
 
@@ -128,7 +135,6 @@
 
     .compare .length-words {
       gap: 0 0.5rem;
-      max-width: none;
     }
   }
 
@@ -162,7 +168,7 @@
     /* Whole pixels, or some lines come out thicker than others */
     --pitch: calc(100cqi * var(--each) / var(--most));
     --pitch: round(down, 100cqi * var(--each) / var(--most), 1px);
-    --hour: calc(var(--pitch) / var(--each));
+    --hour: calc(100cqi / var(--most));
     display: grid;
     gap: 1rem;
     margin-top: 1rem;
@@ -181,7 +187,6 @@
     flex-wrap: wrap;
     gap: 0 0.75rem;
     align-items: baseline;
-    max-width: calc(var(--most) * var(--hour));
     margin-bottom: 0.25rem;
   }
 
@@ -197,11 +202,11 @@
 
   .length-hours {
     gap: 0;
+    width: calc(var(--hours) * var(--hour));
   }
 
   .length-hours i {
-    flex: none;
-    width: calc(var(--hours) * var(--hour));
+    flex: 1;
     background: repeating-linear-gradient(
       90deg,
       var(--ink) 0 1px,
@@ -210,6 +215,9 @@
   }
 
   .length-hours i:first-child {
+    /* Whole lines, so that the thin ones go on in step */
+    flex: none;
+    width: round(calc(var(--hours) * var(--hour)), var(--pitch));
     background: repeating-linear-gradient(
       90deg,
       var(--ink) 0 calc(var(--pitch) - 1px),
@@ -229,7 +237,8 @@
 
   .length-part {
     flex: none;
-    width: calc(var(--hours) * var(--hour) - 3px);
+    /* The space after the last piece is no space: the longest course fills the width */
+    width: calc(var(--hours) * (100cqi + 3px) / var(--most) - 3px);
     padding: 0.3125rem 0.5rem;
     overflow: hidden;
     font-size: 0.875rem;
@@ -287,20 +296,63 @@
     color: var(--soft);
   }
 
-  .compare-content .compare-shared {
+  .compare-shared + .compare-shared {
+    margin-top: 1.5rem;
+  }
+
+  .compare-content .compare-shared p {
     margin-top: 0.25rem;
     font-size: 1.375rem;
     font-weight: 300;
     line-height: 1.25;
   }
 
-  .compare-shared li + li {
-    margin-top: 0.5rem;
+  /* ---------- Before anything is chosen ---------- */
+  .compare-examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
   }
 
-  .compare-shared b {
-    font-size: 1rem;
+  .compare-examples a {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    height: 100%;
+    padding-block: 0.25rem;
+  }
+
+  .compare-examples .figure {
+    display: block;
+    /* The figure has a place of its own in the rows of the course list */
+    grid-area: auto;
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+  }
+
+  .compare-examples b {
+    display: block;
+    font-size: 1.375rem;
     font-stretch: 112%;
+    line-height: 1.15;
+  }
+
+  .compare-examples small {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: var(--soft);
+  }
+
+  @media (hover: hover) {
+    .compare-examples a:hover b {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
+    }
   }
 
   .compare-programme .field {
@@ -378,6 +430,19 @@
       font-size: 1.875rem;
     }
 
+    .compare-examples {
+      gap: var(--columns);
+    }
+
+    .compare-examples a {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .compare-examples b {
+      font-size: 2.75rem;
+    }
+
     .compare-terms {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--columns);
@@ -398,11 +463,11 @@
       display: block;
     }
 
-    .compare-terms[data-parts="3"] .compare-chosen {
+    .compare-terms:is([data-parts="3"], [data-parts="6"]) .compare-chosen {
       grid-column: 1 / -1;
     }
 
-    .compare-content .compare-shared {
+    .compare-content .compare-shared p {
       max-width: 40ch;
       font-size: 1.875rem;
       line-height: 1.15;

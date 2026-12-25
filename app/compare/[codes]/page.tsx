@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { ComparePage } from "@/components/compare/compare-page";
-import { describeVerdict, forStudent } from "@/components/compare/words";
+import {
+  asSentence,
+  describeVerdict,
+  forStudent,
+} from "@/components/compare/words";
 import { joinWords } from "@/components/plan/places";
 import { SitePage } from "@/components/site/site-page";
 import removed from "@/data/removed-courses.json";
@@ -36,13 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { robots: { index: false }, title: "Compare courses" };
   }
   const listed = courses.flatMap(({ id }) => listedById.get(id) ?? []);
-  const student = forStudent(listed, null);
-  const { how, title: answer } = describeVerdict(
-    student.courses,
-    student.nameTerm
-  );
+  const answer = asSentence(describeVerdict(forStudent(listed, null)));
   const words = {
-    description: `${courses.map(({ id, name }) => `${id} ${name}`).join(", ")}. ${courses.length > 1 ? `${answer}: ${how}. ` : ""}Hours, examination and content side by side.`,
+    description: `${courses.map(({ id, name }) => `${id} ${name}`).join(", ")}. ${courses.length > 1 ? `${answer}. ` : ""}Hours, examination and content side by side.`,
     title: `${joinWords(courses.map(({ id }) => id))} compared`,
   };
   return {

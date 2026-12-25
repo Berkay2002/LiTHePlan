@@ -84,6 +84,24 @@
     display: none;
   }
 
+  .menu-colours {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .menu-colours button {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--corner);
+  }
+
+  .menu-colours [aria-pressed="true"] {
+    font-weight: 600;
+    box-shadow: inset 0 0 0 2px var(--chosen);
+  }
+
   .site-footer {
     padding-block: 2.5rem max(1.5rem, env(safe-area-inset-bottom));
     border-top: 1px solid var(--rule);
@@ -108,10 +126,10 @@
     text-underline-offset: 0.2em;
   }
 
-  /* On a phone in three columns, so that no link stands alone on a line. */
+  /* On a phone in two columns, so that no link stands alone on a line. */
   .footer-links {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
     gap: 0 0.5rem;
     max-width: 22.5rem;
   }

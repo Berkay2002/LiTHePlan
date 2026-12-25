@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { compareHref, readCompared } from "./compare";
+import {
+  compareHref,
+  groupExams,
+  hasWrittenExam,
+  readCompared,
+} from "./compare";
 
 describe("the address of a comparison", () => {
   it("holds the codes in the order they were given", () => {
@@ -34,5 +39,19 @@ describe("the address of a comparison", () => {
 
   it("says which ones there was no room for", () => {
     expect(readCompared("A1-B2-C3-D4-E5-F6").tooMany).toEqual(["E5", "F6"]);
+  });
+});
+
+describe("the written exam", () => {
+  it("counts one that gives 0 hp, but not a voluntary one", () => {
+    const exam = (name: string) => [
+      { code: "KTR2", credits: 0, grading: "U, 3, 4, 5", name },
+      { code: "UPG2", credits: 6, grading: "U, G", name: "Assignments" },
+    ];
+    expect(hasWrittenExam(exam("Written examination"))).toBe(true);
+    expect(groupExams(exam("Written examination"))).toEqual([
+      { credits: 6, kind: "UPG" },
+    ]);
+    expect(hasWrittenExam(exam("Optional written examination"))).toBe(false);
   });
 });

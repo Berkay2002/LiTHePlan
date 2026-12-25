@@ -1,5 +1,5 @@
 import { doCoursesConflict } from "@/lib/course-conflict-utils";
-import { termsOf, timeKey } from "@/lib/course-occasions";
+import { timeKey } from "@/lib/course-occasions";
 import { listWays, type Way } from "@/lib/course-page";
 import { findRivals } from "@/lib/plan-checks";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
@@ -147,25 +147,67 @@ export interface TermPart<C extends Course> {
   terms: StudyTerm[];
 }
 
-/** Every time the courses are given, laid over each other term by term. Equal terms are folded together. */
-export function foldTerms<C extends Course>(courses: C[]): TermPart<C>[] {
+const foldTerms = <C extends Course>(
+  laid: { term: StudyTerm; ways: Way<C>[] }[]
+): TermPart<C>[] => {
   const parts = new Map<string, TermPart<C>>();
-  for (const term of MASTER_PROGRAM_TERMS) {
-    const here = courses.filter((course) => termsOf(course).includes(term));
-    const key = here
+  for (const { term, ways } of laid) {
+    const courses = ways.map(({ course }) => course);
+    const key = courses
       .map((course) => `${course.id} ${timeKey(course, term)}`)
       .join();
-    if (here.length === 0) {
-      continue;
-    }
     const same = parts.get(key);
     if (same) {
       same.terms.push(term);
     } else {
-      parts.set(key, { courses: here, terms: [term] });
+      parts.set(key, { courses, terms: [term] });
     }
   }
   return [...parts.values()];
+};
+
+/**
+ * The courses laid over each other term by term, at the times the answer means: `ways` of `placeTogether`.
+ * When all can be taken, `answer` holds no clash, and `against` the terms where they can't stand all at once.
+ */
+export function drawTerms<C extends Course>(
+  courses: C[]
+): { against: TermPart<C>[]; answer: TermPart<C>[] } {
+  const together = placeTogether(courses);
+  const laid = MASTER_PROGRAM_TERMS.map((term) => {
+    const choices = courses.flatMap((course) => {
+      const here = listWays(course).filter((way) => way.term === term);
+      const chosen = here.filter(({ offering }) =>
+        together.ways.some((way) => way.offering === offering)
+      );
+      return here.length > 0 ? [chosen.length > 0 ? chosen : here] : [];
+    });
+    const [ways] = combine(choices).sort(
+      (a, b) => findClashingPairs(a).length - findClashingPairs(b).length
+    );
+    return { term, ways };
+  }).filter(({ ways }) => ways.length > 0);
+
+  if (!isPossible(together)) {
+    return { against: [], answer: foldTerms(laid) };
+  }
+  const isAgainst = ({ ways }: (typeof laid)[number]) =>
+    findClashingPairs(ways).length > 0;
+  return {
+    against: foldTerms(laid.filter(isAgainst)),
+    answer: foldTerms(
+      laid
+        .map((part) =>
+          isAgainst(part)
+            ? {
+                ...part,
+                ways: together.ways.filter(({ term }) => term === part.term),
+              }
+            : part
+        )
+        .filter(({ ways }) => ways.length > 0)
+    ),
+  };
 }
 
 export interface Split {
@@ -213,3 +255,7 @@ export function groupExams(modules: ExamModule[]): ExamPart[] {
     (kind) => ({ credits: credits.get(kind) ?? 0, kind })
   );
 }
+
+/** Whether the university itself counts a written exam. It can give 0 hp, and then `groupExams` has no part for it. */
+export const hasWrittenExam = (modules: ExamModule[]): boolean =>
+  toExamination(modules).includes("TEN");

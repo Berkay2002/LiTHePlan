@@ -82,11 +82,10 @@ export function SiteMenu({
       </ul>
       <fieldset className="field">
         <legend>Colours</legend>
-        <div className="choices">
+        <div className="menu-colours">
           {THEMES.map(({ label, value }) => (
             <button
               aria-pressed={theme === value}
-              className="choice"
               key={value}
               onClick={() => setTheme(value)}
               type="button"

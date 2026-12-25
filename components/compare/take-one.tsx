@@ -24,6 +24,7 @@ export function TakeOne({
   const { add, plan, programme, remove, termOf } = useFreshPlan();
   const nameTerm = (term: MasterProgramTerm) =>
     termNumber(term, kindOf(programme ?? (forMasters ? "6M" : "6C")));
+  // The same rule as the page's answer: without a programme, no term that only master's programmes have
   const course = forProgramme(listed, programme);
   const { id } = course;
   const inTerm = termOf(id);

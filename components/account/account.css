@@ -418,8 +418,7 @@
     .entrance-form + .entrance-plan {
       grid-row: 2;
       grid-column: 1;
-      align-self: end;
-      padding-top: 3rem;
+      padding-top: 4rem;
     }
 
     .account-page {

@@ -75,7 +75,7 @@ test("two courses in the same block clash: said in the list and in the plan", as
   await me.openPlan();
   await me.expectShown({ 8: ["TSBK07", "TSKS36"] });
   await expect(page.getByRole("main")).toContainText(
-    "TSBK07 and TSKS36 both use period 1, block 4."
+    "TSBK07 and TSKS36 use period 1, block 4."
   );
 });
 

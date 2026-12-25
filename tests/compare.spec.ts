@@ -9,7 +9,10 @@ const saved = (page: Page) =>
 test("says whether courses can be taken together", async ({ page }) => {
   for (const [codes, words] of [
     ["TDDE01-TBMI26", "Both fit TDDE01 in term 7 or 9, TBMI26 in term 8"],
-    ["TDDD04-TDTS08", "Both fit TDDD04 in term 9, TDTS08 in term 7"],
+    [
+      "TDDD04-TDTS08",
+      "Both fit, in different terms TDTS08 in term 7, TDDD04 in term 9",
+    ],
     [
       "TDDC17-TNM096",
       "Only one counts in the same degree, says the university",
@@ -51,7 +54,7 @@ test("adds a course, takes one out, and chooses one into the plan", async ({
     .getByRole("link", { name: "Take TDDE01 out of the comparison" })
     .click();
   await expect(page).toHaveURL(/\/compare\/TBMI26-TSBB34$/);
-  await expect(answer(page)).toHaveText("Both fit both in term 8");
+  await expect(answer(page)).toHaveText("Both fit in term 8");
 
   await page.getByRole("button", { name: "Add to term 8: TBMI26" }).click();
   await expect(page.getByText("In your plan, term 8")).toBeVisible();
@@ -59,6 +62,25 @@ test("adds a course, takes one out, and chooses one into the plan", async ({
   expect(await saved(page)).toContain("TBMI26");
   await page.getByRole("button", { name: "Remove TBMI26 from term 8" }).click();
   await expect.poll(() => saved(page)).not.toContain("TBMI26");
+});
+
+test("offers no term that only master’s programmes have, without a programme", async ({
+  page,
+}) => {
+  await page.goto("/compare/TDDD04-TDTS08");
+  await expect(
+    page.getByRole("button", { name: "Add to term 7: TDTS08" })
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 2, name: /term/i })
+  ).toHaveText(["Term 7", "Term 9", "Not both in term 7"]);
+});
+
+test("shows what it answers before anything is chosen", async ({ page }) => {
+  await page.goto("/compare");
+  await page.getByRole("link", { name: /They clash/ }).click();
+  await expect(page).toHaveURL(/\/compare\/TDDD48-TDDE41$/);
+  await expect(answer(page)).toHaveText("They clash every time they are given");
 });
 
 test("asks for the term when a course has several", async ({ page }) => {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SitePage } from "@/components/site/site-page";
 import { listedCourses } from "@/lib/catalogue";
 import "@/components/courses/courses.css";
+import "./letters.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/courses/all" },
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 const courses = [...listedCourses].sort((a, b) => a.name.localeCompare(b.name));
+const letterOf = ({ name }: { name: string }) => name[0].toUpperCase();
+const letters = [...new Set(courses.map(letterOf))];
 
 /** Every course as a plain link, for a visitor without JavaScript: the planner's search and list need it. A page of its own, since the planner would send all 545 to everybody. */
 export default function AllCourses() {
@@ -20,15 +23,23 @@ export default function AllCourses() {
         <h1>
           {courses.length} courses <span className="light">by name</span>
         </h1>
+        <nav aria-label="First letter" className="letters">
+          {letters.map((letter) => (
+            <a href={`#letter-${letter}`} key={letter}>
+              {letter}
+            </a>
+          ))}
+        </nav>
         <ul className="all-courses">
-          {courses.map(({ id, name }, index) => {
-            const letter = name[0].toUpperCase();
+          {courses.map((course, index) => {
+            const { id, name } = course;
+            const letter = letterOf(course);
+            const isFirst =
+              index === 0 || letterOf(courses[index - 1]) !== letter;
             return (
-              <li key={id}>
+              <li id={isFirst ? `letter-${letter}` : undefined} key={id}>
                 <span aria-hidden="true" className="programme-letter">
-                  {courses[index - 1]?.name[0].toUpperCase() === letter
-                    ? ""
-                    : letter}
+                  {isFirst ? letter : ""}
                 </span>
                 <Link
                   className="programme"
