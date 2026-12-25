@@ -229,6 +229,7 @@
   /* ---------- The plan page: title and sums ---------- */
   .plan {
     min-height: 100svh;
+    container: plan / inline-size;
   }
 
   .plan-head {
@@ -874,129 +875,132 @@
   }
 
   /* ---------- Computer ---------- */
+  /* Asks the page's own rem as well: with large text three columns would leave no room for the words in the pieces. */
   @media (min-width: 64rem) {
-    .plan-head {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 var(--columns);
-      padding-block: 1.25rem 2rem;
-    }
+    @container plan (min-width: 62rem) {
+      .plan-head {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 var(--columns);
+        padding-block: 1.25rem 2rem;
+      }
 
-    .plan-title {
-      flex-direction: column;
-      row-gap: 1.25rem;
-      align-items: flex-start;
-      justify-content: flex-start;
-    }
+      .plan-title {
+        flex-direction: column;
+        row-gap: 1.25rem;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
 
-    .sums {
-      grid-template-columns: subgrid;
-      grid-column: 2 / -1;
-      gap: 0 var(--columns);
-    }
+      .sums {
+        grid-template-columns: subgrid;
+        grid-column: 2 / -1;
+        gap: 0 var(--columns);
+      }
 
-    /* Under the title, where the button comes. */
-    [data-plan="saved"] .plan[data-waiting] .plan-reading {
-      top: 4.75rem;
-      grid-row: auto;
-    }
+      /* Under the title, where the button comes. */
+      [data-plan="saved"] .plan[data-waiting] .plan-reading {
+        top: 4.75rem;
+        grid-row: auto;
+      }
 
-    .plan-lead {
-      grid-column: 2 / -1;
-      padding-top: 1rem;
-    }
+      .plan-lead {
+        grid-column: 2 / -1;
+        padding-top: 1rem;
+      }
 
-    .sum {
-      font-size: min(1.125rem, 2.4vw);
-    }
+      .sum {
+        font-size: min(1.125rem, 2.4vw);
+      }
 
-    .sum-total b,
-    .sum-parts .sum-advanced b {
-      min-width: 0;
-      font-size: min(6vw, 5.5rem);
-      line-height: 0.85;
-      letter-spacing: -0.03em;
-    }
+      .sum-total b,
+      .sum-parts .sum-advanced b {
+        min-width: 0;
+        font-size: min(6vw, 5.5rem);
+        line-height: 0.85;
+        letter-spacing: -0.03em;
+      }
 
-    .sum-area {
-      margin-top: 1rem;
-    }
+      .sum-area {
+        margin-top: 1rem;
+      }
 
-    .sum-pieces {
-      display: grid;
-      gap: 3px;
-      margin-top: 1rem;
-    }
+      .sum-pieces {
+        display: grid;
+        gap: 3px;
+        margin-top: 1rem;
+      }
 
-    .sum-pieces span {
-      height: 1rem;
-      overflow: hidden;
-      border-radius: 2px;
-    }
+      .sum-pieces span {
+        height: 1rem;
+        overflow: hidden;
+        border-radius: 2px;
+      }
 
-    .sum-pieces [data-kind="solid"],
-    .sum-pieces i {
-      background: var(--piece);
-    }
+      .sum-pieces [data-kind="solid"],
+      .sum-pieces i {
+        background: var(--piece);
+      }
 
-    .sum-pieces i {
-      display: block;
-      height: 100%;
-    }
+      .sum-pieces i {
+        display: block;
+        height: 100%;
+      }
 
-    .sum-pieces [data-kind="open"] {
-      background: var(--sheet);
-      box-shadow: inset 0 0 0 1.5px var(--ink);
-    }
+      .sum-pieces [data-kind="open"] {
+        background: var(--sheet);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
 
-    .sum-pieces [data-kind="gap"] {
-      border-radius: 0;
-      box-shadow: inset 0 -1px 0 var(--rule);
-    }
+      .sum-pieces [data-kind="gap"] {
+        border-radius: 0;
+        box-shadow: inset 0 -1px 0 var(--rule);
+      }
 
-    /* Under the same three columns as the terms. */
-    .plan-notes {
-      max-width: none;
-    }
+      /* Under the same three columns as the terms. */
+      .plan-notes {
+        max-width: none;
+      }
 
-    .plan-notes ul {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem var(--columns);
-    }
+      .plan-notes ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem var(--columns);
+      }
 
-    .plan-notes li + li {
-      margin-top: 0;
-    }
+      .plan-notes li + li {
+        margin-top: 0;
+      }
 
-    .plan-foot {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 var(--columns);
-    }
+      .plan-foot {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 var(--columns);
+      }
 
-    .plan-actions {
-      justify-content: flex-end;
-      justify-self: end;
-    }
+      .plan-actions {
+        justify-content: flex-end;
+        justify-self: end;
+      }
 
-    /* Three terms on the same lines, so that a place that grows in one grows in all. */
-    .plan-terms {
-      grid-template-rows: auto auto auto repeat(4, minmax(6.25rem, auto)) auto;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3px var(--columns);
-      padding-top: 0;
-    }
+      /* Three terms on the same lines, so that a place that grows in one grows in all. */
+      .plan-terms {
+        grid-template-rows: auto auto auto repeat(4, minmax(6.25rem, auto)) auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px var(--columns);
+        padding-top: 0;
+      }
 
-    .plan-term {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-row: 1 / span 8;
-    }
+      .plan-term {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-row: 1 / span 8;
+      }
 
-    .plan-term .large {
-      grid-template-rows: subgrid [names] [b1] [b2] [b3] [b4] [b5];
-      grid-row: 3 / span 6;
+      .plan-term .large {
+        grid-template-rows: subgrid [names] [b1] [b2] [b3] [b4] [b5];
+        grid-row: 3 / span 6;
+      }
     }
   }
 }
