@@ -1,0 +1,906 @@
+@layer components {
+  .course {
+    padding-bottom: 4rem;
+  }
+
+  /* ---------- What it is, and when ---------- */
+  .course-first {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 0.75rem 1.5rem;
+  }
+
+  .course-head h1 {
+    display: grid;
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  .course-code {
+    font-size: min(4.25rem, 19vw);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+
+  .course-name {
+    font-size: min(1.875rem, 9vw);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .course-sv {
+    margin-top: 0.375rem;
+    color: var(--soft);
+  }
+
+  .course-aside {
+    margin-top: 0.875rem;
+  }
+
+  .course-worth {
+    font-size: 1.125rem;
+  }
+
+  .course-worth b {
+    margin-right: 0.375em;
+    font-stretch: 112%;
+  }
+
+  .course-taught {
+    color: var(--soft);
+  }
+
+  .ways {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .ways-yours {
+    min-height: 1.4em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .course-first:not([data-several]) .ways-yours {
+    order: 1;
+  }
+
+  .way {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .way-figure {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .way-head {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .way-head span {
+    margin-left: 0.25em;
+    font-size: 1rem;
+    font-weight: 400;
+    font-stretch: 100%;
+  }
+
+  .way-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* At the foot, so that the buttons of terms side by side stand in one line. */
+  .way-text .button {
+    margin-top: auto;
+  }
+
+  .way-text p {
+    line-height: 1.3;
+  }
+
+  .way-standing {
+    min-height: 1.3em;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .way-standing a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ---------- A term with one course in it ---------- */
+  .time-board {
+    --place: 3.25rem;
+    --seam: min(1.25rem, 5vw);
+    --row-seam: 3px;
+    display: grid;
+    grid-template-rows: auto repeat(4, minmax(var(--place), auto));
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--row-seam) var(--seam);
+    container-type: inline-size;
+  }
+
+  .time-period,
+  .time-block {
+    font-size: min(0.875rem, 5.5cqi);
+    line-height: 1.25;
+    color: var(--soft);
+  }
+
+  .time-period {
+    grid-row: 1;
+    padding-bottom: 0.25rem;
+  }
+
+  .time-block {
+    grid-column: 1;
+    padding-top: 0.375rem;
+  }
+
+  .time-corner {
+    display: none;
+    grid-row: 1;
+    padding-top: 0;
+  }
+
+  .time-gap {
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .time-slab {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: var(--place);
+    padding: 0.375rem min(0.5rem, 3cqi);
+    line-height: 1.1;
+    border-radius: var(--corner);
+  }
+
+  .time-slab-solid {
+    color: var(--on-piece);
+    background: var(--piece);
+  }
+
+  .time-slab-open {
+    color: var(--ink);
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  .time-slab b {
+    font-size: min(1.5rem, 8.4cqi);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+  }
+
+  .time-slab span {
+    font-size: min(0.875rem, 5.5cqi);
+  }
+
+  .time-loose {
+    grid-row: 6;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .time-rival {
+    display: grid;
+    align-content: start;
+    padding: 0.375rem 0.5rem;
+    overflow: hidden;
+    font-size: min(1rem, 5cqi);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    background: var(--taken);
+    border-radius: var(--corner);
+  }
+
+  .dark .time-rival {
+    color: var(--on-clash);
+  }
+
+  /* Two in one place: they share its width, so that neither lies on the other. */
+  .time-slab[data-half] {
+    margin-right: 45%;
+  }
+
+  .time-rival[data-half] {
+    margin-left: calc(55% + 3px);
+  }
+
+  .time-slab[data-clash],
+  .time-rival[data-clash] {
+    color: var(--on-clash);
+    background: var(--clash);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .time-board[data-pressed] .time-slab {
+      animation: time-press 260ms var(--ease-out);
+    }
+
+    .time-board[data-pressed] .time-slab ~ .time-slab {
+      animation-delay: 60ms;
+      animation-fill-mode: backwards;
+    }
+  }
+
+  @keyframes time-press {
+    from {
+      transform: translateY(-0.625rem);
+    }
+  }
+
+  /* The bracket between two pieces of one course: thin, with air on both sides. */
+  .time-step {
+    position: relative;
+    grid-row: 2 / span 4;
+    grid-column: 2 / span 2;
+    justify-self: center;
+    width: var(--seam);
+  }
+
+  .time-step i {
+    position: absolute;
+    top: calc((var(--start) + 0.5) * 25% - 1px);
+    left: 0;
+    width: 100%;
+    height: calc(var(--rows) * 25% + 2px);
+  }
+
+  .time-step i::before,
+  .time-step i::after {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    content: "";
+    border: 0 solid var(--ink);
+  }
+
+  .time-step i::before {
+    left: 0;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+  }
+
+  .time-step i::after {
+    right: 0;
+    border-top-width: 2px;
+  }
+
+  .time-step i[data-down]::before {
+    border-top-width: 2px;
+    border-bottom-width: 0;
+  }
+
+  .time-step i[data-down]::after {
+    border-top-width: 0;
+    border-bottom-width: 2px;
+  }
+
+  /* ---------- The parts below ---------- */
+  .course-part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    align-content: start;
+    padding-block: 1.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .course-part > h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .course-text {
+    max-width: 65ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .course-lead {
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .course-text p + p {
+    margin-top: 0.375rem;
+  }
+
+  .course-text [data-point] {
+    padding-left: 0.5em;
+    text-indent: -0.5em;
+  }
+
+  .course-text .course-lead + p {
+    margin-top: 0.75rem;
+  }
+
+  .course-text summary {
+    width: fit-content;
+    padding-block: 0.625rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .course-text summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .course-text details[open] summary {
+    display: none;
+  }
+
+  /* Codes of which one can count, as large as the page's own */
+  .either {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .either li {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .either-code {
+    width: fit-content;
+    font-size: 2rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1.15;
+  }
+
+  b.either-code {
+    font-weight: 700;
+  }
+
+  a.either-code {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  /* The course cut into its exam parts: every part as tall as its credits. */
+  .parts {
+    display: grid;
+    gap: 3px;
+  }
+
+  .parts li {
+    display: grid;
+    grid-template-columns: minmax(min-content, 38%) minmax(0, 1fr);
+    gap: 1rem;
+    min-height: max(3.25rem, var(--credits) * var(--hp));
+  }
+
+  .parts-slab {
+    display: block;
+    padding: 0.375rem 0.625rem;
+    font-size: 1.375rem;
+    font-stretch: 112%;
+    line-height: 1.2;
+    white-space: nowrap;
+    border-radius: 0;
+  }
+
+  .parts li:first-child .parts-slab {
+    border-radius: var(--corner) var(--corner) 0 0;
+  }
+
+  .parts li:last-child .parts-slab {
+    border-radius: 0 0 var(--corner) var(--corner);
+  }
+
+  .parts [data-empty] .parts-slab {
+    font-weight: 300;
+    color: var(--ink);
+    background: none;
+    border-radius: 0;
+    box-shadow: inset 0 -1px 0 var(--rule);
+  }
+
+  .parts-name {
+    padding-block: 0.375rem;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .parts-name small {
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .parts-note {
+    margin-top: 0.75rem;
+  }
+
+  .programmes > li {
+    display: grid;
+    gap: 0.5rem 3.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .programmes-part {
+    color: var(--soft);
+  }
+
+  .programmes-part [data-ecv^="C"] {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .programmes-names {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .programmes-names li + li {
+    margin-top: 0.25rem;
+  }
+
+  .programmes-note {
+    max-width: 65ch;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  .parts-only {
+    margin-top: 0.25rem;
+    color: var(--soft);
+  }
+
+  /* The same term again, with names standing in the gaps */
+  .beside-part > h2 span {
+    font-weight: 300;
+  }
+
+  .beside {
+    display: grid;
+    grid-template-rows: auto repeat(4, minmax(5.25rem, auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+  }
+
+  .beside-places {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    grid-row: 2 / -1;
+    grid-column: 1 / -1;
+  }
+
+  .beside a {
+    display: block;
+    height: 100%;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .beside b {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1.2;
+  }
+
+  .beside-places .beside-own {
+    padding: 0.5rem 0.625rem;
+    margin-top: 2px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1.2;
+    border-radius: var(--corner);
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: min(7.5rem, 40%) minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    color: var(--soft);
+  }
+
+  .course-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .beside a:hover b,
+    .either a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  /* ---------- A course that was here ---------- */
+  .gone {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 0.75rem;
+  }
+
+  .gone h1 {
+    display: grid;
+    font-weight: 300;
+    text-wrap: balance;
+  }
+
+  .gone .course-code {
+    font-weight: 300;
+  }
+
+  .gone[data-struck] .course-code {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .gone-why {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .gone-why p:first-child {
+    max-width: 34ch;
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .gone > .button {
+    justify-self: start;
+  }
+
+  .gone-next {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: space-between;
+    padding: 0.875rem 1rem;
+    color: var(--on-piece);
+    background: var(--piece);
+    border-radius: var(--corner);
+  }
+
+  .gone-next b {
+    font-size: min(3.25rem, 14vw);
+    font-weight: 700;
+    font-stretch: 112%;
+    line-height: 1;
+  }
+
+  .gone-next span {
+    font-size: 1.125rem;
+  }
+
+  /* ---------- Several ways, on a phone: a small figure beside the words ---------- */
+  @media (max-width: 47.99rem) {
+    .ways:not([data-count="1"]) .way {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0.5rem 1.25rem;
+    }
+
+    .ways:not([data-count="1"]) .way-figure {
+      display: contents;
+    }
+
+    .ways:not([data-count="1"]) .way-head {
+      grid-column: 1 / -1;
+    }
+
+    .ways:not([data-count="1"]) .time-board {
+      --place: 1.75rem;
+      --seam: 0.5rem;
+      grid-template-rows: 0 repeat(4, var(--place));
+      grid-template-columns: 0 repeat(2, minmax(0, 1fr));
+      align-self: start;
+      margin-top: calc(-1 * var(--row-seam));
+      margin-left: calc(-1 * var(--seam));
+    }
+
+    .ways:not([data-count="1"]) .time-board :is(.time-period, .time-block),
+    .ways:not([data-count="1"]) .time-board :is(.time-slab, .time-rival) > * {
+      display: none;
+    }
+
+    .ways:not([data-count="1"]) .time-rival {
+      font-size: 0;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .ways {
+      gap: 2.5rem;
+    }
+
+    .ways[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ways[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ways:not([data-count="1"]) .way {
+      grid-template-rows: auto 1fr;
+    }
+
+    .ways:not([data-count="1"]) .time-block:not(.time-corner) span {
+      display: none;
+    }
+
+    .ways:not([data-count="1"]) .time-corner {
+      display: block;
+    }
+
+    .ways:not([data-count="1"]) .time-slab:not([data-half]) b {
+      font-size: min(2.25rem, 8.4cqi);
+    }
+
+    /* The drawing says it; only words that add something are left to see. */
+    .way-time {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .course-code {
+      font-size: 6rem;
+    }
+
+    .course-name {
+      font-size: 2.75rem;
+    }
+
+    .course-sv {
+      font-size: 1.125rem;
+    }
+
+    .beside b {
+      font-size: 1.5rem;
+    }
+
+    .beside a {
+      font-size: 1rem;
+    }
+
+    .programmes > li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .programmes-names:has(li:nth-child(4)) {
+      columns: 2;
+      column-gap: 2rem;
+    }
+
+    .programmes-names li {
+      break-inside: avoid;
+    }
+
+    .either {
+      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .beside {
+      grid-template-rows: auto repeat(4, minmax(3.5rem, auto));
+    }
+
+    .beside a {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-items: baseline;
+    }
+
+    .beside a b {
+      flex: 0 0 5em;
+    }
+  }
+
+  /* Half a place holds a code of half the size. */
+  .way .time-slab[data-half] b {
+    font-size: min(1.375rem, 4.4cqi);
+  }
+
+  @media (min-width: 64rem) {
+    .gone {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4rem 3.5rem;
+      padding-block: 1.25rem 4rem;
+    }
+
+    .gone h1 {
+      grid-column: 1 / -1;
+    }
+
+    .gone-why p:first-child {
+      font-size: 1.75rem;
+    }
+
+    .gone:not(:has(.gone-next)) {
+      row-gap: 2.5rem;
+    }
+
+    .gone:not(:has(.gone-next)) > * {
+      grid-column: 1 / -1;
+    }
+
+    .gone:not(:has(.gone-next)) p {
+      max-width: 60ch;
+    }
+
+    .gone-next {
+      grid-row: 2;
+      grid-column: 2;
+      min-height: 12rem;
+    }
+
+    .gone .course-code {
+      font-size: clamp(6rem, 11.5vw, 11.5rem);
+    }
+
+    .gone-next b {
+      font-size: 5rem;
+    }
+
+    .course-first:not([data-several]),
+    .course-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 0 3.5rem;
+    }
+
+    .course-first {
+      padding-block: 1.25rem 2.5rem;
+    }
+
+    /* One way only: the drawing to the right, what you can do with it under the name. */
+    .course-first:not([data-several]) {
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .ways[data-count="1"],
+    .ways[data-count="1"] .way {
+      display: contents;
+    }
+
+    .ways[data-count="1"] .way-figure {
+      grid-row: 1 / -1;
+      grid-column: 2;
+    }
+
+    .ways[data-count="1"] .way-text {
+      grid-row: 3;
+      grid-column: 1;
+      align-self: end;
+      width: min(100%, 22rem);
+    }
+
+    .course-first:not([data-several]) .ways-yours {
+      grid-row: 2;
+      grid-column: 1;
+      margin-top: 1rem;
+    }
+
+    /* Several ways: the code printed across the page, the terms side by side under it. */
+    [data-several] .course-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 3.5rem;
+    }
+
+    [data-several] :is(.course-head h1, .course-sv) {
+      grid-column: 1;
+    }
+
+    [data-several] .course-aside {
+      grid-row: 1;
+      grid-column: 2;
+      align-self: start;
+      max-width: 22rem;
+      margin-top: 0.5rem;
+    }
+
+    .course-main {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .course-part {
+      padding-block: 2.25rem;
+    }
+
+    .course-part > h2 {
+      font-size: 1.5rem;
+    }
+
+    .course-code {
+      font-size: clamp(5rem, 7.6vw, 7.75rem);
+    }
+
+    [data-several] .course-code {
+      font-size: clamp(6rem, 11.5vw, 11.5rem);
+    }
+
+    .course-name {
+      font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+    }
+
+    .course-lead {
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .time-board {
+      --place: 6rem;
+    }
+
+    [data-several] .time-board {
+      --place: 4.5rem;
+    }
+
+    .beside-places .beside-own,
+    .beside b {
+      font-size: 1.75rem;
+    }
+
+    .ways[data-count="1"] .time-slab {
+      padding: 0.625rem 0.75rem;
+    }
+
+    .ways[data-count="1"] .time-slab:not([data-half]) b {
+      font-size: min(3.25rem, 7.4cqi);
+    }
+
+    .ways[data-count="1"] .time-slab span {
+      font-size: 1.125rem;
+    }
+  }
+}

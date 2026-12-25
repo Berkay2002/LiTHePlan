@@ -63,7 +63,7 @@ export function NothingFound({
           </button>
         ) : null}
         <button className="text-link" onClick={onReset} type="button">
-          Start again
+          Clear search and filters
         </button>
       </div>
     </div>
