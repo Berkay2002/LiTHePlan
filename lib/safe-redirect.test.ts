@@ -18,11 +18,12 @@ describe("getSafeRedirectPath", () => {
     expect(getSafeRedirectPath(next, ORIGIN)).toBe(path);
   });
 
-  it.each(["@evil.example", ".evil.example", ":pw@evil.example"])(
-    "keeps the visitor on this site for %j",
-    (next) => {
-      const target = `${ORIGIN}${getSafeRedirectPath(next, ORIGIN)}`;
-      expect(new URL(target).origin).toBe(ORIGIN);
-    }
-  );
+  it.each([
+    "@evil.example",
+    ".evil.example",
+    ":pw@evil.example",
+  ])("keeps the visitor on this site for %j", (next) => {
+    const target = `${ORIGIN}${getSafeRedirectPath(next, ORIGIN)}`;
+    expect(new URL(target).origin).toBe(ORIGIN);
+  });
 });
