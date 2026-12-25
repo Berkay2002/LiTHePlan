@@ -12,6 +12,8 @@ describe("getSafeRedirectPath", () => {
     ["/\\evil.example", "/"],
     ["javascript:alert(1)", "/"],
     ["http://", "/"],
+    ["blob:https://litheplan.vercel.app/x", "/"],
+    ["/.//evil.example", "/"],
   ])("turns %j into %j", (next, path) => {
     expect(getSafeRedirectPath(next, ORIGIN)).toBe(path);
   });

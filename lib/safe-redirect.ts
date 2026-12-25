@@ -7,7 +7,8 @@ export function getSafeRedirectPath(
     return "/";
   }
   const url = new URL(next, origin);
-  return url.origin === origin
+  // One slash exactly: blob: addresses report this origin too, and "//host" is another site
+  return url.origin === origin && /^\/(?!\/)/.test(url.pathname)
     ? `${url.pathname}${url.search}${url.hash}`
     : "/";
 }
