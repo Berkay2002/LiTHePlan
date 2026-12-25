@@ -1,3 +1,6 @@
+// First: the order of the layers is set here, and every other stylesheet joins them
+import "./globals.css";
+
 import type { Metadata, Viewport } from "next";
 import { AccountRoot } from "@/components/account/account-root";
 import { Finder } from "@/components/courses/finder";
@@ -11,7 +14,6 @@ import { Toaster } from "@/components/ui/toast";
 import { catalogue } from "@/lib/catalogue";
 import { GROUND, SITE_URL } from "@/lib/site";
 import { anek } from "./fonts";
-import "./globals.css";
 
 const MASTER_CODES = catalogue.programmes
   .filter(({ kind }) => kind === "master")
