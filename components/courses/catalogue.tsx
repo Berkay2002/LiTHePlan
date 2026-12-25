@@ -31,9 +31,13 @@ import { useCatalogue } from "./use-catalogue";
 import "./courses.css";
 
 // `loading` gives a boundary: without it React can finish nothing on the page until the script is here, and every
-// letter typed meanwhile is lost.
+// letter typed meanwhile is lost. If the script never comes, the page goes on without these.
 const FilterSelects = dynamic(
-  () => import("./filter-selects").then((module) => module.FilterSelects),
+  () =>
+    import("./filter-selects").then(
+      (module) => module.FilterSelects,
+      () => () => null
+    ),
   { loading: () => null }
 );
 

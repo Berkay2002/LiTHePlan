@@ -4,7 +4,11 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 const FinderSheet = dynamic(
-  () => import("./finder-sheet").then((module) => module.FinderSheet),
+  () =>
+    import("./finder-sheet").then(
+      (module) => module.FinderSheet,
+      () => () => null
+    ),
   { loading: () => null }
 );
 
