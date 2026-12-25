@@ -290,6 +290,19 @@ export function createAccountSync({
     }
   };
 
+  /** What this browser's plan and that account have agreed on, if anything. */
+  const linkOf = (user: AccountUser): Link | null => {
+    const link = readLink();
+    const { plan, unreadable } = store.getSnapshot();
+    return link?.userId === user.id && link.planId === plan.id && !unreadable
+      ? link
+      : null;
+  };
+
+  /** Known without asking the account: is there something here that it hasn't confirmed? */
+  const isUnsaved = (user: AccountUser): boolean =>
+    planKey(store.getSnapshot().plan) !== (linkOf(user)?.base ?? EMPTY);
+
   const writeLink = (link: Link | null) => {
     linkInMemory = null;
     try {
@@ -392,7 +405,9 @@ export function createAccountSync({
       return true;
     }
     if (state.status !== "ask") {
-      publish({ status: state.unsaved ? "saving" : "loading" });
+      publish({
+        status: state.unsaved && linkOf(user) ? "saving" : "loading",
+      });
     }
     const row = await cloud.load(user.id);
     if (!isCurrent(user)) {
@@ -409,13 +424,9 @@ export function createAccountSync({
     }
     // From here to the first write nothing waits, so nobody can change the plan in between
     store.refresh();
-    const { plan: mine, unreadable } = store.getSnapshot();
+    const { plan: mine } = store.getSnapshot();
     const theirs = known ?? null;
-    const stored = readLink();
-    const link =
-      stored?.userId === user.id && stored.planId === mine.id && !unreadable
-        ? stored
-        : null;
+    const link = linkOf(user);
 
     switch (decide(planKey(mine), link, theirs)) {
       case "same":
@@ -440,16 +451,10 @@ export function createAccountSync({
   const fail = (user: AccountUser, error: unknown) => {
     isWanted = false;
     known = undefined;
-    const link = readLink();
-    const { plan } = store.getSnapshot();
-    const key = planKey(plan);
     publish({
       problem: error instanceof UnreadablePlan ? "unreadable" : "unreachable",
       status: "problem",
-      unsaved:
-        link?.userId === user.id && link.planId === plan.id
-          ? key !== link.base
-          : key !== EMPTY,
+      unsaved: isUnsaved(user),
     });
     clearTimeout(retry);
     retry = setTimeout(sync, RETRY_MS[Math.min(failures, RETRY_MS.length - 1)]);
@@ -566,7 +571,9 @@ export function createAccountSync({
       failures = 0;
       misses = 0;
       state = ACCOUNT_OFF;
-      publish(user ? { status: "loading", user } : {});
+      publish(
+        user ? { status: "loading", unsaved: isUnsaved(user), user } : {}
+      );
       sync();
     },
 

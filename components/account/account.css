@@ -2,12 +2,13 @@
   /* ---------- The way in ---------- */
   .entrance {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding-block: 1.25rem 4rem;
   }
 
   .entrance-title {
-    font-size: 2.75rem;
+    font-size: min(2.75rem, 11vw);
   }
 
   .entrance-about p {
@@ -201,6 +202,7 @@
   /* ---------- The account ---------- */
   .account-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 1.25rem 4rem;
   }
