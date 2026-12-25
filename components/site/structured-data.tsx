@@ -1,59 +1,25 @@
-"use client";
+import { SITE_URL } from "@/lib/site";
 
+const data = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  applicationCategory: "EducationalApplication",
+  description:
+    "Unofficial course planner for engineering students at Linköping University. Not affiliated with the university.",
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  name: "LiTHePlan",
+  offers: { "@type": "Offer", price: 0, priceCurrency: "SEK" },
+  operatingSystem: "Any",
+  url: SITE_URL,
+};
+
+/** What the site is, for search engines. */
 export default function StructuredData() {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || "https://litheplan.vercel.app";
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${baseUrl}/#website`,
-        name: "LiTHePlan",
-        url: baseUrl,
-        description:
-          "Unofficial student-created course planning tool for Linköping University students. Not affiliated with or sponsored by Linköping University.",
-        creator: {
-          "@type": "Person",
-          name: "Student Developer",
-          alumniOf: {
-            "@type": "EducationalOrganization",
-            name: "Linköping University",
-          },
-        },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${baseUrl}/?search={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
-        disclaimer:
-          "This is an unofficial student project. Course data is read from studieinfo.liu.se and may not reflect the latest changes. Always verify with official Linköping University sources.",
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${baseUrl}/#courselist`,
-        name: "Linköping University Course Catalog",
-        description:
-          "Master's level courses for Linköping University civil engineering students",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Course Pages",
-            url: `${baseUrl}/course/`,
-          },
-        ],
-      },
-    ],
-  };
-
   return (
     <script
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: React would escape the quotes, and nothing in it comes from a visitor
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
       type="application/ld+json"
     />
   );

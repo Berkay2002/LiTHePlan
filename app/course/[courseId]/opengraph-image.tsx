@@ -5,6 +5,7 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import { offeringsFor } from "@/lib/programme-offerings";
 import {
   SHARE_COLOURS,
   SHARE_SIZE,
@@ -50,14 +51,16 @@ export default async function Image({
   if (!course) {
     notFound();
   }
-  const terms = MASTER_PROGRAM_TERMS.filter((term) =>
-    course.offerings.some((offering) => offering.term === term)
-  );
-  const hasNoBlock = course.offerings.every(({ periods }) =>
-    Object.values(periods).every((blocks) => blocks.length === 0)
-  );
   const isForMasters = course.inProgrammes.every(({ code }) =>
     mastersCodes.has(code)
+  );
+  // A code no programme has asks for every programme of that kind.
+  const offerings = offeringsFor(course, isForMasters ? "6M" : "6C");
+  const terms = MASTER_PROGRAM_TERMS.filter((term) =>
+    offerings.some((offering) => offering.term === term)
+  );
+  const hasNoBlock = offerings.every(({ periods }) =>
+    Object.values(periods).every((blocks) => blocks.length === 0)
   );
   const label = (term: MasterProgramTerm) =>
     `Term ${termNumber(term, isForMasters ? "master" : "civilingenjör")}`;
