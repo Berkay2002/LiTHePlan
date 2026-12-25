@@ -52,9 +52,38 @@
       "nursery": {
         "useSortedClasses": "off"
       },
+      "performance": {
+        // Browsers and Node keep a compiled pattern themselves, and a pattern is easiest to read where it is used
+        "useTopLevelRegex": "off"
+      },
       "suspicious": {
         "noUnknownAtRules": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      // Readers of the university's pages: one long function follows a page from top to bottom, and every result is
+      // proved against the source, so cutting them up would risk the data for no gain
+      "includes": ["scripts/catalogue/**"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off"
+          }
+        }
+      }
+    },
+    {
+      // Written by `supabase gen types`
+      "includes": ["types/database.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": "off"
+          }
+        }
+      }
+    }
+  ]
 }

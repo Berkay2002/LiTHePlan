@@ -2,9 +2,7 @@
   "programme": "6MCYS",
   "admission": "HT 2027",
   "url": "https://studieinfo.liu.se/program/6MCYS/6655",
-  "mainFields": [
-    "Datavetenskap"
-  ],
+  "mainFields": ["Datavetenskap"],
   "remarks": [
     "TDDE79, TDDE18 or TDDD38: the Swedish syllabus accepts one that was in \"tidigare kandidatexamen från LiU\". The notes on the rows of TDDE18 and TDDD38 say an earlier bachelor's degree without \"från LiU\"; the note on TDDE79 and the English syllabus don't mention the bachelor's degree at all. The file quotes the Swedish syllabus; the row notes have no rule of their own.",
     "The syllabus calls TDDD38 \"Avancerad C++\"; the plan calls it \"Avancerad programmering i C++\". Same code.",
@@ -47,9 +45,7 @@
       "heading": "Examenskrav",
       "sv": "90 hp kurser på avancerad nivå A varav: … minst 30 hp kurser inom huvudområdet Datavetenskap",
       "en": "At least 30 hp of courses at avancerad nivå must be in the huvudområde Datavetenskap (Computer Science). The thesis comes on top of them.",
-      "mainFields": [
-        "Datavetenskap"
-      ],
+      "mainFields": ["Datavetenskap"],
       "minAdvancedCredits": 30
     },
     {
@@ -57,9 +53,7 @@
       "heading": "Examenskrav",
       "sv": "30 hp examensarbete inom huvudområdet Datavetenskap … ett examensarbete inom huvudområdet Datavetenskap med programmets inriktning presenterat och godkänt i enlighet med LiTH:s bestämmelser.",
       "en": "The degree needs a 30 hp thesis at avancerad nivå in the huvudområde Datavetenskap (Computer Science) and within the programme's subject, presented and passed under the rules of the Institute of Technology (LiTH).",
-      "mainFields": [
-        "Datavetenskap"
-      ],
+      "mainFields": ["Datavetenskap"],
       "minAdvancedCredits": 30,
       "includesThesis": true
     },
@@ -68,11 +62,7 @@
       "heading": "Examenskrav",
       "sv": "minst en av följande kurser ska vara slutförd, godkänd och ingå i tidigare kandidatexamen från LiU eller i examen från programmet … TDDE79 Imperativ programmering i C++ … TDDE18 Programmera C++ … TDDD38 Avancerad C++",
       "en": "At least one of these courses must be passed and be part of an earlier bachelor's degree from LiU or of the degree from this programme: TDDE79 Imperative programming in C++, TDDE18 Programming C++, TDDD38 Advanced Programming in C++.",
-      "courses": [
-        "TDDE79",
-        "TDDE18",
-        "TDDD38"
-      ],
+      "courses": ["TDDE79", "TDDE18", "TDDD38"],
       "choose": 1
     },
     {
@@ -90,11 +80,18 @@
     {
       "kind": "other",
       "heading": "Termin 1 HT 2027",
-      "specialisations": [
-        "MVAL"
-      ],
+      "specialisations": ["MVAL"],
       "sv": "Inriktning: Valbara kurser för student med ersatta obligatoriska kurser",
       "en": "These elective courses in term 1 are for students whose compulsory courses have been replaced."
+    },
+    {
+      "kind": "access",
+      "heading": "Förkunskapskrav",
+      "url": "https://studieinfo.liu.se/kurs/TQXX30",
+      "sv": "Tillträde till mastersprogram. Därtill krävs för tillträde till examensarbetet minst 60 högskolepoäng inom programmet varav 30 hp på avancerad nivå inom huvudområdet. Utöver detta krävs tillräckliga ämneskunskaper för det specifika examensarbetet.",
+      "en": "To start the thesis you must be admitted to the master's programme and have at least 60 hp within it, 30 hp of them at avancerad nivå in the main field. You must also know enough about the subject of the thesis itself.",
+      "minCredits": 60,
+      "minAdvancedCredits": 30
     }
   ]
 }

@@ -12,6 +12,11 @@ const EXCLUDES = [
   /\bf[åö]r? (?:ej|inte) ingår? i (?:samma examen som|examen (?:tillsammans med|samtidigt som))/i,
   /\bkan (?:ej|inte) ingår? i (?:samma examen som|examen (?:tillsammans med|samtidigt som))/i,
 ];
+/** Without a code on the course pages; the syllabus of 6METO names the two. */
+const ONE_INTERNSHIP =
+  /\bonly one internship course can be\b|\bendast en praktikkurs kan\b/i;
+const INTERNSHIPS = ["NBID72", "NBID86"];
+const DEGREE = /\b(?:examen|degree|diploma)\b/i;
 const COORDINATED = [
   /\bsamordnas och kan läsas samtidigt\b/i,
   /\bcoordinated\b/i,
@@ -29,11 +34,11 @@ const HARMLESS = [
 export interface Restrictions {
   coordinatedWith: string[];
   excludes: string[];
-  /** Sentences naming a course that no rule above knows. The build stops on them. */
+  /** Sentences that name a course or speak of the degree, and that no rule above knows. The build stops on them. */
   unknown: string[];
 }
 
-/** Reads the page's free text sentence by sentence; every sentence that names another course must be understood. */
+/** Reads the page's free text sentence by sentence; every one that names another course or a degree must be understood. */
 export function readRestrictions({
   code,
   sections,
@@ -47,15 +52,16 @@ export function readRestrictions({
     (sections[name] ?? "").split(/\n|(?<=[.!?])\s+(?=[A-ZÅÄÖ])/)
   );
   for (const sentence of sentences) {
-    const codes = [...sentence.matchAll(CODE)]
-      .map(([match]) => match)
-      .filter((other) => other !== code);
+    const named = ONE_INTERNSHIP.test(sentence)
+      ? INTERNSHIPS
+      : [...sentence.matchAll(CODE)].map(([match]) => match);
+    const codes = named.filter((other) => other !== code);
     const says = (patterns: RegExp[]) =>
       patterns.some((pattern) => pattern.test(sentence));
-    if (codes.length === 0 && !says(EXCLUDES)) {
+    if (codes.length === 0 && !DEGREE.test(sentence)) {
       continue;
     }
-    if (codes.length > 0 && says(EXCLUDES)) {
+    if (codes.length > 0 && says([...EXCLUDES, ONE_INTERNSHIP])) {
       for (const other of codes) {
         found.excludes.add(other);
       }
