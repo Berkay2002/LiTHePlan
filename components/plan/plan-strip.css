@@ -94,6 +94,7 @@
 
   .strip-row {
     display: flex;
+    gap: 0.5rem;
     align-items: center;
     height: var(--row);
   }
@@ -105,6 +106,7 @@
     align-items: center;
     width: 0;
     height: 3rem;
+    margin-right: -0.5rem;
     overflow: hidden;
     font-size: 0.9375rem;
     white-space: nowrap;
@@ -126,8 +128,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .strip-row input {
+    text-overflow: ellipsis;
+  }
+
   .strip[data-shut] .strip-chip {
     width: 10.75rem;
+    margin-right: 0;
     opacity: 1;
   }
 
@@ -135,6 +142,7 @@
   @media (max-width: 47.99rem) {
     .strip-row:has(#search:focus) .strip-chip {
       width: 0;
+      margin-right: -0.5rem;
       opacity: 0;
     }
   }
@@ -146,6 +154,11 @@
 
   html:has(.strip) {
     scroll-padding-top: 4.5rem;
+  }
+
+  /* The field stands inside that room itself: with it, every letter you type would scroll the page back up. */
+  html:has(#search:focus) {
+    scroll-padding-top: 0;
   }
 
   @media (max-width: 22.5rem) {
@@ -250,8 +263,16 @@
       height: calc(var(--facts) * (1 - var(--p)));
       overflow: hidden;
       font-size: 1.125rem;
-      white-space: nowrap;
       opacity: calc(1 - var(--p) * 2);
+    }
+
+    .strip-sum {
+      display: flex;
+      gap: 0.5rem;
+      align-items: last baseline;
+      align-self: start;
+      line-height: 1.15;
+      text-wrap: balance;
     }
 
     .strip-sum:first-child {
@@ -259,7 +280,6 @@
     }
 
     .strip-sum b {
-      margin-right: 0.06em;
       font-size: var(--sum);
       font-weight: 700;
       font-stretch: 112%;
@@ -309,7 +329,7 @@
     }
 
     .strip .piece-code {
-      font-size: calc(1.375rem - var(--p) * 0.5rem);
+      font-size: calc(1.375rem - var(--p) * 0.5625rem);
       line-height: calc(1.5rem - var(--p) * 0.625rem);
     }
 
@@ -320,6 +340,11 @@
       -webkit-line-clamp: 2;
       line-height: 1.15;
       opacity: calc(1 - var(--p) * 2.5);
+    }
+
+    .strip .gap {
+      flex-wrap: wrap;
+      align-content: center;
     }
 
     /* Shut, an open place is only its line: a number there would be too small to press. */
@@ -343,9 +368,11 @@
       padding-block: 0;
     }
 
+    /* Between open and shut there is no height for both codes. */
     .strip .clash .piece-code {
       font-size: 1.0625rem;
       line-height: 1;
+      opacity: calc(1 - var(--p) * 3);
     }
 
     .strip .clash .piece-name,
@@ -367,7 +394,12 @@
     }
 
     .strip[data-shut] .clash .piece-code {
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
+      opacity: 1;
+    }
+
+    .strip[data-shut] .piece-open {
+      box-shadow: inset 0 0 0 1px var(--ink);
     }
 
     .strip-reopen:not([hidden]) {
@@ -380,10 +412,6 @@
     .strip-row {
       align-items: flex-start;
       height: calc(var(--row) - var(--p) * (var(--row) - var(--row-shut)));
-    }
-
-    .strip[data-shut] .strip-chip {
-      width: 13rem;
     }
 
     .strip-chip .plan-figure {
@@ -421,6 +449,8 @@
       height: var(--travel);
       content: "";
       view-timeline: --strip block;
+      /* Without this the page's scroll-padding counts, and the plan starts half shut. */
+      view-timeline-inset: 0px;
     }
 
     main {

@@ -1,12 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import {
   MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
@@ -75,6 +70,7 @@ export function PlanStrip({
   const end = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLElement>(null);
   const boards = useRef<HTMLDivElement>(null);
+  const goesToPlan = useRef(false);
   useArrowKeys(boards);
 
   useEffect(() => {
@@ -110,13 +106,27 @@ export function PlanStrip({
     const row = strip.current;
     const makeRoom = (event: FocusEvent) => {
       const isField = (event.target as HTMLElement).id === "search";
-      if (isField && window.innerWidth < 1024 && row?.dataset.shut === undefined) {
+      if (
+        isField &&
+        window.innerWidth < 1024 &&
+        row?.dataset.shut === undefined
+      ) {
         showList(true);
       }
     };
     row?.addEventListener("focusin", makeRoom);
     return () => row?.removeEventListener("focusin", makeRoom);
   }, []);
+
+  // Whoever pressed the small plan stands in the large one when it is open.
+  useEffect(() => {
+    if (!isShut && goesToPlan.current) {
+      goesToPlan.current = false;
+      boards.current
+        ?.querySelector<HTMLElement>('button[tabindex="0"]')
+        ?.focus({ preventScroll: true });
+    }
+  }, [isShut]);
 
   // The plan is a new object only when a course has been added, moved or removed.
   useEffect(() => {
@@ -167,13 +177,15 @@ export function PlanStrip({
           <div className="wrap strip-plan">
             <div className="strip-facts">
               <p className="strip-sum">
-                <b>{totalCredits}</b> {sum}
+                <b>{totalCredits}</b> <span>{sum}</span>
               </p>
               <p className="strip-sum">
                 <b>{advancedCredits}</b>{" "}
-                {isMaster
-                  ? "hp avancerad nivå"
-                  : `hp avancerad nivå, ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed`}
+                <span>
+                  {isMaster
+                    ? "hp avancerad nivå"
+                    : `hp avancerad nivå, ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} needed`}
+                </span>
               </p>
             </div>
             <div className="strip-boards" inert={isShut} ref={boards}>
@@ -202,12 +214,15 @@ export function PlanStrip({
             <button
               className="strip-reopen"
               hidden={!isShut}
-              onClick={() =>
+              onClick={(event) => {
+                // The button goes away on the way up, and a focus that disappears would stop the scroll.
+                event.currentTarget.blur();
+                goesToPlan.current = true;
                 window.scrollTo({
                   behavior: isCalm() ? "instant" : "smooth",
                   top: 0,
-                })
-              }
+                });
+              }}
               type="button"
             >
               <span className="sr-only">Show the whole plan</span>
@@ -218,8 +233,9 @@ export function PlanStrip({
               <PlanFigure terms={plan?.terms ?? NOTHING} />
               <span>
                 <b>{totalCredits}</b>
-                {isMaster ? " hp" : ` of ${MASTER_PROGRAM_TARGET_CREDITS}`}
-                <span className="sr-only"> hp, open your plan</span>
+                {isMaster ? "" : ` of ${MASTER_PROGRAM_TARGET_CREDITS}`}
+                <span className={isMaster ? "" : "max-lg:sr-only"}> hp</span>
+                <span className="sr-only">, open your plan</span>
               </span>
             </Link>
             {children}
