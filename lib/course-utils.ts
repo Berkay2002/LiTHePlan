@@ -128,27 +128,6 @@ export function formatSchedule(course: Course): string {
     .join(sameInEveryTerm ? " or " : " / ");
 }
 
-export async function fetchRelatedCourses(
-  courseId: string,
-  limit = 6
-): Promise<Course[]> {
-  try {
-    const response = await fetch(
-      `/api/courses/${courseId}/related?limit=${limit}`
-    );
-    if (!response.ok) {
-      console.error(`Failed to fetch related courses: ${response.statusText}`);
-      return [];
-    }
-    const result = await response.json();
-    // API returns structured response: {success, data: {courses: [...]}}
-    return result.data?.courses || [];
-  } catch (error) {
-    console.error("Error fetching related courses:", error);
-    return [];
-  }
-}
-
 /** Courses in the same programmes or subject. Same scoring as the database function it replaces. */
 export function getRelatedCourses(
   course: Course,
