@@ -776,8 +776,7 @@
 
   .plan-key i[data-kind="solid"] {
     background: var(--piece);
-    background-clip: border-box;
-    border-color: var(--piece-edge);
+    border-color: var(--piece);
   }
 
   .plan-key i[data-kind="open"] {
@@ -841,7 +840,6 @@
     .sum-pieces [data-kind="solid"],
     .sum-pieces i {
       background: var(--piece);
-      box-shadow: inset 0 0 0 1px var(--piece-edge);
     }
 
     .sum-pieces i {
