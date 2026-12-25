@@ -1,9 +1,4 @@
 import { z } from "zod";
-import { CourseFiltersSchema as DiscoveryCourseFiltersSchema } from "./course-discovery";
-
-export type { CourseApiFilters as CourseFilters } from "./course-discovery";
-
-export const CourseFiltersSchema = DiscoveryCourseFiltersSchema;
 
 /**
  * Validation schemas for API routes using Zod strict mode

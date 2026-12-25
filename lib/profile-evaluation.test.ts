@@ -67,6 +67,7 @@ describe("profile evaluation", () => {
     expect(evaluation.errors).toContain(
       "Duplicate course found: TDDD11 (Reliable Systems)"
     );
+    expect(evaluation.totalCredits).toBe(6);
   });
 
   it("creates metadata from evaluation", () => {

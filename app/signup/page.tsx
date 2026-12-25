@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { LoginForm } from "@/components/login-form";
+import { SitePage } from "@/components/site/site-page";
+import { ButtonLink } from "@/components/ui/button";
+import { SIGN_IN_UNAVAILABLE } from "@/lib/accounts";
 
-export const metadata: Metadata = {
-  title: "Sign Up",
-  description:
-    "Create a LiTHePlan account to save your course profile and access it from any device. Unofficial student project for LiU students.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: "https://litheplan.vercel.app/signup",
-  },
-};
+export const metadata: Metadata = { title: "Create an account" };
 
+// shortcut: a plain page until page/account is merged
 export default function SignupPage() {
   return (
-    <div className="bg-background flex min-h-svh flex-col items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm md:max-w-3xl">
-        <LoginForm mode="signup" />
+    <SitePage>
+      <div className="wrap page-text">
+        <h1>Create an account</h1>
+        <p>{SIGN_IN_UNAVAILABLE}</p>
+        <ButtonLink href="/">All courses</ButtonLink>
       </div>
-    </div>
+    </SitePage>
   );
 }

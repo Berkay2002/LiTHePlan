@@ -1,4 +1,3 @@
-import { addBreadcrumb, captureException, setUser } from "@sentry/nextjs";
 import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, successResponse } from "@/lib/api-response";
 import { ProfileDataSchema, UUIDSchema } from "@/lib/api-validation";
@@ -38,11 +37,6 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient();
 
     // Auth check
-    addBreadcrumb({
-      category: "auth",
-      message: "Checking user authentication",
-      level: "info",
-    });
 
     const {
       data: { user },
@@ -57,8 +51,6 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    setUser({ id: user.id, email: user.email });
-
     // Parse and validate request body
     const body = await request.json();
     const { profile } = body;
@@ -69,12 +61,6 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    addBreadcrumb({
-      category: "validation",
-      message: "Validating profile data",
-      level: "info",
-    });
 
     const validationResult = ProfileDataSchema.safeParse(profile);
     if (!validationResult.success) {
@@ -108,12 +94,6 @@ export async function POST(request: NextRequest) {
       0
     );
 
-    addBreadcrumb({
-      category: "database",
-      message: "Saving profile to database",
-      level: "info",
-    });
-
     // Save to database
     const { data, error } = await supabase
       .from("academic_profiles")
@@ -133,12 +113,6 @@ export async function POST(request: NextRequest) {
         requestId,
         userId: user.id,
         duration,
-      });
-
-      captureException(error, {
-        contexts: {
-          request: { requestId, userId: user.id, duration },
-        },
       });
 
       return NextResponse.json(
@@ -162,12 +136,6 @@ export async function POST(request: NextRequest) {
     logger.error("Unexpected error in profile creation", error, {
       requestId,
       duration,
-    });
-
-    captureException(error, {
-      contexts: {
-        request: { requestId, duration },
-      },
     });
 
     return NextResponse.json(
@@ -318,12 +286,6 @@ export async function GET(request: NextRequest) {
     );
   } catch (error) {
     logger.error("Unexpected error in profile GET", error, { requestId });
-
-    captureException(error, {
-      contexts: {
-        request: { requestId },
-      },
-    });
 
     return NextResponse.json(
       errorResponse("Internal server error", requestId),
