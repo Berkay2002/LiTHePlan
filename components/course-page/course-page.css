@@ -10,6 +10,10 @@
     padding-block: 0.75rem 1.5rem;
   }
 
+  .course-head {
+    container-type: inline-size;
+  }
+
   .course-head h1 {
     display: grid;
     font-weight: 300;
@@ -17,7 +21,7 @@
   }
 
   .course-code {
-    font-size: min(4.25rem, 19vw);
+    font-size: min(4.25rem, 20cqi);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.025em;
@@ -373,7 +377,7 @@
     font-size: 2rem;
     font-weight: 300;
     font-stretch: 112%;
-    line-height: 1.15;
+    line-height: 1.375;
   }
 
   b.either-code {
@@ -479,6 +483,37 @@
     color: var(--soft);
   }
 
+  /* The degree rules, in the same two columns as the programmes above them */
+  .course .course-rules {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 1.75rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .course .course-rules h2 {
+    margin-bottom: 0.875rem;
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  .course .course-rules > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem 3.5rem;
+    padding-block: 0.875rem;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .course .course-rules p {
+    max-width: 65ch;
+    margin: 0;
+    line-height: 1.4;
+  }
+
   /* The same term again, with names standing in the gaps */
   .beside-part > h2 span {
     font-weight: 300;
@@ -557,6 +592,10 @@
   }
 
   /* ---------- A course that was here ---------- */
+  .gone h1 {
+    container-type: inline-size;
+  }
+
   .gone {
     display: grid;
     gap: 2.5rem;
@@ -710,8 +749,17 @@
       font-size: 1rem;
     }
 
-    .programmes > li {
+    .programmes > li,
+    .course .course-rules > div {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .course .course-rules h3 {
+      grid-row: 1 / span 2;
+    }
+
+    .course .course-rules p {
+      grid-column: 2;
     }
 
     .programmes-names:has(li:nth-child(4)) {
@@ -842,8 +890,13 @@
       padding-block: 2.25rem;
     }
 
-    .course-part > h2 {
+    .course-part > h2,
+    .course .course-rules h2 {
       font-size: 1.5rem;
+    }
+
+    .course .course-rules {
+      padding-block: 2.25rem;
     }
 
     .course-code {
