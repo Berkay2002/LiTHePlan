@@ -4,7 +4,7 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Course } from "@/types/course";
-import { createClient } from "@/utils/supabase/server";
+import { getSupabasePublicEnv } from "@/utils/supabase/config";
 import CoursePageClient from "./CoursePageClient";
 
 // ISR: Revalidate every hour for fresh course data
@@ -197,16 +197,22 @@ export default async function CoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const supabase = await createClient();
+  // No cookies here: reading them makes every page that wasn't built in advance answer 500
+  const { key, url } = getSupabasePublicEnv();
+  const supabase = createSupabaseClient(url, key);
 
-  // Fetch course data
   const { data: course, error } = await supabase
     .from("courses")
     .select("*")
     .eq("id", courseId)
-    .single();
+    .maybeSingle();
 
-  if (error || !course) {
+  if (error) {
+    // Not a 404: that would be kept for an hour after the database is back
+    throw new Error(`Could not read course ${courseId}: ${error.message}`);
+  }
+
+  if (!course) {
     notFound();
   }
 

@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
   const requestId = logger.generateRequestId();
   const clientIP = getClientIP(request.headers);
 
-  const rateLimitResult = await authLimiter.limit(clientIP);
+  const rateLimitResult = authLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on login route", {
       requestId,

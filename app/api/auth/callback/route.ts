@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check (30 req/min to prevent auth abuse)
-  const rateLimitResult = await authLimiter.limit(clientIP);
+  const rateLimitResult = authLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded on auth callback", {
       requestId,

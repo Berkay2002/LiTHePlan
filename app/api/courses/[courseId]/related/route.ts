@@ -42,7 +42,7 @@ export async function GET(
   const clientIP = getClientIP(request.headers);
 
   // Rate limiting check
-  const rateLimitResult = await coursesLimiter.limit(clientIP);
+  const rateLimitResult = coursesLimiter.limit(clientIP);
   if (!rateLimitResult.success) {
     logger.warn("Rate limit exceeded for related courses", {
       requestId,

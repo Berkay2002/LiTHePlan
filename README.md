@@ -134,7 +134,7 @@ LiTHePlan/
 │   ├── profile-utils.ts       # Profile CRUD logic
 │   ├── course-conflict-utils.ts # Conflict detection
 │   ├── api-validation.ts      # Zod schemas
-│   ├── rate-limit.ts          # Redis rate limiting
+│   ├── rate-limit.ts          # Limits on calls per IP
 │   └── logger.ts              # Structured logging
 │
 ├── types/
@@ -240,7 +240,7 @@ if (conflicts.length > 0) {
 ### Security Measures
 - **Row-Level Security (RLS)**: Users can only access their own profiles
 - **Input Validation**: Zod schemas with strict mode prevent injection attacks
-- **Rate Limiting**: Upstash Redis with sliding window algorithm
+- **Rate Limiting**: counted per server instance
   - Courses API: 100 requests/minute per IP
   - Profile writes: 10 requests/minute per IP
 - **HTTPS Only**: Enforced in production

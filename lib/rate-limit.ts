@@ -1,65 +1,50 @@
-import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
-
 /**
- * Rate limiting utilities using Upstash Redis
- * Prevents API abuse with per-IP limits on different endpoint types
+ * Limits on calls per IP address and minute, counted in this server instance's own memory.
+ *
+ * shortcut: each instance counts on its own and forgets when it stops, so this slows down
+ * abuse but doesn't stop someone determined. Behind it, Supabase Auth allows 150 password
+ * sign-ins per 5 minutes and IP address, and for /api/auth/login that address is this
+ * server's, not the visitor's. Move the sign-in counter to Postgres for a limit that holds.
  */
 
-const isRedisConfigured =
-  !!process.env.UPSTASH_REDIS_REST_URL &&
-  !!process.env.UPSTASH_REDIS_REST_TOKEN;
+const WINDOW_MS = 60_000;
 
-const redis = isRedisConfigured
-  ? new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL as string,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN as string,
-    })
-  : undefined;
-
-const noopLimiter = {
-  limit: async () => ({
-    success: true,
-    limit: 0,
-    remaining: 0,
-    reset: 0,
-  }),
-};
-
-function createLimiter(
-  window: Parameters<typeof Ratelimit.slidingWindow>,
-  prefix: string
-) {
-  if (!redis) {
-    return noopLimiter;
-  }
-  return new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(...window),
-    analytics: true,
-    prefix,
-  });
-}
-
-// Rate limiters for different endpoint types
-export const coursesLimiter = createLimiter([100, "1 m"], "@ratelimit/courses");
-export const profileReadLimiter = createLimiter(
-  [50, "1 m"],
-  "@ratelimit/profile-read"
-);
-export const profileWriteLimiter = createLimiter(
-  [10, "1 m"],
-  "@ratelimit/profile-write"
-);
-export const authLimiter = createLimiter([30, "1 m"], "@ratelimit/auth");
-
-// Type for rate limit results
 export interface RateLimitResult {
   limit: number;
   remaining: number;
   reset: number;
   success: boolean;
 }
+
+export function createLimiter(maxRequests: number) {
+  const counts = new Map<string, number>();
+  let windowEndsAt = 0;
+
+  return {
+    limit(identifier: string): RateLimitResult {
+      const now = Date.now();
+      if (now >= windowEndsAt) {
+        counts.clear();
+        windowEndsAt = now + WINDOW_MS;
+      }
+      const count = (counts.get(identifier) ?? 0) + 1;
+      counts.set(identifier, count);
+
+      return {
+        success: count <= maxRequests,
+        limit: maxRequests,
+        remaining: Math.max(0, maxRequests - count),
+        reset: windowEndsAt,
+      };
+    },
+  };
+}
+
+// Rate limiters for different endpoint types
+export const coursesLimiter = createLimiter(100);
+export const profileReadLimiter = createLimiter(50);
+export const profileWriteLimiter = createLimiter(10);
+export const authLimiter = createLimiter(30);
 
 /**
  * Get client IP address from request headers
