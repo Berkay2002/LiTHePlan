@@ -32,6 +32,10 @@ export type PlanIssue =
     }
   | { courseId: string; term: MasterProgramTerm; type: "not-in-catalogue" };
 
+const mayBeReadTogether = (first: Course, second: Course) =>
+  first.coordinatedWith?.includes(second.id) ||
+  second.coordinatedWith?.includes(first.id);
+
 const findClashes = (
   courses: Course[],
   term: MasterProgramTerm
@@ -45,7 +49,7 @@ const findClashes = (
           period,
           term
         ).get(first.id);
-        if (clash) {
+        if (clash && !mayBeReadTogether(first, second)) {
           issues.push({
             blocks: clash.conflictDetails.blockConflicts,
             courseIds: [first.id, second.id],
@@ -99,4 +103,37 @@ export function findPlanIssues(
   }
 
   return issues;
+}
+
+/** What happens if this course is put in one of the terms it is given in. */
+export interface CourseFit {
+  /** Courses in the plan that already use one of its blocks. */
+  clashesWith: string[];
+  term: MasterProgramTerm;
+}
+
+export function findFits(plan: StudentProfile, course: Course): CourseFit[] {
+  return MASTER_PROGRAM_TERMS.filter((term) =>
+    course.term.includes(`${term}`)
+  ).map((term) => {
+    const others = plan.terms[term].filter(({ id }) => id !== course.id);
+    const clashes = findClashes([course, ...others], term).flatMap((issue) =>
+      issue.type === "clash" && issue.courseIds[0] === course.id
+        ? [issue.courseIds[1]]
+        : []
+    );
+    return { clashesWith: [...new Set(clashes)], term };
+  });
+}
+
+/** True when the course has a free place in some term and nothing in the plan excludes it. */
+export function fitsPlan(plan: StudentProfile, course: Course): boolean {
+  return (
+    findFits(plan, course).some(
+      ({ clashesWith }) => clashesWith.length === 0
+    ) &&
+    !MASTER_PROGRAM_TERMS.some((term) =>
+      plan.terms[term].some((other) => doCoursesConflict(course, other))
+    )
+  );
 }

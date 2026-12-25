@@ -24,7 +24,10 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
-import { evaluateProfile, type ProfileEvaluation } from "@/lib/profile-evaluation";
+import {
+  evaluateProfile,
+  type ProfileEvaluation,
+} from "@/lib/profile-evaluation";
 import {
   planCourseProfileAdd,
   planCourseProfileAddAfterConflictResolution,
@@ -163,7 +166,10 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       const store = getBrowserStore();
       if (demo && store.getSnapshot().plan.metadata.total_credits === 0) {
         store.update((plan) =>
-          refreshPlan({ ...plan, terms: codesToTerms(demo, catalogue) }, catalogue)
+          refreshPlan(
+            { ...plan, terms: codesToTerms(demo, catalogue) },
+            catalogue
+          )
         );
       }
       setAllCourses(list);
@@ -218,7 +224,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     const plan = saved && courses ? refreshPlan(saved, courses) : saved;
     const current = plan ?? EMPTY_PLAN;
 
-    const put = (course: Course, term: MasterProgramTerm, without: Course[]) => {
+    const put = (
+      course: Course,
+      term: MasterProgramTerm,
+      without: Course[]
+    ) => {
       change((before) => {
         const cleared = without.reduce(
           (result, { id }) => removeCourseFromProfile(result, id),
@@ -277,7 +287,11 @@ export function PlanProvider({ children }: { children: ReactNode }) {
         },
         replace() {
           if (question?.type === "excluded") {
-            addWithout(question.course, question.excludedBy, question.wantedTerm);
+            addWithout(
+              question.course,
+              question.excludedBy,
+              question.wantedTerm
+            );
           }
         },
       },
@@ -315,7 +329,17 @@ export function PlanProvider({ children }: { children: ReactNode }) {
           }
         : null,
     };
-  }, [snapshot, courses, coursesFailed, question, previous, change, loadCourses, programme, setProgramme]);
+  }, [
+    snapshot,
+    courses,
+    coursesFailed,
+    question,
+    previous,
+    change,
+    loadCourses,
+    programme,
+    setProgramme,
+  ]);
 
   return <PlanContext.Provider value={value}>{children}</PlanContext.Provider>;
 }

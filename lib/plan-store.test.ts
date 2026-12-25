@@ -65,7 +65,9 @@ describe("plan store", () => {
     store.update((plan) => addCourseToProfile(plan, course, 8));
 
     expect(calls).toBe(1);
-    expect(createPlanStore(() => storage).getSnapshot().plan.terms[8]).toHaveLength(1);
+    expect(
+      createPlanStore(() => storage).getSnapshot().plan.terms[8]
+    ).toHaveLength(1);
   });
 
   it("keeps an unreadable plan aside instead of overwriting it", () => {
@@ -99,7 +101,9 @@ describe("refreshPlan", () => {
     const { plan } = store.getSnapshot();
     const fresh = { ...course, credits: 12 };
 
-    expect(refreshPlan(plan, new Map([["TSBK07", fresh]])).metadata.total_credits).toBe(12);
+    expect(
+      refreshPlan(plan, new Map([["TSBK07", fresh]])).metadata.total_credits
+    ).toBe(12);
     expect(refreshPlan(plan, new Map()).terms[8][0]?.id).toBe("TSBK07");
   });
 });

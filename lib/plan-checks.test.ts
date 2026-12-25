@@ -3,7 +3,7 @@ import data from "@/data/courses.json";
 import type { Course } from "@/types/course";
 import { createEmptyProfile, type StudentProfile } from "@/types/profile";
 import { DEMO_PLANS } from "./demo-plans";
-import { findPlanIssues } from "./plan-checks";
+import { findFits, findPlanIssues, fitsPlan } from "./plan-checks";
 import type { PlanCodes } from "./plan-link";
 import { evaluateProfile } from "./profile-evaluation";
 
@@ -58,5 +58,24 @@ describe("findPlanIssues", () => {
       term: 7,
       type: "not-given",
     });
+  });
+});
+
+describe("findFits", () => {
+  const plan = toPlan(DEMO_PLANS.half);
+  const course = (id: string) => catalogue.get(id) as Course;
+
+  it("names the courses that already use the block", () => {
+    // TSIT03: term 7, period 1, block 2, where the sample already has two courses; free in term 9.
+    expect(findFits(plan, course("TSIT03"))).toEqual([
+      { clashesWith: ["TDDD04", "TDTS08"], term: 7 },
+      { clashesWith: [], term: 9 },
+    ]);
+    expect(fitsPlan(plan, course("TSIT03"))).toBe(true);
+  });
+
+  it("doesn't fit when every term it is given in is taken", () => {
+    // TDDE62: term 8, period 1, block 4, taken by TSBK07.
+    expect(fitsPlan(plan, course("TDDE62"))).toBe(false);
   });
 });

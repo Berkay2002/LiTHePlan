@@ -13,6 +13,8 @@ export const IMMUTABLE_MASTER_PROGRAM_TERMS: readonly MasterProgramTerm[] = [
 
 export const MASTER_PROGRAM_TARGET_CREDITS = 90;
 export const MASTER_PROGRAM_MIN_ADVANCED_CREDITS = 60;
+/** Of the advanced credits, inside one huvudområde. All 15 programmes require it. */
+export const MASTER_PROGRAM_MIN_AREA_CREDITS = 30;
 export const PROGRAM_FOCUS_TARGET_CREDITS = 30;
 
 export const PROGRESS_CIRCLE_SIZE = 200;

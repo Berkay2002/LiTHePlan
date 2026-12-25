@@ -1,8 +1,4 @@
-import type {
-  ListedCourse,
-  Offering,
-  StudyTerm,
-} from "@/types/course";
+import type { ListedCourse, Offering, StudyTerm } from "@/types/course";
 
 /** What the student is looking for. Kept in the page's address, so a search can be shared and the back button works. */
 export interface CourseQuery {
@@ -197,7 +193,9 @@ export function forProgramme(
   course: ListedCourse,
   programme: string | null
 ): ListedCourse {
-  if (!(programme && course.offerings.some((offering) => offering.programmes))) {
+  if (
+    !(programme && course.offerings.some((offering) => offering.programmes))
+  ) {
     return course;
   }
   const isOwn = (offering: Offering) =>

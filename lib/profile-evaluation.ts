@@ -21,7 +21,14 @@ export interface ProfileProgramCredit {
   program: string;
 }
 
+export interface AreaCredits {
+  area: string;
+  credits: number;
+}
+
 export interface ProfileEvaluation {
+  /** Advanced credits per huvudområde, most first. A course with two huvudområden counts in both. */
+  advancedByArea: AreaCredits[];
   advancedCredits: number;
   advancedPercentage: number;
   basicCredits: number;
@@ -36,6 +43,8 @@ export interface ProfileEvaluation {
   topPrograms: ProfileProgramCredit[];
   totalCourses: number;
   totalCredits: number;
+  /** Voluntary courses: in the plan, but the degree doesn't count them. */
+  uncountedCourses: string[];
   warnings: string[];
 }
 
@@ -46,6 +55,22 @@ const getCourseTerms = (course: Course): string[] => {
 
   return [String(course.term)];
 };
+
+const getAreas = (course: Course): string[] =>
+  course.huvudomraden ??
+  course.huvudomrade
+    ?.split(",")
+    .map((area) => area.trim())
+    .filter(Boolean) ??
+  [];
+
+/** "V" is voluntary: the syllabuses say such courses may not be counted in the degree. */
+export const countsInDegree = (course: Course): boolean =>
+  !(
+    course.inProgrammes &&
+    course.inProgrammes.length > 0 &&
+    course.inProgrammes.every(({ ecv }) => ecv === "V")
+  );
 
 const getPercentage = (credits: number, targetCredits: number): number => {
   if (targetCredits <= 0) {
@@ -70,6 +95,8 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
   const warnings: string[] = [];
   const courseIds = new Set<string>();
   const programCredits = new Map<string, number>();
+  const areaCredits = new Map<string, number>();
+  const uncountedCourses: string[] = [];
   const termEvaluations: ProfileTermEvaluation[] = [];
 
   let totalCredits = 0;
@@ -107,13 +134,21 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
         );
       }
 
+      totalCourses += 1;
+      if (!countsInDegree(course)) {
+        uncountedCourses.push(course.id);
+        continue;
+      }
+
       totalCredits += course.credits;
       termTotalCredits += course.credits;
-      totalCourses += 1;
 
       if (course.level === "avancerad nivå") {
         advancedCredits += course.credits;
         termAdvancedCredits += course.credits;
+        for (const area of new Set(getAreas(course))) {
+          areaCredits.set(area, (areaCredits.get(area) ?? 0) + course.credits);
+        }
 
         const programs = [...course.programs, ...(course.orientations ?? [])];
         for (const program of programs) {
@@ -135,13 +170,13 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
 
   if (advancedCredits < MASTER_PROGRAM_MIN_ADVANCED_CREDITS) {
     warnings.push(
-      `Advanced credits (${advancedCredits}hp) is below the recommended ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS}hp minimum`
+      `Advanced credits (${advancedCredits}hp) is below the ${MASTER_PROGRAM_MIN_ADVANCED_CREDITS}hp needed`
     );
   }
 
-  if (totalCredits !== MASTER_PROGRAM_TARGET_CREDITS) {
+  if (totalCredits < MASTER_PROGRAM_TARGET_CREDITS) {
     warnings.push(
-      `Total credits (${totalCredits}hp) doesn't match the ${MASTER_PROGRAM_TARGET_CREDITS}hp target`
+      `Total credits (${totalCredits}hp) is below the ${MASTER_PROGRAM_TARGET_CREDITS}hp needed`
     );
   }
 
@@ -155,6 +190,9 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
   const isValid = errors.length === 0;
 
   return {
+    advancedByArea: [...areaCredits]
+      .map(([area, credits]) => ({ area, credits }))
+      .sort((a, b) => b.credits - a.credits || a.area.localeCompare(b.area)),
     advancedCredits,
     advancedPercentage: getPercentage(
       advancedCredits,
@@ -166,7 +204,7 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
       MASTER_PROGRAM_TARGET_CREDITS
     ),
     errors,
-    isComplete: totalCredits === MASTER_PROGRAM_TARGET_CREDITS,
+    isComplete: totalCredits >= MASTER_PROGRAM_TARGET_CREDITS,
     isValid,
     meetsAdvancedRequirement:
       advancedCredits >= MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
@@ -180,6 +218,7 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
     topPrograms,
     totalCourses,
     totalCredits,
+    uncountedCourses,
     warnings,
   };
 }

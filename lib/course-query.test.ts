@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import data from "@/data/courses.json";
 import type { ListedCourse } from "@/types/course";
-import { EMPTY_QUERY, findCourses, readQuery, writeQuery } from "./course-query";
+import {
+  EMPTY_QUERY,
+  findCourses,
+  readQuery,
+  writeQuery,
+} from "./course-query";
 
 const courses = data.courses as unknown as ListedCourse[];
 const find = (query: Partial<typeof EMPTY_QUERY>) =>
@@ -34,7 +39,9 @@ describe("findCourses", () => {
   it("finds codes first, then names, in Swedish too and without accents", () => {
     expect(find({ text: "tsbk0" })[0]?.id).toMatch(/^TSBK0/);
     expect(find({ text: "machine learning" })[0]?.name).toMatch(/^Machine/);
-    expect(find({ text: "datorgrafik" }).map(({ id }) => id)).toContain("TSBK07");
+    expect(find({ text: "datorgrafik" }).map(({ id }) => id)).toContain(
+      "TSBK07"
+    );
   });
 });
 

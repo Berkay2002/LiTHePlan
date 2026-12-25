@@ -6,7 +6,7 @@ export type StudyTerm = 7 | 8 | 9;
 export interface Offering {
   campus: string;
   periods: { 1?: number[]; 2?: number[] };
-  /** Only set when the time differs between programmes: the ones this offering is for. */
+  /** Only when a course is given more than once in a term: the programmes whose plan holds this occasion. */
   programmes?: string[];
   term: StudyTerm;
 }
@@ -29,6 +29,9 @@ export interface Course {
   /** Campus location or distance learning */
   campus: "Linköping" | "Norrköping" | "Distans";
 
+  /** Courses the university says can be read at the same time although their blocks overlap. */
+  coordinatedWith?: string[];
+
   /** Number of credits (typically 30 for master's courses) */
   credits: number;
 
@@ -38,10 +41,25 @@ export interface Course {
   /** Course examiner/instructor */
   examinator?: string | null;
 
+  /** Course codes that can't be in the same degree, checked when the data is built. Missing in plans saved before 2027. */
+  excludes?: string[];
+
   /** Huvudområde (main subject area) - comma-separated string from database */
   huvudomrade?: string | null;
+
+  /** Huvudområden as a list. Missing in old saved plans. */
+  huvudomraden?: string[];
   /** Unique course identifier (e.g., 'TQXX33') */
   id: string;
+
+  /** Which programmes have the course, when, and whether it is compulsory there. Missing in old saved plans. */
+  inProgrammes?: {
+    code: string;
+    /** C = compulsory, E = elective, V = voluntary (doesn't count in the degree), C/E = one of a group. */
+    ecv: string;
+    specialisation: string | null;
+    term: StudyTerm;
+  }[];
 
   /** Course level in Swedish */
   level: "grundnivå" | "avancerad nivå";
@@ -49,14 +67,11 @@ export interface Course {
   /** Course name in English */
   name: string;
 
-  /** Course codes that can't be in the same degree, checked when the data is built. Missing in plans saved before 2027. */
-  excludes?: string[];
+  /** Optional notes about course restrictions or warnings */
+  notes?: string | null;
 
   /** When the course is given; the truth that term, period, block and pace are derived from. Missing in old saved plans. */
   offerings?: Offering[];
-
-  /** Optional notes about course restrictions or warnings */
-  notes?: string | null;
 
   /** Orientations (specializations within programs) this course belongs to */
   orientations?: string[];
@@ -126,6 +141,8 @@ export function isValidCourse(course: unknown): course is Course {
 /** A course as `data/courses.json` holds it: everything in `Course`, plus what only the course page needs. */
 export interface CatalogueCourse extends Course {
   content?: string;
+  /** Courses the university says can be read at the same time although their timetable modules overlap. */
+  coordinatedWith?: string[];
   excludes: string[];
   huvudomraden: string[];
   inProgrammes: {
@@ -138,8 +155,8 @@ export interface CatalogueCourse extends Course {
   modules: ExamModule[];
   nameSv: string;
   offerings: Offering[];
-  /** Free text from the programme plans, in the university's words. */
-  planNotes?: unknown;
+  /** What a programme plan says about the course, in the university's words. */
+  planNotes?: { programmes: string[]; text: string }[];
   prerequisites?: string;
   url: string;
 }

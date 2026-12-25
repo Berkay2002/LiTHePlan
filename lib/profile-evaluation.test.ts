@@ -120,4 +120,26 @@ describe("profile evaluation", () => {
       { credits: 6, percentage: 20, program: "AI" },
     ]);
   });
+
+  it("counts advanced credits per huvudområde and leaves voluntary courses out", () => {
+    const evaluation = evaluateProfile(
+      createProfile([
+        createCourse({ huvudomrade: "Datateknik, Datavetenskap", id: "A" }),
+        createCourse({ huvudomrade: "Datateknik", id: "B" }),
+        createCourse({
+          id: "TMPP02",
+          inProgrammes: [
+            { code: "6CMMM", ecv: "V", specialisation: null, term: 7 },
+          ],
+        }),
+      ])
+    );
+
+    expect(evaluation.totalCredits).toBe(12);
+    expect(evaluation.uncountedCourses).toEqual(["TMPP02"]);
+    expect(evaluation.advancedByArea).toEqual([
+      { area: "Datateknik", credits: 12 },
+      { area: "Datavetenskap", credits: 6 },
+    ]);
+  });
 });
