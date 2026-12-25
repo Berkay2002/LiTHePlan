@@ -185,16 +185,17 @@
   }
 
   .landing-term h3 {
-    height: var(--label);
-    font-size: min(1.375rem, 8cqi);
+    height: calc(var(--label) / var(--fine));
+    margin-bottom: calc(var(--label) - var(--label) / var(--fine));
+    font-size: calc(min(1.375rem, 8cqi) / var(--fine));
     font-weight: 700;
     font-stretch: 112%;
     white-space: nowrap;
   }
 
   .landing-term h3 span {
-    margin-left: 0.375rem;
-    font-size: min(1rem, 5.6cqi);
+    margin-left: calc(0.375rem / var(--fine));
+    font-size: calc(min(1rem, 5.6cqi) / var(--fine));
     font-weight: 400;
     font-stretch: 100%;
     color: var(--soft);
@@ -252,6 +253,10 @@
     font-stretch: 112%;
     line-height: 1;
     color: var(--ink);
+  }
+
+  .landing-open span {
+    text-wrap: balance;
   }
 
   .landing-open small {
@@ -338,11 +343,11 @@
     }
 
     .landing-term h3 {
-      font-size: min(1.375rem, 3.7cqi);
+      font-size: calc(min(1.375rem, 3.7cqi) / var(--fine));
     }
 
     .landing-term h3 span {
-      font-size: min(0.9375rem, 2.5cqi);
+      font-size: calc(min(0.9375rem, 2.5cqi) / var(--fine));
     }
   }
 
@@ -899,6 +904,11 @@
 
     [data-term="7"] {
       animation: none;
+    }
+
+    .landing-term h3 {
+      transform: scale(var(--fine));
+      transform-origin: 0 0;
     }
 
     /* The side that is seen from the middle of term 7. */

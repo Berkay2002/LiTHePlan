@@ -34,7 +34,7 @@
   }
 
   /* The same where the pieces stand in rows, with nothing in them but the code. */
-  :is(.find-pieces, .ruler-body) span:not(li span) {
+  :is(.find-pieces, .ruler-pieces) > span {
     font-family: var(--display);
     font-size: calc(100cqi / var(--in-row) * 0.27);
     font-weight: 900;
@@ -44,6 +44,10 @@
 
   .landing-top .code {
     --code: 2.75rem;
+
+    @media (min-width: 40rem) {
+      --code: 3.9vw;
+    }
   }
 
   .landing section > p,
@@ -927,7 +931,7 @@
     }
 
     .landing-top .code {
-      --code: 100rem;
+      --code: calc(min(3.5vw, 3.6rem) / var(--fine));
     }
 
     .one-near .code {
@@ -1132,6 +1136,7 @@
         .hours-words,
         .hours-rank,
         .versus-hours,
+        .versus > p,
         .versus-term,
         .versus-ways,
         .ruler-words,
