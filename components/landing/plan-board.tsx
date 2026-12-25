@@ -66,10 +66,7 @@ function Rivals({ piece }: { piece: Piece }) {
         piece={{ ...piece, course: getCourse(moved.id) ?? piece.course }}
       />
       {[moved.id, moved.rival].map((id) => (
-        <div
-          className="landing-piece landing-half"
-          key={id}
-        >
+        <div className="landing-piece landing-half" key={id}>
           <p className="landing-top">
             <b className="code">{id}</b>
           </p>
