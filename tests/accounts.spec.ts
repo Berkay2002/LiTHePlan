@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { allCourses } from "./helpers/courses";
 import { STANDIN } from "./helpers/standin-address";
-import { leavePlan, planOf, student } from "./helpers/student";
+import { isComputer, leavePlan, planOf, student } from "./helpers/student";
 
 interface Row {
   id: string;
@@ -151,10 +151,17 @@ test("a wrong password, a taken address and a short password are explained", asy
   page,
 }) => {
   const user = await makeUser();
+  await page.goto("/login");
+  const planned = page.getByText("planned in this browser");
+  const before = await planned.boundingBox();
   await signIn(page, user.email, "wrong-password");
   await expect(page.getByRole("alert").filter({ hasText: /./ })).toHaveText(
     "The email address or the password is wrong."
   );
+  if (isComputer(page)) {
+    // It stands beside the form there
+    expect(await planned.boundingBox()).toEqual(before);
+  }
 
   await page.goto("/signup");
   await page.getByLabel("Email address").fill(`${randomUUID()}@example.com`);
