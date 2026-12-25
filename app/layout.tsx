@@ -1,3 +1,4 @@
+import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Finder } from "@/components/courses/finder";
 import { PlanProvider } from "@/components/plan/plan-provider";
@@ -7,7 +8,6 @@ import { ThemeProvider } from "@/components/site/theme-provider";
 import { Toaster } from "@/components/ui/toast";
 import { catalogue } from "@/lib/catalogue";
 import { anek } from "./fonts";
-import "./globals.css";
 
 const DESCRIPTION = `Unofficial course planner for engineering students at Linköping University: ${catalogue.courses.length} courses for terms 7, 8 and 9, with credits, levels and timetable blocks. Not affiliated with LiU.`;
 

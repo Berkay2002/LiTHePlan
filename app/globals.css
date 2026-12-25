@@ -1,3 +1,5 @@
+/* The order holds wherever a component's own stylesheet comes in first. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
 @import "../components/ui/ui.css";
 @import "../components/site/site.css";

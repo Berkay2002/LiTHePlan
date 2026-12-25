@@ -15,7 +15,7 @@ describe("countPerPlace", () => {
   it.each([
     "6CDDD",
     "6CMED",
-    "6MDAV",
+    "6MTSL",
     null,
   ])("counts the offerings that %s’s students have", (programme) => {
     const counts = countPerPlace(courses, programme, everyTerm, new Set());
