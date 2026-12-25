@@ -6,7 +6,7 @@ assignees: ''
 ---
 
 ## Problem Statement
-Describe the user problem or workflow friction you want to solve. Link to relevant Memory Bank tasks or discussions if they exist.
+Describe the user problem or workflow friction you want to solve. Link to relevant issues or discussions if they exist.
 
 ## Proposed Solution
 Explain the behavior you would like to see. Outline UI changes, API updates, or data requirements when applicable.

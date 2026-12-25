@@ -1,5 +1,5 @@
 ## Summary
-Explain the change, the underlying motivation, and link to any related issues or Memory Bank task IDs.
+Explain the change, the underlying motivation, and link to any related issues.
 
 ## Testing
 List the tests you ran and include output snippets as needed.
@@ -9,6 +9,5 @@ List the tests you ran and include output snippets as needed.
 - [ ] `npm run lint`
 - [ ] `npm run build`
 - [ ] Relevant Playwright tests executed or added
-- [ ] Affected documentation updated (README, Memory Bank, or inline docs)
-- [ ] Added or updated task files in `memory-bank/tasks/`
+- [ ] Affected documentation updated (README or inline docs)
 - [ ] Screenshots or screen recordings attached when UI changed

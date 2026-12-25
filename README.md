@@ -146,8 +146,7 @@ LiTHePlan/
 │   ├── server.ts              # Server Supabase client (SSR)
 │   └── session.ts             # Auth utilities
 │
-├── proxy.ts                    # Auth session refresh (Next.js 16)
-└── memory-bank/               # Project documentation
+└── proxy.ts                    # Auth session refresh (Next.js 16)
 ```
 
 ---

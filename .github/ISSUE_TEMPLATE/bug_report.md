@@ -6,7 +6,7 @@ assignees: ''
 ---
 
 ## Summary
-A clear and concise description of the bug. If the issue is tied to a Memory Bank task ID, mention it here.
+A clear and concise description of the bug.
 
 ## Steps to Reproduce
 1. 
