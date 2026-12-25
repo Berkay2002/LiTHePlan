@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { describeNotGiven } from "@/lib/not-given";
 import type { PlanChange } from "@/lib/plan-changes";
 import {
   findClashesWith,
@@ -12,9 +13,10 @@ import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import { kindOf } from "@/lib/term-names";
 import type { ListedCourse, RemovedCourse } from "@/types/course";
 import { expectCourses } from "./expected-courses";
-import { describeTime, joinWords } from "./places";
+import { describeTime } from "./places";
 import { usePlan } from "./plan-provider";
 import { useIsWide } from "./use-wide";
 
@@ -112,7 +114,7 @@ export function PlanNotes({ removed }: { removed: RemovedCourses }) {
       ) : null}
       {changes.length > 0 ? (
         <section aria-label="Changed courses" className="plan-notes">
-          <h2>The university has changed courses since you saved them</h2>
+          <h2>Some courses are different from when you saved them</h2>
           <ul>
             {changes.map((change) => (
               <li key={change.courseId}>
@@ -157,7 +159,7 @@ type Planning = Omit<ReturnType<typeof usePlan>, "courses"> & {
 
 function noteFor(
   issue: PlanIssue,
-  { courses, move, plan, remove, termNumber }: Planning,
+  { courses, move, plan, programme, remove, termNumber }: Planning,
   removed: RemovedCourses
 ): Note[] {
   if (issue.type === "clash" || !plan) {
@@ -220,7 +222,6 @@ function noteFor(
   const free = issue.givenIn.filter(
     (to) => course && findClashesWith(plan, course, to).length === 0
   );
-  const listed = joinWords(issue.givenIn.map(termNumber));
   return [
     {
       action: (free.length > 0 ? free : issue.givenIn).map((to) => (
@@ -231,8 +232,15 @@ function noteFor(
       key: `term-${courseId}`,
       text: (
         <>
-          <b>{courseId}</b> is given in term {listed}, not term{" "}
-          {termNumber(term)}.
+          <b>{courseId}</b>{" "}
+          {describeNotGiven(course, issue, {
+            name: termNumber,
+            programme: programme
+              ? { code: programme, kind: kindOf(programme) }
+              : null,
+            whose: "your",
+          })}
+          .
           {issue.otherAutumn
             ? " Ask your study counsellor whether you can take it then."
             : ""}
@@ -243,21 +251,23 @@ function noteFor(
 }
 
 /** Things the courses themselves say that a student must know before choosing them. */
-function findCourseNotes({ courses, plan }: Planning): Note[] {
+function findCourseNotes({ courses, plan, programme }: Planning): Note[] {
   return MASTER_PROGRAM_TERMS.flatMap((term) =>
     (plan?.terms[term] ?? []).flatMap(({ id }): Note[] => {
       const course: ListedCourse | undefined = courses?.get(id);
       const notes: Note[] = [];
       if (course && NOTE_SAYS_NOT_GIVEN[id] === term) {
-        const words = course.planNotes?.find(({ text }) =>
-          IS_GIVEN.test(text)
+        // The note is one programme's own. Others can have the course then.
+        const words = course.planNotes?.find(
+          ({ programmes, text }) =>
+            programme && programmes.includes(programme) && IS_GIVEN.test(text)
         )?.text;
         if (words) {
           notes.push({
             key: `note-${id}`,
             text: (
               <>
-                <b>{id}</b> may not be given then. The programme plan says:{" "}
+                <b>{id}</b> may not be given then. Your programme’s plan says:{" "}
                 <q lang="sv">{words}</q>
               </>
             ),

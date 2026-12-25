@@ -24,7 +24,7 @@ export function PlanCounting({
   /** Codes of courses that don't count in a degree. */
   voluntary: string[];
 }) {
-  const { advanced, area, areas, longerThesis } = goals;
+  const { advanced, area, areas, early, longerThesis } = goals;
   return (
     <details className="plan-counting">
       <summary>How this is counted</summary>
@@ -37,7 +37,7 @@ export function PlanCounting({
       <p>
         {advanced === null
           ? "At least 90 hp of the degree must be avancerad nivå. The programme’s rules don’t say whether the thesis is part of them, so there is no number to reach here."
-          : `At least ${advanced + THESIS} hp of the degree must be avancerad nivå. The thesis gives ${THESIS} of them, so your courses have to give the other ${advanced}.`}
+          : `At least ${advanced + THESIS + (early?.credits ?? 0)} hp of the degree must be avancerad nivå. The thesis gives ${THESIS} of them${early ? ` and ${early.id} in term 6 gives ${early.credits}` : ""}, so your courses have to give the other ${advanced}.`}
       </p>
       <p>
         At least {area} hp of your courses must be avancerad nivå in the
