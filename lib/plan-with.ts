@@ -1,5 +1,9 @@
+import { doCoursesConflict } from "@/lib/course-conflict-utils";
 import { findWaysOut, type WayOut } from "@/lib/plan-checks";
-import type { MasterProgramTerm } from "@/lib/profile-constants";
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
 import {
   evaluateProfile,
   type ProfileEvaluation,
@@ -17,13 +21,21 @@ export function weighCourse(
   plan: StudentProfile,
   course: Course,
   term: MasterProgramTerm
-): { after: ProfileEvaluation; before: ProfileEvaluation } {
+): {
+  after: ProfileEvaluation;
+  before: ProfileEvaluation;
+  /** The plan's own courses that can't count together with it. The sums leave out one side, as on My plan. */
+  rivals: string[];
+} {
   const without = isCourseInProfile(plan, course.id)
     ? removeCourseFromProfile(plan, course.id)
     : plan;
   return {
     after: evaluateProfile(addCourseToProfile(without, course, term)),
     before: evaluateProfile(without),
+    rivals: MASTER_PROGRAM_TERMS.flatMap((one) => without.terms[one])
+      .filter((other) => doCoursesConflict(course, other))
+      .map(({ id }) => id),
   };
 }
 

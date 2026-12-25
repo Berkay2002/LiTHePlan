@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/programme/${programme.code}` },
     description: describeProgramme(programme, {
       courses: countCourses(listPlanned(listedCourses, programme.code)),
-      specialisations: programme.specialisations.length,
+      specialisations: programme.specialisations,
       terms,
     }),
     title: { absolute: titleProgramme(programme, terms) },

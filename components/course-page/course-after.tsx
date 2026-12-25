@@ -10,18 +10,22 @@ import {
 } from "react";
 import { usePlan } from "@/components/plan/plan-provider";
 import {
+  ANY_PROGRAMME,
   comesAfter,
   countAfter,
   endOf,
+  isFor,
   type LaterCourse,
   lastStart,
   sayAfter,
   sayGiven,
+  sortLater,
   termAt,
 } from "@/lib/course-after";
 import { listWays } from "@/lib/course-page";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { offeringsFor } from "@/lib/programme-offerings";
+import { kindOf } from "@/lib/term-names";
 import { STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { ListedCourse } from "@/types/course";
 import "./course-part.css";
@@ -35,7 +39,7 @@ export function CourseAfter({
   children,
   course,
   isMasterOnly,
-  later,
+  later: unsorted,
   source,
   terms,
 }: {
@@ -51,10 +55,19 @@ export function CourseAfter({
   const { programme, termNumber, termOf } = usePlan();
   const numberOf = (term: MasterProgramTerm) =>
     isMasterOnly && !programme ? term - 6 : termNumber(term);
+  const isMaster = programme ? kindOf(programme) === "master" : isMasterOnly;
+  const reader = isMaster ? "master" : "civilingenjör";
+  const later = sortLater(unsorted, reader);
+  const planned = termOf(course.id);
+  // The terms that only the other kind of students have aren't a choice, unless the plan has it there all the same
+  const given = offeringsFor(course, ANY_PROGRAMME[reader]).map(
+    ({ term }) => term
+  );
   // Each term once: a course given twice in a term counts where it ends first
   const places = [
     ...new Map(
       listWays(course)
+        .filter(({ term }) => given.includes(term) || term === planned)
         .map(({ offering, term }) => ({
           end: endOf(offering),
           periods: STUDY_PERIODS.filter((period) => offering.periods[period]),
@@ -64,7 +77,6 @@ export function CourseAfter({
         .map((place) => [place.term, place])
     ).values(),
   ].sort((a, b) => a.end - b.end);
-  const planned = termOf(course.id);
   const own = offeringsFor(course, programme)[0]?.term;
   const [choice, setChoice] = useState<{
     /** Where the plan had it then: moved in the plan, the plan decides again. */
@@ -74,7 +86,7 @@ export function CourseAfter({
   const wanted = choice?.planned === planned ? choice.term : planned;
   const here = places.find(({ term }) => term === (wanted ?? own)) ?? places[0];
 
-  const count = countAfter(later, here.end);
+  const count = countAfter(later, reader, here.end);
 
   const piece = useRef<HTMLElement>(null);
   const from = useRef<DOMRect | null>(null);
@@ -102,7 +114,7 @@ export function CourseAfter({
 
   const moments = [
     ...places.map(({ term }) => term),
-    ...later.map((one) => termAt(lastStart(one))),
+    ...later.map((one) => termAt(lastStart(one, reader))),
   ];
   const shown = ([7, 8, 9] as const).filter((term) => moments.includes(term));
   return (
@@ -143,20 +155,35 @@ export function CourseAfter({
         <li>{children}</li>
         {shown.map((term) => {
           const place = places.find((one) => one.term === term);
-          const inTerm = later.filter((one) => termAt(lastStart(one)) === term);
+          const inTerm = later.filter(
+            (one) => termAt(lastStart(one, reader)) === term
+          );
           const isHere = here.term === term;
-          const over = inTerm.filter((one) => !comesAfter(one, here.end));
+          const names = inTerm.map((one) => (
+            <Name
+              isFor={isFor(one, reader)}
+              isOver={!comesAfter(one, reader, here.end)}
+              key={one.id}
+              later={one}
+              start={lastStart(one, reader)}
+            />
+          ));
+          // How many of them start before the course is done
+          const before = inTerm.filter(
+            (one) => !(place && lastStart(one, reader) > place.end)
+          ).length;
           return (
             <li key={term}>
-              <h3>
-                Term {numberOf(term)} <span>{terms[term]}</span>
-              </h3>
+              <div>
+                <h3>
+                  Term {numberOf(term)} <span>{terms[term]}</span>
+                </h3>
+                {place && !isHere ? (
+                  <p className="after-also">{course.id} is given here too</p>
+                ) : null}
+              </div>
               <ul>
-                {inTerm
-                  .filter((one) => !place || lastStart(one) <= place.end)
-                  .map((one) => (
-                    <Name key={one.id} later={one} over={over.includes(one)} />
-                  ))}
+                {isHere ? names.slice(0, before) : names}
                 {place && isHere ? (
                   <li className="after-place">
                     {STUDY_PERIODS.map((period) => (
@@ -173,22 +200,7 @@ export function CourseAfter({
                     </b>
                   </li>
                 ) : null}
-                {place && !isHere ? (
-                  <li className="after-place after-also">
-                    {course.id} is given here too
-                  </li>
-                ) : null}
-                {place
-                  ? inTerm
-                      .filter((one) => lastStart(one) > place.end)
-                      .map((one) => (
-                        <Name
-                          key={one.id}
-                          later={one}
-                          over={over.includes(one)}
-                        />
-                      ))
-                  : null}
+                {isHere ? names.slice(before) : null}
               </ul>
             </li>
           );
@@ -199,26 +211,40 @@ export function CourseAfter({
   );
 }
 
-function Name({ later, over }: { later: LaterCourse; over: boolean }) {
+function Name({
+  isFor: isForReader,
+  isOver,
+  later: { id, name, starts },
+  start,
+}: {
+  isFor: boolean;
+  isOver: boolean;
+  later: LaterCourse;
+  start: number;
+}) {
   const { termNumber, termOf } = usePlan();
-  const inTerm = termOf(later.id);
+  const inTerm = termOf(id);
+  const notes = [
+    inTerm ? `in your plan in term ${termNumber(inTerm)}` : "",
+    inTerm && isOver && isForReader ? "not after this" : "",
+    isForReader
+      ? ""
+      : `only in ${starts.master.length > 0 ? "master’s" : "engineering"} programmes`,
+  ].filter(Boolean);
   return (
     <li
       className="after-name"
-      data-over={over ? "" : undefined}
-      style={{ "--at": lastStart(later) } as CSSProperties}
+      data-over={isOver ? "" : undefined}
+      style={{ "--at": start } as CSSProperties}
     >
-      <Link href={`/course/${later.id}`} prefetch={false} title={later.id}>
-        {later.name}
+      <Link href={`/course/${id}`} prefetch={false} title={id}>
+        {name}
       </Link>
-      {inTerm ? (
-        <small>
-          {" "}
-          in your plan in term {termNumber(inTerm)}
-          {over ? ", not after this" : null}
-        </small>
+      {notes.length > 0 ? " " : null}
+      {notes.length > 0 ? <small>{notes.join(", ")}</small> : null}
+      {isOver && notes.length === 0 ? (
+        <span className="sr-only">, not after it</span>
       ) : null}
-      {over && !inTerm ? <span className="sr-only">, not after it</span> : null}
     </li>
   );
 }

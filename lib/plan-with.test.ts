@@ -13,6 +13,7 @@ const get = (id: string) => {
   }
   return course;
 };
+const termOf = (id: string) => get(id).offerings[0].term;
 const empty: StudentProfile = {
   created_at: new Date(0),
   id: "",
@@ -32,6 +33,18 @@ describe("weighCourse", () => {
     const added = weighCourse(addCourseToProfile(plan, course, 9), course, 7);
     expect(added.before.totalCredits).toBe(6);
     expect(added.after.totalCredits).toBe(12);
+    expect(added.rivals).toEqual([]);
+  });
+
+  it("counts only one of two that can’t both be in a degree", () => {
+    const with21 = addCourseToProfile(empty, get("TANA21"), termOf("TANA21"));
+    const { after, before, rivals } = weighCourse(
+      with21,
+      get("TANA24"),
+      termOf("TANA24")
+    );
+    expect(rivals).toEqual(["TANA21"]);
+    expect([before.totalCredits, after.totalCredits]).toEqual([6, 6]);
   });
 });
 

@@ -26,6 +26,8 @@ export default function Page() {
           Your plan and earlier copies of it, the courses you marked as maybe,
           your programme, the theme you chose, and which account the plan
           belongs to. Clear the site’s data in your browser and they are gone.
+          Until you close the tab, it also remembers the list you came from,
+          with what you searched for.
         </p>
         <PlanHere />
         <p>

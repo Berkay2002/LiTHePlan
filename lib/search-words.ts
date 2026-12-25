@@ -1,3 +1,4 @@
+import { nameSpecialisations } from "@/lib/course-page";
 import { shortenProgramme } from "@/lib/programme-search";
 import type { CatalogueCourse, Programme } from "@/types/course";
 
@@ -87,25 +88,38 @@ export function titleProgramme(
   );
 }
 
+/** "5 technical specialisations and 9 master profiles": a student takes one of each, so they aren't 14 of a kind. */
+function countKinds(specialisations: Programme["specialisations"]): string {
+  if (specialisations.length < 2) {
+    return "";
+  }
+  const kinds = Map.groupBy(
+    nameSpecialisations({ specialisations }),
+    ({ kind }) => kind ?? "specialisation"
+  );
+  return `${[...kinds]
+    .map(([kind, { length }]) => `${length} ${kind}${length === 1 ? "" : "s"}`)
+    .join(" and ")}.`;
+}
+
 export function describeProgramme(
   { name, nameSv }: Named,
   {
     courses,
     specialisations,
     terms,
-  }: { courses: number; specialisations: number; terms: string }
+  }: { courses: number; terms: string } & Pick<Programme, "specialisations">
 ): string {
+  const kinds = countKinds(specialisations);
   const start = (names: string) =>
     `Unofficial: all ${courses} courses in ${names} at LiU, terms ${terms}.`;
+  const names = [start(`${name} (${nameSv})`), start(name)];
   return fill(
     firstThatFits(
-      [start(`${name} (${nameSv})`), start(name)],
+      // The title has the Swedish name already
+      kinds ? [...names.map((one) => `${one} ${kinds}`), ...names] : names,
       DESCRIPTION_ROOM
     ),
-    [
-      specialisations > 1 ? `${specialisations} specialisations.` : "",
-      "By period and block.",
-      "What the degree asks for.",
-    ].filter(Boolean)
+    ["By period and block.", "What the degree asks for."]
   );
 }

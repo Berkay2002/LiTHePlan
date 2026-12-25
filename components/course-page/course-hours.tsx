@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { HoursRank } from "@/lib/course-page";
+import { type HoursRank, sayRank } from "@/lib/course-page";
 import type { CatalogueCourse } from "@/types/course";
 import "./course-part.css";
 
@@ -65,8 +65,3 @@ export function CourseHours({
     </section>
   );
 }
-
-const sayRank = ({ fewer, more, others }: HoursRank, total: number) =>
-  fewer > more
-    ? `More scheduled than in ${fewer} of the ${others} other courses with ${total} hours.`
-    : `Less scheduled than in ${more} of the ${others} other courses with ${total} hours.`;

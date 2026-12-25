@@ -1,8 +1,10 @@
 "use client";
 
+import { joinWords } from "@/components/plan/places";
 import { usePlan } from "@/components/plan/plan-provider";
 import { findArea } from "@/components/plan/plan-sums";
 import { listWays } from "@/lib/course-page";
+import { sayOnlyOne } from "@/lib/plan-exclusions";
 import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
 import { type CompulsoryList, weighCourse } from "@/lib/plan-with";
 import { MASTER_PROGRAM_TERMS } from "@/lib/profile-constants";
@@ -36,12 +38,11 @@ export function PlanWith({
   }
   const goals = (programme && allGoals[programme]) || COMMON_GOALS;
   const [{ term }] = listWays(course);
-  const { after, before } = weighCourse(
+  const { after, before, rivals } = weighCourse(
     plan,
     course,
     termOf(course.id) ?? term
   );
-  const isCounted = after.totalCredits > before.totalCredits;
   const area = findArea(after, goals);
   const areaBefore =
     before.advancedByArea.find((one) => one.area === area?.area)?.credits ?? 0;
@@ -50,12 +51,26 @@ export function PlanWith({
     .filter((list) => list.programme === programme)
     .map(({ ids, specialisation }) => ({
       all: ids.length,
-      have: ids.filter((id) => id === course.id || planned.has(id)).length,
+      have: ids.filter(
+        (id) =>
+          (id === course.id || planned.has(id)) && !after.leftOut.includes(id)
+      ).length,
       specialisation,
     }))
     .sort((a, b) => b.have / b.all - a.have / a.all);
   const without = (now: number, then: number) =>
     now === then ? "the same without it" : `${then} without it`;
+  const sayTotal = () => {
+    if (after.uncountedCourses.includes(course.id)) {
+      return "it doesn’t count in the degree";
+    }
+    if (rivals.length === 1) {
+      return sayOnlyOne([rivals[0], course.id]);
+    }
+    return rivals.length > 1
+      ? `${course.id} can’t count together with ${joinWords(rivals, "or")}`
+      : without(after.totalCredits, before.totalCredits);
+  };
   return (
     <section aria-labelledby="with-it" className="with">
       <h2 id="with-it">
@@ -64,11 +79,7 @@ export function PlanWith({
       <ul>
         <li>
           <b>{after.totalCredits}</b> of {goals.total} hp
-          <small>
-            {isCounted
-              ? without(after.totalCredits, before.totalCredits)
-              : "it doesn’t count in the degree"}
-          </small>
+          <small>{sayTotal()}</small>
         </li>
         <li>
           <b>{after.advancedCredits}</b>{" "}
