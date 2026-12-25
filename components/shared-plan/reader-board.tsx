@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { describeTime, layoutTerm } from "@/components/plan/places";
+import {
+  describeTime,
+  findContinuing,
+  layoutTerm,
+} from "@/components/plan/places";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import {
   courseAppearsInPeriod,
@@ -15,15 +19,22 @@ import { YoursToo } from "./yours-too";
 /** Rows of the board: the periods' names, then two per block, since the lines between pieces start at the bars. */
 const rowOf = (block: StudyBlock) => block * 2;
 
+/** In characters: a name shrinks a little rather than break "Telecommunications" in a narrow column. */
+const longestWord = ({ name }: Course) =>
+  Math.max(...name.split(/[\s-]+/).map((word) => word.length));
+
 function PieceLink({
   again,
   course,
+  goesOn,
   note,
   term,
 }: {
   /** The second half of a course that is already on the board. */
   again?: boolean;
   course: Course;
+  /** The same course takes the block above as well, so only the bar is drawn. */
+  goesOn?: boolean;
   note?: string;
   term: MasterProgramTerm;
 }) {
@@ -36,11 +47,21 @@ function PieceLink({
       prefetch={false}
       tabIndex={again ? -1 : undefined}
     >
-      <span className="reader-name">{course.name}</span>
+      {goesOn ? null : (
+        <span
+          className="reader-name"
+          style={{ "--word": longestWord(course) } as CSSProperties}
+        >
+          {/* The dash stays with the word before it. */}
+          <span>{course.name.replace(" - ", "\u00a0– ")}</span>
+        </span>
+      )}
       <span className="reader-bar">
         <b>{course.id}</b>
         <YoursToo id={course.id} />
-        <span className="reader-credits">{course.credits} hp</span>
+        {again ? null : (
+          <span className="reader-credits">{course.credits} hp</span>
+        )}
         <span className="sr-only">
           , {course.level}, {describeTime(course, term)}
         </span>
@@ -54,14 +75,17 @@ const noteFor = (course: Course, term: MasterProgramTerm) => {
   const next = course.offerings?.find(
     (offering) => offering.term === term
   )?.continues;
-  return next ? "No set block. Goes on in the next term." : "No set block";
+  return next ? "No set block, goes on in the next term" : "No set block";
 };
 
 /** One term as somebody else reads it: names in the time they take, and empty blocks drawn together. */
 export function ReaderBoard({
+  before = [],
   courses,
   term,
 }: {
+  /** The courses of the term before, for the one that goes on into this. */
+  before?: Course[];
   courses: Course[];
   term: MasterProgramTerm;
 }) {
@@ -83,13 +107,17 @@ export function ReaderBoard({
   });
   /** In reading order, so that the drawing and what a screen reader says agree. */
   const taken = [
-    ...pieces.map((piece) => ({ ...piece, rivals: null })),
-    ...clashes.map(({ block, courses: rivals, period }) => ({
+    ...pieces.map((piece) => ({ ...piece, rivals: null, together: false })),
+    ...clashes.map(({ block, courses: rivals, period, together }) => ({
       block,
       course: rivals[0],
-      rivals,
+      // The one that changes block comes last: that is where the line meets its bar.
+      rivals: rivals.toSorted(
+        (a, b) => Number(stepping.has(a.id)) - Number(stepping.has(b.id))
+      ),
       span: 1,
       startsIn: period,
+      together,
     })),
   ].sort((a, b) => a.startsIn - b.startsIn || a.block - b.block);
 
@@ -138,12 +166,12 @@ export function ReaderBoard({
         />
       ))}
       <ul>
-        {taken.map(({ block, course, rivals, span, startsIn }) => (
+        {taken.map(({ block, course, rivals, span, startsIn, together }) => (
           <li
-            className={rivals ? "reader-clash" : undefined}
-            data-step={
-              !rivals && stepping.has(course.id) ? startsIn : undefined
-            }
+            className={rivals ? "reader-shared" : undefined}
+            data-clash={rivals && !together ? "" : undefined}
+            data-period={startsIn}
+            data-wide={span === 2 ? "" : undefined}
             key={`${startsIn}-${block}`}
             style={place(startsIn, block, span)}
           >
@@ -151,10 +179,33 @@ export function ReaderBoard({
               <PieceLink
                 again={isAgain(one.id)}
                 course={one}
+                goesOn={pieces.some(
+                  (above) =>
+                    !rivals &&
+                    above.course === one &&
+                    above.block === block - 1 &&
+                    above.startsIn === startsIn &&
+                    above.span === span
+                )}
                 key={one.id}
                 term={term}
               />
             ))}
+          </li>
+        ))}
+        {findContinuing(before, term).map(({ course, periods }) => (
+          <li
+            className="reader-unplaced"
+            key={course.id}
+            style={{
+              gridColumn: `${periods[0] + 1} / span ${periods.length}`,
+            }}
+          >
+            <PieceLink
+              course={course}
+              note="Goes on from the term before"
+              term={(term - 1) as MasterProgramTerm}
+            />
           </li>
         ))}
         {unplaced.map((course) => {

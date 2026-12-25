@@ -1,0 +1,137 @@
+import { listedById } from "@/lib/catalogue";
+import { findPlanIssues } from "@/lib/plan-checks";
+import {
+  MASTER_PROGRAM_TERMS,
+  type MasterProgramTerm,
+} from "@/lib/profile-constants";
+import { evaluateProfile } from "@/lib/profile-evaluation";
+import type { SharedPlan } from "@/lib/shared-plan";
+import { termNumber } from "@/lib/term-names";
+import { CopyPlan } from "./copy-plan";
+import { GoneCourses } from "./gone-courses";
+import { Ways } from "./no-plan";
+import { PrintButton } from "./print-button";
+import { ReaderBoard } from "./reader-board";
+import {
+  asProfile,
+  countCourses,
+  describeIssue,
+  describeNotices,
+  describeSum,
+  formatDate,
+  type NameTerm,
+} from "./words";
+import "./shared-plan.css";
+
+export function LevelKey() {
+  return (
+    <p className="level-key">
+      <span data-level="advanced">avancerad nivå</span>
+      <span data-level="first">grundnivå</span>
+    </p>
+  );
+}
+
+/** What somebody else has chosen: every name at the time it takes. */
+export function SharedPlanView({ plan }: { plan: SharedPlan }) {
+  const profile = asProfile(plan.terms);
+  const evaluation = evaluateProfile(profile);
+  const issues = findPlanIssues(profile, listedById);
+  const name: NameTerm = (term) =>
+    termNumber(term, plan.programme?.kind ?? "civilingenjör");
+  const count = evaluation.totalCourses;
+
+  const notices =
+    count > 0
+      ? describeNotices(plan, issues, evaluation.uncountedCourses, name)
+      : [];
+
+  return (
+    <>
+      <div className="wrap shared-head">
+        <div className="shared-title">
+          <h1>
+            {plan.name ?? (count > 0 ? countCourses(count) : "An old plan")}
+            <span className="light">
+              {count > 0
+                ? `${plan.name ? `${countCourses(count)}, ` : ""}${describeSum(evaluation.totalCredits, evaluation.advancedCredits)}`
+                : "None of its courses are in the list today"}
+            </span>
+          </h1>
+          <p>
+            Someone {plan.programme ? `in ${plan.programme.name} ` : ""}
+            shared this plan with you.
+            {plan.savedOn
+              ? ` It was saved on ${formatDate(plan.savedOn)}.`
+              : ""}
+          </p>
+        </div>
+        {count > 0 ? (
+          <CopyPlan
+            programme={plan.programme?.code ?? null}
+            terms={plan.terms}
+          />
+        ) : (
+          <Ways />
+        )}
+        {notices.length > 0 ? (
+          <ul className="shared-notices">
+            {notices.map((notice, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes on the page
+              <li key={index}>{notice}</li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      {count > 0 ? (
+        <div className="wrap">
+          <LevelKey />
+          <div className="shared-terms">
+            {MASTER_PROGRAM_TERMS.map((term, index) => {
+              const { totalCredits } = evaluation.termEvaluations[index];
+              const notes = issues.filter(
+                (issue) => "term" in issue && issue.term === term
+              );
+              return (
+                <section
+                  aria-labelledby={`shared-term-${term}`}
+                  className="shared-term"
+                  key={term}
+                >
+                  <div className="shared-term-head">
+                    <h2 id={`shared-term-${term}`}>Term {name(term)}</h2>
+                    <span>{totalCredits} hp</span>
+                  </div>
+                  <ReaderBoard
+                    before={
+                      term === 7
+                        ? undefined
+                        : plan.terms[(term - 1) as MasterProgramTerm]
+                    }
+                    courses={plan.terms[term]}
+                    term={term}
+                  />
+                  {notes.length > 0 ? (
+                    <ul className="shared-notes">
+                      {notes.map((issue) => (
+                        <li key={JSON.stringify(issue)}>
+                          {describeIssue(issue, name)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
+      <div className="wrap shared-foot">
+        <GoneCourses courses={plan.gone} nameTerm={name} />
+        {count > 0 ? <PrintButton /> : null}
+      </div>
+    </>
+  );
+}

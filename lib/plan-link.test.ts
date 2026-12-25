@@ -27,7 +27,11 @@ describe("plan links", () => {
     expect(readPlanLink(segment)).toEqual({
       complete: true,
       programme: "6CDDD",
-      terms: { 7: [{ id: "TDDE01" }, { id: "TSBK07" }], 8: [], 9: [{ id: "TNM067" }] },
+      terms: {
+        7: [{ id: "TDDE01" }, { id: "TSBK07" }],
+        8: [],
+        9: [{ id: "TNM067" }],
+      },
     });
   });
 

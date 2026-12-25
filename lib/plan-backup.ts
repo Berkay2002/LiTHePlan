@@ -13,8 +13,15 @@ export interface ReplacedPlan {
 
 type BackupStorage = Pick<Storage, "getItem" | "setItem">;
 
-export const planKey = (plan: StudentProfile) =>
-  encodePlan(codesOf(plan.terms));
+/** The same for two plans with the same courses at the same times, in whatever order they were added. */
+export const planKey = ({ terms }: Pick<StudentProfile, "terms">): string => {
+  const codes = codesOf(terms);
+  return encodePlan({
+    7: codes[7].toSorted(),
+    8: codes[8].toSorted(),
+    9: codes[9].toSorted(),
+  });
+};
 
 export function readReplacedPlan(storage: BackupStorage): ReplacedPlan | null {
   try {
@@ -37,7 +44,7 @@ export function readReplacedPlan(storage: BackupStorage): ReplacedPlan | null {
 export function keepReplacedPlan(
   storage: BackupStorage,
   current: StudentProfile,
-  incoming: StudentProfile
+  incoming: Pick<StudentProfile, "terms">
 ): boolean {
   const key = planKey(current);
   if (key === "") {

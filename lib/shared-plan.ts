@@ -98,6 +98,13 @@ export function planFromLink(segment: string): SharedPlan | null {
   };
 }
 
+const MAX_NAME = 80;
+
+const shorten = (name: string) =>
+  name.length > MAX_NAME
+    ? `${name.slice(0, name.lastIndexOf(" ", MAX_NAME) + 1 || MAX_NAME).trim()}…`
+    : name;
+
 /** Names the site gave by itself: they say nothing about the plan. */
 const DEFAULT_NAME = /^my (master.s plan|course (profile|plan))$/i;
 
@@ -134,7 +141,7 @@ export function planFromRow(row: SavedPlanRow): SharedPlan | null {
       }
     }
   }
-  const name = row.name?.trim().slice(0, 80);
+  const name = shorten(row.name?.trim() ?? "");
   return {
     changes: findPlanChanges(saved, listedById),
     complete: true,
