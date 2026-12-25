@@ -23,14 +23,18 @@ export const asProfile = (terms: StudentProfile["terms"]): StudentProfile => ({
 export const countCourses = (count: number): string =>
   `${count} ${count === 1 ? "course" : "courses"}`;
 
+/** What follows a sum of credits: "of 90 hp", or only "hp" once they are reached. */
+export const unitOf = (total: number): string =>
+  total < MASTER_PROGRAM_TARGET_CREDITS
+    ? `of\u00a0${MASTER_PROGRAM_TARGET_CREDITS}\u00a0hp`
+    : "hp";
+
+export const describeLevel = (advanced: number): string =>
+  advanced > 0 ? `${advanced}\u00a0avancerad\u00a0nivå` : "all grundnivå";
+
 /** "48 of 90 hp, 42 avancerad nivå" */
-export const describeSum = (total: number, advanced: number): string => {
-  const sum =
-    total >= MASTER_PROGRAM_TARGET_CREDITS
-      ? `${total} hp`
-      : `${total}\u00a0of\u00a0${MASTER_PROGRAM_TARGET_CREDITS}\u00a0hp`;
-  return `${sum}, ${advanced > 0 ? `${advanced}\u00a0avancerad\u00a0nivå` : "all grundnivå"}`;
-};
+export const describeSum = (total: number, advanced: number): string =>
+  `${total}\u00a0${unitOf(total)}, ${describeLevel(advanced)}`;
 
 export const describeIssue = (issue: PlanIssue, name: NameTerm): ReactNode => {
   switch (issue.type) {
@@ -38,13 +42,17 @@ export const describeIssue = (issue: PlanIssue, name: NameTerm): ReactNode => {
       return (
         <>
           <span className="mark">{joinWords(issue.courseIds)} clash</span>:{" "}
-          {describePlaces(issue.places)}.
+          {describePlaces(issue.places).replaceAll(
+            /(block|period) /g,
+            "$1\u00a0"
+          )}
+          .
         </>
       );
     case "excluded":
       return `${joinWords(issue.courseIds)} can’t both count in one degree.`;
     case "not-given":
-      return `${issue.courseId} is given in term ${joinWords(issue.givenIn.map(name))}, not in term ${name(issue.term)}.`;
+      return `${issue.courseId} is given in ${issue.givenIn.length > 1 ? "terms" : "term"} ${joinWords(issue.givenIn.map(name))}, not in term ${name(issue.term)}.`;
     default:
       return `${issue.courseId} isn’t in the course list.`;
   }
