@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Catalogue } from "@/types/course";
+import type { Catalogue, RemovedCourse } from "@/types/course";
 import { findProblems } from "./check";
 import { toExamination } from "./examination";
 import { toOfferings } from "./offerings";
 import { parseCourse } from "./parse-course";
-import { parseProgramme } from "./parse-programme";
+import { notesOf, parseProgramme } from "./parse-programme";
 import { readRestrictions } from "./restrictions";
 
 // Real pages, cut down. The expected values were read off the pages by hand, not copied from the parser.
@@ -231,6 +231,86 @@ describe("a course page", () => {
   });
 });
 
+describe("what the proof of December 2026 found missing", () => {
+  it("prefers the Swedish note where the English one is missing or wrong", () => {
+    expect(notesOf([], ["Kursen ges i Linköping."])).toEqual([
+      "Kursen ges i Linköping.",
+    ]);
+    expect(
+      notesOf(["TMAI01 is mandatory."], ["TMAI02 är obligatorisk."])
+    ).toEqual(["TMAI02 är obligatorisk."]);
+    expect(
+      notesOf(
+        ["The course is optional together with TDDE01"],
+        ["Kursen är alternativobligatorisk tillsammans med TDDE01"]
+      )
+    ).toEqual(["Kursen är alternativobligatorisk tillsammans med TDDE01"]);
+    expect(
+      notesOf(
+        ["One of the courses NBID83 or NBID86 should be chosen."],
+        ["En av kurserna NBID83 och NBID86 ska väljas."]
+      )
+    ).toEqual(["En av kurserna NBID83 och NBID86 ska väljas."]);
+    expect(notesOf(["Take TDDE01."], ["Läs TDDE01."])).toEqual([
+      "Take TDDE01.",
+    ]);
+    expect(notesOf(["Given in Swedish."], [])).toEqual(["Given in Swedish."]);
+  });
+
+  it("sees that a course is closed, in either kind of box", () => {
+    const html = page("TSBK38.sv.html");
+    const box = (kind: string) =>
+      html.replace(
+        /(id="overview"[^>]*>)/,
+        `$1<div class="overview-${kind}">Kursen är nedlagd.</div>`
+      );
+    for (const kind of ["disused-message", "disused-message-inactive"]) {
+      expect(parseCourse(box(kind)).disused).toBe("Kursen är nedlagd.");
+    }
+  });
+
+  it("counts an oral exam", () => {
+    const oral = { code: "MUN1", credits: 6, grading: "U, G", name: "Oral" };
+    expect(toExamination([oral])).toEqual(["MUN"]);
+  });
+
+  it("holds the found courses right in the file itself", () => {
+    const { courses, programmes }: Catalogue = JSON.parse(
+      readFileSync("data/courses.json", "utf8")
+    );
+    const course = (id: string) => courses.find((one) => one.id === id);
+    expect(course("TFKE76")?.entryRequirements).toContain(
+      "verified before the course starts"
+    );
+    expect(course("TNKA10")?.entryRequirements).toBeUndefined();
+    expect(course("NBID72")?.excludes).toEqual(["NBID86"]);
+    expect(
+      course("TGTU94")?.offerings.map(({ campus, term }) => [term, campus])
+    ).toEqual([
+      [7, "Norrköping"],
+      [8, "Linköping"],
+    ]);
+    expect(
+      programmes
+        .find(({ code }) => code === "6CTMA")
+        ?.specialisations.find(({ code }) => code === "TMSO")?.name
+    ).toBe("Master Profile in Mathematical Statistics and Optimization");
+  });
+});
+
+it("lists as removed only courses that are gone, and replacements that exist", () => {
+  const read = (file: string) =>
+    JSON.parse(readFileSync(`data/${file}`, "utf8"));
+  const codes = (read("courses.json") as Catalogue).courses.map(({ id }) => id);
+  const removed: RemovedCourse[] = read("removed-courses.json");
+  expect(removed.filter(({ code }) => codes.includes(code))).toEqual([]);
+  expect(
+    removed.filter(
+      ({ replacedBy }) => replacedBy && !codes.includes(replacedBy)
+    )
+  ).toEqual([]);
+});
+
 describe("the wordings of an exclusion", () => {
   const read = (sentence: string) =>
     readRestrictions({
@@ -278,8 +358,20 @@ describe("the wordings of an exclusion", () => {
     });
   });
 
+  it("reads the two internships, which the pages don't name", () => {
+    const sentence =
+      "Please note that only one internship course can be included in the degree.";
+    expect(
+      readRestrictions({
+        code: "NBID72",
+        sections: { "Specific information": sentence },
+      })
+    ).toMatchObject({ excludes: ["NBID86"], unknown: [] });
+  });
+
   it("stops at a sentence it doesn't know", () => {
     expect(read("Something new about TAMS75.").unknown).toHaveLength(1);
+    expect(read("Only one of these fits in a degree.").unknown).toHaveLength(1);
   });
 });
 

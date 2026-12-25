@@ -43,6 +43,8 @@ export interface ProgrammeRule {
   specialisations?: string[];
   /** The exact words, in English where the source has no Swedish. " … " stands where something in between is left out. */
   sv: string;
+  /** Only when the words stand on another page than the programme's own. */
+  url?: string;
 }
 
 /** `data/rules/<programme>.json`: read by hand, checked against the page by `bun run data:build`. */
@@ -70,6 +72,15 @@ export interface ProgrammeRules {
     admission: string;
     code: string;
     mainFields: string[];
+    /** Compulsory, or one to choose from (C/E), in the plan for terms 7 to 9 but struck through there: not given. */
+    notGiven?: {
+      code: string;
+      ecv: string;
+      name: string;
+      nameSv: string;
+      specialisation: string | null;
+      term: number;
+    }[];
     profiles: {
       code: string;
       /** Marked compulsory for the profile in terms 7 to 9. */

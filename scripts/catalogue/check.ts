@@ -82,6 +82,11 @@ export function findProblems({ courses, programmes }: Catalogue): string[] {
     ...repeated(programmes.map(({ name }) => name)).map(
       (name) => `${name}: two programmes with this name`
     ),
+    ...programmes.flatMap(({ code, specialisations }) =>
+      repeated(specialisations.map(({ name }) => name)).map(
+        (name) => `${code}: two specialisations are called ${name}`
+      )
+    ),
     ...repeated(courses.map(({ id }) => id)).map((id) => `${id}: twice`),
     ...courses.flatMap((course) => courseProblems(course, codes)),
     ...programmes
