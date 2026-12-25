@@ -44,7 +44,9 @@ export function PlanTerm({
     courses: plan?.terms[term] ?? [],
     onCourse,
     onPlace: ({ block, period }: Place) =>
-      router.push(`/?term=${term}&period=${period}&block=${block}&fits=1`),
+      router.push(
+        `/courses?term=${term}&period=${period}&block=${block}&fits=1`
+      ),
     term,
   };
 

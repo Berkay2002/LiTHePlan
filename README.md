@@ -4,7 +4,7 @@ A free, unofficial planner for the last terms of an engineering degree at Linkö
 
 **[litheplan.vercel.app](https://litheplan.vercel.app)**. No account needed.
 
-![The start page: a half-finished plan, and below it the courses that fit](docs/start-page.png)
+![The planner: a half-finished plan, and below it the courses that fit](docs/start-page.png)
 
 ## What it does
 

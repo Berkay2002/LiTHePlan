@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan } from "@/components/plan/plan-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import {
@@ -33,7 +33,7 @@ export function CopyPlan({
   programme: string | null;
   terms: StudentProfileTerms;
 }) {
-  const plan = usePlan();
+  const plan = useFreshPlan();
   const [isAsking, setIsAsking] = useState(false);
   const [isRefused, setIsRefused] = useState(false);
   const [isBack, setIsBack] = useState(false);

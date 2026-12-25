@@ -17,10 +17,11 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
       },
     ],
+    // The same app as when the planner stood at "/"
     id: "/",
     name: "LiTHePlan",
     short_name: "LiTHePlan",
-    start_url: "/",
+    start_url: "/courses",
     theme_color: COLOURS.light.ground,
   };
 }

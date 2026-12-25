@@ -41,7 +41,7 @@ export function GoneCourse() {
           <span>{replaces}</span>
         </Link>
       ) : (
-        <ButtonLink href="/">All courses</ButtonLink>
+        <ButtonLink href="/courses">All courses</ButtonLink>
       )}
     </article>
   );

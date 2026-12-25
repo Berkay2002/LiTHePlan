@@ -3,7 +3,7 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useCourses } from "@/components/plan/plan-provider";
 import { Sheet } from "@/components/ui/sheet";
 import { EMPTY_QUERY, findCourses } from "@/lib/course-query";
 import { CourseList } from "./course-list";
@@ -22,7 +22,7 @@ export function FinderSheet({
   onPick?: (id: string) => void;
   title?: string;
 }) {
-  const { courses, plan, programme } = usePlan();
+  const { courses, plan, programme } = useCourses();
   const router = useRouter();
   const [text, setText] = useState("");
   const [isOpen, setIsOpen] = useState(true);

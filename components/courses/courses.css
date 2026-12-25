@@ -370,6 +370,11 @@
     border-bottom: 1px solid var(--rule);
   }
 
+  /* On the first screen it only costs a frame in which the rows jump. */
+  .rows > :nth-child(-n + 8) {
+    content-visibility: visible;
+  }
+
   /* The whole row opens the course; the button lies above. */
   .row-link::after {
     position: absolute;

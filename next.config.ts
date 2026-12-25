@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
+import { PLANNER_PARAMS } from "./lib/planner-address";
 
 /** The colours live in globals.css alone. What can't read CSS gets them from there, through lib/colours.ts. */
 const css = readFileSync("app/globals.css", "utf8");
@@ -40,7 +41,7 @@ const nextConfig: NextConfig = {
   redirects: () =>
     Promise.resolve([
       // Addresses the old site gave out: to search engines, installed copies and in its own links.
-      { destination: "/", permanent: true, source: "/course" },
+      { destination: "/courses", permanent: true, source: "/course" },
       { destination: "/profile/edit", permanent: true, source: "/profile" },
       {
         destination: "/manifest.webmanifest",
@@ -48,19 +49,26 @@ const nextConfig: NextConfig = {
         source: "/:old(manifest.json|site.webmanifest)",
       },
       {
-        destination: "/?q=:text",
+        destination: "/courses?q=:text",
         has: [{ key: "search", type: "query", value: "(?<text>.+)" }],
         missing: [{ key: "q", type: "query" }],
         permanent: true,
         source: "/",
       },
       {
-        destination: "/?area=:area",
+        destination: "/courses?area=:area",
         has: [{ key: "huvudomraden", type: "query", value: "(?<area>.+)" }],
         missing: [{ key: "area", type: "query" }],
         permanent: true,
         source: "/",
       },
+      // The planner stood at "/": what was asked there goes along by itself.
+      ...PLANNER_PARAMS.map((key) => ({
+        destination: "/courses",
+        has: [{ key, type: "query" as const }],
+        permanent: true,
+        source: "/",
+      })),
     ]),
 };
 

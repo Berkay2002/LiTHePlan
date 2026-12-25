@@ -24,9 +24,9 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 
 ## Where things are
 
-- `app/`: the addresses. `app/globals.css`: the design tokens and the base, nothing else.
+- `app/`: the addresses. `/` is the landing page and `/courses` the planner, which stood at `/` until December 2026: `lib/planner-address.ts` leads every old address on, for good. `/courses/all` is the plain list, for crawlers and visitors without JavaScript. `app/globals.css`: the design tokens and the base, nothing else.
 - `components/ui/`: button, field, list, checkbox, sheet, message, figure, logo. `components/site/`: `<SitePage>` with header and footer. The other folders hold one part of the site each. A stylesheet stands beside the components that import it, inside `@layer components`. It stays loaded when the visitor goes on to another page, so two folders must never style the same class name.
-- `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. `lib/plan-store.ts` reads and saves it.
+- `components/plan/plan-provider.tsx`: `usePlan()`, the plan on every page. The list of all courses is 730 kB, so nobody fetches it before it is needed: `useCourses()` on a page that shows the list, `useFreshPlan()` on any other page that counts the plan. `lib/plan-store.ts` reads and saves it.
 - `assets/logo.svg`: the logo everywhere, share pictures too: the name as outlines of Big Shoulders Display, weight 900 (Open Font License), Berkay's choice. It has a `viewBox`, its `height` in the header, and `currentColor` for ink. `app/icon.svg` is the small mark: `bun run icons` draws every icon file from it.
 - `lib/`: logic without React, with its test beside it.
 - `data/`: the courses. `scripts/catalogue/` builds them.
@@ -52,7 +52,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Base UI for lists
 
 **The one idea: a course is drawn as the exact time it takes, and the plan is the gaps those pieces fill.** Time is always the same figure: 2 periods side by side, 4 blocks down. Heavy is taken, thin is open, in type as well as in shape.
 
-Berkay's own words outrank everything here: practical first, but not plain. No sidebar on the start page. A calm phone. Nothing on top of anything else. Neutral greys without a tint, courses in black (white in the dark theme), and orange-red only for a clash: he turned down wine red, graphite, petrol, blue, aubergine and brown. No yellow and no marker-pen patches. No browser-default controls.
+Berkay's own words outrank everything here: practical first, but not plain. No sidebar in the planner. A calm phone. Nothing on top of anything else. Neutral greys without a tint, courses in black (white in the dark theme), and orange-red only for a clash: he turned down wine red, graphite, petrol, blue, aubergine and brown. No yellow and no marker-pen patches. No browser-default controls.
 
 ### What may be used, and for what
 
@@ -84,7 +84,7 @@ Codes, sums and headings are 112 % wide.
 
 1. One large moment per page, and it carries information. A page with nothing large isn't finished. On a phone, at most one large number per screen.
 2. One movement that is the site's own: a course flies from its row to its place, and the plan draws together as the list scrolls. Everything else answers a press within 320 ms. Nothing moves with reduced motion.
-3. The plan is the largest thing on the start page and the plan page on a computer. A clash is always two pieces pushed apart (`FigureClash` in small). Every state of time uses the figure: no calendar icons, badges, rings or progress bars for it.
+3. The plan is the largest thing in the planner and on the plan page on a computer. A clash is always two pieces pushed apart (`FigureClash` in small). Every state of time uses the figure: no calendar icons, badges, rings or progress bars for it.
 4. On a phone, taken courses have full size, and open places are one quiet line per period. Never 24 equal places.
 5. An open number stands only where you can press it, with the word "fit".
 6. What stays while the page scrolls is at most 56 px high on a phone and 150 px on a computer. A message takes the place of what stands at the top there: the header, the small plan or the search row. Nothing moves for it, it never covers the list, and it can be closed.

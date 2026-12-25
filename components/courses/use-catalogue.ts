@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { findFreeTerms, type Place } from "@/components/plan/places";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useCourses } from "@/components/plan/plan-provider";
 import { showList } from "@/components/plan/plan-strip";
 import {
   type CourseQuery,
@@ -31,7 +31,7 @@ const useBrowserLayoutEffect =
 
 /** What the student is looking for, what that finds, and the address that says it. */
 export function useCatalogue(programmes: Pick<Programme, "code">[]) {
-  const { courses, plan, programme: chosen, setProgramme } = usePlan();
+  const { courses, plan, programme: chosen, setProgramme } = useCourses();
   // An old link, or a programme that is no longer in the data.
   const isKnown = programmes.some(({ code }) => code === chosen);
   const programme = isKnown ? chosen : null;
@@ -99,7 +99,7 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
         params.set("demo", demo);
       }
       const search = params.toString();
-      const address = search ? `/?${search}` : "/";
+      const address = search ? `/courses?${search}` : "/courses";
       if (address !== window.location.pathname + window.location.search) {
         window.history.replaceState(null, "", address);
       }

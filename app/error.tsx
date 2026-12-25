@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { startTransition } from "react";
-import { usePlan } from "@/components/plan/plan-provider";
+import { useFreshPlan } from "@/components/plan/plan-provider";
 import { SiteHeader } from "@/components/site/site-header";
 import { Button, ButtonLink } from "@/components/ui/button";
 import {
@@ -15,7 +15,7 @@ import "@/components/states/states.css";
 /** One page broke; the frame and the plan are still there. The plan is written out, not drawn: the drawing may be what broke. */
 export default function ErrorPage({ reset }: { reset: () => void }) {
   const router = useRouter();
-  const { evaluation, plan, programme, saved } = usePlan();
+  const { evaluation, plan, programme, saved } = useFreshPlan();
   const kind = programme?.startsWith("6M") ? "master" : "civilingenjör";
   const hasPlan = plan !== null && evaluation.totalCourses > 0;
 
@@ -41,7 +41,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
             >
               Try again
             </Button>
-            <ButtonLink href="/" quiet>
+            <ButtonLink href="/courses" quiet>
               All courses
             </ButtonLink>
           </div>

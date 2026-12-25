@@ -365,7 +365,7 @@ function Beside({
       return {
         block,
         count: findCourses(listedCourses, query).length,
-        href: `/?${writeQuery(query)}`,
+        href: `/courses?${writeQuery(query)}`,
         period,
       };
     })

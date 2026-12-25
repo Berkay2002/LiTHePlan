@@ -207,7 +207,7 @@ export function Catalogue({
         ) : null}
 
         <noscript>
-          <Link className="text-link" href="/courses">
+          <Link className="text-link" href="/courses/all">
             All {total} courses by name
           </Link>
         </noscript>
@@ -249,7 +249,7 @@ export function Catalogue({
                 <CourseList {...list} courses={firstCourses} />
                 <a
                   className="text-link"
-                  href="/?all=1"
+                  href="/courses/all"
                   onClick={(event) => {
                     event.preventDefault();
                     choose(null);

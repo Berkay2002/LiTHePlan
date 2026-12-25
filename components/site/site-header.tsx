@@ -41,7 +41,7 @@ export function SiteHeader() {
       <a className="skip-link" href="#content">
         Skip to the content
       </a>
-      <Link aria-label="LiTHePlan, all courses" href="/">
+      <Link aria-label="LiTHePlan, start page" href="/">
         <Logo />
       </Link>
       <nav aria-label="Main">
