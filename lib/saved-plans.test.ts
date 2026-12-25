@@ -10,7 +10,7 @@ import {
   refreshPlan,
 } from "./plan-store";
 import { MASTER_PROGRAM_TERMS } from "./profile-constants";
-import { createTermPlanSchedule } from "./term-plan-schedule";
+import { getCourseBlocksForPeriod } from "./term-plan-schedule";
 
 // Each file is what one earlier version of the site put in localStorage, written by that version's own saving code.
 const folder = path.join(import.meta.dirname, "../tests/fixtures/saved-plans");
@@ -34,11 +34,9 @@ const open = (text: string) => {
 
 const blocksOf = (file: string, term: 7 | 8 | 9, id: string) => {
   const { plan } = open(read(file)).store.getSnapshot();
-  const { periods } = createTermPlanSchedule(plan.terms[term], term);
+  const course = plan.terms[term].find((one) => one.id === id);
   return ([1, 2] as const).map((period) =>
-    periods[period].blockOccupancy.flatMap(({ block, courses }) =>
-      courses.filter(({ course }) => course.id === id).map(() => block)
-    )
+    course ? getCourseBlocksForPeriod(course, period, term) : null
   );
 };
 

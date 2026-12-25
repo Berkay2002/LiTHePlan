@@ -169,9 +169,8 @@ test("planning goes on when the account doesn't answer, and is saved afterwards"
   });
   await me.openCourses();
   await me.findAndAdd("TSBK07", 8);
-  await expect(
-    page.getByRole("link", { name: /^Account ?, not saved/ }).first()
-  ).toBeAttached();
+  // Beside "Account" in the header, or in the menu on a phone.
+  await expect(page.getByText(", not saved").first()).toBeAttached();
 
   await page.goto("/account");
   await expectSaved(page);
