@@ -99,7 +99,10 @@ export function ListHead({
           <span className="sr-only"> programme</span>
         </button>
       </div>
-      <p aria-live="polite" className="list-count">
+      <p
+        aria-live="polite"
+        className={count === 0 ? "sr-only" : "list-count"}
+      >
         {count === null ? (
           <span>Getting the courses…</span>
         ) : (

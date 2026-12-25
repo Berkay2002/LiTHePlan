@@ -12,7 +12,7 @@ import {
 import { termNumber } from "@/lib/term-names";
 import type { Course, Programme } from "@/types/course";
 import { land } from "./flight";
-import type { Place } from "./places";
+import { layoutTerm, type Place } from "./places";
 import { PlanFigure } from "./plan-figure";
 import { TermBoard } from "./term-board";
 import { useArrowKeys } from "./use-arrow-keys";
@@ -24,6 +24,12 @@ const NOTHING: Record<MasterProgramTerm, Course[]> = { 7: [], 8: [], 9: [] };
 /** How far the page scrolls before only the row at the top is left, in pixels. */
 const findTravel = () =>
   document.querySelector<HTMLElement>(".strip-end")?.offsetTop ?? 0;
+
+/** A course without a timetable block has no place to stand in, so it is counted beside the sum. */
+const withoutBlock = (courses: Course[], term: MasterProgramTerm) => {
+  const { length } = layoutTerm(courses, term).unplaced;
+  return length > 0 ? `, ${length} with no set block` : "";
+};
 
 const isCalm = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -145,6 +151,11 @@ export function PlanStrip({
       <a className="skip-link" href="#search">
         Skip to the search
       </a>
+      <noscript>
+        <p className="wrap">
+          Planning needs JavaScript. You can still read about every course.
+        </p>
+      </noscript>
       <div className="wrap strip-head">
         <h1>
           Choose your courses{" "}
@@ -197,7 +208,7 @@ export function PlanStrip({
                     <span className="strip-credits">
                       {termEvaluations.find((value) => value.term === term)
                         ?.totalCredits ?? 0}{" "}
-                      hp
+                      hp{withoutBlock(plan?.terms[term] ?? NOTHING[term], term)}
                     </span>
                   </p>
                   <TermBoard

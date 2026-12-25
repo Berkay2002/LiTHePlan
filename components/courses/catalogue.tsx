@@ -5,7 +5,7 @@ import {
   MagnifyingGlassIcon,
   XIcon,
 } from "@phosphor-icons/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { setLaunch } from "@/components/plan/flight";
 import type { Place } from "@/components/plan/places";
@@ -146,24 +146,6 @@ export function Catalogue({
     }
   };
 
-  useEffect(() => {
-    const focusSearch = (event: KeyboardEvent) => {
-      const isTyping = (event.target as HTMLElement).closest(
-        "input, textarea, [contenteditable], [role=dialog]"
-      );
-      const isCtrlK =
-        event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey);
-      if (isCtrlK || (event.key === "/" && !isTyping)) {
-        event.preventDefault();
-        const field = document.querySelector<HTMLInputElement>("#search");
-        field?.focus();
-        field?.select();
-      }
-    };
-    window.addEventListener("keydown", focusSearch);
-    return () => window.removeEventListener("keydown", focusSearch);
-  }, []);
-
   const named = findProgrammes(programmes, text).filter(
     ({ code }) => code !== query.programme
   );
@@ -219,7 +201,11 @@ export function Catalogue({
             >
               <XIcon size={18} weight="bold" />
             </button>
-          ) : null}
+          ) : (
+            <kbd aria-hidden="true" className="search-key">
+              Ctrl K
+            </kbd>
+          )}
         </label>
         <button
           aria-label={
@@ -353,6 +339,16 @@ export function Catalogue({
             <section className="elsewhere">
               <h3>Courses that most programmes share</h3>
               <CourseList {...list} courses={firstCourses} />
+              <a
+                className="text-link"
+                href="/?all=1"
+                onClick={(event) => {
+                  event.preventDefault();
+                  choose(null);
+                }}
+              >
+                Show all {total} courses
+              </a>
             </section>
           </section>
         )}

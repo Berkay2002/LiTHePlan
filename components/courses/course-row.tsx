@@ -14,7 +14,8 @@ interface CourseRowProps extends RowState {
   course: ListedCourse;
   kind: Programme["kind"];
   onOpen: (course: ListedCourse) => void;
-  onToggle: (course: ListedCourse, row: HTMLElement | null) => void;
+  /** Without it the row has no button. */
+  onToggle?: (course: ListedCourse, row: HTMLElement | null) => void;
   /** "Compulsory" or "Voluntary, …" in the student's programme. */
   part?: string;
   programme: string | null;
@@ -42,7 +43,7 @@ export const CourseRow = memo(function Row({
     <li className="row" data-planned={inTerm ? "" : undefined}>
       <CourseFigure course={course} taken={taken} term={term} />
       <Link
-        className="row-link"
+        className="row-link row-name"
         href={`/course/${course.id}`}
         onNavigate={(event) => {
           event.preventDefault();
@@ -50,9 +51,9 @@ export const CourseRow = memo(function Row({
         }}
         prefetch={false}
       >
-        <span className="row-name">{course.name}</span>
-        <span className="row-code">{course.id}</span>
+        {course.name}
       </Link>
+      <span className="row-code">{course.id}</span>
       <span className="row-facts">
         <span
           className="row-credits"
@@ -82,6 +83,7 @@ export const CourseRow = memo(function Row({
           <span className="row-part">Not together with {excludedBy}</span>
         ) : null}
       </span>
+      {onToggle ? (
       <button
         aria-label={
           inTerm
@@ -99,6 +101,7 @@ export const CourseRow = memo(function Row({
           <PlusIcon size={22} weight="bold" />
         )}
       </button>
+      ) : null}
     </li>
   );
 });
