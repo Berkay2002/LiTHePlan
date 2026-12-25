@@ -77,9 +77,9 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
     if (!isAddressRead) {
       return;
     }
-    // From here on the page itself knows what to show; see `EarlyChoice`.
-    delete document.documentElement.dataset.list;
     const write = () => {
+      // For an address that turned out to ask for nothing.
+      delete document.documentElement.dataset.list;
       clearTimeout(timer);
       window.removeEventListener("click", write, true);
       const params = writeQuery(query);
@@ -167,6 +167,13 @@ export function useCatalogue(programmes: Pick<Programme, "code">[]) {
   }, []);
 
   const isDecided = programme !== null || wantsAll || isNarrowed;
+
+  // The list is there: from here on the page itself knows what to show; see `EarlyChoice`.
+  useBrowserLayoutEffect(() => {
+    if (isAddressRead && isDecided) {
+      delete document.documentElement.dataset.list;
+    }
+  }, [isAddressRead, isDecided]);
 
   // A new search starts from its first hit, also when it is made far down in the list.
   const lastText = useRef(filters.text);

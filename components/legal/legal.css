@@ -1,8 +1,14 @@
 @layer components {
   .legal {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 1.25rem 4rem;
+    overflow-wrap: anywhere;
+  }
+
+  .legal h1 {
+    font-size: min(1.875rem, 11vw);
   }
 
   .legal-intro {
@@ -19,7 +25,7 @@
   }
 
   .legal h2 {
-    font-size: 1.75rem;
+    font-size: min(1.75rem, 9vw);
     line-height: 1.05;
     text-wrap: balance;
   }

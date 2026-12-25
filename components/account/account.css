@@ -2,12 +2,13 @@
   /* ---------- The way in ---------- */
   .entrance {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     padding-block: 1.25rem 4rem;
   }
 
   .entrance-title {
-    font-size: 2.75rem;
+    font-size: min(2.75rem, 11vw);
   }
 
   .entrance-about p {
@@ -186,7 +187,8 @@
 
   .which-answers {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem 1.25rem;
     justify-items: center;
   }
 
@@ -195,12 +197,14 @@
   }
 
   .which-answers .text-link {
+    grid-column: 1 / -1;
     padding-block: 0.5rem;
   }
 
   /* ---------- The account ---------- */
   .account-page {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 1.25rem 4rem;
   }
@@ -290,12 +294,33 @@
     }
 
     .which-answers {
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem 2rem;
+      column-gap: 2rem;
+    }
+
+    .entrance {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+      gap: 2rem 4rem;
+    }
+
+    .entrance-about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* A phone lying down: the plans need the height more than the answers */
+  @media (min-width: 40rem) and (max-height: 30rem) {
+    .which-answers {
+      grid-template-columns: 1fr 1fr auto;
     }
 
     .which-answers .text-link {
-      grid-column: 1 / -1;
+      grid-column: auto;
+    }
+  }
+
+  @media (max-width: 22.5rem) {
+    .which-side .plan-figure span {
+      display: none;
     }
   }
 
@@ -306,6 +331,10 @@
       gap: 0 4rem;
       min-height: 32rem;
       padding-block: 3.5rem 6rem;
+    }
+
+    .entrance-about {
+      grid-column: 1;
     }
 
     .entrance-title {
