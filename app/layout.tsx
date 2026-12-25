@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AccountRoot } from "@/components/account/account-root";
 import { Finder } from "@/components/courses/finder";
 import { PlanProvider } from "@/components/plan/plan-provider";
 import { PlanToasts } from "@/components/plan/plan-toasts";
@@ -11,6 +12,10 @@ import { catalogue } from "@/lib/catalogue";
 import { GROUND, SITE_URL } from "@/lib/site";
 import { anek } from "./fonts";
 import "./globals.css";
+
+const MASTER_CODES = catalogue.programmes
+  .filter(({ kind }) => kind === "master")
+  .map(({ code }) => code);
 
 const TITLE = "LiTHePlan: course planner for engineering students at LiU";
 const DESCRIPTION = `Choose your courses for terms 7, 8 and 9 at Linköping University: ${catalogue.courses.length} courses with credits, level and timetable block. Free, unofficial, no account needed.`;
@@ -62,6 +67,7 @@ export default function RootLayout({
             <OfflineNote />
             <PlanToasts />
             <Finder />
+            <AccountRoot masterCodes={MASTER_CODES} />
           </PlanProvider>
           <Toaster />
         </ThemeProvider>
