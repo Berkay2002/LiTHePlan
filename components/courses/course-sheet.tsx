@@ -16,6 +16,8 @@ import type { ProgrammeOption } from "./programme-choice";
 import { TermOptions } from "./term-options";
 import "./course-sheet.css";
 
+type PlanNote = NonNullable<ListedCourse["planNotes"]>[number];
+
 interface CourseSheetProps {
   course: Course | null;
   onClose: () => void;
@@ -56,7 +58,7 @@ function renderCourse(
     <Sheet
       description={
         <>
-          {course.name}
+          <span className="sheet-name">{course.name}</span>
           {listed && listed.nameSv !== course.name ? (
             <span className="sheet-swedish" lang="sv">
               {listed.nameSv}
@@ -87,6 +89,9 @@ function renderCourse(
         {listed ? <span>{listed.levelCode}</span> : null}{" "}
         <span>{describeCampus(listed ?? course)}</span>
       </p>
+      {listed ? (
+        <Conditions course={listed} own={own} programmes={programmes} />
+      ) : null}
       <TermOptions
         course={listed ?? course}
         inTerm={inTerm}
@@ -115,6 +120,37 @@ function renderCourse(
   );
 }
 
+/** What decides whether the student may read it, so it comes before the buttons that add it. */
+function Conditions({
+  course,
+  own,
+  programmes,
+}: {
+  course: ListedCourse;
+  own: ProgrammeOption | undefined;
+  programmes: ProgrammeOption[];
+}) {
+  const notes = (course.planNotes ?? []).filter(
+    ({ programmes: codes }) => own && codes.includes(own.code)
+  );
+  if (!course.entryRequirements && notes.length === 0) {
+    return null;
+  }
+  return (
+    <dl className="facts">
+      {course.entryRequirements ? (
+        <div>
+          <dt>You must have</dt>
+          <dd>{course.entryRequirements}</dd>
+        </div>
+      ) : null}
+      {notes.map((note) => (
+        <Note key={note.text} note={note} programmes={programmes} />
+      ))}
+    </dl>
+  );
+}
+
 function Details({
   course,
   excluded,
@@ -130,22 +166,23 @@ function Details({
 }) {
   const parts = describePart(course, own);
   const clash = excluded.filter((id) => planned.has(id));
-  const notes = [...(course.planNotes ?? [])].sort(
-    (a, b) =>
-      Number(own ? b.programmes.includes(own.code) : 0) -
-      Number(own ? a.programmes.includes(own.code) : 0)
+  // Those of the student's own programme stand above, in `Conditions`.
+  const notes = (course.planNotes ?? []).filter(
+    ({ programmes: codes }) => !(own && codes.includes(own.code))
   );
-  const exams = course.examination.map((exam) => EXAMS[exam] ?? exam);
+  const noteList = notes.map((note) => (
+    <Note key={note.text} note={note} programmes={programmes} />
+  ));
+  const exams = course.examination
+    .map((exam, index) => {
+      const name = EXAMS[exam] ?? exam;
+      return index > 0 ? name.toLowerCase() : name;
+    })
+    .join(", ");
 
   return (
     <>
       <dl className="facts">
-        {course.entryRequirements ? (
-          <div>
-            <dt>You must have</dt>
-            <dd>{course.entryRequirements}</dd>
-          </div>
-        ) : null}
         {own ? (
           <div>
             <dt>In your programme</dt>
@@ -173,36 +210,11 @@ function Details({
             </dd>
           </div>
         ) : null}
-        {notes.map(({ programmes: codes, standsOn, text }) => (
-          <div key={text}>
-            <dt>
-              Note in the plan of{" "}
-              {codes
-                .map((code) => {
-                  const found = programmes.find((one) => one.code === code);
-                  return found ? shortenProgramme(found.name) : code;
-                })
-                .join(", ")}
-              {standsOn
-                ? `, term ${[
-                    ...new Set(
-                      standsOn.map(({ programme, term }) =>
-                        termNumber(
-                          term,
-                          programmes.find((one) => one.code === programme)?.kind
-                        )
-                      )
-                    ),
-                  ].join(" and ")}`
-                : ""}
-            </dt>
-            <dd>{text}</dd>
-          </div>
-        ))}
-        {exams.length > 0 ? (
+        {own ? null : noteList}
+        {exams ? (
           <div>
             <dt>Examination</dt>
-            <dd>{exams.join(", ")}</dd>
+            <dd>{exams}</dd>
           </div>
         ) : null}
         {course.language ? (
@@ -218,6 +230,12 @@ function Details({
           </div>
         ) : null}
       </dl>
+      {own && notes.length > 0 ? (
+        <details className="more">
+          <summary>Notes in other programmes’ plans</summary>
+          <dl className="facts">{noteList}</dl>
+        </details>
+      ) : null}
       <p className="course-links">
         <Link className="text-link" href={`/course/${course.id}`}>
           Contents and prerequisites
@@ -232,5 +250,33 @@ function Details({
         </a>
       </p>
     </>
+  );
+}
+
+/** What a programme's plan says about the course, in its own words. */
+function Note({
+  note: { programmes: codes, standsOn, text },
+  programmes,
+}: {
+  note: PlanNote;
+  programmes: ProgrammeOption[];
+}) {
+  const find = (code: string) => programmes.find((one) => one.code === code);
+  const names = codes.map((code) => shortenProgramme(find(code)?.name ?? code));
+  const terms = [
+    ...new Set(
+      standsOn?.map(({ programme, term }) =>
+        termNumber(term, find(programme)?.kind)
+      )
+    ),
+  ];
+  return (
+    <div>
+      <dt>
+        Note in the plan of {names.join(", ")}
+        {terms.length > 0 ? `, term ${terms.join(" and ")}` : ""}
+      </dt>
+      <dd>{text}</dd>
+    </div>
   );
 }

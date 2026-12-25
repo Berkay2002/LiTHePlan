@@ -31,7 +31,7 @@ export function CourseList({
 }: {
   courses: ListedCourse[];
   onOpen: (course: ListedCourse) => void;
-  onToggle: (course: ListedCourse, row: HTMLElement | null) => void;
+  onToggle?: (course: ListedCourse, row: HTMLElement | null) => void;
   programme: ProgrammeOption | undefined;
   specialisation: string | null;
   /** The term the list is about, if it is about one. */

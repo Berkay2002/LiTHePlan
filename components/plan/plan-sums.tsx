@@ -66,6 +66,12 @@ export const findArea = (
 ) =>
   advancedByArea.find(({ area }) => areas.length === 0 || areas.includes(area));
 
+export const hasReached = (evaluation: ProfileEvaluation, goals: PlanGoals) =>
+  goals.advanced !== null &&
+  evaluation.totalCredits >= goals.total &&
+  evaluation.advancedCredits >= goals.advanced &&
+  (findArea(evaluation, goals)?.credits ?? 0) >= goals.area;
+
 /** The three sums a degree asks for: all credits, avancerad nivå, and one huvudområde. */
 export function PlanSums({
   evaluation,

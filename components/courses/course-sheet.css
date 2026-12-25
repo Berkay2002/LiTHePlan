@@ -1,7 +1,12 @@
 @layer components {
+  .sheet-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
   .sheet-swedish {
     display: block;
-    font-size: 1rem;
     color: var(--soft);
   }
 

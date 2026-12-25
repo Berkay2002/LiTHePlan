@@ -1,7 +1,12 @@
 import type { ClashIssue } from "@/lib/plan-checks";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import { countsInDegree } from "@/lib/profile-evaluation";
-import { STUDY_PERIODS, type StudyPeriod } from "@/lib/term-plan-schedule";
+import {
+  STUDY_BLOCKS,
+  STUDY_PERIODS,
+  type StudyBlock,
+  type StudyPeriod,
+} from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
 import { ClashNote } from "./clash-note";
 import {
@@ -12,6 +17,20 @@ import {
   type Place,
   placeKey,
 } from "./places";
+
+function BlockWords({ blocks }: { blocks: StudyBlock[] }) {
+  if (blocks.length === 0) {
+    return "No set block";
+  }
+  if (blocks.length === STUDY_BLOCKS.length) {
+    return "All blocks";
+  }
+  return (
+    <>
+      {blocks.length > 1 ? "Blocks" : "Block"} <b>{joinWords(blocks)}</b>
+    </>
+  );
+}
 
 function ListPiece({
   clashes,
@@ -37,13 +56,7 @@ function ListPiece({
         {countsInDegree(course) ? "" : ", doesn’t count"}
       </span>
       <span className="list-block">
-        {blocks.length > 0 ? (
-          <>
-            Block <b>{joinWords(blocks)}</b>
-          </>
-        ) : (
-          "No set block"
-        )}
+        <BlockWords blocks={blocks} />
       </span>
     </button>
   );

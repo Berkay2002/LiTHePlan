@@ -65,7 +65,9 @@ export function useCatalogue() {
     }
     // From here on the page itself knows what to show; see `EarlyChoice`.
     delete document.documentElement.dataset.list;
-    const timer = setTimeout(() => {
+    const write = () => {
+      clearTimeout(timer);
+      window.removeEventListener("click", write, true);
       const params = writeQuery(query);
       const demo = new URLSearchParams(window.location.search).get("demo");
       if (fits) {
@@ -79,8 +81,15 @@ export function useCatalogue() {
       }
       const search = params.toString();
       window.history.replaceState(null, "", search ? `/?${search}` : "/");
-    }, ADDRESS_WAITS_MS);
-    return () => clearTimeout(timer);
+    };
+    // Safari takes a hundred of these in half a minute, so it waits. But never into the middle of a pressed link's
+    // way to its page: Next would drop that for this.
+    const timer = setTimeout(write, ADDRESS_WAITS_MS);
+    window.addEventListener("click", write, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("click", write, true);
+    };
   }, [query, fits, wantsAll, isAddressRead]);
 
   // "latest" becomes the plan itself as soon as there is one.

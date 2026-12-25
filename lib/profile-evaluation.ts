@@ -249,3 +249,9 @@ export function withEvaluatedProfileMetadata(
     metadata: createProfileMetadata(profile),
   };
 }
+
+export const creditsIn = (
+  { termEvaluations }: ProfileEvaluation,
+  term: MasterProgramTerm
+): number =>
+  termEvaluations.find((value) => value.term === term)?.totalCredits ?? 0;

@@ -33,4 +33,5 @@ export function findProgrammes<
 }
 
 /** The group's heading already says that it is a master's programme. */
-export const shortenProgramme = (name: string) => name.replace(KIND, "");
+export const shortenProgramme = (name: string) =>
+  name.replace(KIND, "").replaceAll(" - ", " – ");
