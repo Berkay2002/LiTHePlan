@@ -84,23 +84,25 @@ export const CourseRow = memo(function Row({
         ) : null}
       </span>
       {onToggle ? (
-      <button
-        aria-label={
-          inTerm
-            ? `Remove ${course.id} from term ${nameTerm(inTerm)}`
-            : `Add ${course.id} to your plan`
-        }
-        aria-pressed={inTerm !== null}
-        className="row-add"
-        onClick={(event) => onToggle(course, event.currentTarget.closest("li"))}
-        type="button"
-      >
-        {inTerm ? (
-          <CheckIcon size={20} weight="bold" />
-        ) : (
-          <PlusIcon size={22} weight="bold" />
-        )}
-      </button>
+        <button
+          aria-label={
+            inTerm
+              ? `Remove ${course.id} from term ${nameTerm(inTerm)}`
+              : `Add ${course.id} to your plan`
+          }
+          aria-pressed={inTerm !== null}
+          className="row-add"
+          onClick={(event) =>
+            onToggle(course, event.currentTarget.closest("li"))
+          }
+          type="button"
+        >
+          {inTerm ? (
+            <CheckIcon size={20} weight="bold" />
+          ) : (
+            <PlusIcon size={22} weight="bold" />
+          )}
+        </button>
       ) : null}
     </li>
   );

@@ -8,8 +8,8 @@ const SCRIPT = `try{var p=new URLSearchParams(location.search);p.delete("demo");
 
 export function EarlyChoice() {
   return (
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant, and the only way to run before the first paint
     <script
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: our own constant, and the only way to run before the first paint
       dangerouslySetInnerHTML={{ __html: SCRIPT }}
       suppressHydrationWarning
       // Coming here from another page there is nothing to hide, and React would warn about a script it doesn't run.

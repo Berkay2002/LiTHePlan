@@ -1,4 +1,4 @@
-import { timeKey, termsOf, todaysCourse } from "@/lib/course-occasions";
+import { termsOf, timeKey, todaysCourse } from "@/lib/course-occasions";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,

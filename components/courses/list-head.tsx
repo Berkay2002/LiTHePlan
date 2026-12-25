@@ -93,22 +93,20 @@ export function ListHead({
   return (
     <div className="list-head" data-text={text ? "" : undefined}>
       <div className="list-title">
-        <h2>{programme ? shortenProgramme(programme.name) : "All programmes"}</h2>
+        <h2>
+          {programme ? shortenProgramme(programme.name) : "All programmes"}
+        </h2>
         <button className="text-link" onClick={onChangeProgramme} type="button">
           {programme ? "Change" : "Choose yours"}
           <span className="sr-only"> programme</span>
         </button>
       </div>
-      <p
-        aria-live="polite"
-        className={count === 0 ? "sr-only" : "list-count"}
-      >
+      <p aria-live="polite" className={count === 0 ? "sr-only" : "list-count"}>
         {count === null ? (
-          <span>Getting the courses…</span>
+          <span>Loading the courses</span>
         ) : (
           <>
-            <b>{count}</b>{" "}
-            <span>{describeCount(count, fits, text)}</span>
+            <b>{count}</b> <span>{describeCount(count, fits, text)}</span>
           </>
         )}
       </p>
@@ -120,7 +118,9 @@ export function ListHead({
             aria-pressed={query.term === term}
             className="list-term"
             key={term}
-            onClick={() => onChange({ term: query.term === term ? null : term })}
+            onClick={() =>
+              onChange({ term: query.term === term ? null : term })
+            }
             type="button"
           >
             {nameTerm(term)}
@@ -183,7 +183,7 @@ export function FilterList({
       {filters.map(({ label, without }) => (
         <li key={label}>
           <button onClick={() => onChange(without)} type="button">
-            <span className="sr-only">Take away </span>
+            <span className="sr-only">Remove </span>
             {label}
             <XIcon aria-hidden="true" size={14} weight="bold" />
           </button>

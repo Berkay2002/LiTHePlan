@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useState } from "react";
+import { AccountLink } from "@/components/account/account-link";
 import { Logo } from "@/components/ui/logo";
 import { Sheet } from "@/components/ui/sheet";
 
@@ -43,9 +44,7 @@ export function SiteHeader() {
             {label}
           </Link>
         ))}
-        <Link className="nav-link max-md:hidden" href="/login">
-          Sign in
-        </Link>
+        <AccountLink className="nav-link max-md:hidden" />
         <button
           aria-label="Switch between light and dark"
           className="icon-button max-md:hidden"
@@ -70,19 +69,20 @@ export function SiteHeader() {
         title="Menu"
       >
         <ul className="menu-links">
-          {[...LINKS, { href: "/login", label: "Sign in" }].map(
-            ({ href, label }) => (
-              <li key={href}>
-                <Link
-                  aria-current={pathname === href ? "page" : undefined}
-                  href={href}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {label}
-                </Link>
-              </li>
-            )
-          )}
+          {LINKS.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                aria-current={pathname === href ? "page" : undefined}
+                href={href}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <AccountLink onClick={() => setIsMenuOpen(false)} />
+          </li>
         </ul>
         <fieldset className="field">
           <legend>Colours</legend>
