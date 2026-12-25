@@ -21,7 +21,7 @@ export function Entrance({
       <div className="wrap entrance">
         <div className="entrance-about">
           <h1 className="entrance-title">{title}</h1>
-          <p>{intro}</p>
+          {intro ? <p>{intro}</p> : null}
         </div>
         <div className="entrance-form">
           <noscript>

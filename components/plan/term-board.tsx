@@ -11,6 +11,7 @@ import {
   type Place,
   placeKey,
 } from "./places";
+import { usePlan } from "./plan-provider";
 
 export const levelOf = (course: Course) =>
   course.level === "avancerad nivå" ? "solid" : "open";
@@ -62,6 +63,7 @@ export function TermBoard({
   selected?: Place | null;
   term: MasterProgramTerm;
 }): ReactNode {
+  const { termNumber } = usePlan();
   const { clashes, gaps, pieces, steps } = layoutTerm(courses, term);
   const selectedKey = selected && placeKey(selected);
 
@@ -74,7 +76,7 @@ export function TermBoard({
         block,
         node: (
           <button
-            aria-label={`${counts ? `${count} fit in` : "Open:"} term ${term}, period ${period}, block ${block}`}
+            aria-label={`${counts ? `${count} fit in` : "Open:"} term ${termNumber(term)}, period ${period}, block ${block}`}
             aria-pressed={
               selected === undefined ? undefined : selectedKey === key
             }

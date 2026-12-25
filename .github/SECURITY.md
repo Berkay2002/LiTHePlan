@@ -1,17 +1,11 @@
 ## Security Policy
 
 ### Supported Versions
-LiTHePlan only releases from the default `main` branch. Security fixes are applied to `main` and deployed to production as soon as the patch is validated. Older snapshots, tags, or forks are not maintained by the project team.
+LiTHePlan only releases from the default `main` branch. Security fixes are applied to `main` and deployed to production as soon as the patch is validated. Older snapshots, tags, or forks are not maintained.
 
 ### Reporting a Vulnerability
-If you discover a security issue, please help us keep LiTHePlan safe for students and advisors:
+If you discover a security issue, please help us keep LiTHePlan safe for students:
 - Submit a private security advisory via GitHub at https://github.com/Berkay2002/LiTHePlan/security/advisories/new with the details of the vulnerability, the impact, and reproduction steps.
-- Do not open public issues for vulnerabilities. We will acknowledge receipt within two business days.
+- Do not open public issues for vulnerabilities.
 
-### Response Process
-1. Triage the report, confirm the impact, and assign a severity within five business days.
-2. Develop and verify a fix in a private branch. Tests, linting, and manual verification are required before release.
-3. Coordinate disclosure with the reporter. By default, we publish a summary in the changelog or release notes after the patch is deployed.
-4. Credit the reporter if they desire recognition and the issue qualifies.
-
-Thank you for helping us keep LiTHePlan secure for its users.
+This is one person's free project, so there is no promised answer time. Reports about sign-in and saved plans come first. A fix is tested, deployed from `main`, and you are told when it is live.

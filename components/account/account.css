@@ -24,6 +24,10 @@
     min-width: 0;
   }
 
+  .account-form {
+    overflow-wrap: anywhere;
+  }
+
   .account-form .button {
     width: 100%;
   }
@@ -77,7 +81,7 @@
 
   .plan-figure {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 7%;
     margin-block: 0.75rem;
     font-size: 0.875rem;
@@ -133,7 +137,7 @@
 
   .which-sides {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 1.25rem;
   }
 
@@ -181,13 +185,9 @@
     color: var(--soft);
   }
 
-  .which-aside {
-    font-size: 0.9375rem;
-  }
-
   .which-answers {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 0.25rem 1.25rem;
     justify-items: center;
   }
@@ -206,6 +206,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+    align-content: start;
+    /* The footer stays below while the browser finds out who this is */
+    min-height: 100svh;
     padding-block: 1.25rem 4rem;
   }
 
@@ -294,6 +297,7 @@
     }
 
     .which-answers {
+      grid-template-columns: 1fr 1fr;
       column-gap: 2rem;
     }
 

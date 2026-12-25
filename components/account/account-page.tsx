@@ -202,7 +202,7 @@ function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
 
 /** Everything about the account in one place. Also shows what a guest has put aside. */
 export function AccountPage() {
-  const { evaluation } = usePlan();
+  const { evaluation, plan } = usePlan();
   const { status, user } = useAccount();
   const [isDeleted, setIsDeleted] = useState(false);
 
@@ -226,6 +226,17 @@ export function AccountPage() {
         ) : (
           <ButtonLink href="/">All courses</ButtonLink>
         )}
+      </div>
+    );
+  }
+  if (!plan) {
+    // Not known yet who this is
+    return (
+      <div className="wrap account-page">
+        <h1>Your account</h1>
+        <noscript>
+          <p>Accounts need JavaScript, and it is off in this browser.</p>
+        </noscript>
       </div>
     );
   }
