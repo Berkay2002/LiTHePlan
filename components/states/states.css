@@ -34,7 +34,8 @@
   }
 
   .state-search > :first-child {
-    flex: 1 1 11rem;
+    /* Below it is room for the whole hint, or the button goes to the next line. */
+    flex: 1 1 13.5rem;
     min-width: 0;
   }
 

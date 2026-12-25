@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const useMedia = (query: string) =>
+export const useMedia = (query: string) =>
   useSyncExternalStore(
     (listener) => {
       const media = window.matchMedia(query);

@@ -1,6 +1,7 @@
 import "server-only";
 
 import data from "@/data/course-details.json";
+import { withApostrophes } from "@/lib/apostrophes";
 
 /** What only a course's own page and the comparison need: `data/course-details.json`, built with the catalogue. */
 export interface CourseDetails {
@@ -32,7 +33,7 @@ const NOTHING: CourseDetails = {
   teaching: null,
 };
 
-const details = data as Record<string, CourseDetails>;
+const details = withApostrophes(data) as Record<string, CourseDetails>;
 
 export const courseDetails = (id: string): CourseDetails =>
   details[id] ?? NOTHING;
