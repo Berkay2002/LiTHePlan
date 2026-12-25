@@ -10,6 +10,7 @@ import {
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
 import { termNumber } from "@/lib/term-names";
+import { STUDY_BLOCKS, STUDY_PERIODS } from "@/lib/term-plan-schedule";
 import type { Course, Programme } from "@/types/course";
 import { land } from "./flight";
 import { layoutTerm, type Place } from "./places";
@@ -218,10 +219,38 @@ export function PlanStrip({
                     onPlace={onPlace}
                     selected={selected}
                     term={term}
-                  />
+                  >
+                    <span aria-hidden="true" className="strip-name strip-block">
+                      Block
+                    </span>
+                    {STUDY_PERIODS.map((period) => (
+                      <span
+                        aria-hidden="true"
+                        className="strip-name"
+                        key={period}
+                        style={{ gridColumn: `p${period}` }}
+                      >
+                        Period {period}
+                      </span>
+                    ))}
+                    {STUDY_BLOCKS.map((block) => (
+                      <span
+                        aria-hidden="true"
+                        className="strip-block"
+                        key={block}
+                        style={{ gridRow: `b${block}` }}
+                      >
+                        {block}
+                      </span>
+                    ))}
+                  </TermBoard>
                 </div>
               ))}
             </div>
+            <p className="strip-hint">
+              Each number is how many courses fit in that period and block.
+              Press one to see them.
+            </p>
             <button
               className="strip-reopen"
               hidden={!isShut}

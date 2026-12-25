@@ -229,7 +229,9 @@
       --label-shut: 1.125rem;
       --pad: 0.75rem;
       --pad-shut: 0.375rem;
-      --place-open: clamp(3.75rem, 8vh, 5.5rem);
+      --names: 1.375rem;
+      --hint: 1.75rem;
+      --place-open: clamp(3.5rem, 12vh - 2.25rem, 5.5rem);
       --place-shut: 0.875rem;
       --row-shut: 3.375rem;
       --shrink: calc(
@@ -238,6 +240,8 @@
         var(--facts) +
         var(--label) -
         var(--label-shut) +
+        var(--names) +
+        var(--hint) +
         4 *
         (var(--place-open) - var(--place-shut)) +
         var(--row) -
@@ -248,6 +252,8 @@
         2 +
         var(--facts) +
         var(--label) +
+        var(--names) +
+        var(--hint) +
         4 *
         var(--place-open) +
         9px
@@ -388,7 +394,47 @@
         (var(--place-open) - var(--place-shut))
       );
       --seam: 1.25rem;
+      grid-template-rows:
+        [names] calc(var(--names) * (1 - var(--p)))
+        [b1] var(--place) [b2] var(--place) [b3] var(--place) [b4] var(--place)
+        [b5];
+      grid-template-columns: [blocks] 1.25rem [p1] minmax(0, 1fr) [p2] minmax(
+          0,
+          1fr
+        ) [end];
+      margin-top: calc(var(--row-seam) * -1);
       contain: layout style;
+    }
+
+    /* The plan says what stands where; shut, there is no room for it. */
+    .strip-name,
+    .strip-block,
+    .strip-hint {
+      font-size: 0.875rem;
+      line-height: 1.2;
+      color: var(--soft);
+      opacity: calc(1 - var(--p) * 4);
+    }
+
+    .strip-block {
+      grid-column: blocks;
+      align-self: center;
+      white-space: nowrap;
+    }
+
+    .strip-name {
+      grid-row: names;
+      align-self: start;
+    }
+
+    .strip-hint {
+      position: absolute;
+      bottom: 0;
+      height: var(--hint);
+      font-size: 1rem;
+      transform: translateY(
+        calc(var(--p) * (var(--row) - var(--row-shut) - var(--shrink)))
+      );
     }
 
     .strip .piece {
@@ -412,6 +458,10 @@
     .strip .gap {
       flex-wrap: wrap;
       align-content: center;
+    }
+
+    .strip .gap[aria-pressed="true"] {
+      padding-inline: 0.625rem;
     }
 
     /* Shut, an open place is only its line: a number there would be too small to press. */
