@@ -10,6 +10,7 @@ import { MyProgrammeRules } from "@/components/rules/my-programme-rules";
 import { PlanPaper } from "@/components/shared-plan/plan-paper";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { shareLink } from "@/components/ui/share-link";
 import { showToast } from "@/components/ui/toast";
 import { COMMON_GOALS, type PlanGoals } from "@/lib/plan-goals";
 import { codesOf, encodePlan } from "@/lib/plan-link";
@@ -43,22 +44,20 @@ let lastTerm: MasterProgramTerm = 7;
 const pathOf = (plan: StudentProfile, programme: string | null) =>
   `/profile/${encodePlan(codesOf(plan.terms), programme)}`;
 
-async function share(path: string) {
-  const url = `${window.location.origin}${path}`;
-  try {
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      await navigator.share({ title: "My plan", url });
-    } else {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied. It holds the whole plan.");
-    }
-  } catch (error) {
-    // Closing the phone's own share sheet is not a fault.
-    if (!(error instanceof DOMException && error.name === "AbortError")) {
-      showToast(url);
-    }
-  }
-}
+const share = (path: string) =>
+  shareLink({
+    copied: "Link copied. It holds the whole plan.",
+    // The shared plan's own address is the link
+    onRefused: () =>
+      showToast("Couldn’t copy the link.", {
+        action: {
+          label: "Open it",
+          onClick: () => window.location.assign(path),
+        },
+      }),
+    title: "My plan",
+    url: `${window.location.origin}${path}`,
+  });
 
 export function PlanPage({
   goals: allGoals,

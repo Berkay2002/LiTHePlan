@@ -21,9 +21,11 @@ test.beforeEach(async ({ context }) => {
       return Promise.resolve();
     };
     Object.defineProperty(navigator, "share", {
+      configurable: true,
       value: ({ url }: { url: string }) => keep(url),
     });
     Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
       value: { writeText: keep },
     });
   });
@@ -141,4 +143,21 @@ test("without accounts nobody is asked to sign in, and an old saved link says wh
   await expect(page.getByRole("main")).toContainText(
     "we can’t tell whether this one is still there"
   );
+});
+
+test("a browser that refuses to copy still leads to the link", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const refuse = () => Promise.reject(new Error("Refused"));
+    Object.defineProperty(navigator, "share", { value: undefined });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: refuse },
+    });
+  });
+  await page.goto("/profile/edit?demo=half");
+  await page.getByRole("button", { name: "Share by link" }).click();
+  await expect(page.getByText("Couldn’t copy the link.")).toBeVisible();
+  await page.getByRole("button", { name: "Open it" }).click();
+  await expect(page).toHaveURL(/\/profile\/.*TDDE01/);
 });

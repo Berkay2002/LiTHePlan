@@ -23,10 +23,11 @@ export function takenPlaces(courses: Course[], term: MasterProgramTerm) {
   ].join(" ");
 }
 
-/** The one you have is filled; the new one is only an outline until you take it. */
+/** The one you have is drawn as in the plan; the new one is only a dashed line until you take it. */
 function Rival({ course, isNew }: { course: Course; isNew?: boolean }) {
+  const inPlan = course.level === "grundnivå" ? "piece-open" : "piece-solid";
   return (
-    <div className={isNew ? "piece piece-new" : "piece piece-solid"}>
+    <div className={`piece ${isNew ? "piece-new" : inPlan}`}>
       <span className="piece-code">{course.id}</span>
       <span className="piece-name">{course.name}</span>
       <span className="piece-note">{isNew ? "New" : "In your plan"}</span>

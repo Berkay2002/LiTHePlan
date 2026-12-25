@@ -1,23 +1,16 @@
 "use client";
 
+import { shareLink } from "@/components/ui/share-link";
 import { showToast } from "@/components/ui/toast";
 
-async function share() {
-  const url = `${window.location.origin}${window.location.pathname}`;
-  try {
-    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-      await navigator.share({ title: document.title, url });
-    } else {
-      await navigator.clipboard.writeText(url);
-      showToast("Link copied. It holds the whole comparison.");
-    }
-  } catch (error) {
-    // Closing the phone's own share sheet is not a fault.
-    if (!(error instanceof DOMException && error.name === "AbortError")) {
-      showToast(url);
-    }
-  }
-}
+const share = () =>
+  shareLink({
+    copied: "Link copied. It holds the whole comparison.",
+    onRefused: () =>
+      showToast("Couldn’t copy. This page’s own address is the link."),
+    title: document.title,
+    url: `${window.location.origin}${window.location.pathname}`,
+  });
 
 export function CopyLink() {
   return (

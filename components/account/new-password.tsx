@@ -11,7 +11,7 @@ import {
   openMailLink,
   setNewPassword,
 } from "@/lib/account-auth";
-import { accountsEnabled, mailEnabled } from "@/lib/accounts";
+import { accountsEnabled, mailEnabled, OLD_LINK } from "@/lib/accounts";
 import {
   AccountForm,
   checkEmail,
@@ -22,6 +22,7 @@ import {
   Mailed,
   PasswordField,
 } from "./form";
+import { useFocusAfter } from "./use-focus-after";
 
 /** Asks for the mail with the link. */
 export function ForgottenPassword() {
@@ -81,11 +82,13 @@ export function ForgottenPassword() {
 export function NewPassword({ tokenHash }: { tokenHash?: string }) {
   const router = useRouter();
   const isOpened = useRef(false);
+  const refused = useRef<HTMLDivElement>(null);
   const [mayChange, setMayChange] = useState<boolean | null>(
     tokenHash ? true : null
   );
   const [faults, setFaults] = useState<Faults>({});
   const [isBusy, setIsBusy] = useState(false);
+  useFocusAfter(refused, faults.form === OLD_LINK && "refused");
 
   useEffect(() => {
     if (!tokenHash) {
@@ -100,7 +103,7 @@ export function NewPassword({ tokenHash }: { tokenHash?: string }) {
   }
   if (!mayChange) {
     return (
-      <div className="account-form">
+      <div className="account-form" ref={refused} tabIndex={-1}>
         <p>
           This link has been used, is too old, or was opened in a different
           browser from the one that asked for it.
@@ -138,6 +141,8 @@ export function NewPassword({ tokenHash }: { tokenHash?: string }) {
         if (fault) {
           setFaults({ form: fault });
           setIsBusy(false);
+          // No password helps here: only a new link does
+          setMayChange(fault !== OLD_LINK);
           return;
         }
         showToast(

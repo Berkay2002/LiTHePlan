@@ -804,6 +804,8 @@
 
     .ways:not([data-count="1"]) .time-board {
       --label: 2.25rem;
+      /* As high as a piece with its code and credits, so that boards side by side stand on the same lines */
+      --place: 4.25rem;
     }
 
     .ways:not([data-count="1"]) .time-block:not(.time-corner) span {

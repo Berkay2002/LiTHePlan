@@ -30,6 +30,9 @@ const SIGNED_OUT = "You are no longer signed in. Sign in again first.";
 const NO_MAIL =
   "The email couldn’t be sent. Wait a while and try again, or continue with Google.";
 
+export const OLD_LINK =
+  "This link has been used or is too old. Ask for a new one.";
+
 /** What the visitor can do about each fault that Supabase names. */
 const MESSAGES: Record<string, string> = {
   AuthSessionMissingError: SIGNED_OUT,
@@ -40,7 +43,7 @@ const MESSAGES: Record<string, string> = {
     "Your address isn’t confirmed yet. Open the link in the email you got when you created the account.",
   email_provider_disabled: "For now, you create an account with Google.",
   invalid_credentials: "The email address or the password is wrong.",
-  otp_expired: "This link has been used or is too old. Ask for a new one.",
+  otp_expired: OLD_LINK,
   over_email_send_rate_limit: NO_MAIL,
   over_request_rate_limit: TOO_MANY,
   reauthentication_needed:
