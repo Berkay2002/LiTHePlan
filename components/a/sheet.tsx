@@ -1,0 +1,60 @@
+"use client";
+
+import { Drawer } from "@base-ui/react/drawer";
+import { XIcon } from "@phosphor-icons/react";
+import { cloneElement, type ReactElement, type ReactNode, useRef } from "react";
+
+interface SheetProps {
+  children: ReactNode;
+  description?: ReactNode;
+  footer?: ReactNode;
+  onClose: () => void;
+  open: boolean;
+  title: ReactNode;
+}
+
+/** Keeps the last sheet on the page while it closes, when its own content is already gone. */
+export function useLeavingSheet(sheet: ReactElement<SheetProps> | null) {
+  const last = useRef(sheet);
+  if (sheet) {
+    last.current = sheet;
+  }
+  return sheet ?? (last.current && cloneElement(last.current, { open: false }));
+}
+
+/** From the bottom on a phone, in the middle on a computer. */
+export function Sheet({
+  children,
+  description,
+  footer,
+  onClose,
+  open,
+  title,
+}: SheetProps) {
+  return (
+    <Drawer.Root onOpenChange={(next) => !next && onClose()} open={open}>
+      <Drawer.Portal>
+        <Drawer.Backdrop className="sheet-backdrop" />
+        <Drawer.Viewport className="sheet-viewport">
+          <Drawer.Popup className="sheet">
+            <div className="sheet-head">
+              <div>
+                <Drawer.Title className="sheet-title">{title}</Drawer.Title>
+                {description ? (
+                  <Drawer.Description className="sheet-description">
+                    {description}
+                  </Drawer.Description>
+                ) : null}
+              </div>
+              <Drawer.Close aria-label="Close" className="icon-button">
+                <XIcon size={22} weight="bold" />
+              </Drawer.Close>
+            </div>
+            <Drawer.Content className="sheet-body">{children}</Drawer.Content>
+            {footer ? <div className="sheet-foot">{footer}</div> : null}
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}

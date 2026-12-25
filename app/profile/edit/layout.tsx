@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Edit Profile",
+  title: "My plan",
   description:
-    "Edit your course profile and plan your master's program at Linköping University",
+    "Your courses for terms 7, 8 and 9: credits, levels and timetable blocks.",
   robots: {
     index: false,
     follow: false,
