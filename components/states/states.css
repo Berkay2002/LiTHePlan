@@ -24,6 +24,7 @@
 
   .state-search {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: end;
     max-width: 34rem;
@@ -31,7 +32,8 @@
   }
 
   .state-search > :first-child {
-    flex: 1;
+    flex: 1 1 11rem;
+    min-width: 0;
   }
 
   .state-search .field-help:empty {
@@ -50,6 +52,7 @@
     gap: 0 1.125rem;
     align-items: center;
     min-height: 6.25rem;
+    overflow-wrap: anywhere;
     padding-block: 0.875rem;
     border-top: 1px solid var(--rule);
   }
@@ -60,11 +63,12 @@
 
   .state-row .figure {
     grid-area: 1 / 1;
-    height: 4rem;
+    height: min(4rem, 20vw);
   }
 
+  /* Sizes in vw are for large text on a narrow screen: a code never breaks. */
   .state-large {
-    font-size: 2rem;
+    font-size: min(2rem, 10vw);
     font-weight: 700;
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
@@ -84,7 +88,7 @@
   /* An open number, as in an open place in the plan. */
   .state-open {
     min-width: 2.1em;
-    font-size: 3.25rem;
+    font-size: min(3.25rem, 16.25vw);
     font-weight: 300;
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
@@ -92,7 +96,7 @@
     letter-spacing: -0.03em;
   }
 
-  .state-codes {
+  .state-row .state-codes {
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.75em;
