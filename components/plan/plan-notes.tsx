@@ -9,6 +9,7 @@ import {
   findPlanIssues,
   type PlanIssue,
 } from "@/lib/plan-checks";
+import { describeExclusion } from "@/lib/plan-exclusions";
 import {
   MASTER_PROGRAM_TERMS,
   type MasterProgramTerm,
@@ -159,7 +160,7 @@ type Planning = Omit<ReturnType<typeof usePlan>, "courses"> & {
 
 function noteFor(
   issue: PlanIssue,
-  { courses, move, plan, programme, remove, termNumber }: Planning,
+  { courses, evaluation, move, plan, programme, remove, termNumber }: Planning,
   removed: RemovedCourses
 ): Note[] {
   if (issue.type === "clash" || !plan) {
@@ -175,12 +176,7 @@ function noteFor(
         )),
         isSure: true,
         key: issue.courseIds.join(),
-        text: (
-          <>
-            <b>{issue.courseIds.join(" and ")}</b> can’t both count in one
-            degree.
-          </>
-        ),
+        text: describeExclusion(issue.courseIds, evaluation.leftOut),
       },
     ];
   }

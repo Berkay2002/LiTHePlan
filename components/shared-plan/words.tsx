@@ -2,10 +2,12 @@ import type { ReactNode } from "react";
 import { describePlaces, joinWords } from "@/components/plan/places";
 import { describeNotGiven } from "@/lib/not-given";
 import type { PlanIssue } from "@/lib/plan-checks";
+import { describeExclusion } from "@/lib/plan-exclusions";
 import {
   MASTER_PROGRAM_TARGET_CREDITS,
   type MasterProgramTerm,
 } from "@/lib/profile-constants";
+import type { ProfileEvaluation } from "@/lib/profile-evaluation";
 import type { SharedPlan } from "@/lib/shared-plan";
 import type { Course, Programme } from "@/types/course";
 import type { StudentProfile, StudentProfileTerms } from "@/types/profile";
@@ -55,9 +57,12 @@ export const describeIssue = (
   name: NameTerm,
   {
     inPlan,
+    leftOut = [],
     programme,
   }: {
     inPlan: ReadonlyMap<string, Course>;
+    /** What the sums beside it leave out. */
+    leftOut?: string[];
     programme: Pick<Programme, "code" | "kind"> | null;
   }
 ): ReactNode => {
@@ -74,7 +79,7 @@ export const describeIssue = (
         </>
       );
     case "excluded":
-      return `${joinWords(issue.courseIds)} can’t both count in one degree.`;
+      return describeExclusion(issue.courseIds, leftOut);
     case "not-given":
       return `${issue.courseId} ${describeNotGiven(inPlan.get(issue.courseId), issue, { name, programme, whose: "this" })}.`;
     default:
@@ -96,7 +101,10 @@ export const formatDate = (day: string) =>
 export const describeNotices = (
   { changes, complete, gone }: SharedPlan,
   issues: PlanIssue[],
-  uncounted: string[]
+  {
+    leftOut,
+    uncountedCourses: uncounted,
+  }: Pick<ProfileEvaluation, "leftOut" | "uncountedCourses">
 ): ReactNode[] => {
   const isOne = changes.length === 1;
   const changed = joinWords(changes.map(({ courseId }) => courseId));
@@ -109,7 +117,7 @@ export const describeNotices = (
       `${changed} ${isOne ? "is" : "are"} different from when the plan was saved. You see ${isOne ? "it as it is" : "them as they are"} today.`,
     ...issues.flatMap((issue) =>
       issue.type === "excluded"
-        ? `${joinWords(issue.courseIds)} can’t both count in one degree.`
+        ? describeExclusion(issue.courseIds, leftOut)
         : []
     ),
     uncounted.length > 0 &&

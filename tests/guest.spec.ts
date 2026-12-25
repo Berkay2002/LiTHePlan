@@ -179,6 +179,85 @@ test("courses that exclude each other: keep the old one, or take the new one", a
   await me.expectPlan({ 7: ["TANA24"], 9: [] });
 });
 
+test("a course that can't count together with two others says so of both", async ({
+  context,
+  page,
+}) => {
+  const me = student(page);
+  await leavePlan(
+    context,
+    planOf(allCourses, { 7: ["TDDE01"], 9: ["TDDE15"] })
+  );
+  await me.openCourses();
+  await me.search("TNM108");
+  await me.add("TNM108");
+  await page
+    .getByRole("dialog", {
+      name: "TNM108 can’t count together with TDDE01 or TDDE15",
+    })
+    .getByRole("button", { name: "Keep TDDE01 and TDDE15" })
+    .click();
+  await me.expectPlan({ 7: ["TDDE01"], 9: ["TDDE15"] });
+});
+
+test("two courses that can't count together count once, and the plan says which", async ({
+  context,
+  page,
+}) => {
+  await leavePlan(
+    context,
+    planOf(allCourses, { 7: ["TANA21"], 9: ["TANA24"] })
+  );
+  await student(page).openPlan();
+  const main = page.getByRole("main");
+  const sum = main.locator(".sum-total");
+  await expect(sum).toHaveText("6 of 90 hp");
+  await expect(main).toContainText(
+    "Only one of TANA21 and TANA24 counts in a degree. The sums here count TANA21."
+  );
+  await main.getByRole("button", { name: "Remove TANA21" }).click();
+  await expect(sum).toHaveText("6 of 90 hp");
+  await expect(main).not.toContainText("Only one of");
+});
+
+test("a term only master's students have is offered to nobody else", async ({
+  context,
+  page,
+}) => {
+  const me = student(page);
+  await leavePlan(context, planOf(allCourses, { 7: ["TDDD04", "TDTS08"] }));
+  await me.openPlan();
+  const move = (code: string) =>
+    page
+      .getByRole("button", { name: `Move ${code} to term 9` })
+      .filter({ visible: true });
+  await expect(move("TDDD04")).toHaveCount(1);
+  await expect(move("TDTS08")).toHaveCount(0);
+
+  // TMPP02 has a term 9 too, but not for engineers, so there is no term to ask about.
+  await me.openCourses();
+  await me.search("TMPP02");
+  await me.add("TMPP02");
+  await me.expectPlan({ 7: ["TDDD04", "TDTS08", "TMPP02"], 9: [] });
+});
+
+test("being offline is said where every message stands, and can be closed", async ({
+  context,
+  page,
+}) => {
+  await student(page).openPlan();
+  await context.setOffline(true);
+  const message = page.locator(".toast[data-open]");
+  await expect(message).toContainText("You’re offline.");
+  await expect
+    .poll(async () => (await message.boundingBox())?.y)
+    .toBeCloseTo(0);
+  const height = (await message.boundingBox())?.height ?? 0;
+  expect(height).toBeLessThanOrEqual(isComputer(page) ? 64 : 56);
+  await page.getByRole("button", { name: "Close the message" }).click();
+  await expect(message).toHaveCount(0);
+});
+
 test("moves, removes, undoes, and keeps it all after a reload", async ({
   context,
   page,
@@ -337,5 +416,13 @@ test.describe("without scripts", () => {
     await expect(
       page.locator('main li a[href^="/course/"]').first()
     ).toBeVisible();
+  });
+
+  test("my plan shows nothing that can't be used", async ({ page }) => {
+    await page.goto("/profile/edit");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { name: "My plan" })).toBeVisible();
+    await expect(main.getByRole("combobox")).toHaveCount(0);
+    await expect(main.getByRole("button")).toHaveCount(0);
   });
 });

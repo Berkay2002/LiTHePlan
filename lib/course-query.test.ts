@@ -109,7 +109,7 @@ describe("a course for one programme", () => {
   it("has only the terms that programme gives it in, everywhere", () => {
     const course = courses.find(({ id }) => id === "TDTS08") as ListedCourse;
     expect(forProgramme(course, "6CDDD").term).toEqual(["7"]);
-    expect(forProgramme(course, null)).toBe(course);
+    expect(forProgramme(course, null).term).toEqual(["7"]);
     for (const { code } of data.programmes) {
       for (const one of courses.map((item) => forProgramme(item, code))) {
         expect(one.term.length).toBeGreaterThan(0);

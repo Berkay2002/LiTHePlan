@@ -1,4 +1,4 @@
-/* The layout loads this file before Tailwind, so the order of the layers has to be said here. */
+/* A page can load this file before Tailwind, so the order of the layers has to be said here. */
 @layer theme, base, components, utilities;
 
 /* The pages nobody plans for: a wrong address, a fault, a wait, no connection. */
@@ -120,18 +120,6 @@
 
   a.state-row:active {
     background: var(--hover);
-  }
-
-  /* In the flow at the end of the page, so that it never hides the last row for good. */
-  .offline {
-    position: sticky;
-    bottom: 0;
-    z-index: 15;
-    padding-block: 0.5rem max(0.5rem, env(safe-area-inset-bottom));
-    font-weight: 500;
-    line-height: 1.25;
-    background: var(--ground);
-    border-top: 2px solid var(--ink);
   }
 
   @media (min-width: 64rem) {

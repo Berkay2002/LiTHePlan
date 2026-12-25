@@ -6,7 +6,8 @@ const inTerms = (terms: number[]) =>
 
 /**
  * What follows a course's code when it stands in a term it isn't for. The university may well give it then, to others:
- * only when no programme has it in that term do the words say that it isn't given.
+ * only when no programme has it in that term do the words say that it isn't given. Without a programme the terms are an
+ * engineer's, see `offeringsFor`.
  */
 export function describeNotGiven(
   course: Pick<Course, "inProgrammes"> | undefined,
@@ -25,10 +26,10 @@ export function describeNotGiven(
   const when = `in ${inTerms(givenIn.map(name))}`;
   const not = `, not term ${name(term)}`;
   const rows = course?.inProgrammes ?? [];
-  if (!(programme && rows.some((row) => row.term === term))) {
+  if (!rows.some((row) => row.term === term)) {
     return `is given ${when}${not}`;
   }
-  return rows.some(({ code }) => code === programme.code)
+  return programme && rows.some(({ code }) => code === programme.code)
     ? `is in ${whose} programme’s plan ${when}${not}`
-    : `is given ${when} for ${programme.kind === "master" ? "master’s" : "civilingenjör"} programmes${not}`;
+    : `is given ${when} for ${programme?.kind === "master" ? "master’s" : "civilingenjör"} programmes${not}`;
 }

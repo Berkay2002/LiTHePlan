@@ -36,6 +36,12 @@ describe("a course in a term it isn't for", () => {
     );
   });
 
+  it("speaks of engineers when no programme is chosen", () => {
+    expect(words(null)).toBe(
+      "is given in term 3 for civilingenjör programmes, not term 1"
+    );
+  });
+
   it("says it isn't given only when no programme has it then", () => {
     const rest = {
       name: (term: number) => term,
