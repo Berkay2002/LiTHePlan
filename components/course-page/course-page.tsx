@@ -279,11 +279,11 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
           ? "In one programme’s plan"
           : `In ${rows.length} programmes’ plans`}
       </h2>
-      <ul className="programmes">
+      <ul className="course-programmes">
         {joinAlike(rows).map(
           ({ code, isMaster, names, notes, parts, terms }) => (
             <li key={code}>
-              <div className="programmes-part">
+              <div className="course-programmes-part">
                 {parts.map((part, index) => (
                   <p data-ecv={part.ecv} key={part.ecv}>
                     {partText(
@@ -304,13 +304,13 @@ function Programmes({ rows }: { rows: ProgrammeRow[] }) {
                 ) : null}
               </div>
               <div>
-                <ul className="programmes-names">
+                <ul className="course-programmes-names">
                   {names.map((name) => (
                     <li key={name}>{name}</li>
                   ))}
                 </ul>
                 {notes.map(({ text, where }) => (
-                  <p className="programmes-note" key={text}>
+                  <p className="course-programmes-note" key={text}>
                     <q lang={languageOf(text)}>{text}</q>
                     {where ? ` (${where})` : null}
                   </p>
@@ -412,7 +412,7 @@ function Facts({ course }: { course: CatalogueCourse }) {
     <section className="course-part">
       <h2>On the university’s page</h2>
       <div>
-        <dl className="facts">
+        <dl className="studieinfo-facts">
           {facts.map(({ name, value }) => (
             <div key={name}>
               <dt>{name}</dt>
