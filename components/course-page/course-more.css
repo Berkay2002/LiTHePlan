@@ -6,6 +6,11 @@
     padding-block: 1.25rem 1.75rem;
   }
 
+  /* As high as it will be, for a plan that is not read yet */
+  :root[data-with] .with-room {
+    min-height: 14.25rem;
+  }
+
   .with h2 span {
     font-weight: 300;
   }
@@ -246,6 +251,10 @@
   @media (min-width: 48rem) {
     .with ul {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    :root[data-with] .with-room {
+      min-height: 8.5rem;
     }
 
     .close-list {

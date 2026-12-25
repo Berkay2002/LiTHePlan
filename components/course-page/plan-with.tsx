@@ -28,7 +28,10 @@ export function PlanWith({
       (term) => plan?.terms[term].map(({ id }) => id) ?? []
     )
   );
-  if (!plan || planned.size === 0) {
+  if (!plan) {
+    return <div className="with-room" />;
+  }
+  if (planned.size === 0) {
     return null;
   }
   const goals = (programme && allGoals[programme]) || COMMON_GOALS;

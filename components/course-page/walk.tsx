@@ -9,8 +9,8 @@ import { usePlan } from "../plan/plan-provider";
 import { followSwipe } from "./swipe";
 import "./walk.css";
 
-/** Keeps the room for the bar when a page is loaded anew: what is in the browser is only known after the first paint. */
-const SCRIPT = `try{const w=JSON.parse(sessionStorage.getItem("course_walk"));if(w&&w.ids.length>1&&w.ids.includes(location.pathname.split("/").pop()))document.documentElement.dataset.walk=""}catch(e){}`;
+/** Keeps the room for the bar, and for what the plan has with the course, when a page is loaded anew: what is in the browser is only known after the first paint. */
+const SCRIPT = `try{if(/"id":/.test(localStorage.getItem("student_profile")))document.documentElement.dataset.with="";const w=JSON.parse(sessionStorage.getItem("course_walk"));if(w&&w.ids.length>1&&w.ids.includes(location.pathname.split("/").pop()))document.documentElement.dataset.walk=""}catch(e){}`;
 
 export function EarlyWalk() {
   return (

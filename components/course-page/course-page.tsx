@@ -221,7 +221,7 @@ function Continues({
 }) {
   return (
     <q lang={swedish?.includes("continues") ? "sv" : undefined}>
-      {readLines(continues.text).flat().join(", ")}
+      {readLines(continues.text).flat().join(", ").replace(/\.$/, "")}
     </q>
   );
 }
