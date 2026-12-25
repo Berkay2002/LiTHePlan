@@ -430,7 +430,8 @@
     transition: translate 200ms var(--ease-out);
   }
 
-  .toast[data-open] {
+  /* A sheet takes the whole window. The message, and its way back, comes again when the sheet is closed. */
+  :root:not(:has(.sheet[data-open])) .toast[data-open] {
     translate: none;
   }
 

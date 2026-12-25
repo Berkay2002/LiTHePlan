@@ -9,6 +9,7 @@ import {
 } from "@/lib/term-plan-schedule";
 import type { Course } from "@/types/course";
 import { ClashNote } from "./clash-note";
+import { KeptRoom } from "./kept-room";
 import {
   describeCredits,
   joinWords,
@@ -52,7 +53,9 @@ function ListPiece({
       <span className="list-name">{course.name}</span>
       <span className="list-facts">
         <span className="piece-code">{course.id}</span>{" "}
-        {describeCredits(course, isHalf)}
+        <span className="whitespace-nowrap">
+          {describeCredits(course, isHalf)}
+        </span>
         {countsInDegree(course) ? "" : ", doesn’t count"}
       </span>
       <span className="list-block">
@@ -97,58 +100,62 @@ export function TermList({
         );
         return (
           <section aria-label={`Period ${period}`} key={period}>
-            <div className="period-head">
-              <h3>Period {period}</h3>
-              {open.length > 0 ? (
-                <p className="period-open">
-                  <span>Open</span>
-                  {open.map((block) => {
-                    const place = { block, period, term };
-                    const count = counts?.get(placeKey(place));
-                    return (
-                      <button
-                        aria-label={`Block ${block} is open${count === undefined ? "" : `, ${count} courses fit`}`}
-                        data-none={count === 0 ? "" : undefined}
-                        key={block}
-                        onClick={() => onPlace(place)}
-                        type="button"
-                      >
-                        <span>{block}</span>
-                      </button>
-                    );
-                  })}
-                </p>
-              ) : (
-                <p className="period-open">Full</p>
-              )}
-            </div>
-            {groups.map((group) => (
-              <div className="list-group" key={group[0].course.id}>
-                {group.map((piece) => (
-                  <ListPiece
-                    clashes={group.length > 1}
-                    key={piece.course.id}
-                    onCourse={onCourse}
-                    piece={piece}
-                  />
-                ))}
-                {clashes
-                  .filter(
-                    ({ courseIds, places }) =>
-                      places.some((place) => place.period === period) &&
-                      group.some(({ course }) => courseIds.includes(course.id))
-                  )
-                  .map((issue) => (
-                    <ClashNote issue={issue} key={issue.courseIds.join()} />
-                  ))}
+            <KeptRoom>
+              <div className="period-head">
+                <h3>Period {period}</h3>
+                {open.length > 0 ? (
+                  <p className="period-open">
+                    <span>Open</span>
+                    {open.map((block) => {
+                      const place = { block, period, term };
+                      const count = counts?.get(placeKey(place));
+                      return (
+                        <button
+                          aria-label={`Block ${block} is open${count === undefined ? "" : `, ${count} courses fit`}`}
+                          data-none={count === 0 ? "" : undefined}
+                          key={block}
+                          onClick={() => onPlace(place)}
+                          type="button"
+                        >
+                          <span>{block}</span>
+                        </button>
+                      );
+                    })}
+                  </p>
+                ) : (
+                  <p className="period-open">Full</p>
+                )}
               </div>
-            ))}
-            {here.map(({ course }) => (
-              <p className="list-continues" key={course.id}>
-                {course.id} {course.name} continues here from the term before,{" "}
-                {describeCredits(course, true)}.
-              </p>
-            ))}
+              {groups.map((group) => (
+                <div className="list-group" key={group[0].course.id}>
+                  {group.map((piece) => (
+                    <ListPiece
+                      clashes={group.length > 1}
+                      key={piece.course.id}
+                      onCourse={onCourse}
+                      piece={piece}
+                    />
+                  ))}
+                  {clashes
+                    .filter(
+                      ({ courseIds, places }) =>
+                        places.some((place) => place.period === period) &&
+                        group.some(({ course }) =>
+                          courseIds.includes(course.id)
+                        )
+                    )
+                    .map((issue) => (
+                      <ClashNote issue={issue} key={issue.courseIds.join()} />
+                    ))}
+                </div>
+              ))}
+              {here.map(({ course }) => (
+                <p className="list-continues" key={course.id}>
+                  {course.id} {course.name} continues here from the term before,{" "}
+                  {describeCredits(course, true)}.
+                </p>
+              ))}
+            </KeptRoom>
           </section>
         );
       })}

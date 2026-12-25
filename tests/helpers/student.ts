@@ -3,7 +3,8 @@ import { type BrowserContext, expect, type Page } from "@playwright/test";
 type Terms = Record<7 | 8 | 9, string[]>;
 
 /** Where the plan has room to show all three terms at once. */
-const isComputer = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024;
+export const isComputer = (page: Page) =>
+  (page.viewportSize()?.width ?? 0) >= 1024;
 
 /**
  * What a student does on the site, in the words the site uses. When a button is renamed, this is the only file to
