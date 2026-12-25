@@ -631,8 +631,12 @@
     }
 
     .beside b {
-      font-size: min(1.25rem, 10cqi);
+      font-size: min(1.25rem, 9cqi);
       white-space: nowrap;
+    }
+
+    .beside a {
+      font-size: min(0.9375rem, 6.6cqi);
     }
 
     .beside-places .beside-own {

@@ -105,9 +105,11 @@
     color: var(--ink);
     background: var(--ground);
 
-    /* A phone with large text: a word that doesn't fit is divided as it should be. */
+    /* A phone with large text: a long word that doesn't fit is divided as it should be. No browser does it to a name
+       with a capital letter: names need room. */
     @media (max-width: 19rem) {
       hyphens: auto;
+      hyphenate-limit-chars: 11 4 4;
     }
   }
 

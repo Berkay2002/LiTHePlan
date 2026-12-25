@@ -233,11 +233,6 @@
     hyphens: auto;
     hyphenate-limit-chars: 10 4 3;
     overflow-wrap: break-word;
-
-    /* So large that shorter words don't fit either */
-    @container (max-width: 15rem) {
-      hyphenate-limit-chars: auto;
-    }
   }
 
   /* Safari would split words that fit: there only where the text is so large that they don't. */
@@ -260,7 +255,7 @@
 
   .landing-open {
     height: calc(100% / var(--fine));
-    font-size: calc(0.875rem / var(--fine));
+    font-size: calc(min(0.875rem, 5.2vw) / var(--fine));
     color: var(--soft);
     background: var(--open);
   }
@@ -294,7 +289,7 @@
 
   .landing-top {
     height: calc(100% / var(--fine));
-    font-size: calc(0.875rem / var(--fine));
+    font-size: calc(min(0.875rem, 5.2vw) / var(--fine));
     font-weight: 500;
     color: var(--on-piece);
     background: var(--piece);

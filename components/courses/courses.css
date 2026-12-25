@@ -842,8 +842,8 @@
     }
   }
 
-  /* A small phone with its text at 200 %: the words need the whole width. */
-  @container (max-width: 10rem) {
+  /* A phone with its text at 200 %: the words need the whole width. */
+  @container (max-width: 12rem) {
     .rows > .row {
       grid-template-areas:
         "figure . add"
@@ -1008,6 +1008,24 @@
     font-weight: 300;
     font-stretch: 112%;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* A phone with large text: the name has the whole width. */
+  @container (max-width: 15rem) {
+    .programme-letter {
+      display: none;
+    }
+
+    .programme {
+      flex-wrap: wrap;
+      gap: 0;
+      padding-left: 0;
+    }
+
+    .programme-name {
+      flex-basis: 100%;
+      font-size: min(1.125rem, 11cqi);
+    }
   }
 
   .left-out summary,
