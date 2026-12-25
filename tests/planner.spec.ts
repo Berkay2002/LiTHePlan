@@ -286,6 +286,7 @@ test.describe("on a computer", () => {
           .filter((code) => code.offsetParent)
           .map((code) => Number.parseFloat(getComputedStyle(code).fontSize))
       );
+    await expect.poll(sizes).not.toEqual([]);
     const normal = Math.min(...(await sizes()));
     expect(normal).toBeGreaterThanOrEqual(17);
     for (const size of ["125%", "150%", "200%"]) {
