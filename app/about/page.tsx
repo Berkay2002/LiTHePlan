@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { inEnglish } from "@/components/about/admission";
 import { Degree } from "@/components/about/degree";
+import { findExample } from "@/components/about/example";
 import { ReadACourse } from "@/components/about/read-a-course";
+import { joinWords } from "@/components/plan/places";
 import { SitePage } from "@/components/site/site-page";
-import { catalogue, getCourse } from "@/lib/catalogue";
+import rules from "@/data/programme-rules.json";
+import { catalogue } from "@/lib/catalogue";
+import { readGoals } from "@/lib/plan-goals";
 import {
   MASTER_PROGRAM_MIN_ADVANCED_CREDITS,
   MASTER_PROGRAM_MIN_AREA_CREDITS,
   MASTER_PROGRAM_TARGET_CREDITS,
 } from "@/lib/profile-constants";
+import { shortenProgramme } from "@/lib/programme-search";
 import { REPOSITORY_URL } from "@/lib/site";
+import type { ProgrammeRules } from "@/types/programme-rules";
 import "@/components/about/about.css";
 
 export const metadata: Metadata = {
@@ -28,12 +35,20 @@ const mastersAdmission = catalogue.programmes.find(
   ({ kind }) => kind === "master"
 )?.admission;
 
+const goals = readGoals(rules as unknown as ProgrammeRules);
+/** Master’s programmes that ask for 90 hp avancerad nivå without saying whether the thesis is in them. */
+const unclear = catalogue.programmes
+  .filter(
+    ({ code, kind }) => kind === "master" && goals[code]?.advanced === null
+  )
+  .map(({ name }) => shortenProgramme(name));
+
 const CHECKED = [
   `${MASTER_PROGRAM_TARGET_CREDITS} hp in all`,
   `${MASTER_PROGRAM_MIN_ADVANCED_CREDITS} hp avancerad nivå`,
   `${MASTER_PROGRAM_MIN_AREA_CREDITS} hp of them in one huvudområde`,
   "Courses that can’t both count in one degree",
-  "Courses in the same block",
+  "Courses in the same block and period",
 ];
 
 const NOT_CHECKED = [
@@ -44,10 +59,11 @@ const NOT_CHECKED = [
 ];
 
 export default function About() {
-  const example = getCourse("TSBK07");
+  const example = findExample();
   if (!example) {
     notFound();
   }
+  const { course, fits, from, open, to } = example;
   const leftOut = catalogue.leftOut ?? [];
 
   return (
@@ -60,9 +76,9 @@ export default function About() {
             <h2>A course is drawn as the time it takes</h2>
             <p>
               A term has two periods, and a period has four timetable blocks.{" "}
-              {example.name} takes block 4 in period 1 and block 1 in period 2,
-              so it stands in two places. It is still one course of{" "}
-              {example.credits} hp.
+              {course.name} takes block {from} in period 1 and block {to} in
+              period 2, so it stands in two places. It is still one course of{" "}
+              {course.credits} hp.
             </p>
             <dl className="about-key">
               <dt>
@@ -74,16 +90,19 @@ export default function About() {
               </dt>
               <dd>grundnivå</dd>
               <dt>
-                <span className="key-count">23</span>
+                <span className="key-count">{fits}</span>
               </dt>
-              <dd>how many courses fit an open place</dd>
+              <dd>
+                how many courses fit an open place, here block {open.block} in
+                period {open.period}
+              </dd>
               <dt>
                 <span className="key-clash" />
               </dt>
-              <dd>a clash: two courses in the same block</dd>
+              <dd>a clash: two courses in the same block and period</dd>
             </dl>
           </div>
-          <ReadACourse course={example} />
+          <ReadACourse course={course} from={from} to={to} />
         </section>
 
         <section>
@@ -94,11 +113,16 @@ export default function About() {
               A five-year engineering degree is 300 hp, and you plan 90 of them
               here. At least 90 hp of the degree has to be avancerad nivå, the
               filled pieces. The thesis gives 30, so your courses must give the
-              other 60.
+              other 60. In Chemical Biology and Engineering Mathematics, a
+              compulsory course in term 6 already gives 6 of them.
             </p>
             <p>
-              In a two-year master’s programme you plan terms 1, 2 and 3. Other
-              rules hold there: read your programme’s own.
+              A two-year master’s programme is 120 hp. You plan terms 1, 2 and
+              3, and the thesis is term 4. The same sums hold
+              {unclear.length > 0
+                ? `, but the rules of ${joinWords(unclear)} don’t say whether the thesis counts as avancerad nivå`
+                : null}
+              .
             </p>
           </div>
         </section>
@@ -121,8 +145,12 @@ export default function About() {
                 ))}
               </ul>
               <p className="checks-after">
-                Read your programme’s syllabus or ask your study counsellor
-                before you apply.
+                Choose your programme on{" "}
+                <Link className="text-link" href="/profile/edit">
+                  My plan
+                </Link>{" "}
+                to read its own rules. Ask your study counsellor before you
+                apply.
               </p>
             </div>
           </div>

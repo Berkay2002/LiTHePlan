@@ -6,6 +6,8 @@
   .state {
     display: grid;
     gap: 2.5rem;
+    /* The page is as high as the window: what is left over goes below, not between. */
+    align-content: start;
     align-items: start;
     padding-block: 1.5rem 4rem;
   }
@@ -55,7 +57,8 @@
     border-top: 1px solid var(--rule);
   }
 
-  .state-list li:last-child .state-row {
+  .state-list li:last-child .state-row,
+  .state-list li.state-row:last-child {
     border-bottom: 1px solid var(--rule);
   }
 
@@ -84,6 +87,12 @@
     display: block;
   }
 
+  .state-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
   .state-soft {
     color: var(--soft);
   }
@@ -101,6 +110,10 @@
   @media (hover: hover) and (pointer: fine) {
     a.state-row:hover {
       background: var(--hover);
+    }
+
+    a.state-row:hover .state-link {
+      text-decoration-thickness: 2px;
     }
   }
 
