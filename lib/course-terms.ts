@@ -124,7 +124,7 @@ function runsOf(text: string): string[][] {
   for (const piece of text.split(/[^\p{L}\d\s'’+#.-]|[.](?=\s|$)|\s[-–]\s/u)) {
     let run: string[] = [];
     for (const [word] of piece.matchAll(WORD)) {
-      if (BETWEEN.has(word.toLowerCase())) {
+      if (BETWEEN.has(word.toLowerCase().replace(OWNER, ""))) {
         runs.push(run);
         run = [];
       } else {
