@@ -156,22 +156,25 @@ export function CourseAfter({
                   .map((one) => (
                     <Name key={one.id} later={one} over={over.includes(one)} />
                   ))}
-                {place ? (
+                {place && isHere ? (
                   <li className="after-place">
                     {STUDY_PERIODS.map((period) => (
                       <span key={period} style={{ gridColumn: period }} />
                     ))}
-                    {isHere ? (
-                      <b
-                        className={`after-piece time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
-                        ref={piece}
-                        style={{
-                          gridColumn: `${place.periods[0]} / span ${place.periods.length}`,
-                        }}
-                      >
-                        {course.id}
-                      </b>
-                    ) : null}
+                    <b
+                      className={`after-piece time-slab-${course.level === "avancerad nivå" ? "solid" : "open"}`}
+                      ref={piece}
+                      style={{
+                        gridColumn: `${place.periods[0]} / span ${place.periods.length}`,
+                      }}
+                    >
+                      {course.id}
+                    </b>
+                  </li>
+                ) : null}
+                {place && !isHere ? (
+                  <li className="after-place after-also">
+                    {course.id} is given here too
                   </li>
                 ) : null}
                 {place

@@ -50,12 +50,11 @@
 
   .hours-words {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0 1rem;
     justify-content: space-between;
-    width: calc(var(--in-row) * var(--pitch));
-    min-width: min-content;
+    width: max(var(--in-row) * var(--pitch), min(100%, 18rem));
     font-size: 1.0625rem;
-    white-space: nowrap;
   }
 
   .hours-words b {

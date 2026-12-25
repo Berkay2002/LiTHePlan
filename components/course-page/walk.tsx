@@ -65,13 +65,15 @@ export function Walk({ id }: { id: string }) {
   }, []);
 
   useEffect(() => {
-    if (!(next || previous)) {
+    if (!(walk && (next || previous))) {
       return;
     }
     // In place of this page: "back" in the browser is the list, however far one has walked
-    const go = (to: string | null | undefined) => {
-      // The page that was just left still listens for a moment: its key press belongs to the new one
-      if (to && window.location.pathname === hrefOf(id)) {
+    // Counted from the address: for a moment after a step the page that was left is the one that listens
+    const go = (way: "next" | "previous") => {
+      const here = window.location.pathname.split("/").pop() ?? "";
+      const to = stepOf(walk, here)?.[way];
+      if (to) {
         router.replace(hrefOf(to));
       }
     };
@@ -90,16 +92,16 @@ export function Walk({ id }: { id: string }) {
         return;
       }
       if (key === "ArrowRight") {
-        go(next);
+        go("next");
       } else if (key === "ArrowLeft") {
-        go(previous);
+        go("previous");
       }
     };
     window.addEventListener("keydown", onKey);
     const page = bar.current?.closest("article");
     const stop = page
       ? followSwipe(page, {
-          onSwipe: (way) => go(way === "next" ? next : previous),
+          onSwipe: go,
           ways: { next: Boolean(next), previous: Boolean(previous) },
         })
       : undefined;
@@ -107,7 +109,7 @@ export function Walk({ id }: { id: string }) {
       window.removeEventListener("keydown", onKey);
       stop?.();
     };
-  }, [id, next, previous, router]);
+  }, [next, previous, router, walk]);
 
   return (
     <nav aria-label="In the list you came from" className="walk" ref={bar}>
