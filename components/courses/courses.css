@@ -116,6 +116,7 @@
     gap: 0.25rem 1rem;
     align-items: center;
     padding-bottom: 0.75rem;
+    container-type: inline-size;
   }
 
   .list-title {
@@ -255,6 +256,10 @@
   .filter-group > div {
     display: flex;
     align-items: center;
+  }
+
+  .filter-group > div {
+    flex-wrap: wrap;
   }
 
   .filter-group {
@@ -525,6 +530,7 @@
     .list-top {
       display: flex;
       flex: 1 0 100%;
+      flex-wrap: wrap;
       gap: 1rem;
       align-items: center;
     }
@@ -559,7 +565,10 @@
     .strip-row > .filter-selects[data-count="3"] {
       min-width: 37rem;
     }
+  }
 
+  /* Against the head's own width, and in its text size: large text goes on more lines instead. */
+  @container (min-width: 74rem) {
     .filter-bar {
       display: grid;
       grid-template-columns: repeat(4, auto);
@@ -582,6 +591,12 @@
     .filter-clear {
       justify-self: start;
       margin-left: 0;
+    }
+  }
+
+  @container (min-width: 56rem) {
+    .list-top {
+      flex-wrap: nowrap;
     }
   }
 
@@ -640,10 +655,6 @@
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--ink);
-  }
-
-  .programme-group h3 span {
-    white-space: nowrap;
   }
 
   .programme-unit {
@@ -742,6 +753,10 @@
 
     .programme-kind {
       display: inline;
+    }
+
+    .programme-group h3 span {
+      white-space: nowrap;
     }
   }
 
