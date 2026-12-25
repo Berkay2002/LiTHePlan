@@ -90,6 +90,16 @@ const getProfileTermCourses = (
   return Array.isArray(termCourses) ? termCourses : null;
 };
 
+const addCredits = (
+  sums: Map<string, number>,
+  names: Iterable<string>,
+  credits: number
+) => {
+  for (const name of names) {
+    sums.set(name, (sums.get(name) ?? 0) + credits);
+  }
+};
+
 export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -146,17 +156,12 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
       if (course.level === "avancerad nivå") {
         advancedCredits += course.credits;
         termAdvancedCredits += course.credits;
-        for (const area of new Set(getAreas(course))) {
-          areaCredits.set(area, (areaCredits.get(area) ?? 0) + course.credits);
-        }
-
-        const programs = [...course.programs, ...(course.orientations ?? [])];
-        for (const program of programs) {
-          programCredits.set(
-            program,
-            (programCredits.get(program) ?? 0) + course.credits
-          );
-        }
+        addCredits(areaCredits, new Set(getAreas(course)), course.credits);
+        addCredits(
+          programCredits,
+          [...course.programs, ...(course.orientations ?? [])],
+          course.credits
+        );
       }
     }
 

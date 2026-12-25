@@ -58,9 +58,8 @@ export function findCourseConflicts(
   }[] = [];
 
   // Check each term in the profile
-  MASTER_PROGRAM_TERMS.forEach((term) => {
-    const termCourses = currentProfile.terms[term];
-    termCourses.forEach((existingCourse) => {
+  for (const term of MASTER_PROGRAM_TERMS) {
+    for (const existingCourse of currentProfile.terms[term]) {
       // Check if new course conflicts with existing course
       if (newCourseConflicts.includes(existingCourse.id)) {
         conflicts.push({
@@ -77,8 +76,8 @@ export function findCourseConflicts(
           conflictingCourseId: existingCourse.id,
         });
       }
-    });
-  });
+    }
+  }
 
   // Remove duplicates
   return conflicts.filter(
