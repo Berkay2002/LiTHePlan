@@ -69,7 +69,7 @@ export function followRows(
       if (left < SLOP) {
         return;
       }
-      row.dataset.pull = row.querySelector(".row-mark") ? "Unmark" : "Maybe";
+      row.dataset.pull = row.dataset.maybe === undefined ? "Maybe" : "Unmark";
     }
     far = Math.min(MOST, Math.max(1, left - SLOP));
     row.toggleAttribute("data-far", far > FAR);

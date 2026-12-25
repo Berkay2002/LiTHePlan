@@ -13,6 +13,8 @@ const USUAL_CREDITS = 6;
 interface CourseRowProps extends RowState {
   course: ListedCourse;
   isMaybe: boolean;
+  /** The list holds nothing but Maybe courses, so its heading says it for all of them. */
+  isMaybeList: boolean;
   kind: Programme["kind"];
   onMaybe: (id: string) => void;
   onOpen: (course: ListedCourse) => void;
@@ -32,6 +34,7 @@ export const CourseRow = memo(function Row({
   excludedBy,
   inTerm,
   isMaybe,
+  isMaybeList,
   kind,
   onMaybe,
   onOpen,
@@ -46,7 +49,11 @@ export const CourseRow = memo(function Row({
   const place = course.offerings.find((offering) => offering.term === term);
   const campus = place?.campus ?? course.campus;
   return (
-    <li className="row" data-planned={inTerm ? "" : undefined}>
+    <li
+      className="row"
+      data-maybe={isMaybe ? "" : undefined}
+      data-planned={inTerm ? "" : undefined}
+    >
       <CourseFigure course={course} taken={taken} term={term} />
       <Link
         className="row-link row-name"
@@ -84,12 +91,9 @@ export const CourseRow = memo(function Row({
           </span>
         ) : null}
         {part ? <span className="row-part">{part}</span> : null}
-        {isMaybe && !inTerm ? (
-          <span className="row-mark">
-            <BookmarkSimpleIcon aria-hidden="true" size={14} weight="fill" />
-            Maybe
-          </span>
-        ) : null}
+        {inTerm ? null : (
+          <MaybeMark isMaybe={isMaybe} isMaybeList={isMaybeList} />
+        )}
         {inTerm ? (
           <span className="row-planned">
             In your plan, term {nameTerm(inTerm)}
@@ -114,6 +118,27 @@ export const CourseRow = memo(function Row({
     </li>
   );
 });
+
+function MaybeMark({
+  isMaybe,
+  isMaybeList,
+}: Pick<CourseRowProps, "isMaybe" | "isMaybeList">) {
+  if (isMaybe === isMaybeList) {
+    return null;
+  }
+  return (
+    <span className="row-mark">
+      {isMaybe ? (
+        <>
+          <BookmarkSimpleIcon aria-hidden="true" size={14} weight="fill" />
+          Maybe
+        </>
+      ) : (
+        "Taken off the list"
+      )}
+    </span>
+  );
+}
 
 /** On a phone a course is marked by a swipe or in its sheet: two buttons in every row were too much there. */
 function RowPresses({

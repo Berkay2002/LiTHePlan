@@ -23,7 +23,7 @@ import {
 import { termNumber } from "@/lib/term-names";
 import type { Course, ListedCourse } from "@/types/course";
 import { listFilters } from "./active-filters";
-import { CourseList, WaitingRows } from "./course-list";
+import { WaitingRows } from "./course-list";
 import { CourseSheet } from "./course-sheet";
 import { EarlyHead } from "./early-choice";
 import { type FilterOptions, Filters } from "./filters";
@@ -179,6 +179,7 @@ export function Catalogue({
   };
 
   const list = {
+    isMaybeList: isMaybe,
     onOpen: setOpenCourse,
     onToggle: toggle,
     programme,
@@ -250,56 +251,60 @@ export function Catalogue({
             All {total} courses by name
           </Link>
         </noscript>
-        {isDecided ? (
-          <Results
-            catalogue={catalogue}
-            counts={counts}
-            leftOut={leftOut}
-            list={list}
-            nameTerm={nameTerm}
-            onChangeProgramme={() => setOpenSheet("programme")}
-            onChoose={choose}
-            programmes={programmes}
-            selected={selected}
-            waiting={isEverything ? firstCourses : null}
-          />
-        ) : (
-          <>
-            <EarlyHead programmes={programmes} />
-            <section aria-labelledby="which" className="undecided">
-              <div className="list-title">
-                <h2 id="which">Which programme are you in?</h2>
-                <button
-                  className="text-link"
-                  onClick={() => choose(null)}
-                  type="button"
-                >
-                  All {total} courses
-                </button>
-              </div>
-              <ProgrammeChoice
-                chosen={null}
-                leftOut={leftOut}
-                onChoose={choose}
-                programmes={programmes}
-              />
-              <section className="elsewhere">
-                <h3>Courses that many programmes share</h3>
-                <CourseList {...list} courses={firstCourses} />
-                <a
-                  className="text-link"
-                  href="/courses/all"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    choose(null);
-                  }}
-                >
-                  Show all {total} courses
-                </a>
-              </section>
-            </section>
-          </>
-        )}
+        {isDecided ? null : <EarlyHead programmes={programmes} />}
+        <Results
+          catalogue={catalogue}
+          choice={
+            isDecided
+              ? null
+              : {
+                  after: (
+                    <a
+                      className="text-link"
+                      href="/courses/all"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        choose(null);
+                      }}
+                    >
+                      Show all {total} courses
+                    </a>
+                  ),
+                  before: (
+                    <>
+                      <div className="list-title">
+                        <h2 id="which">Which programme are you in?</h2>
+                        <button
+                          className="text-link"
+                          onClick={() => choose(null)}
+                          type="button"
+                        >
+                          All {total} courses
+                        </button>
+                      </div>
+                      <ProgrammeChoice
+                        chosen={null}
+                        leftOut={leftOut}
+                        onChoose={choose}
+                        programmes={programmes}
+                      />
+                      <div className="elsewhere">
+                        <h3>Courses that many programmes share</h3>
+                      </div>
+                    </>
+                  ),
+                }
+          }
+          counts={counts}
+          leftOut={leftOut}
+          list={list}
+          nameTerm={nameTerm}
+          onChangeProgramme={() => setOpenSheet("programme")}
+          onChoose={choose}
+          programmes={programmes}
+          selected={selected}
+          waiting={isEverything ? firstCourses : null}
+        />
         <div className="early-rows">
           <WaitingRows />
         </div>
