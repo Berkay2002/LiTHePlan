@@ -236,6 +236,13 @@
     overflow-wrap: anywhere;
   }
 
+  /* Only large text on a narrow screen needs to split a word. */
+  @media (min-width: 20rem) {
+    .reader-name {
+      hyphens: manual;
+    }
+  }
+
   .reader-foot {
     display: flex;
     flex-wrap: wrap;
