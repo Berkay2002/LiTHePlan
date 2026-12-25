@@ -132,10 +132,11 @@ export function evaluateProfile(profile: StudentProfile): ProfileEvaluation {
 
     for (const course of termCourses) {
       if (courseIds.has(course.id)) {
+        // It can only be taken once, so its credits count once too.
         errors.push(`Duplicate course found: ${course.id} (${course.name})`);
-      } else {
-        courseIds.add(course.id);
+        continue;
       }
+      courseIds.add(course.id);
 
       const courseTerms = getCourseTerms(course);
       if (!courseTerms.includes(term.toString())) {

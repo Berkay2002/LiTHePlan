@@ -1,0 +1,309 @@
+{
+  "id": "00000000-0000-4000-8000-000000000000",
+  "name": "My Master's Plan",
+  "created_at": "2026-12-25T13:59:01.323Z",
+  "updated_at": "2026-12-25T13:59:01.352Z",
+  "terms": {
+    "7": [
+      {
+        "id": "NKED24",
+        "name": "Applied Chemistry",
+        "nameSv": "Tillämpad kemi",
+        "credits": 6,
+        "level": "avancerad nivå",
+        "levelCode": "A1N",
+        "block": [
+          "1",
+          "3"
+        ],
+        "campus": "Linköping",
+        "pace": "50%",
+        "period": [
+          "1",
+          "2"
+        ],
+        "term": 7,
+        "offerings": [
+          {
+            "campus": "Linköping",
+            "periods": {
+              "1": [
+                1
+              ],
+              "2": [
+                3
+              ]
+            },
+            "term": 7
+          }
+        ],
+        "inProgrammes": [
+          {
+            "code": "6MKEM",
+            "ecv": "C",
+            "specialisation": null,
+            "term": 7
+          }
+        ],
+        "programs": [
+          "Master's Programme in Chemistry"
+        ],
+        "orientations": [],
+        "excludes": [],
+        "notes": null,
+        "huvudomraden": [
+          "Kemi"
+        ],
+        "huvudomrade": "Kemi",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "language": "English",
+        "examination": [
+          "PROJ"
+        ],
+        "modules": [
+          {
+            "code": "PRA1",
+            "credits": 6,
+            "grading": "U, G",
+            "name": "Project"
+          }
+        ],
+        "prerequisites": "Text",
+        "content": "Text",
+        "url": "https://studieinfo.liu.se/en/kurs/NKED24"
+      }
+    ],
+    "8": [
+      {
+        "id": "NBID59",
+        "name": "Internship in Ecology",
+        "nameSv": "Yrkespraktik i ekologi",
+        "credits": 9,
+        "level": "avancerad nivå",
+        "levelCode": "A1N",
+        "block": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "campus": "Linköping",
+        "pace": "100%",
+        "period": [
+          "2"
+        ],
+        "term": 8,
+        "offerings": [
+          {
+            "campus": "Linköping",
+            "periods": {
+              "2": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "term": 8
+          }
+        ],
+        "inProgrammes": [
+          {
+            "code": "6MESD",
+            "ecv": "C",
+            "specialisation": null,
+            "term": 8
+          }
+        ],
+        "programs": [
+          "Master's Programme in Ecology and Sustainable Development"
+        ],
+        "orientations": [],
+        "excludes": [],
+        "notes": null,
+        "huvudomraden": [
+          "Biologi"
+        ],
+        "huvudomrade": "Biologi",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "language": "English",
+        "examination": [
+          "PROJ",
+          "UPG"
+        ],
+        "modules": [
+          {
+            "code": "UPG2",
+            "credits": 2,
+            "grading": "U, G",
+            "name": "Oral report"
+          },
+          {
+            "code": "UPG1",
+            "credits": 1,
+            "grading": "U, G",
+            "name": "Report"
+          },
+          {
+            "code": "PRA1",
+            "credits": 6,
+            "grading": "U, G",
+            "name": "Project"
+          }
+        ],
+        "prerequisites": "Text",
+        "content": "Text",
+        "specificInformation": "Text",
+        "url": "https://studieinfo.liu.se/en/kurs/NBID59"
+      }
+    ],
+    "9": [
+      {
+        "id": "NVFA09",
+        "name": "Pharmacology",
+        "nameSv": "Farmakologi",
+        "credits": 6,
+        "level": "grundnivå",
+        "levelCode": "G2F",
+        "block": [
+          "3"
+        ],
+        "campus": "Linköping",
+        "pace": "100%",
+        "period": [
+          "2"
+        ],
+        "term": 9,
+        "offerings": [
+          {
+            "campus": "Linköping",
+            "periods": {
+              "2": [
+                3
+              ]
+            },
+            "term": 7
+          },
+          {
+            "campus": "Linköping",
+            "periods": {
+              "2": [
+                3
+              ]
+            },
+            "term": 9
+          }
+        ],
+        "inProgrammes": [
+          {
+            "code": "6CKEB",
+            "ecv": "E",
+            "specialisation": "KBIB",
+            "term": 7
+          },
+          {
+            "code": "6CKEB",
+            "ecv": "E",
+            "specialisation": "KBPS",
+            "term": 7
+          },
+          {
+            "code": "6CKEB",
+            "ecv": "E",
+            "specialisation": "KBIB",
+            "term": 9
+          },
+          {
+            "code": "6CKEB",
+            "ecv": "E",
+            "specialisation": "KBPS",
+            "term": 9
+          },
+          {
+            "code": "6CTBI",
+            "ecv": "E",
+            "specialisation": "TBBI",
+            "term": 7
+          },
+          {
+            "code": "6CTBI",
+            "ecv": "E",
+            "specialisation": "TBIB",
+            "term": 7
+          },
+          {
+            "code": "6CTBI",
+            "ecv": "E",
+            "specialisation": "TBBI",
+            "term": 9
+          },
+          {
+            "code": "6CTBI",
+            "ecv": "E",
+            "specialisation": "TBIB",
+            "term": 9
+          },
+          {
+            "code": "6MPRO",
+            "ecv": "C",
+            "specialisation": "PROE",
+            "term": 7
+          }
+        ],
+        "programs": [
+          "Chemical Biology",
+          "Engineering Biology",
+          "Master's Programme in Protein Science"
+        ],
+        "orientations": [
+          "Industrial Bioprocesses",
+          "Protein Science and Technology",
+          "Bioengineering",
+          "External"
+        ],
+        "excludes": [
+          "NVFA10"
+        ],
+        "notes": "The course may not be included in a degree together with: NVFA10",
+        "huvudomraden": [
+          "Biologi",
+          "Kemisk biologi",
+          "Kemi"
+        ],
+        "huvudomrade": "Biologi, Kemisk biologi, Kemi",
+        "examinator": "A Name",
+        "studierektor": "A Name",
+        "language": "Swedish/English",
+        "examination": [
+          "LAB",
+          "TEN"
+        ],
+        "modules": [
+          {
+            "code": "LAB1",
+            "credits": 1.5,
+            "grading": "U, G",
+            "name": "Approved laboratory course"
+          },
+          {
+            "code": "DIT1",
+            "credits": 4.5,
+            "grading": "U, 3, 4, 5",
+            "name": "Digital examination"
+          }
+        ],
+        "prerequisites": "Text",
+        "content": "Text",
+        "specificInformation": "Text",
+        "url": "https://studieinfo.liu.se/en/kurs/NVFA09"
+      }
+    ]
+  },
+  "metadata": {
+    "advanced_credits": 15,
+    "is_valid": true,
+    "total_credits": 21
+  }
+}
