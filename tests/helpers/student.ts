@@ -36,6 +36,16 @@ export const student = (page: Page) => {
       await waitForCourses();
     },
 
+    /** By the link in the header, as a visitor does, without loading the page anew. */
+    async followToPlan() {
+      await page
+        .getByRole("link", { name: "My plan" })
+        .filter({ visible: true })
+        .first()
+        .click();
+      await expect(page).toHaveURL(/\/profile\/edit/);
+    },
+
     async chooseProgramme(name: string) {
       await page
         .getByRole("combobox", { name: "Your programme" })

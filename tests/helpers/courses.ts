@@ -11,13 +11,17 @@ export const allCourses = catalogue.courses;
 export const programmeName = (code: string) =>
   catalogue.programmes.find((programme) => programme.code === code)?.name ?? "";
 
-const uses = (
+const isGiven = (
   course: CatalogueCourse,
+  programme: string,
   place: { block: number; period: 1 | 2; term: number }
 ) =>
   course.offerings.some(
-    ({ periods, term }) =>
-      term === place.term && periods[place.period]?.includes(place.block)
+    ({ periods, programmes, term }) =>
+      term === place.term &&
+      periods[place.period]?.includes(place.block) &&
+      // A course given twice in a term says which programme has which occasion.
+      (programmes?.includes(programme) ?? true)
   );
 
 /** What a student may expect to find in one place of the timetable. */
@@ -28,7 +32,7 @@ export const coursesAt = (
   allCourses
     .filter(
       (course) =>
-        uses(course, place) &&
+        isGiven(course, programme, place) &&
         course.inProgrammes.some(
           ({ code, term }) => code === programme && term === place.term
         )

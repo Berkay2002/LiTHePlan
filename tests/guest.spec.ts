@@ -62,20 +62,32 @@ test("a course given in two terms asks which one", async ({ page }) => {
   await me.expectPlan({ 7: [], 9: ["TDDE01"] });
 });
 
-test("two courses in the same block clash, and the plan says so", async ({
+test("two courses in the same block clash: said in the list and in the plan", async ({
   page,
 }) => {
+  // Both are given in term 8 only, and both use period 1, block 4.
   const me = student(page);
   await me.openCourses();
-  await me.findAndAdd("TDDD04", 7);
-  await me.search("TDTS08");
-  await expect(me.row("TDTS08")).toContainText("Clashes with TDDD04");
+  await me.findAndAdd("TSBK07", 8);
+  await me.search("TSKS36");
+  await expect(me.row("TSKS36")).toContainText("Clashes with TSBK07");
 
-  await me.findAndAdd("TDTS08", 7);
+  await me.findAndAdd("TSKS36", 8);
   await me.openPlan();
   await expect(page.getByRole("main")).toContainText(
-    "TDDD04 and TDTS08 share term 7, period 1, block 2."
+    "TSBK07 and TSKS36 share term 8, period 1, block 4."
   );
+});
+
+test("a link pressed right after typing", async ({ page }) => {
+  const me = student(page);
+  // The site writes the search into the address a moment later; that must not swallow the press.
+  for (const pause of [100, 200, 250]) {
+    await me.openCourses();
+    await me.search("TSBK07");
+    await page.waitForTimeout(pause);
+    await me.followToPlan();
+  }
 });
 
 test("courses that exclude each other: keep the old one, or take the new one", async ({
@@ -171,11 +183,7 @@ test("works on when the browser refuses to save, and says so", async ({
   await expect(
     me.row("TSBK07").getByRole("button", { name: /^Remove TSBK07/ })
   ).toBeVisible();
-  await page
-    .getByRole("link", { name: "My plan" })
-    .filter({ visible: true })
-    .first()
-    .click();
+  await me.followToPlan();
   await expect(page.getByRole("main")).toContainText(
     /doesn.t let the page save/
   );
