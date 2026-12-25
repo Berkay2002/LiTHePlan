@@ -18,10 +18,8 @@ $$;
 revoke execute on function public.get_shared_plan(uuid) from public;
 grant execute on function public.get_shared_plan(uuid) to anon, authenticated;
 
--- The site has never used this bucket, and anyone can fill it.
-drop policy "Anyone can upload an avatar." on storage.objects;
+-- The site has never used this bucket. Uploading is closed by 20261225174344_stop_uploads_from_strangers.sql.
 drop policy "Avatar images are publicly accessible." on storage.objects;
-drop policy "Users can update their own avatar." on storage.objects;
 drop policy "Users can delete their own avatar." on storage.objects;
 
 -- Only the sign-up trigger writes here. An account that can write its own e-mail address can find out which addresses
