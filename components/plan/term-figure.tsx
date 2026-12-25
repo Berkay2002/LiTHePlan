@@ -1,3 +1,4 @@
+import { FigureClash } from "@/components/ui/figure";
 import type { MasterProgramTerm } from "@/lib/profile-constants";
 import type { Course } from "@/types/course";
 import { layoutTerm } from "./places";
@@ -38,6 +39,11 @@ export function TermFigure({
       viewBox={`0 0 ${WIDTH * 2 + GAP} ${HEIGHT * 4 + GAP * 3}`}
     >
       {cells.map(({ block, kind, period, span }) => {
+        const x = (period - 1) * (WIDTH + GAP);
+        const y = (block - 1) * (HEIGHT + GAP);
+        if (kind === "clash") {
+          return <FigureClash key={`${period}-${block}`} top={y} x={x} />;
+        }
         const inset = kind === "open" ? LINE / 2 : 0;
         return (
           <rect
@@ -47,8 +53,8 @@ export function TermFigure({
             rx={1}
             strokeWidth={kind === "open" ? LINE : 0}
             width={WIDTH * span + GAP * (span - 1) - inset * 2}
-            x={(period - 1) * (WIDTH + GAP) + inset}
-            y={(block - 1) * (HEIGHT + GAP) + inset}
+            x={x + inset}
+            y={y + inset}
           />
         );
       })}

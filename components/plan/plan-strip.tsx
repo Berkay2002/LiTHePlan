@@ -73,8 +73,10 @@ export function PlanStrip({
 }) {
   const { evaluation, plan, termOf } = usePlan();
   const [isShut, setIsShut] = useState(false);
+  const [isTight, setIsTight] = useState(false);
   const track = useRef<HTMLDivElement>(null);
   const end = useRef<HTMLSpanElement>(null);
+  const late = useRef<HTMLSpanElement>(null);
   const strip = useRef<HTMLElement>(null);
   const boards = useRef<HTMLDivElement>(null);
   const goesToPlan = useRef(false);
@@ -99,11 +101,20 @@ export function PlanStrip({
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsShut(!entry.isIntersecting && entry.boundingClientRect.top < 1)
+    // Shut a few pixels early: a scroll that stops at the list ends on the very line, and may stop a fraction before it.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { boundingClientRect, isIntersecting, target } of entries) {
+          const isPast = !isIntersecting && boundingClientRect.top < 8;
+          (target === end.current ? setIsShut : setIsTight)(isPast);
+        }
+      },
+      { rootMargin: "-4px 0px 0px" }
     );
-    if (end.current) {
-      observer.observe(end.current);
+    for (const { current } of [end, late]) {
+      if (current) {
+        observer.observe(current);
+      }
     }
     return () => observer.disconnect();
   }, []);
@@ -167,11 +178,13 @@ export function PlanStrip({
       </div>
       <div aria-hidden="true" className="strip-track" ref={track}>
         <span className="strip-end" ref={end} />
+        <span className="strip-late" ref={late} />
       </div>
       <section
         aria-label="Your plan"
         className="strip"
         data-shut={isShut ? "" : undefined}
+        data-tight={isTight ? "" : undefined}
         ref={strip}
       >
         <div className="strip-panel">

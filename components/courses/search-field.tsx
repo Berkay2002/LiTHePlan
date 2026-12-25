@@ -25,11 +25,13 @@ export function SearchField({
             event.currentTarget.blur();
           }
         }}
-        placeholder="Code, name or subject"
+        // Blank: the hint is drawn beside it, since only CSS knows which one has room.
+        placeholder=" "
         spellCheck={false}
         type="search"
         value={text}
       />
+      <span aria-hidden="true" className="search-hint" />
       {text ? (
         <button
           aria-label="Clear the search"

@@ -84,10 +84,10 @@ Codes, sums and headings are 112 % wide.
 
 1. One large moment per page, and it carries information. A page with nothing large isn't finished. On a phone, at most one large number per screen.
 2. One movement that is the site's own: a course flies from its row to its place, and the plan draws together as the list scrolls. Everything else answers a press within 320 ms. Nothing moves with reduced motion.
-3. The plan is the largest thing on the start page and the plan page on a computer. Every state of time uses the figure: no calendar icons, badges, rings or progress bars for it.
+3. The plan is the largest thing on the start page and the plan page on a computer. A clash is always two pieces pushed apart (`FigureClash` in small). Every state of time uses the figure: no calendar icons, badges, rings or progress bars for it.
 4. On a phone, taken courses have full size, and open places are one quiet line per period. Never 24 equal places.
 5. An open number stands only where you can press it, with the word "fit".
-6. What stays while the page scrolls is at most 56 px high on a phone and 150 px on a computer. A message takes the header's place; it covers no row and no button.
+6. What stays while the page scrolls is at most 56 px high on a phone and 150 px on a computer. A message takes the place of what stands at the top there: the header, the small plan or the search row. Nothing moves for it, it never covers the list, and it can be closed.
 7. Lines and space separate things. No cards, shadows, tinted boxes, or corners rounder than 3 px.
 8. Say a thing once per screen, in few plain words. Keep hp, grundnivå, avancerad nivå and huvudområde in Swedish.
 9. Every control is the site's own and still works with a keyboard, a screen reader and touch: 44 px to press, a visible focus, one Tab stop for a whole plan and arrow keys inside it.
