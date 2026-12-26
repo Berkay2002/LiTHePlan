@@ -1,5 +1,4 @@
--- Step 1. Safe at any time, also while the old site is running: nothing it uses is taken away.
--- Tested against the schema of 2026-12-25 in a local Postgres. Not applied anywhere by the agent that wrote it.
+-- Step 1. Applied to the live project on 2026-12-26, just before the redesign went live.
 begin;
 set local lock_timeout = '5s';
 

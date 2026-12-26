@@ -1,5 +1,5 @@
--- Step 2. ONLY after the redesigned site is live: the old one reads shared plans straight from the table.
--- Tested against the schema of 2026-12-25, with step 1, in a local Postgres. Not applied anywhere by its author.
+-- Step 2. Applied to the live project on 2026-12-26, just after the redesign went live: the site before it read shared
+-- plans straight from the table, and can't open them any more.
 begin;
 set local lock_timeout = '5s';
 
